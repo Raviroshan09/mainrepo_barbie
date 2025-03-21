@@ -1,0 +1,55 @@
+using System.Collections;
+using System.Collections.Generic;
+using DG.Tweening;
+using UnityEngine;
+
+namespace BarbieFashionDesinger
+{
+    public class CameraScript : MonoBehaviour
+    {
+        public static CameraScript Instance { get; private set; }
+
+        private Camera camera;
+
+        private Vector3 ogPosition;
+        private float ogSize;
+
+
+        void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+            camera = GetComponent<Camera>();
+            SetOG_Values();
+        }
+
+        void SetOG_Values()
+        {
+            ogPosition = transform.position;
+            ogSize = camera.orthographicSize;
+        }
+
+
+        public void ZoomCamera(Vector2 position, float zoomValue, float duration)
+        {
+            Vector3 finalPosition = position;
+            finalPosition.z = ogPosition.z;
+
+            transform.DOMove(finalPosition, duration).SetEase(Ease.OutQuart);
+            camera.DOOrthoSize(zoomValue, duration).SetEase(Ease.OutQuart);
+        }
+
+
+        public void ResetCam(float duration)
+        {
+            transform.DOMove(ogPosition, duration).SetEase(Ease.OutQuart);
+            camera.DOOrthoSize(ogSize, duration).SetEase(Ease.OutQuart);
+        }
+
+
+
+
+    }
+}

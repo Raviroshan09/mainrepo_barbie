@@ -1,0 +1,89 @@
+using System.Collections;
+using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
+using UnityEngine;
+
+
+namespace BarbieFashionDesinger
+{
+
+
+    public class ClothingHandler : MonoBehaviour
+    {
+        public static ClothingHandler Instance { get; private set; }
+
+        //[SerializeField] private CharacterSO[] allCharacters;
+
+        [SerializeField] private Character character;
+
+        [Space]
+        [SerializedDictionary("Item", "Zoom value")]
+        [SerializeField] SerializedDictionary<Constants.CustomizableItemsEnum, float> itemZoom_Dict;
+        [SerializeField] private float zoomOffsetY = .5f;
+
+
+
+
+        void OnEnable()
+        {
+            EventManager.OnCustomizationBegin += CustomizationBegin;
+        }
+        void OnDisable()
+        {
+            EventManager.OnCustomizationBegin -= CustomizationBegin;
+        }
+
+        void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+        }
+
+        void CustomizationBegin()//Event fired from GameManager
+        {
+            Debug.Log("Customization Begin");
+            SetupCharacter();
+        }
+
+        void SetupCharacter()
+        {
+            int selectedCharacter = PlayerPrefManager.GetInt(Constants.SELECTED_CHARACTER);
+
+            //Now i have to spawn respective barbie character...
+
+        }
+
+
+        public void Customize_ItemFn(Constants.CustomizableItemsEnum itemsEnum)
+        {
+            Vector2? itemPivot = character.GetItems_PivotPosition(itemsEnum);
+            if (itemPivot != null)
+            {
+                if (itemZoom_Dict.ContainsKey(itemsEnum))
+                {
+                    float zoomValue = itemZoom_Dict[itemsEnum];
+
+                    //Camera Zoom & UI update...
+                    Vector2 pivotValue = itemPivot.Value;
+                    pivotValue.y += zoomOffsetY;
+                    itemPivot = pivotValue;
+
+                    CameraScript.Instance.ZoomCamera((Vector2)itemPivot, zoomValue, 0.5f);
+                    UIManager.Instance.ShowCustomizePanel();
+
+
+                }
+                else
+                    Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict' script");
+            }
+            else
+                Debug.LogError($"Item pivot not found for {itemsEnum}, please check the 'Character' script");
+
+        }
+
+
+
+    }
+}
