@@ -11,10 +11,10 @@ namespace BarbieFashionDesinger
 
         //[SerializeField] private CharacterSO[] characterSO;
 
-        [SerializeField] private string gameplayScene = "GamePlayMain";
 
         private void Awake()
         {
+            Application.targetFrameRate = 60;
             if (Instance == null)
             {
                 Instance = this;
@@ -23,13 +23,18 @@ namespace BarbieFashionDesinger
 
         public void SelectCharacterFn(int index)
         {
-            PlayerPrefManager.SetInt(Constants.SELECTED_CHARACTER, index);
+            Constants.CURRENT_CHARACTER = index;
             LoadGamePlayScene();
         }
 
         void LoadGamePlayScene()
         {
-            SceneManager.LoadScene(gameplayScene);
+            SceneManager.LoadScene(Constants.Scene_GamePlayMain);
+        }
+
+        public void OpenScrapbook()
+        {
+            SceneManager.LoadScene(Constants.Scene_ScrapBook);
         }
 
 

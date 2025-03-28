@@ -1,12 +1,27 @@
 using System.Collections;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
+using TMPro;
 using UnityEngine;
+using System;
 
 
 namespace BarbieFashionDesinger
 {
 
+
+    [Serializable]
+    public struct ClothingData
+    {
+        public Constants.ThemesEnum theme;
+
+        [SerializedDictionary("Item", "SO")]
+        [SerializeField] private SerializedDictionary<Constants.CustomizableItemsEnum, CharacterItem_SO[]> items;
+
+        [SerializedDictionary("Patterns", "SO")]
+        [SerializeField] private SerializedDictionary<Constants.CustomizableItemsPatternEnum, CharacterItem_SO[]> itemsPattern;
+
+    }
 
     public class ClothingHandler : MonoBehaviour
     {
@@ -14,15 +29,16 @@ namespace BarbieFashionDesinger
 
         //[SerializeField] private CharacterSO[] allCharacters;
 
-        [SerializeField] private Character character;
+        //public Character character;
 
-        [Space]
+        [Header("Camera controls")]
         [SerializedDictionary("Item", "Zoom value")]
         [SerializeField] SerializedDictionary<Constants.CustomizableItemsEnum, float> itemZoom_Dict;
-        [SerializeField] private float zoomOffsetY = .5f;
+        [SerializeField] private float zoomOffsetY = 0.5f;
 
-
-
+        [Space]
+        [SerializeField] private ClothingData[] clothingData;
+        public Constants.CustomizableItemsEnum crrItemEnum;
 
         void OnEnable()
         {
@@ -49,7 +65,10 @@ namespace BarbieFashionDesinger
 
         void SetupCharacter()
         {
-            int selectedCharacter = PlayerPrefManager.GetInt(Constants.SELECTED_CHARACTER);
+            int selectedCharacter = Constants.CURRENT_CHARACTER;
+
+            TextMeshPro charName = Character.Instance.gameObject.transform.Find("Text3D").GetComponent<TextMeshPro>();
+            charName.text = "Barbie " + (selectedCharacter + 1);
 
             //Now i have to spawn respective barbie character...
 
@@ -58,11 +77,12 @@ namespace BarbieFashionDesinger
 
         public void Customize_ItemFn(Constants.CustomizableItemsEnum itemsEnum)
         {
-            Vector2? itemPivot = character.GetItems_PivotPosition(itemsEnum);
+            Vector2? itemPivot = Character.Instance.GetItems_PivotPosition(itemsEnum);
             if (itemPivot != null)
             {
                 if (itemZoom_Dict.ContainsKey(itemsEnum))
                 {
+                    crrItemEnum = itemsEnum;
                     float zoomValue = itemZoom_Dict[itemsEnum];
 
                     //Camera Zoom & UI update...
@@ -71,9 +91,7 @@ namespace BarbieFashionDesinger
                     itemPivot = pivotValue;
 
                     CameraScript.Instance.ZoomCamera((Vector2)itemPivot, zoomValue, 0.5f);
-                    UIManager.Instance.ShowCustomizePanel();
-
-
+                    UIManager.Instance.ShowCustomizePanel(itemsEnum);
                 }
                 else
                     Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict' script");
@@ -82,8 +100,5 @@ namespace BarbieFashionDesinger
                 Debug.LogError($"Item pivot not found for {itemsEnum}, please check the 'Character' script");
 
         }
-
-
-
     }
 }

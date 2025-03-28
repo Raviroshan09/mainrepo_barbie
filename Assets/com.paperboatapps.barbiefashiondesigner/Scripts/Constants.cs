@@ -6,12 +6,18 @@ namespace BarbieFashionDesinger
 {
     public class Constants
     {
-        #region Player Prefs
         public const string prefPrefix = "BarbieFashionDesinger_";//Prefix for all the player prefs, to avoid conflicts with other games
 
-        public const string SELECTED_CHARACTER = "SelectedCharacter";//Key to store the selected character (Barbie)
+        public static int CURRENT_CHARACTER = 0;//Key to store the selected character (Barbie)
 
-        #endregion
+        //Scene names...
+        public const string Scene_CharacterSelection = "Home";
+        public const string Scene_GamePlayMain = "GamePlayMain";
+        public const string Scene_Studio = "Studio";
+        public const string Scene_ScrapBook = "ScrapBook";
+
+
+
 
         public enum CustomizableItemsEnum
         {
@@ -22,7 +28,25 @@ namespace BarbieFashionDesinger
             Pants,
             Shoes
         }
+        public enum CustomizableItemsPatternEnum
+        {
+            TopPattern,
+            PantsPattern,
+        }
+
+        public enum ThemesEnum
+        {
+            Default,
+            Halloween,
+            Christmas,
+            Easter,
+            Candy,
+            Summer,
+            USIndependance,
+            BackToSchool
+        }
 
 
     }
+
 }

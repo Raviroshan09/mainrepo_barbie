@@ -47,9 +47,5 @@ namespace BarbieFashionDesinger
             transform.DOMove(ogPosition, duration).SetEase(Ease.OutQuart);
             camera.DOOrthoSize(ogSize, duration).SetEase(Ease.OutQuart);
         }
-
-
-
-
     }
 }
