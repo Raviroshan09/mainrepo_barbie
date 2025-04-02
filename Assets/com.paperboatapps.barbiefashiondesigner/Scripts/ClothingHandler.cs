@@ -19,7 +19,7 @@ namespace BarbieFashionDesinger
         [SerializeField] private SerializedDictionary<Constants.CustomizableItemsEnum, CharacterItem_SO[]> items;
 
         [SerializedDictionary("Patterns", "SO")]
-        [SerializeField] private SerializedDictionary<Constants.CustomizableItemsPatternEnum, CharacterItem_SO[]> itemsPattern;
+        [SerializeField] private SerializedDictionary<Constants.CustomizableItemsEnum, CharacterItem_SO[]> itemsPattern;
 
     }
 
@@ -34,6 +34,7 @@ namespace BarbieFashionDesinger
         [Header("Camera controls")]
         [SerializedDictionary("Item", "Zoom value")]
         [SerializeField] SerializedDictionary<Constants.CustomizableItemsEnum, float> itemZoom_Dict;
+
         [SerializeField] private float zoomOffsetY = 0.5f;
 
         [Space]
@@ -71,9 +72,7 @@ namespace BarbieFashionDesinger
             charName.text = "Barbie " + (selectedCharacter + 1);
 
             //Now i have to spawn respective barbie character...
-
         }
-
 
         public void Customize_ItemFn(Constants.CustomizableItemsEnum itemsEnum)
         {
@@ -91,7 +90,8 @@ namespace BarbieFashionDesinger
                     itemPivot = pivotValue;
 
                     CameraScript.Instance.ZoomCamera((Vector2)itemPivot, zoomValue, 0.5f);
-                    UIManager.Instance.ShowCustomizePanel(itemsEnum);
+                    bool havePattern = itemsEnum == Constants.CustomizableItemsEnum.Top || itemsEnum == Constants.CustomizableItemsEnum.Pants;
+                    UIManager.Instance.ShowCustomizePanel(itemsEnum, havePattern);
                 }
                 else
                     Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict' script");

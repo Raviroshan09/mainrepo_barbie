@@ -28,11 +28,11 @@ namespace BarbieFashionDesinger
             Pants,
             Shoes
         }
-        public enum CustomizableItemsPatternEnum
-        {
-            TopPattern,
-            PantsPattern,
-        }
+        // public enum CustomizableItemsPatternEnum
+        // {
+        //     TopPattern,
+        //     PantsPattern,
+        // }
 
         public enum ThemesEnum
         {

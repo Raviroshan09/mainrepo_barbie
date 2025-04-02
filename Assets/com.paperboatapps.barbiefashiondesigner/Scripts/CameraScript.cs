@@ -13,6 +13,7 @@ namespace BarbieFashionDesinger
 
         private Vector3 ogPosition;
         private float ogSize;
+        public Vector2 offset;
 
 
         void Awake()
@@ -34,7 +35,7 @@ namespace BarbieFashionDesinger
 
         public void ZoomCamera(Vector2 position, float zoomValue, float duration)
         {
-            Vector3 finalPosition = position;
+            Vector3 finalPosition = position + offset;
             finalPosition.z = ogPosition.z;
 
             transform.DOMove(finalPosition, duration).SetEase(Ease.OutQuart);

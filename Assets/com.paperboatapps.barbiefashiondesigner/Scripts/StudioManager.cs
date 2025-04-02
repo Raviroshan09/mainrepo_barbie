@@ -64,6 +64,11 @@ namespace BarbieFashionDesinger
 
         public void SavePicture()
         {
+            if (Character.Instance != null)
+            {
+                Destroy(Character.Instance.gameObject);
+            }
+
             SceneManager.LoadScene(Constants.Scene_ScrapBook);
         }
 

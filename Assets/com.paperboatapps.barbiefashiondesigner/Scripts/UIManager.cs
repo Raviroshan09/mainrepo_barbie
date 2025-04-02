@@ -85,16 +85,11 @@ namespace BarbieFashionDesinger
             categoryPanel.SetActive(true);
             customizePanel.SetActive(false);
         }
-        public void ShowCustomizePanel(Constants.CustomizableItemsEnum itemsEnum)
+        public void ShowCustomizePanel(Constants.CustomizableItemsEnum itemsEnum, bool havePattern)
         {
-            if (itemsEnum == Constants.CustomizableItemsEnum.Top || itemsEnum == Constants.CustomizableItemsEnum.Pants)
-            {
-                customizePanel.transform.GetChild(1).GetChild(0).gameObject.SetActive(true);
-            }
-            else
-            {
-                customizePanel.transform.GetChild(1).GetChild(0).gameObject.SetActive(false);
-            }
+            GameObject patternUI = customizePanel.transform.GetChild(1).GetChild(0).gameObject;
+            patternUI.SetActive(havePattern);
+
 
             categoryPanel.SetActive(false);
             customizePanel.SetActive(true);
@@ -112,6 +107,8 @@ namespace BarbieFashionDesinger
                 patternBtn[i].GetComponent<Image>().color = clr[i];
             }
         }
+
+
 
 
         public void SaveCustomization()

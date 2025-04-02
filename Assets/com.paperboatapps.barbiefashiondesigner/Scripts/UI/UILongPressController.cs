@@ -5,12 +5,19 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using DG.Tweening;
 using System.ComponentModel;
-using Codice.CM.Common.Replication;
 
 namespace BarbieFashionDesinger
 {
     public class UILongPressController : MonoBehaviour
     {
+        public enum LongPressState
+        {
+            None,
+            Selecting,//Ui element is pressed, but have to wait to get selected
+            Holding //Ui element is selected
+        }
+        public LongPressState longPressState = LongPressState.None;
+
         /// <summary>
         /// This is the duration of the long press in seconds.
         /// The default value is 1 second.
@@ -37,6 +44,13 @@ namespace BarbieFashionDesinger
         /// Animation curve for the scale down animation.
         /// </summary>
         public float scaleDownValue = 0.8f;
+
+
+        /// <summary>
+        /// On Holding down the item, the offset will be preserved.
+        /// </summary>
+        public bool preserveOffset = true;
+        Vector2 offset = Vector2.zero;
 
 
         /// <summary>
@@ -69,7 +83,6 @@ namespace BarbieFashionDesinger
             layoutGroup = scrollRect.content.GetComponent<LayoutGroup>();
             content = scrollRect.content;
 
-
             //set up the ui elements
             SetupUIElementsFn();
         }
@@ -94,20 +107,79 @@ namespace BarbieFashionDesinger
             }
         }
 
-        bool isEditing = false;
+
+        //Step 1: Select element to work with
+        public void PointerDown(int pointerDownID, Vector2 pointerDownPosition, RectTransform rect)
+        {
+            if (longPressState == LongPressState.None)
+            {
+                longPressState = LongPressState.Selecting;
+
+                if (PosCheckerEnum != null) StopCoroutine(PosCheckerEnum);
+                PosCheckerEnum = PCEnum(pointerDownID, pointerDownPosition, rect);
+                StartCoroutine(PosCheckerEnum);
+            }
+        }
+        public void PointerUp()
+        {
+            if (longPressState == LongPressState.Selecting)
+            {
+                longPressState = LongPressState.None;
+                if (PosCheckerEnum != null) StopCoroutine(PosCheckerEnum);
+            }
+        }
+
+        IEnumerator PosCheckerEnum;
+        float currentTime;
+        IEnumerator PCEnum(int pointerDownID, Vector2 pointerDownPosition, RectTransform rect)
+        {
+            bool isStaticFinger = true;
+
+            currentTime = 0f;
+
+            while (currentTime < longPressDuration)
+            {
+                currentTime += Time.deltaTime;
+                //print("dis: " + Vector2.Distance(pointerDownPosition, Input.touches[pointerDownID].position));
+
+                //Animate the button
+                float normalizedTime = currentTime / longPressDuration;
+                normalizedTime = longPressCurve.Evaluate(normalizedTime);
+                rect.localScale = Vector2.LerpUnclamped(Vector2.one, Vector2.one * scaleDownValue, normalizedTime);
+
+                //Checking if the finger is still in the region
+                if (Vector2.Distance(pointerDownPosition, Input.touches[pointerDownID].position) > longPressThreshold)
+                {
+                    //do scale to original
+                    rect.gameObject.GetComponent<UILongPressItem>().FingerReleased();
+                    isStaticFinger = false;
+                    break;
+                }
+                yield return null;
+            }
+
+            if (isStaticFinger)
+            {
+                print("success");
+                //int rectId = transform.GetSiblingIndex();
+                transform.DOScale(Vector2.one, 0.2f).SetEase(Ease.OutBack);
+                EnableEditingFn(rect, pointerDownID);//Main logic to enable editing
+            }
+        }
+
+
+
         public void EnableEditingFn(RectTransform rect, int touchID)//rect is target object
         {
-            if (isEditing) return;
-            isEditing = true;
-            print("enable editing");
+            if (longPressState == LongPressState.Holding) return;
+            longPressState = LongPressState.Holding;
 
             AlterEditing(true, rect, touchID);
         }
 
         void DisableEditingFn()
         {
-            print("disable editing");
-            isEditing = false;
+            longPressState = LongPressState.None;
 
             AlterEditing(false, null, -1);
         }
@@ -134,6 +206,19 @@ namespace BarbieFashionDesinger
                 //Put "rect" to last position
                 targetRect.SetAsLastSibling();
 
+                //Get the offset
+                if (preserveOffset)
+                {
+                    Vector2 pos = Input.touches[myTouchID].position;
+                    offset = (Vector2)targetRect.position - pos;
+                }
+                else
+                    offset = Vector2.zero;
+
+
+                //turn off masking
+                targetRect.GetComponent<Image>().maskable = false;
+
                 //Start the Movement
                 if (MoveToCursorCoroutine != null) StopCoroutine(MoveToCursorCoroutine);
                 MoveToCursorCoroutine = MTCP();
@@ -143,14 +228,14 @@ namespace BarbieFashionDesinger
 
         //Move to cursor position
         RectTransform targetRect;
-        IEnumerator MoveToCursorCoroutine;
         int myTouchID;
+        IEnumerator MoveToCursorCoroutine;
         IEnumerator MTCP()
         {
-            while (isEditing)
+            while (longPressState == LongPressState.Holding)
             {
                 //print("Tracking image to cursor ");
-                Vector2 pos = Input.touches[myTouchID].position;
+                Vector2 pos = Input.touches[myTouchID].position + offset;
                 targetRect.position = Vector2.Lerp(targetRect.position, pos, Time.deltaTime * 20f);
 
                 //Check distance from deleteUI
@@ -158,7 +243,7 @@ namespace BarbieFashionDesinger
                 {
                     float dis = Vector2.Distance(targetRect.position, deleteUI.position);
                     //print("dis: " + dis);
-                    if (dis < deleteUIDistance)
+                    if (dis < deleteUIDistance)//Scale Inc/Dec animation
                         OnItemReadyToDelete(true);
                     else
                         OnItemReadyToDelete(false);
@@ -169,7 +254,7 @@ namespace BarbieFashionDesinger
                 {
                     if (touch.fingerId == myTouchID && touch.phase == TouchPhase.Ended)
                     {
-                        isEditing = false;
+                        longPressState = LongPressState.None;
 
                         if (canDelete)
                             DeleteTheItem();
@@ -180,12 +265,14 @@ namespace BarbieFashionDesinger
                 yield return null;
             }
         }
+
         /// <summary>
         /// This function will be used to delete the item from the list.
         /// </summary>
         void DeleteTheItem()
         {
-            isEditing = false;
+            longPressState = LongPressState.None;
+
             canDelete = false;
 
             //move all items except last one
@@ -214,6 +301,7 @@ namespace BarbieFashionDesinger
 
             DisableEditingFn();
         }
+
         /// <summary>
         /// This function will be used to reset the UI positon , back to orignal
         /// </summary>
@@ -225,6 +313,7 @@ namespace BarbieFashionDesinger
             targetRect.DOMove(ogPosition, .25f).SetEase(Ease.OutBack).OnComplete(() =>
             {
                 targetRect.SetSiblingIndex(currentLongPressItem.myIndex);
+                targetRect.GetComponent<Image>().maskable = true;
                 DisableEditingFn();
             });
         }
@@ -247,7 +336,6 @@ namespace BarbieFashionDesinger
                 deleteUI.DOScale(Vector2.one, 0.5f).SetEase(Ease.OutCubic);
 
             }
-
         }
     }
 }
