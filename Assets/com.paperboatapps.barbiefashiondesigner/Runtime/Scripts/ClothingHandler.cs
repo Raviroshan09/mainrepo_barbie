@@ -12,13 +12,13 @@ namespace BarbieFashionDesinger
     [Serializable]
     public struct ClothingData
     {
-        public Constants.ThemesEnum theme;
+        public BFDConstants.ThemesEnum theme;
 
         [SerializedDictionary("Item", "SO")]
-        [SerializeField] private SerializedDictionary<Constants.CustomizableItemsEnum, WearableBaseSO[]> items;
+        [SerializeField] private SerializedDictionary<BFDConstants.CustomizableItemsEnum, WearableBaseSO[]> items;
 
         [SerializedDictionary("Patterns", "SO")]
-        [SerializeField] private SerializedDictionary<Constants.CustomizableItemsEnum, WearableBaseSO[]> itemsPattern;
+        [SerializeField] private SerializedDictionary<BFDConstants.CustomizableItemsEnum, WearableBaseSO[]> itemsPattern;
     }
 
     public class ClothingHandler : MonoBehaviour
@@ -31,13 +31,13 @@ namespace BarbieFashionDesinger
 
         [Header("Camera controls")]
         [SerializedDictionary("Item", "Zoom value")]
-        [SerializeField] SerializedDictionary<Constants.CustomizableItemsEnum, float> itemZoom_Dict;
+        [SerializeField] SerializedDictionary<BFDConstants.CustomizableItemsEnum, float> itemZoom_Dict;
 
         [SerializeField] private float zoomOffsetY = 0.5f;
 
         [Space]
         [SerializeField] private ClothingData[] clothingData;
-        public Constants.CustomizableItemsEnum crrItemEnum;
+        public BFDConstants.CustomizableItemsEnum crrItemEnum;
 
         void OnEnable()
         {
@@ -64,17 +64,17 @@ namespace BarbieFashionDesinger
 
         void SetupCharacter()
         {
-            int selectedCharacter = Constants.CURRENT_CHARACTER;
+            int selectedCharacter = BFDConstants.CURRENT_CHARACTER;
 
-            TextMeshPro charName = Character.Instance.gameObject.transform.Find("Text3D").GetComponent<TextMeshPro>();
+            TextMeshPro charName = BFDCharacter.Instance.gameObject.transform.Find("Text3D").GetComponent<TextMeshPro>();
             charName.text = "Barbie " + (selectedCharacter + 1);
 
             //Now i have to spawn respective barbie character...
         }
 
-        public void Customize_ItemFn(Constants.CustomizableItemsEnum itemsEnum)
+        public void Customize_ItemFn(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
-            Vector2? itemPivot = Character.Instance.GetItems_PivotPosition(itemsEnum);
+            Vector2? itemPivot = BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum);
             if (itemPivot != null)
             {
                 if (itemZoom_Dict.ContainsKey(itemsEnum))
@@ -88,7 +88,7 @@ namespace BarbieFashionDesinger
                     itemPivot = pivotValue;
 
                     CameraScript.Instance.ZoomCamera((Vector2)itemPivot, zoomValue, 0.5f);
-                    bool havePattern = itemsEnum == Constants.CustomizableItemsEnum.Top || itemsEnum == Constants.CustomizableItemsEnum.Pants;
+                    bool havePattern = itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Pants;
                     UIManager.Instance.ShowCustomizePanel(itemsEnum, havePattern);
                 }
                 else

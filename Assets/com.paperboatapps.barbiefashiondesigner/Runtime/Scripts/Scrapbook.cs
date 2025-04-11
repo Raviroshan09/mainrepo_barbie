@@ -9,14 +9,14 @@ namespace BarbieFashionDesinger
     {
         void Start()
         {
-            if (Character.Instance != null)
+            if (BFDCharacter.Instance != null)
             {
-                Destroy(Character.Instance.gameObject);
+                Destroy(BFDCharacter.Instance.gameObject);
             }
         }
         public void BackToHome()
         {
-            SceneManager.LoadScene(Constants.Scene_CharacterSelection);
+            SceneManager.LoadScene(BFDConstants.Scene_CharacterSelection);
         }
     }
 }

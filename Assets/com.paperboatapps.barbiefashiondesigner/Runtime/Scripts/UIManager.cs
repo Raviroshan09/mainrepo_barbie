@@ -21,7 +21,7 @@ namespace BarbieFashionDesinger
         public Button[] clothBtn;
 
         [SerializedDictionary("Enum", "Item")]
-        public SerializedDictionary<Constants.CustomizableItemsEnum, Sprite[]> customizableItems;
+        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, Sprite[]> customizableItems;
 
         public Color[] clr;
 
@@ -49,31 +49,31 @@ namespace BarbieFashionDesinger
 
         public void Customize_Item_Hat()
         {
-            Customize_Item(Constants.CustomizableItemsEnum.Hat);
+            Customize_Item(BFDConstants.CustomizableItemsEnum.Hat);
         }
         public void Customize_Item_Glasses()
         {
-            Customize_Item(Constants.CustomizableItemsEnum.Glasses);
+            Customize_Item(BFDConstants.CustomizableItemsEnum.Glasses);
         }
         public void Customize_Item_Top()
         {
-            Customize_Item(Constants.CustomizableItemsEnum.Top);
+            Customize_Item(BFDConstants.CustomizableItemsEnum.Top);
         }
         public void Customize_Item_Jacket()
         {
-            Customize_Item(Constants.CustomizableItemsEnum.Jacket);
+            Customize_Item(BFDConstants.CustomizableItemsEnum.Jacket);
         }
         public void Customize_Item_Pants()
         {
-            Customize_Item(Constants.CustomizableItemsEnum.Pants);
+            Customize_Item(BFDConstants.CustomizableItemsEnum.Pants);
         }
         public void Customize_Item_Shoes()
         {
-            Customize_Item(Constants.CustomizableItemsEnum.Shoes);
+            Customize_Item(BFDConstants.CustomizableItemsEnum.Shoes);
         }
 
 
-        void Customize_Item(Constants.CustomizableItemsEnum itemsEnum)
+        void Customize_Item(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
             ClothingHandler.Instance.Customize_ItemFn(itemsEnum);
         }
@@ -85,7 +85,7 @@ namespace BarbieFashionDesinger
             categoryPanel.SetActive(true);
             customizePanel.SetActive(false);
         }
-        public void ShowCustomizePanel(Constants.CustomizableItemsEnum itemsEnum, bool havePattern)
+        public void ShowCustomizePanel(BFDConstants.CustomizableItemsEnum itemsEnum, bool havePattern)
         {
             GameObject patternUI = customizePanel.transform.GetChild(1).GetChild(0).gameObject;
             patternUI.SetActive(havePattern);
@@ -138,24 +138,24 @@ namespace BarbieFashionDesinger
         public void Open_StudioMode()
         {
             //Show the studio mode panel...
-            SceneManager.LoadScene(Constants.Scene_Studio);
+            SceneManager.LoadScene(BFDConstants.Scene_Studio);
 
         }
         public void BackToHome()
         {
-            SceneManager.LoadScene(Constants.Scene_CharacterSelection);
+            SceneManager.LoadScene(BFDConstants.Scene_CharacterSelection);
         }
 
         public void ChangePattern(int id)
         {
-            Character crrBarbie = Character.Instance;
+            BFDCharacter crrBarbie = BFDCharacter.Instance;
             //crrBarbie.customizableItems[ClothingHandler.Instance.crrItemEnum].transform.GetChild(1).GetComponent<TextMeshPro>().text = "P " + (id + 1).ToString();
             crrBarbie.customizableItems[ClothingHandler.Instance.crrItemEnum].transform.GetChild(1).GetComponent<SpriteRenderer>().color = clr[id];
 
         }
         public void ChangeCloth(int id)
         {
-            Character crrBarbie = Character.Instance;
+            BFDCharacter crrBarbie = BFDCharacter.Instance;
             //crrBarbie.customizableItems[ClothingHandler.Instance.crrItemEnum].transform.GetChild(0).GetComponent<TextMeshPro>().text = (id + 1).ToString();
 
             Sprite s = customizableItems[ClothingHandler.Instance.crrItemEnum][id];

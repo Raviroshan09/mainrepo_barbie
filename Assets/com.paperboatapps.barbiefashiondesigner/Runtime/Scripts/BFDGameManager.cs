@@ -4,9 +4,9 @@ using UnityEngine;
 
 namespace BarbieFashionDesinger
 {
-    public class GameManager : MonoBehaviour
+    public class BFDGameManager : MonoBehaviour
     {
-        public static GameManager Instance { get; private set; }
+        public static BFDGameManager Instance { get; private set; }
 
         void Awake()
         {

@@ -5,12 +5,12 @@ using UnityEngine;
 
 namespace BarbieFashionDesinger
 {
-    public class Character : MonoBehaviour
+    public class BFDCharacter : MonoBehaviour
     {
-        public static Character Instance { get; private set; }
+        public static BFDCharacter Instance { get; private set; }
 
         [SerializedDictionary("Enum", "Item")]
-        public SerializedDictionary<Constants.CustomizableItemsEnum, GameObject> customizableItems;
+        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, GameObject> customizableItems;
 
         void Awake()
         {
@@ -26,7 +26,7 @@ namespace BarbieFashionDesinger
         }
 
 
-        public Vector2? GetItems_PivotPosition(Constants.CustomizableItemsEnum itemEnum)
+        public Vector2? GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum itemEnum)
         {
             return customizableItems[itemEnum].transform.position;
             // switch (itemEnum)

@@ -8,7 +8,7 @@ namespace BarbieFashionDesinger
     {
         public int id;
         public Sprite thumbnail;
-        public Constants.ThemesEnum theme;
+        public BFDConstants.ThemesEnum theme;
         public bool isLocked;
     }
 }

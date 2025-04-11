@@ -10,36 +10,36 @@ namespace BarbieFashionDesinger
         //Int
         public static void SetInt(string key, int value)
         {
-            PBPlayerPrefs.SetInt(Constants.prefPrefix + key, value);
+            PBPlayerPrefs.SetInt(BFDConstants.prefPrefix + key, value);
         }
 
         public static int GetInt(string key, int defaultValue = 0)
         {
-            return PBPlayerPrefs.GetInt(Constants.prefPrefix + key, defaultValue);
+            return PBPlayerPrefs.GetInt(BFDConstants.prefPrefix + key, defaultValue);
         }
 
 
         //String
         public static void SetString(string key, string value)
         {
-            PBPlayerPrefs.SetString(Constants.prefPrefix + key, value);
+            PBPlayerPrefs.SetString(BFDConstants.prefPrefix + key, value);
         }
 
         public static string GetString(string key, string defaultValue = "")
         {
-            return PBPlayerPrefs.GetString(Constants.prefPrefix + key, defaultValue);
+            return PBPlayerPrefs.GetString(BFDConstants.prefPrefix + key, defaultValue);
         }
 
 
         //Float
         public static void SetFloat(string key, float value)
         {
-            PBPlayerPrefs.SetFloat(Constants.prefPrefix + key, value);
+            PBPlayerPrefs.SetFloat(BFDConstants.prefPrefix + key, value);
         }
 
         public static float GetFloat(string key, float defaultValue = 0f)
         {
-            return PBPlayerPrefs.GetFloat(Constants.prefPrefix + key, defaultValue);
+            return PBPlayerPrefs.GetFloat(BFDConstants.prefPrefix + key, defaultValue);
         }
     }
 }

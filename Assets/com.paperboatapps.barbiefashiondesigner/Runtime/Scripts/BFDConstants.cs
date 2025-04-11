@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BarbieFashionDesinger
 {
-    public class Constants
+    public class BFDConstants
     {
         public const string prefPrefix = "BarbieFashionDesinger_";//Prefix for all the player prefs, to avoid conflicts with other games
 

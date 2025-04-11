@@ -26,7 +26,7 @@ namespace BarbieFashionDesinger
 
         public void BackToEditing()
         {
-            SceneManager.LoadScene(Constants.Scene_GamePlayMain);
+            SceneManager.LoadScene(BFDConstants.Scene_GamePlayMain);
         }
 
         public void ChangeBackground()
@@ -65,7 +65,7 @@ namespace BarbieFashionDesinger
         {
 
 
-            SceneManager.LoadScene(Constants.Scene_ScrapBook);
+            SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
         }
 
 

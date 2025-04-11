@@ -23,18 +23,18 @@ namespace BarbieFashionDesinger
 
         public void SelectCharacterFn(int index)
         {
-            Constants.CURRENT_CHARACTER = index;
+            BFDConstants.CURRENT_CHARACTER = index;
             LoadGamePlayScene();
         }
 
         void LoadGamePlayScene()
         {
-            SceneManager.LoadScene(Constants.Scene_GamePlayMain);
+            SceneManager.LoadScene(BFDConstants.Scene_GamePlayMain);
         }
 
         public void OpenScrapbook()
         {
-            SceneManager.LoadScene(Constants.Scene_ScrapBook);
+            SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
         }
 
 
