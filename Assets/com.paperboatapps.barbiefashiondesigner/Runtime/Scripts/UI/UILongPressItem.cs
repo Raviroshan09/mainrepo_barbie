@@ -23,7 +23,6 @@ namespace BarbieFashionDesinger
 
         public void SetupLongPressItemFn(UILongPressController longPressController)
         {
-            print("setup long press item");
             myIndex = transform.GetSiblingIndex();
             rectTransform = GetComponent<RectTransform>();
             this.longPressController = longPressController;

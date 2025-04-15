@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using DG.Tweening;
 using System.ComponentModel;
+using System;
 
 namespace BarbieFashionDesinger
 {
@@ -63,7 +64,11 @@ namespace BarbieFashionDesinger
         public float deleteUIDistance = 300f;
         bool canDelete = false;
 
-
+        /// <summary>
+        /// This is the function that will be called when the item is deleted.
+        /// String is FileName
+        /// </summary>
+        public event Action<string> onItemDeleted;
 
 
         private ScrollRect scrollRect;
@@ -83,17 +88,18 @@ namespace BarbieFashionDesinger
             layoutGroup = scrollRect.content.GetComponent<LayoutGroup>();
             content = scrollRect.content;
 
-            //set up the ui elements
+            //set up the ui elements, also call this function when any element is deleted/changed externally, by any other script
             SetupUIElementsFn();
         }
 
 
         /// <summary>
-        /// This function will bascially setup the "uiElements" Array , in Begening of the game and when any element is deleted
+        /// This function will bascially setup the "uiElements" Array , in Begening of the game and when any element is Deleted/Changed
         /// </summary>
-        void SetupUIElementsFn()
+        public void SetupUIElementsFn()
         {
             uiElements = new UILongPressItem[content.childCount];
+            print("SetupUIElementsFn: " + content.childCount);
             for (int i = 0; i < content.childCount; i++)
             {
                 //Add "UILongPressItem" if not already added
@@ -232,11 +238,14 @@ namespace BarbieFashionDesinger
         IEnumerator MoveToCursorCoroutine;
         IEnumerator MTCP()
         {
+            currentImageName = targetRect.name;
+
             while (longPressState == LongPressState.Holding)
             {
                 //print("Tracking image to cursor ");
                 Vector2 pos = Input.touches[myTouchID].position + offset;
-                targetRect.position = Vector2.Lerp(targetRect.position, pos, Time.deltaTime * 20f);
+                //targetRect.position = Vector2.Lerp(targetRect.position, pos, Time.deltaTime * 20f);
+                targetRect.position = pos;
 
                 //Check distance from deleteUI
                 if (deleteUI != null)
@@ -292,8 +301,10 @@ namespace BarbieFashionDesinger
             });
 
         }
+        string currentImageName;
         IEnumerator DelteCourotine()
         {
+            onItemDeleted?.Invoke(currentImageName);
             Destroy(targetRect.gameObject);
             yield return null;
 

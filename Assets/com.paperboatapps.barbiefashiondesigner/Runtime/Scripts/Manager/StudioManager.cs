@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -18,10 +19,21 @@ namespace BarbieFashionDesinger
 
         [SerializeField] private Animation flashAnim;
 
+        [Header("Image Saving")]
+        [SerializeField] private RectTransform uiTarget;
+        [SerializeField] private Canvas canvas;
+
         void Start()
         {
             clickPicturePanel.SetActive(true);
             addStickerPanel.SetActive(false);
+        }
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                CaptureUI();
+            }
         }
 
         public void BackToEditing()
@@ -61,14 +73,45 @@ namespace BarbieFashionDesinger
 
         //Add Sticker
 
+        int picIndex = 0;
         public void SavePicture()
         {
-
-
             SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
         }
 
 
+        //Saving 
+        public void CaptureUI()
+        {
+            // Convert UI RectTransform to screen coordinates
+            Vector3[] corners = new Vector3[4];
+            uiTarget.GetWorldCorners(corners);
+
+            float x = corners[0].x;
+            float y = corners[0].y;
+            float width = corners[2].x - corners[0].x;
+            float height = corners[2].y - corners[0].y;
+
+            // Wait for end of frame to ensure UI is fully rendered
+            StartCoroutine(Capture(new Rect(x, y, width, height)));
+        }
+
+        IEnumerator Capture(Rect rect)
+        {
+            yield return new WaitForEndOfFrame();
+
+            // Read pixels from screen
+            Texture2D tex = new Texture2D((int)rect.width, (int)rect.height, TextureFormat.RGB24, false);
+            tex.ReadPixels(rect, 0, 0);
+            tex.Apply();
+
+            // Save PNG
+            byte[] bytes = tex.EncodeToPNG();
+            string path = Path.Combine(Application.persistentDataPath, "CapturedUI" + picIndex + ".png");
+            File.WriteAllBytes(path, bytes);
+            Debug.Log("Saved to: " + path);
+            picIndex++;
+        }
 
     }
 }
