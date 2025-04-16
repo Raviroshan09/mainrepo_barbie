@@ -5,9 +5,9 @@ using UnityEngine;
 
 namespace BarbieFashionDesinger
 {
-    public class CameraScript : MonoBehaviour
+    public class BFDCameraScript : MonoBehaviour
     {
-        public static CameraScript Instance { get; private set; }
+        public static BFDCameraScript Instance { get; private set; }
 
         private Camera camera;
 

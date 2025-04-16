@@ -9,7 +9,7 @@ using System;
 
 namespace BarbieFashionDesinger
 {
-    public class UILongPressController : MonoBehaviour
+    public class BFDUILongPressController : MonoBehaviour
     {
         public enum LongPressState
         {
@@ -34,7 +34,7 @@ namespace BarbieFashionDesinger
         /// <summary>
         /// This is used to keep track of the item that is currently being long pressed.
         /// </summary>
-        public UILongPressItem currentLongPressItem;
+        public BFDUILongPressItem currentLongPressItem;
 
         /// <summary>
         /// When any item is hold, this curve will be used to animate the item. (Scale down animation)
@@ -75,7 +75,7 @@ namespace BarbieFashionDesinger
         private LayoutGroup layoutGroup;
         private RectTransform content;
 
-        private UILongPressItem[] uiElements;
+        private BFDUILongPressItem[] uiElements;
         private Vector2[] uiElementsPosition;
 
 
@@ -98,16 +98,16 @@ namespace BarbieFashionDesinger
         /// </summary>
         public void SetupUIElementsFn()
         {
-            uiElements = new UILongPressItem[content.childCount];
+            uiElements = new BFDUILongPressItem[content.childCount];
             print("SetupUIElementsFn: " + content.childCount);
             for (int i = 0; i < content.childCount; i++)
             {
                 //Add "UILongPressItem" if not already added
-                if (content.GetChild(i).GetComponent<UILongPressItem>() == null)
+                if (content.GetChild(i).GetComponent<BFDUILongPressItem>() == null)
                 {
-                    content.GetChild(i).gameObject.AddComponent<UILongPressItem>();
+                    content.GetChild(i).gameObject.AddComponent<BFDUILongPressItem>();
                 }
-                UILongPressItem longPressItem = content.GetChild(i).GetComponent<UILongPressItem>();
+                BFDUILongPressItem longPressItem = content.GetChild(i).GetComponent<BFDUILongPressItem>();
                 longPressItem.SetupLongPressItemFn(this);
                 uiElements[i] = longPressItem;
             }
@@ -157,7 +157,7 @@ namespace BarbieFashionDesinger
                 if (Vector2.Distance(pointerDownPosition, Input.touches[pointerDownID].position) > longPressThreshold)
                 {
                     //do scale to original
-                    rect.gameObject.GetComponent<UILongPressItem>().FingerReleased();
+                    rect.gameObject.GetComponent<BFDUILongPressItem>().FingerReleased();
                     isStaticFinger = false;
                     break;
                 }
@@ -200,7 +200,7 @@ namespace BarbieFashionDesinger
             {
                 //Get the RectTransform of the target object
                 targetRect = rect;
-                currentLongPressItem = targetRect.GetComponent<UILongPressItem>();
+                currentLongPressItem = targetRect.GetComponent<BFDUILongPressItem>();
 
                 //save all uiElementsPosition
                 uiElementsPosition = new Vector2[uiElements.Length];

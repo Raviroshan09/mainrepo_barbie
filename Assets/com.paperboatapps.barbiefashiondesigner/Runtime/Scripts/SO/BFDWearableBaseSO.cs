@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BarbieFashionDesinger
 {
-    public abstract class WearableBaseSO : ScriptableObject
+    public abstract class BFDWearableBaseSO : ScriptableObject
     {
         public int id;
         public Sprite thumbnail;

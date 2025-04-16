@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace BarbieFashionDesinger
 {
-    public static class EventManager
+    public static class BFDEventManager
     {
         public static Action OnCustomizationBegin;
     }

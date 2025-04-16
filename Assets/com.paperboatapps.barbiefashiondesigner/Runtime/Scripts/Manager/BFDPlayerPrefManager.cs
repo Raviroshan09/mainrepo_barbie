@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace BarbieFashionDesinger
 {
-    public static class PlayerPrefManager
+    public static class BFDPlayerPrefManager
     {
         //Int
         public static void SetInt(string key, int value)

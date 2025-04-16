@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace BarbieFashionDesinger
 {
-    public class StudioManager : MonoBehaviour
+    public class BFDStudioManager : MonoBehaviour
     {
         public Image background;
 

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace BarbieFashionDesinger
 {
     [CreateAssetMenu(fileName = "Hat", menuName = "Barbie Fashion Desinger/Clothing/Hat")]
-    public class Hat_SO : WearableBaseSO
+    public class BFDHat_SO : BFDWearableBaseSO
     {
         public Sprite itemSprite;
     }

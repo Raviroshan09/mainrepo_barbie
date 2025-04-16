@@ -15,15 +15,15 @@ namespace BarbieFashionDesinger
         public BFDConstants.ThemesEnum theme;
 
         [SerializedDictionary("Item", "SO")]
-        [SerializeField] private SerializedDictionary<BFDConstants.CustomizableItemsEnum, WearableBaseSO[]> items;
+        [SerializeField] private SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> items;
 
         [SerializedDictionary("Patterns", "SO")]
-        [SerializeField] private SerializedDictionary<BFDConstants.CustomizableItemsEnum, WearableBaseSO[]> itemsPattern;
+        [SerializeField] private SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> itemsPattern;
     }
 
-    public class ClothingHandler : MonoBehaviour
+    public class BFDClothingHandler : MonoBehaviour
     {
-        public static ClothingHandler Instance { get; private set; }
+        public static BFDClothingHandler Instance { get; private set; }
 
         //[SerializeField] private CharacterSO[] allCharacters;
 
@@ -41,11 +41,11 @@ namespace BarbieFashionDesinger
 
         void OnEnable()
         {
-            EventManager.OnCustomizationBegin += CustomizationBegin;
+            BFDEventManager.OnCustomizationBegin += CustomizationBegin;
         }
         void OnDisable()
         {
-            EventManager.OnCustomizationBegin -= CustomizationBegin;
+            BFDEventManager.OnCustomizationBegin -= CustomizationBegin;
         }
 
         void Awake()
@@ -87,9 +87,9 @@ namespace BarbieFashionDesinger
                     pivotValue.y += zoomOffsetY;
                     itemPivot = pivotValue;
 
-                    CameraScript.Instance.ZoomCamera((Vector2)itemPivot, zoomValue, 0.5f);
+                    BFDCameraScript.Instance.ZoomCamera((Vector2)itemPivot, zoomValue, 0.5f);
                     bool havePattern = itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Pants;
-                    UIManager.Instance.ShowCustomizePanel(itemsEnum, havePattern);
+                    BFDUIManager.Instance.ShowCustomizePanel(itemsEnum, havePattern);
                 }
                 else
                     Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict' script");

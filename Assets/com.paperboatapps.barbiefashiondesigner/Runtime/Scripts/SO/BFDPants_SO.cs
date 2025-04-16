@@ -5,7 +5,7 @@ using UnityEngine;
 namespace BarbieFashionDesinger
 {
     [CreateAssetMenu(fileName = "Pants", menuName = "Barbie Fashion Desinger/Clothing/Pants")]
-    public class Pants_SO : WearableBaseSO
+    public class BFDPants_SO : BFDWearableBaseSO
     {
 
     }

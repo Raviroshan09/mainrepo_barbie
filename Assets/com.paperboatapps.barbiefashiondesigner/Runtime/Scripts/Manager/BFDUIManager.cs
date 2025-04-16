@@ -8,9 +8,9 @@ using UnityEngine.UI;
 
 namespace BarbieFashionDesinger
 {
-    public class UIManager : MonoBehaviour
+    public class BFDUIManager : MonoBehaviour
     {
-        public static UIManager Instance { get; private set; }
+        public static BFDUIManager Instance { get; private set; }
 
         [Header("Panels")]
 
@@ -75,7 +75,7 @@ namespace BarbieFashionDesinger
 
         void Customize_Item(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
-            ClothingHandler.Instance.Customize_ItemFn(itemsEnum);
+            BFDClothingHandler.Instance.Customize_ItemFn(itemsEnum);
         }
 
 
@@ -114,7 +114,7 @@ namespace BarbieFashionDesinger
         public void SaveCustomization()
         {
             ShowCategoryPanel();
-            CameraScript.Instance.ResetCam(0.5f);
+            BFDCameraScript.Instance.ResetCam(0.5f);
 
             //Save the customization ...
 
@@ -123,7 +123,7 @@ namespace BarbieFashionDesinger
         public void ResetCustomization()
         {
             ShowCategoryPanel();
-            CameraScript.Instance.ResetCam(0.5f);
+            BFDCameraScript.Instance.ResetCam(0.5f);
 
             //Reset the customization ...
 
@@ -150,7 +150,7 @@ namespace BarbieFashionDesinger
         {
             BFDCharacter crrBarbie = BFDCharacter.Instance;
             //crrBarbie.customizableItems[ClothingHandler.Instance.crrItemEnum].transform.GetChild(1).GetComponent<TextMeshPro>().text = "P " + (id + 1).ToString();
-            crrBarbie.customizableItems[ClothingHandler.Instance.crrItemEnum].transform.GetChild(1).GetComponent<SpriteRenderer>().color = clr[id];
+            crrBarbie.customizableItems[BFDClothingHandler.Instance.crrItemEnum].transform.GetChild(1).GetComponent<SpriteRenderer>().color = clr[id];
 
         }
         public void ChangeCloth(int id)
@@ -158,9 +158,9 @@ namespace BarbieFashionDesinger
             BFDCharacter crrBarbie = BFDCharacter.Instance;
             //crrBarbie.customizableItems[ClothingHandler.Instance.crrItemEnum].transform.GetChild(0).GetComponent<TextMeshPro>().text = (id + 1).ToString();
 
-            Sprite s = customizableItems[ClothingHandler.Instance.crrItemEnum][id];
-            crrBarbie.customizableItems[ClothingHandler.Instance.crrItemEnum].transform.GetComponent<SpriteRenderer>().sprite = s;
-            crrBarbie.customizableItems[ClothingHandler.Instance.crrItemEnum].transform.GetComponent<SpriteMask>().sprite = s;
+            Sprite s = customizableItems[BFDClothingHandler.Instance.crrItemEnum][id];
+            crrBarbie.customizableItems[BFDClothingHandler.Instance.crrItemEnum].transform.GetComponent<SpriteRenderer>().sprite = s;
+            crrBarbie.customizableItems[BFDClothingHandler.Instance.crrItemEnum].transform.GetComponent<SpriteMask>().sprite = s;
 
         }
 

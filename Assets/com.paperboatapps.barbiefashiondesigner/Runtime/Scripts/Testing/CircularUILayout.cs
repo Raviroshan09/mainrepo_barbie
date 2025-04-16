@@ -256,27 +256,27 @@ public class CircularUILayout : MonoBehaviour
 
         if (lastElementIndex == 0)
         {
-            UIManager.Instance.Customize_Item_Hat();
+            BFDUIManager.Instance.Customize_Item_Hat();
         }
         else if (lastElementIndex == 1)
         {
-            UIManager.Instance.Customize_Item_Glasses();
+            BFDUIManager.Instance.Customize_Item_Glasses();
         }
         else if (lastElementIndex == 2)
         {
-            UIManager.Instance.Customize_Item_Top();
+            BFDUIManager.Instance.Customize_Item_Top();
         }
         else if (lastElementIndex == 3)
         {
-            UIManager.Instance.Customize_Item_Jacket();
+            BFDUIManager.Instance.Customize_Item_Jacket();
         }
         else if (lastElementIndex == 4)
         {
-            UIManager.Instance.Customize_Item_Pants();
+            BFDUIManager.Instance.Customize_Item_Pants();
         }
         else if (lastElementIndex == 5)
         {
-            UIManager.Instance.Customize_Item_Shoes();
+            BFDUIManager.Instance.Customize_Item_Shoes();
         }
 
         // int selectedItem = RotationToItemIndex(transform.eulerAngles.z);

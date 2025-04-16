@@ -5,9 +5,9 @@ using UnityEngine.SceneManagement;
 
 namespace BarbieFashionDesinger
 {
-    public class CharacterSelection : MonoBehaviour
+    public class BFDCharacterSelection : MonoBehaviour
     {
-        public static CharacterSelection Instance { get; private set; }
+        public static BFDCharacterSelection Instance { get; private set; }
 
         //[SerializeField] private CharacterSO[] characterSO;
 

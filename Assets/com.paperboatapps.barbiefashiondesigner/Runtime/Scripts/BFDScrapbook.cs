@@ -7,13 +7,13 @@ using UnityEngine.UI;
 
 namespace BarbieFashionDesinger
 {
-    public class Scrapbook : MonoBehaviour
+    public class BFDScrapbook : MonoBehaviour
     {
         public bool canLoadPictures = false;
         [SerializeField] private Transform content;
         [SerializeField] private GameObject uiPrefab;
 
-        [SerializeField] private UILongPressController longPressController;
+        [SerializeField] private BFDUILongPressController longPressController;
 
         void OnEnable()
         {

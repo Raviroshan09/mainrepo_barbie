@@ -9,19 +9,19 @@ using DG.Tweening;
 
 namespace BarbieFashionDesinger
 {
-    public class UILongPressItem : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+    public class BFDUILongPressItem : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
         public int myIndex;
         public int pointerDownID;
 
-        private UILongPressController longPressController;
+        private BFDUILongPressController longPressController;
         public RectTransform rectTransform;
 
 
         private Vector2 pointerDownPosition;
 
 
-        public void SetupLongPressItemFn(UILongPressController longPressController)
+        public void SetupLongPressItemFn(BFDUILongPressController longPressController)
         {
             myIndex = transform.GetSiblingIndex();
             rectTransform = GetComponent<RectTransform>();

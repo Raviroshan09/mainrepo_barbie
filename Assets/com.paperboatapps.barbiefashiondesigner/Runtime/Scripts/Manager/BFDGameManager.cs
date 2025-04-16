@@ -17,7 +17,7 @@ namespace BarbieFashionDesinger
         }
         void Start()
         {
-            EventManager.OnCustomizationBegin?.Invoke();
+            BFDEventManager.OnCustomizationBegin?.Invoke();
         }
     }
 }
