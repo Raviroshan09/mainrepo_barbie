@@ -15,9 +15,7 @@ namespace BarbieFashionDesinger
         public const string Scene_GamePlayMain = "GamePlayMain";
         public const string Scene_Studio = "Studio";
         public const string Scene_ScrapBook = "ScrapBook";
-
-
-
+        internal static readonly string BaseAppName = "BarbieFashionDesigner";
 
         public enum CustomizableItemsEnum
         {
