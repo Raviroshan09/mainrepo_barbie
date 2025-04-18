@@ -10,7 +10,7 @@ namespace BarbieFashionDesinger
 {
     public class BFDStudioManager : MonoBehaviour
     {
-        public Image background;
+        public SpriteRenderer background;
 
         [Header("Panels")]
         [SerializeField] private GameObject clickPicturePanel;
@@ -76,7 +76,9 @@ namespace BarbieFashionDesinger
         int picIndex = 0;
         public void SavePicture()
         {
-            SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
+            BFDStickersManager.Instance.PictureClickSetup();
+            CaptureUI();
+            // SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
         }
 
 
