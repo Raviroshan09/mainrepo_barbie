@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -43,7 +44,7 @@ namespace BarbieFashionDesinger
 
         public void ChangeBackground()
         {
-            background.color = new Color(Random.value, Random.value, Random.value);
+            background.color = new Color(UnityEngine.Random.value, UnityEngine.Random.value, UnityEngine.Random.value);
         }
 
         public void ClickPicture()
@@ -67,18 +68,18 @@ namespace BarbieFashionDesinger
         }
 
 
-
-
-
-
         //Add Sticker
 
-        int picIndex = 0;
         public void SavePicture()
+        {
+            StartCoroutine(SavePictureCoroutine());
+        }
+        IEnumerator SavePictureCoroutine()
         {
             BFDStickersManager.Instance.PictureClickSetup();
             CaptureUI();
-            // SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
+            yield return null;
+            SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
         }
 
 
@@ -109,10 +110,11 @@ namespace BarbieFashionDesinger
 
             // Save PNG
             byte[] bytes = tex.EncodeToPNG();
-            string path = Path.Combine(Application.persistentDataPath, "CapturedUI" + picIndex + ".png");
+            string imageName = "Image_" + DateTime.Now.ToString("yyyy-MM-dd_hh.mm.ss_tt");
+
+            string path = Path.Combine(Application.persistentDataPath, imageName + ".png");
             File.WriteAllBytes(path, bytes);
             Debug.Log("Saved to: " + path);
-            picIndex++;
         }
 
     }

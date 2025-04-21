@@ -9,6 +9,9 @@ namespace BarbieFashionDesinger
 {
     public class BFDStickersHandle : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
+        [SerializeField] private BFDStickers sticker;//<<-- Reference to the active sticker
+
+        [Space]
         [SerializeField] private RectTransform[] handlesActual;//Actual thing to detect Pointer up/down
         [SerializeField] private RectTransform[] handlesUI;//Manage scaling of the UI
 
@@ -16,7 +19,6 @@ namespace BarbieFashionDesinger
         [SerializeField] private float maxScale = 2f;
 
         [SerializeField] private Image stickerSR;
-        [SerializeField] private BFDStickers sticker;
 
         [SerializeField] private float handleDeactivate_Cooldown = 3f;
 
@@ -88,8 +90,18 @@ namespace BarbieFashionDesinger
                 StopCoroutine(ScaleEnum);
             }
 
-            AlterHandleMasking(true);
-            HandleDisable_AfterCooldown();
+            if (IsHandleInFrame())
+            {
+                AlterHandleMasking(true);
+                HandleDisable_AfterCooldown();
+            }
+            else
+            {
+                print("Sticker out of frame");
+                DisableEditingInstant();
+                Destroy(sticker.gameObject);
+            }
+
         }
 
         #region  Movement
@@ -261,6 +273,45 @@ namespace BarbieFashionDesinger
             return false;
         }
 
+        bool IsHandleInFrame()
+        {
+            RectTransform polaroidRect = BFDStickersManager.Instance.GetPolaroidRect();
+            if (IsCenterPointInside(mRect, polaroidRect))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        public bool IsCenterPointInside(RectTransform uiRect, RectTransform containerRect)
+        {
+            // Get the center point of element A in world space
+            Vector3 centerOfA = uiRect.position;
+
+            // Check if this point is inside element B using RectTransformUtility
+            Vector2 localPoint;
+            bool isInside = RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                containerRect,                         // Target rectangle
+                RectTransformUtility.WorldToScreenPoint(Camera.main, centerOfA),  // Screen point
+                Camera.main,                      // Camera
+                out localPoint                    // Local point inside elementB's space
+            );
+
+            if (isInside)
+            {
+                // Check if the local point is within elementB's bounds
+                Vector2 halfSize = containerRect.rect.size * 0.5f;
+                return (localPoint.x >= -halfSize.x && localPoint.x <= halfSize.x &&
+                        localPoint.y >= -halfSize.y && localPoint.y <= halfSize.y);
+            }
+
+            return false;
+        }
+
+
         void AlterVisiblity(bool status)
         {
             float alpha = status ? 1 : 0;
@@ -272,6 +323,7 @@ namespace BarbieFashionDesinger
 
         void AlterHandleMasking(bool status)
         {
+            sticker.GetComponent<Image>().maskable = status;
             for (int i = 0; i < handlesUI.Length; i++)
             {
                 handlesUI[i].GetComponent<Image>().maskable = status;
