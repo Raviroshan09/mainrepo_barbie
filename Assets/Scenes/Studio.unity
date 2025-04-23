@@ -1583,8 +1583,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.5767517, y: 13.060913}
-  m_SizeDelta: {x: 42.7365, y: 12.1168}
+  m_AnchoredPosition: {x: -2.5767517, y: 13.0609}
+  m_SizeDelta: {x: 55, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &330854232
 MonoBehaviour:
@@ -2135,7 +2135,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -13.021336, y: 2.2858963}
-  m_SizeDelta: {x: 42.7878, y: 12.9595}
+  m_SizeDelta: {x: 55, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &573680083
 MonoBehaviour:
@@ -2567,7 +2567,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -2.8666153, y: -12.989494}
-  m_SizeDelta: {x: 12.2369, y: 42.2212}
+  m_SizeDelta: {x: 25, y: 55}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &640382285
 MonoBehaviour:
@@ -2888,7 +2888,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 12.282524, y: 2.3173904}
-  m_SizeDelta: {x: 42.8508, y: 11.9229}
+  m_SizeDelta: {x: 55, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &732750505
 MonoBehaviour:
@@ -4028,7 +4028,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -13.332222, y: -1.8180504}
-  m_SizeDelta: {x: 42.4727, y: 12.1166}
+  m_SizeDelta: {x: 55, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1090524838
 MonoBehaviour:
@@ -5283,6 +5283,7 @@ MonoBehaviour:
   stickerHandle: {fileID: 1910627331}
   sticker_BottomPanel: {fileID: 1352799688}
   StickerHolder_BottomPanel: {fileID: 967931789}
+  polaroid_Rect: {fileID: 1555936552}
   sticker_Polaroid: {fileID: 820789186}
   StickerHolder_Polaroid: {fileID: 1067415522}
 --- !u!4 &1513852223
@@ -5766,7 +5767,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 1.9251976, y: -12.989494}
-  m_SizeDelta: {x: 12.2369, y: 42.8524}
+  m_SizeDelta: {x: 25, y: 55}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1650852227
 MonoBehaviour:
@@ -6572,7 +6573,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 12.697338, y: -2.1180687}
-  m_SizeDelta: {x: 42.4727, y: 12.6441}
+  m_SizeDelta: {x: 55, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1858389733
 MonoBehaviour:
@@ -6646,8 +6647,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2.004547, y: 13.360931}
-  m_SizeDelta: {x: 42.7366, y: 12.1168}
+  m_AnchoredPosition: {x: 1.1541, y: 12.5}
+  m_SizeDelta: {x: 55, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1859143805
 MonoBehaviour:
@@ -6773,9 +6774,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1910627328}
-  - component: {fileID: 1910627330}
-  - component: {fileID: 1910627329}
-  - component: {fileID: 1910627332}
   - component: {fileID: 1910627331}
   m_Layer: 5
   m_Name: Sticker Handles
@@ -6804,47 +6802,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 322, y: 39}
+  m_AnchoredPosition: {x: 348, y: 69}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1910627329
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1910627327}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.9901535, b: 0.15566039, a: 0}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 1
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1910627330
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1910627327}
-  m_CullTransparentMesh: 1
 --- !u!114 &1910627331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6857,6 +6817,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a1a97c6ad01c4094be42d04d7d2f615, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sticker: {fileID: 0}
   handlesActual:
   - {fileID: 1859143803}
   - {fileID: 1090524836}
@@ -6874,20 +6835,8 @@ MonoBehaviour:
   minScale: 1
   maxScale: 2
   stickerSR: {fileID: 820789188}
-  sticker: {fileID: 0}
   handleDeactivate_Cooldown: 3
---- !u!225 &1910627332
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1910627327}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
+  mRect: {fileID: 0}
 --- !u!1 &1923973451
 GameObject:
   m_ObjectHideFlags: 0

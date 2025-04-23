@@ -9,28 +9,60 @@ namespace BarbieFashionDesinger
     {
         [HideInInspector] public BFDStickersHandle stickerHandle;
 
-        RectTransform rectTransform;
+
+        RectTransform mRect;
 
         public float ogDis = 0;
         public float minDis, maxDis;
         public float lastDis = 0;
 
 
-
         void Start()
         {
-            rectTransform = GetComponent<RectTransform>();
+            mRect = GetComponent<RectTransform>();
         }
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            print("OnPointerDown");
-            stickerHandle.OnEditingStart(rectTransform);
+            //stickerHandle.OnEditingStart_Already(rectTransform, eventData);//Sticker already exists
+            mRect.SetAsLastSibling();
+            BFDStickersManager.Instance.PointerDown(mRect, eventData);//Sticker doesn't exist
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            stickerHandle.HandleDisable_AfterCooldown();
+            //stickerHandle.HandleDisable_AfterCooldown();
+            BFDStickersManager.Instance.PointerUp(mRect, eventData);
+
+            if (IsInFrame())
+            {
+                if (BFDStickersManager.Instance.GetStickersHandle().sticker == this)
+                {
+                    BFDStickersManager.Instance.GetStickersHandle().AlterHandleMasking(true);
+                    BFDStickersManager.Instance.GetStickersHandle().HandleDisable_AfterCooldown();
+                }
+            }
+            else
+            {
+                if (BFDStickersManager.Instance.GetStickersHandle().sticker == this)
+                {
+                    BFDStickersManager.Instance.GetStickersHandle().DisableEditingInstant();
+                }
+                Destroy(gameObject);
+            }
+        }
+
+        public bool IsInFrame()
+        {
+            RectTransform polaroidRect = BFDStickersManager.Instance.GetPolaroidRect();
+            if (BFDStickersManager.Instance.IsCenterPointInside(mRect, polaroidRect))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }

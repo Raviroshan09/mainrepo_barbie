@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace BarbieFashionDesinger
@@ -11,15 +12,20 @@ namespace BarbieFashionDesinger
 
         [SerializeField] private Sprite[] stickers;
         [SerializeField] private BFDStickersHandle stickerHandle;
+        RectTransform stickerRectTransform;
 
         [Header("Bottom Panel")]
         [SerializeField] private GameObject sticker_BottomPanel;
         [SerializeField] private Transform StickerHolder_BottomPanel;
 
+        [Header("Frame")]
+        [SerializeField] private RectTransform polaroid_Rect;
+
 
         [Header("Sticker UI")]
         [SerializeField] private GameObject sticker_Polaroid;
         [SerializeField] private Transform StickerHolder_Polaroid;
+
 
 
         private void Awake()
@@ -31,6 +37,7 @@ namespace BarbieFashionDesinger
         }
         void Start()
         {
+            stickerRectTransform = stickerHandle.GetComponent<RectTransform>();
             SetupStickers_BottomPanel();
         }
 
@@ -56,6 +63,9 @@ namespace BarbieFashionDesinger
 
         public void AddSticker_OnPolaroid(Sprite sprite)
         {
+            if (MovementEnum != null) StopCoroutine(MovementEnum);
+
+
             GameObject sticker = Instantiate(sticker_Polaroid, StickerHolder_Polaroid);
             sticker.GetComponent<Image>().sprite = sprite;
 
@@ -67,18 +77,108 @@ namespace BarbieFashionDesinger
             rectTransform.localScale = Vector3.one;
 
             sticker.SetActive(true);
-            stickerHandle.OnEditingStart(sticker.GetComponent<RectTransform>());
+            //stickerHandle.OnEditingStart(sticker.GetComponent<RectTransform>());//Adding sticker for the first time
+
+            stickerHandle.SetStickerHandle(sticker.GetComponent<RectTransform>());
         }
 
         public void DisableStickerHandle()
         {
-            print(" DisableStickerHandle");
+            print(">> DisableStickerHandle");
+            if (MovementEnum != null) StopCoroutine(MovementEnum);
+            MovementEnum = null;
             stickerHandle.DisableEditing();
         }
 
         public void PictureClickSetup()
         {
             stickerHandle.DisableEditingInstant();
+        }
+
+        public RectTransform GetPolaroidRect()
+        {
+            return polaroid_Rect;
+        }
+
+        #region stickers
+
+        Vector2 offset = Vector2.zero;
+
+        public void PointerDown(RectTransform _rect, PointerEventData _event)
+        {
+            stickerHandle.SetStickerHandle(_rect);
+
+            if (MovementEnum != null) StopCoroutine(MovementEnum);
+
+            Vector2 pos = Input.touches[_event.pointerId].position;
+            offset = (Vector2)_rect.position - pos;
+
+            MovementEnum = MoveEnum(_rect, _event.pointerId);
+            StartCoroutine(MovementEnum);
+
+        }
+
+        public void PointerUp(RectTransform _rect, PointerEventData _event)
+        {
+            if (stickerHandle.sticker == _rect.GetComponent<BFDStickers>())
+            {
+                if (MovementEnum != null) StopCoroutine(MovementEnum);
+                MovementEnum = null;
+
+                stickerHandle.HandleDisable_AfterCooldown();
+
+            }
+
+
+        }
+
+        IEnumerator MovementEnum;
+        IEnumerator MoveEnum(RectTransform _rect, int _fingerId)
+        {
+            while (true)
+            {
+                foreach (Touch touch in Input.touches)
+                {
+                    if (touch.fingerId == _fingerId)
+                    {
+                        Vector2 pos = touch.position + offset;
+                        _rect.position = pos;
+
+                        stickerRectTransform.position = pos;
+                    }
+                }
+                yield return null;
+            }
+        }
+        #endregion
+
+        public BFDStickersHandle GetStickersHandle()
+        {
+            return stickerHandle;
+        }
+        public bool IsCenterPointInside(RectTransform uiRect, RectTransform containerRect)
+        {
+            // Get the center point of element A in world space
+            Vector3 centerOfA = uiRect.position;
+
+            // Check if this point is inside element B using RectTransformUtility
+            Vector2 localPoint;
+            bool isInside = RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                containerRect,                         // Target rectangle
+                RectTransformUtility.WorldToScreenPoint(Camera.main, centerOfA),  // Screen point
+                Camera.main,                      // Camera
+                out localPoint                    // Local point inside elementB's space
+            );
+
+            if (isInside)
+            {
+                // Check if the local point is within elementB's bounds
+                Vector2 halfSize = containerRect.rect.size * 0.5f;
+                return (localPoint.x >= -halfSize.x && localPoint.x <= halfSize.x &&
+                        localPoint.y >= -halfSize.y && localPoint.y <= halfSize.y);
+            }
+
+            return false;
         }
     }
 }

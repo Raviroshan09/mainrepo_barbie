@@ -9,7 +9,8 @@ namespace BarbieFashionDesinger
 {
     public class BFDStickersHandle : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
-        [SerializeField] private BFDStickers sticker;//<<-- Reference to the active sticker
+        public BFDStickers sticker;//<<-- Reference to the active sticker
+        PointerEventData stickerEventData;
 
         [Space]
         [SerializeField] private RectTransform[] handlesActual;//Actual thing to detect Pointer up/down
@@ -22,22 +23,38 @@ namespace BarbieFashionDesinger
 
         [SerializeField] private float handleDeactivate_Cooldown = 3f;
 
-        CanvasGroup canvasGroup;
         Vector2 offset = Vector2.zero;
-        RectTransform mRect;
-
-
-
+        [SerializeField] private RectTransform mRect;
 
         void Start()
         {
-            Application.targetFrameRate = 60;
             mRect = GetComponent<RectTransform>();
-            canvasGroup = GetComponent<CanvasGroup>();
+            AlterVisiblity(false);
         }
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (!isVisible) return;
+            Cancle_HandleDisable();
+            print("OnPointerDown << sticker handle");
+            if (RotateEnum != null) StopCoroutine(RotateEnum);
+            RotateEnum = RotEnum(eventData.pointerId);
+            StartCoroutine(RotateEnum);
+
+            if (ScaleEnum != null) StopCoroutine(ScaleEnum);
+            ScaleEnum = SEnum(eventData.pointerId);
+            StartCoroutine(ScaleEnum);
+
+            AlterHandleMasking(false);
+
+            //PointerDownFn(eventData);
+        }
+        void PointerDownFn(PointerEventData eventData)
+        {
+            return;
+            Cancle_HandleDisable();
+
+            stickerEventData = eventData;
             int pointerDownID = eventData.pointerId;
             AlterHandleMasking(false);
 
@@ -50,58 +67,71 @@ namespace BarbieFashionDesinger
                 RotateEnum = RotEnum(pointerDownID);
                 StartCoroutine(RotateEnum);
 
-                if (ScaleEnum != null)
-                {
-                    StopCoroutine(ScaleEnum);
-                }
-                ScaleEnum = SEnum(pointerDownID);
-                StartCoroutine(ScaleEnum);
+                // if (ScaleEnum != null)
+                // {
+                //     StopCoroutine(ScaleEnum);
+                // }
+                // ScaleEnum = SEnum(pointerDownID);
+                // StartCoroutine(ScaleEnum);
             }
-            else
-            {
-                if (MovementEnum != null)
-                {
-                    StopCoroutine(MovementEnum);
-                }
+            // else
+            // {
+            //     if (MovementEnum != null)
+            //     {
+            //         print("stopping movement");
+            //         StopCoroutine(MovementEnum);
+            //     }
 
-                Vector2 pos = Input.touches[pointerDownID].position;
-                offset = (Vector2)mRect.position - pos;
+            //     Vector2 pos = Input.touches[pointerDownID].position;
+            //     offset = (Vector2)mRect.position - pos;
 
-                MovementEnum = MoveEnum(pointerDownID);
-                StartCoroutine(MovementEnum);
-            }
-
-            Cancle_HandleDisable();
+            //     MovementEnum = MoveEnum(pointerDownID);
+            //     StartCoroutine(MovementEnum);
+            // }
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            //print("Pointer Up" + gameObject.name);
-            if (MovementEnum != null)
-            {
-                StopCoroutine(MovementEnum);
-            }
-            if (RotateEnum != null)
-            {
-                StopCoroutine(RotateEnum);
-            }
-            if (ScaleEnum != null)
-            {
-                StopCoroutine(ScaleEnum);
-            }
+            if (!isVisible) return;
 
-            if (IsHandleInFrame())
-            {
-                AlterHandleMasking(true);
-                HandleDisable_AfterCooldown();
-            }
-            else
-            {
-                print("Sticker out of frame");
-                DisableEditingInstant();
-                Destroy(sticker.gameObject);
-            }
+            print("OnPointerUp << sticker handle");
+            if (RotateEnum != null) StopCoroutine(RotateEnum);
+            if (ScaleEnum != null) StopCoroutine(ScaleEnum);
 
+
+            AlterHandleMasking(true);
+            HandleDisable_AfterCooldown();
+
+            return;
+
+            print(">> " + eventData.pointerId + " || " + stickerEventData.pointerId);
+            if (eventData.pointerId == stickerEventData.pointerId)
+            {
+                if (MovementEnum != null)
+                {
+                    print("stopping movement2");
+                    StopCoroutine(MovementEnum);
+                }
+                if (RotateEnum != null)
+                {
+                    StopCoroutine(RotateEnum);
+                }
+                if (ScaleEnum != null)
+                {
+                    StopCoroutine(ScaleEnum);
+                }
+
+                if (IsHandleInFrame())
+                {
+                    AlterHandleMasking(true);
+                    HandleDisable_AfterCooldown();
+                }
+                else
+                {
+                    DisableEditingInstant();
+                    Destroy(sticker.gameObject);
+                }
+            }
         }
 
         #region  Movement
@@ -109,10 +139,18 @@ namespace BarbieFashionDesinger
         IEnumerator MovementEnum;
         IEnumerator MoveEnum(int pointerDownID)
         {
-            while (true)
+            while (isEditing)
             {
-                Vector2 pos = Input.touches[pointerDownID].position + offset;
-                mRect.position = pos;
+                print("Movement Enum" + stickerEventData.pointerId);
+
+                foreach (Touch touch in Input.touches)
+                {
+                    if (touch.fingerId == stickerEventData.pointerId)
+                    {
+                        Vector2 pos = touch.position + offset;
+                        mRect.position = pos;
+                    }
+                }
 
                 yield return null;
             }
@@ -124,7 +162,6 @@ namespace BarbieFashionDesinger
         IEnumerator RotateEnum;
         IEnumerator RotEnum(int pointerDownID)
         {
-            //Rotation
             Vector3 centerPosition = transform.position;
 
             float ogRot = transform.eulerAngles.z;
@@ -135,8 +172,8 @@ namespace BarbieFashionDesinger
             while (true)
             {
                 zRotation = GetMouseTouchAngle(centerPosition, pointerDownID);
-
                 transform.eulerAngles = new Vector3(0, 0, zRotation + offset);
+                sticker.transform.eulerAngles = transform.eulerAngles;//<<-- Apply to sticker
                 yield return null;
             }
         }
@@ -152,35 +189,40 @@ namespace BarbieFashionDesinger
         IEnumerator ScaleEnum;
         IEnumerator SEnum(int pointerDownID)
         {
+            Touch? touch = GetTouch(pointerDownID).Value;
+            if (!touch.HasValue) yield break;
+
             if (sticker.ogDis == 0)
             {
-                sticker.ogDis = Vector2.Distance(Input.touches[pointerDownID].position, mRect.position);
+                sticker.ogDis = Vector2.Distance(touch.Value.position, mRect.position);
                 sticker.minDis = sticker.ogDis * minScale;
                 sticker.maxDis = sticker.ogDis * maxScale;
             }
 
             if (sticker.lastDis != 0)
             {
-                Vector2 touchPos = Input.touches[pointerDownID].position;
+                Vector2 touchPos = touch.Value.position;
                 touchOffset = sticker.lastDis - Vector2.Distance(touchPos, mRect.position);
             }
 
-
             while (true)
             {
-                Vector2 touchPos = Input.touches[pointerDownID].position;
+                touch = GetTouch(pointerDownID).Value;
+
+                Vector2 touchPos = touch.Value.position;
                 currentDis = Vector2.Distance(touchPos, mRect.position);
                 currentDis += touchOffset;
-
                 currentDis = Mathf.Clamp(currentDis, sticker.minDis, sticker.maxDis);
 
                 float diff = currentDis / sticker.ogDis;
                 diff = Mathf.Clamp(diff, minScale, maxScale);
                 mRect.localScale = new Vector3(diff, diff, 1f);
+                sticker.transform.localScale = mRect.localScale;//<<-- Apply to sticker
 
                 SetHandleScale();
 
                 sticker.lastDis = currentDis;
+
                 yield return null;
             }
         }
@@ -207,22 +249,16 @@ namespace BarbieFashionDesinger
         bool isEditing = false;
         public void OnEditingStart(RectTransform rect)
         {
+            return;
             isEditing = true;
-
-            if (DisableEditingCorutine != null)
-            {
-                StopCoroutine(DisableEditingCorutine);
-            }
-
             sticker = rect.GetComponent<BFDStickers>();
 
             mRect.position = rect.position;
             mRect.eulerAngles = rect.eulerAngles;
             mRect.localScale = rect.localScale;
 
-            SetHandleScale();
-
-            AlterVisiblity(true);
+            SetHandleScale();//depends on it's local scale
+            //AlterVisiblity(true);
             AlterHandleMasking(true);
 
             if (EditingEnum != null)
@@ -235,9 +271,32 @@ namespace BarbieFashionDesinger
             HandleDisable_AfterCooldown();
         }
 
+        public void SetStickerHandle(RectTransform rect)//New sticker is Assigned
+        {
+            sticker = rect.GetComponent<BFDStickers>();
+
+            mRect.position = rect.position;//when adding a new sticker
+            mRect.eulerAngles = rect.eulerAngles;
+            mRect.localScale = rect.localScale;
+            SetHandleScale();
+
+            AlterVisiblity(true);
+            AlterHandleMasking(false);
+
+            HandleDisable_AfterCooldown();
+
+        }
+
+        public void OnEditingStart_Already(RectTransform rect, PointerEventData eventData)
+        {
+            OnEditingStart(rect);
+            PointerDownFn(eventData);
+        }
+
         IEnumerator EditingEnum;
         IEnumerator EditEnum(RectTransform rect)
         {
+
             while (isEditing)
             {
                 rect.transform.position = mRect.position;
@@ -253,12 +312,30 @@ namespace BarbieFashionDesinger
 
         float GetMouseTouchAngle(Vector3 centerPosition, int pointerDownID)//Reference
         {
-            Vector2 mousePos = Input.touches[pointerDownID].position;
+            Touch? touch = GetTouch(pointerDownID).Value;
+            if (touch.HasValue)
+            {
+                Vector2 mousePos = Input.touches[pointerDownID].position;
 
-            float x = mousePos.x - centerPosition.x;
-            float y = mousePos.y - centerPosition.y;
-            float zRotation = Mathf.Atan2(y, x) * Mathf.Rad2Deg;
-            return zRotation;
+                float x = mousePos.x - centerPosition.x;
+                float y = mousePos.y - centerPosition.y;
+                float zRotation = Mathf.Atan2(y, x) * Mathf.Rad2Deg;
+                return zRotation;
+            }
+            else
+                return 0;
+        }
+
+        Touch? GetTouch(int pointerDownID)
+        {
+            foreach (Touch touch in Input.touches)
+            {
+                if (touch.fingerId == pointerDownID)
+                {
+                    return touch;
+                }
+            }
+            return null;
         }
 
         bool IsHandlePressed(PointerEventData eventData)
@@ -273,10 +350,10 @@ namespace BarbieFashionDesinger
             return false;
         }
 
-        bool IsHandleInFrame()
+        public bool IsHandleInFrame()
         {
             RectTransform polaroidRect = BFDStickersManager.Instance.GetPolaroidRect();
-            if (IsCenterPointInside(mRect, polaroidRect))
+            if (BFDStickersManager.Instance.IsCenterPointInside(mRect, polaroidRect))
             {
                 return true;
             }
@@ -286,42 +363,25 @@ namespace BarbieFashionDesinger
             }
         }
 
-        public bool IsCenterPointInside(RectTransform uiRect, RectTransform containerRect)
-        {
-            // Get the center point of element A in world space
-            Vector3 centerOfA = uiRect.position;
-
-            // Check if this point is inside element B using RectTransformUtility
-            Vector2 localPoint;
-            bool isInside = RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                containerRect,                         // Target rectangle
-                RectTransformUtility.WorldToScreenPoint(Camera.main, centerOfA),  // Screen point
-                Camera.main,                      // Camera
-                out localPoint                    // Local point inside elementB's space
-            );
-
-            if (isInside)
-            {
-                // Check if the local point is within elementB's bounds
-                Vector2 halfSize = containerRect.rect.size * 0.5f;
-                return (localPoint.x >= -halfSize.x && localPoint.x <= halfSize.x &&
-                        localPoint.y >= -halfSize.y && localPoint.y <= halfSize.y);
-            }
-
-            return false;
-        }
 
 
+        bool isVisible = false;
         void AlterVisiblity(bool status)
         {
-            float alpha = status ? 1 : 0;
+            isVisible = status;
+            float alpha = status ? 1 : 0f;
             float fadeTime = alpha == 1 ? 0f : 0.2f;
-            canvasGroup.DOFade(alpha, fadeTime);
+            //canvasGroup.DOFade(alpha, fadeTime);
 
-            canvasGroup.blocksRaycasts = status;
+            for (int i = 0; i < handlesUI.Length; i++)
+            {
+                handlesUI[i].GetComponent<Image>().DOFade(alpha, fadeTime);
+            }
+
+            //canvasGroup.blocksRaycasts = status;
         }
 
-        void AlterHandleMasking(bool status)
+        public void AlterHandleMasking(bool status)
         {
             sticker.GetComponent<Image>().maskable = status;
             for (int i = 0; i < handlesUI.Length; i++)
@@ -332,14 +392,11 @@ namespace BarbieFashionDesinger
 
         public void HandleDisable_AfterCooldown()
         {
-            if (DisableEditingCorutine != null)
-            {
-                StopCoroutine(DisableEditingCorutine);
-            }
+            Cancle_HandleDisable();
             DisableEditingCorutine = DEnum();
             StartCoroutine(DisableEditingCorutine);
         }
-        void Cancle_HandleDisable()
+        public void Cancle_HandleDisable()
         {
             if (DisableEditingCorutine != null)
             {
@@ -351,22 +408,34 @@ namespace BarbieFashionDesinger
         IEnumerator DEnum()
         {
             yield return new WaitForSeconds(handleDeactivate_Cooldown);
+            print(">>DisableEditingCorutine");
             DisableEditing();
         }
 
         public void DisableEditing()
         {
-            Cancle_HandleDisable();
-            isEditing = false;
             AlterVisiblity(false);
             AlterHandleMasking(true);
+
+            return;
+            if (!isEditing) return;
+
+            print(">>DisableEditing");
+            Cancle_HandleDisable();
+            isEditing = false;
+            AlterHandleMasking(true);
+
         }
 
         public void DisableEditingInstant()
         {
+            print(">>DisableEditingInstant");
             DisableEditing();
-            canvasGroup.DOKill();
-            canvasGroup.alpha = 0;
+            for (int i = 0; i < handlesUI.Length; i++)
+            {
+                handlesUI[i].GetComponent<Image>().DOKill();
+                handlesUI[i].GetComponent<Image>().DOFade(0, 0f);
+            }
         }
 
         #endregion
