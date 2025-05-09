@@ -68,7 +68,7 @@ namespace BarbieFashionDesinger
         /// This is the function that will be called when the item is deleted.
         /// String is FileName
         /// </summary>
-        public event Action<string> onItemDeleted;
+        public static event Action<string> onItemDeleted;
 
 
         private ScrollRect scrollRect;
