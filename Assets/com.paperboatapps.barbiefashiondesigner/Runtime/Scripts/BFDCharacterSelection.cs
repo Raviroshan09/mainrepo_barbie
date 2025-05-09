@@ -37,7 +37,10 @@ namespace BarbieFashionDesinger
             SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
         }
 
-
+        public void BackToHome()
+        {
+            SceneManager.LoadScene(BFDConstants.Scene_Home);
+        }
 
     }
 }
