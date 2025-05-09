@@ -31,9 +31,11 @@ namespace BarbieFashionDesinger
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            //stickerHandle.HandleDisable_AfterCooldown();
             BFDStickersManager.Instance.PointerUp(mRect, eventData);
-
+            CheckIfIsInFrame();
+        }
+        public void CheckIfIsInFrame()
+        {
             if (IsInFrame())
             {
                 if (BFDStickersManager.Instance.GetStickersHandle().sticker == this)

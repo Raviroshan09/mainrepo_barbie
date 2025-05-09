@@ -283,7 +283,6 @@ namespace BarbieFashionDesinger
             AlterVisiblity(true);
             AlterHandleMasking(false);
 
-            HandleDisable_AfterCooldown();
 
         }
 
@@ -383,7 +382,7 @@ namespace BarbieFashionDesinger
 
         public void AlterHandleMasking(bool status)
         {
-            sticker.GetComponent<Image>().maskable = status;
+            if (sticker) sticker.GetComponent<Image>().maskable = status;
             for (int i = 0; i < handlesUI.Length; i++)
             {
                 handlesUI[i].GetComponent<Image>().maskable = status;

@@ -80,6 +80,8 @@ namespace BarbieFashionDesinger
             //stickerHandle.OnEditingStart(sticker.GetComponent<RectTransform>());//Adding sticker for the first time
 
             stickerHandle.SetStickerHandle(sticker.GetComponent<RectTransform>());
+            stickerHandle.HandleDisable_AfterCooldown();
+
         }
 
         public void DisableStickerHandle()
@@ -88,6 +90,12 @@ namespace BarbieFashionDesinger
             if (MovementEnum != null) StopCoroutine(MovementEnum);
             MovementEnum = null;
             stickerHandle.DisableEditing();
+
+            BFDStickers[] stickers = StickerHolder_Polaroid.GetComponentsInChildren<BFDStickers>();
+            foreach (BFDStickers sticker in stickers)
+            {
+                sticker.GetComponent<BFDStickers>().CheckIfIsInFrame();
+            }
         }
 
         public void PictureClickSetup()
@@ -106,6 +114,7 @@ namespace BarbieFashionDesinger
 
         public void PointerDown(RectTransform _rect, PointerEventData _event)
         {
+            stickerHandle.Cancle_HandleDisable();
             stickerHandle.SetStickerHandle(_rect);
 
             if (MovementEnum != null) StopCoroutine(MovementEnum);
