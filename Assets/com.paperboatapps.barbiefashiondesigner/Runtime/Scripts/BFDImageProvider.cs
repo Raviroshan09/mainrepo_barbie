@@ -1,0 +1,184 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Unity.Collections;
+using UnityEngine;
+using UnityEngine.Video;
+
+namespace BarbieFashionDesinger
+{
+    public class BFDImageProvider : MonoBehaviour
+    {
+        public static BFDImageProvider Instance;
+
+        /// <summary>
+        /// This is the number of images that will be loaded at the start.
+        /// The rest will be loaded when the user scrolls.
+        /// </summary>
+        public int initialPictureCount = 10;
+
+        /// <summary>
+        /// Total number of images in the scrapbook.
+        /// </summary>
+        public int totalPicturesCount = 0;
+
+        [Space]
+
+        /// <summary>
+        /// This list holds the paths of all the images in the scrapbook.
+        /// This list is updated on item delete and item add.
+        /// </summary>
+        [SerializeField]
+        private List<string> m_sprites_path = new List<string>();
+
+        /// <summary>
+        /// This list holds the sprites of initial images in scrapbook.
+        /// </summary>
+        [SerializeField]
+        private List<Sprite> m_sprites = new List<Sprite>();
+
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+
+            SetupImageProvider();
+        }
+
+        void OnEnable()
+        {
+            BFDUILongPressController.onItemDeleted += ImageDeleted;
+        }
+
+        void OnDisable()
+        {
+            BFDUILongPressController.onItemDeleted -= ImageDeleted;
+        }
+
+        /// <summary>
+        /// This function sets up the image provider.
+        /// This function needs to be called on:  
+        ///  1.Game start 
+        ///  2.On Image delete 
+        ///  3.On Image add (Polaroid)
+        /// </summary>
+        public void SetupImageProvider()
+        {
+            LoadImagePaths();
+            LoadInitialSprites();
+        }
+
+        /// <summary>
+        /// This function loads the paths of all the images in the scrapbook.
+        /// It creates the scrapbook folder if it doesn't exist.
+        /// </summary>
+        public void LoadImagePaths()
+        {
+            string directoryPath = Application.persistentDataPath + "/" + BFDConstants.ScrapbookFolder;
+            if (!Directory.Exists(directoryPath)) Directory.CreateDirectory(directoryPath);
+
+            string[] allPath = Directory.GetFiles(directoryPath, "*.png");
+            m_sprites_path = allPath.ToList();
+
+#if UNITY_EDITOR
+            // Sort the list by numeric values in the file names
+            m_sprites_path = m_sprites_path
+                .OrderBy(path =>
+                {
+                    string fileName = Path.GetFileNameWithoutExtension(path);
+                    Match match = Regex.Match(fileName, @"\d+");
+                    return match.Success ? int.Parse(match.Value) : 0;
+                })
+                .ToList(); // Convert back to a List<string>
+#endif
+
+            totalPicturesCount = m_sprites_path.Count;
+        }
+
+
+        /// <summary>
+        /// This function loads the initial sprites from the paths.
+        /// It only loads the number of sprites specified by initialPictureCount.
+        /// </summary>
+        void LoadInitialSprites()
+        {
+            //m_sprites = new Sprite[m_sprites_path.Count];
+            if (m_sprites_path.Count < initialPictureCount) initialPictureCount = m_sprites_path.Count;
+
+            for (int i = 0; i < initialPictureCount; i++)
+            {
+                m_sprites.Add(GetSprite_FromPath(m_sprites_path[i]));
+            }
+        }
+
+        /// <summary>
+        /// This function loads the sprites from the paths.
+        /// </summary>
+        public Sprite GetSprite_FromPath(string filePath)
+        {
+            if (File.Exists(filePath))
+            {
+                byte[] imageBytes = File.ReadAllBytes(filePath);
+
+                Texture2D tex = new Texture2D(2, 2);
+                tex.LoadImage(imageBytes);
+
+                Sprite sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f));
+                sprite.name = Path.GetFileName(filePath);
+
+                return sprite;
+            }
+            else
+            {
+                Debug.LogWarning("Sprite image not found at: " + filePath);
+                return null;
+            }
+        }
+
+        public Sprite GetSprite_FromPath(int index)
+        {
+            string mPath = m_sprites_path[index];
+            return GetSprite_FromPath(mPath);
+        }
+
+        public Sprite GetSprite(int index)
+        {
+            return m_sprites[index];
+        }
+
+        void ImageDeleted(string fileName)
+        {
+            for (int i = 0; i < m_sprites_path.Count; i++)
+            {
+                string fName = Path.GetFileName(m_sprites_path[i]);
+                if (fName == fileName)//the file that is deleted
+                {
+                    m_sprites_path.RemoveAt(i);//remove the path from the list
+                    if (i < m_sprites.Count)
+                    {
+                        //removing the sprite from the list
+                        m_sprites.RemoveAt(i);
+
+                        //adding the new sprite to the list
+                        if (m_sprites.Count < initialPictureCount)
+                        {
+                            m_sprites.Add(GetSprite_FromPath(m_sprites_path[initialPictureCount - 1]));
+                        }
+                    }
+                    totalPicturesCount--;
+                    break;
+                }
+            }
+        }
+    }
+}
