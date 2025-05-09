@@ -110,9 +110,12 @@ namespace BarbieFashionDesinger
 
             // Save PNG
             byte[] bytes = tex.EncodeToPNG();
-            string imageName = "Image_" + DateTime.Now.ToString("yyyy-MM-dd_hh.mm.ss_tt");
+            string imageName = "Image_" + DateTime.Now.ToString("yyyy-MM-dd_HH.mm.ss_tt");
 
-            string path = Path.Combine(Application.persistentDataPath, imageName + ".png");
+            string directoryPath = Application.persistentDataPath + "/" + BFDConstants.ScrapbookFolder;
+            if (!Directory.Exists(directoryPath)) Directory.CreateDirectory(directoryPath);
+
+            string path = Path.Combine(directoryPath, imageName + ".png");
             File.WriteAllBytes(path, bytes);
             Debug.Log("Saved to: " + path);
         }
