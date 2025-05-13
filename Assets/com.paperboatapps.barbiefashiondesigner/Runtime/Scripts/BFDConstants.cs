@@ -9,20 +9,21 @@ namespace BarbieFashionDesinger
         #region Variables
 
         public const string prefPrefix = "BarbieFashionDesinger_";//Prefix for all the player prefs, to avoid conflicts with other games
-
-        public static int CURRENT_CHARACTER = 0;//Key to store the selected character (Barbie)
-
         public static string ScrapbookFolder = "BarbieFashionDesigner_Scrapbook";//Prefix for all the scrapbook images, to avoid conflicts with other games
-
         internal static readonly string BaseAppName = "BarbieFashionDesigner";
 
-        //Scene names...
-        public const string Scene_CharacterSelection = "Home";
+        public static Ethnicity CURRENT_ETHNICITY;
+        public static BodyType CURRENT_BODY_TYPE;
+
+        /// <summary>
+        /// Scene names constants
+        /// </summary>
+        public const string Scene_Home = "Home";
+        public const string Scene_Ethnicity = "Ethnicity";
+        public const string Scene_BodyType = "BodyType";
         public const string Scene_GamePlayMain = "GamePlayMain";
         public const string Scene_Studio = "Studio";
         public const string Scene_ScrapBook = "ScrapBook";
-        public const string Scene_Home = "Menu";
-
 
         #endregion
 

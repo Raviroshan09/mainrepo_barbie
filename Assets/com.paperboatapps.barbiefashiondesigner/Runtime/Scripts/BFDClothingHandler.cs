@@ -64,10 +64,10 @@ namespace BarbieFashionDesinger
 
         void SetupCharacter()
         {
-            int selectedCharacter = BFDConstants.CURRENT_CHARACTER;
 
             TextMeshPro charName = BFDCharacter.Instance.gameObject.transform.Find("Text3D").GetComponent<TextMeshPro>();
-            charName.text = "Barbie " + (selectedCharacter + 1);
+            charName.text = BFDConstants.CURRENT_ETHNICITY.ToString() + "\n" +
+                BFDConstants.CURRENT_BODY_TYPE.ToString();
 
             //Now i have to spawn respective barbie character...
         }

@@ -21,26 +21,42 @@ namespace BarbieFashionDesinger
             }
         }
 
-        public void SelectCharacterFn(int index)
+        public void SelectEthnicity(int index)
         {
-            BFDConstants.CURRENT_CHARACTER = index;
-            LoadGamePlayScene();
+            BFDConstants.CURRENT_ETHNICITY = (BFDConstants.Ethnicity)index;
+            LoadScene_BodyType();
         }
 
-        void LoadGamePlayScene()
+        public void SelectBodyType(int index)
+        {
+            BFDConstants.CURRENT_BODY_TYPE = (BFDConstants.BodyType)index;
+            LoadScene_GamePlay();
+        }
+
+
+        public void LoadScene_Ethnicity()
+        {
+            SceneManager.LoadScene(BFDConstants.Scene_Ethnicity);
+        }
+
+        void LoadScene_BodyType()
+        {
+            SceneManager.LoadScene(BFDConstants.Scene_BodyType);
+        }
+
+        void LoadScene_GamePlay()
         {
             SceneManager.LoadScene(BFDConstants.Scene_GamePlayMain);
         }
 
-        public void OpenScrapbook()
+        public void LoadScene_Scrapbook()
         {
             SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
         }
 
-        public void BackToHome()
+        public void LoadScene_BackToHome()
         {
             SceneManager.LoadScene(BFDConstants.Scene_Home);
         }
-
     }
 }

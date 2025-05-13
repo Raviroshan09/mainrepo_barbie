@@ -143,7 +143,7 @@ namespace BarbieFashionDesinger
         }
         public void BackToHome()
         {
-            SceneManager.LoadScene(BFDConstants.Scene_CharacterSelection);
+            SceneManager.LoadScene(BFDConstants.Scene_Ethnicity);
         }
 
         public void ChangePattern(int id)
