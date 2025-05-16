@@ -292,6 +292,14 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0.12905133
       objectReference: {fileID: 0}
+    - target: {fileID: -1737752369429683539, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.3583734
+      objectReference: {fileID: 0}
+    - target: {fileID: -1737752369429683539, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00036370684
+      objectReference: {fileID: 0}
     - target: {fileID: -1339890020585470176, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.08693886
@@ -303,6 +311,10 @@ PrefabInstance:
     - target: {fileID: -1309050844474703463, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0.038942654
+      objectReference: {fileID: 0}
+    - target: {fileID: 1516653760366645966, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1979188383059743939, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -445,19 +457,9 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -8653719598885068355, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
   m_PrefabInstance: {fileID: 243189406}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &243189408 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3550204715282476972, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
-  m_PrefabInstance: {fileID: 243189406}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &243189409 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5190272847096851615, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
-  m_PrefabInstance: {fileID: 243189406}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &243189410 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3055956272248931672, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
   m_PrefabInstance: {fileID: 243189406}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &243189411 stripped
@@ -648,13 +650,13 @@ MonoBehaviour:
   m_SolveFromDefaultPose: 1
   m_Weight: 1
   m_Chain:
-    m_EffectorTransform: {fileID: 243189410}
+    m_EffectorTransform: {fileID: 0}
     m_TargetTransform: {fileID: 358966800}
-    m_TransformCount: 3
+    m_TransformCount: 0
     m_Transforms:
     - {fileID: 243189409}
-    - {fileID: 243189408}
-    - {fileID: 243189410}
+    - {fileID: 0}
+    - {fileID: 0}
     m_DefaultLocalRotations:
     - {x: 0, y: -0, z: -0.99999136, w: 0.0041753687}
     - {x: 0, y: 0, z: -0.0027295754, w: 0.9999963}
@@ -680,19 +682,9 @@ Transform:
   - {fileID: 358966800}
   m_Father: {fileID: 243189411}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &724703079 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5454952546212820104, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
-  m_PrefabInstance: {fileID: 243189406}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &724703080 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8306821462768169179, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
-  m_PrefabInstance: {fileID: 243189406}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &724703081 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -2015213725458395316, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
   m_PrefabInstance: {fileID: 243189406}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &876219263
@@ -759,13 +751,13 @@ MonoBehaviour:
   m_SolveFromDefaultPose: 1
   m_Weight: 1
   m_Chain:
-    m_EffectorTransform: {fileID: 724703081}
+    m_EffectorTransform: {fileID: 0}
     m_TargetTransform: {fileID: 876219264}
-    m_TransformCount: 3
+    m_TransformCount: 0
     m_Transforms:
     - {fileID: 724703080}
-    - {fileID: 724703079}
-    - {fileID: 724703081}
+    - {fileID: 0}
+    - {fileID: 0}
     m_DefaultLocalRotations:
     - {x: 0, y: -0, z: -0.9999908, w: 0.004301849}
     - {x: 0, y: 0, z: -0.012209474, w: 0.9999255}
@@ -791,11 +783,6 @@ Transform:
   - {fileID: 876219264}
   m_Father: {fileID: 243189411}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &1447504107 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -1309050844474703463, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
-  m_PrefabInstance: {fileID: 243189406}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1447504108 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -5715646514718097857, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
@@ -814,16 +801,6 @@ Transform:
 --- !u!4 &1447504111 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3598319612848317627, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
-  m_PrefabInstance: {fileID: 243189406}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1447504112 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6943392689137777014, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
-  m_PrefabInstance: {fileID: 243189406}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1447504113 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6745837597851835521, guid: 3d55060cbc867467fbdffd1d82bb123b, type: 3}
   m_PrefabInstance: {fileID: 243189406}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1699222122
@@ -859,13 +836,13 @@ MonoBehaviour:
   m_SolveFromDefaultPose: 1
   m_Weight: 1
   m_Chain:
-    m_EffectorTransform: {fileID: 1447504113}
+    m_EffectorTransform: {fileID: 0}
     m_TargetTransform: {fileID: 178742182}
-    m_TransformCount: 3
+    m_TransformCount: 0
     m_Transforms:
     - {fileID: 1447504108}
-    - {fileID: 1447504107}
-    - {fileID: 1447504113}
+    - {fileID: 0}
+    - {fileID: 0}
     m_DefaultLocalRotations:
     - {x: 0, y: 0, z: -0.41510525, w: 0.9097734}
     - {x: 0, y: 0, z: -0.03894265, w: 0.9992414}
@@ -940,13 +917,13 @@ MonoBehaviour:
   m_SolveFromDefaultPose: 1
   m_Weight: 1
   m_Chain:
-    m_EffectorTransform: {fileID: 1447504112}
+    m_EffectorTransform: {fileID: 0}
     m_TargetTransform: {fileID: 65769857}
-    m_TransformCount: 3
+    m_TransformCount: 0
     m_Transforms:
     - {fileID: 1447504110}
     - {fileID: 1447504111}
-    - {fileID: 1447504112}
+    - {fileID: 0}
     m_DefaultLocalRotations:
     - {x: 0, y: 0, z: 0.4526472, w: 0.8916897}
     - {x: 0, y: 0, z: 0.02827297, w: 0.99960023}
