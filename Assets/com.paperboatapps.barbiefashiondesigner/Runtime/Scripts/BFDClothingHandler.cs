@@ -28,14 +28,20 @@ namespace BarbieFashionDesinger
         //[SerializeField] private CharacterSO[] allCharacters;
 
         //public Character character;
+        [Serializable]
+        public struct zoomOffset
+        {
+            public float zoomValue;
+            public float zoomOffsetY;
+        }
 
         [Header("Camera controls")]
         [SerializedDictionary("Item", "Zoom value")]
-        [SerializeField] SerializedDictionary<BFDConstants.CustomizableItemsEnum, float> itemZoom_Dict;
+        [SerializeField] SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict;
 
-        [SerializeField] private float zoomOffsetY = 0.5f;
 
         [Space]
+        [Header("Clothing options")]
         [SerializeField] private ClothingData[] clothingData;
         public BFDConstants.CustomizableItemsEnum crrItemEnum;
 
@@ -80,11 +86,11 @@ namespace BarbieFashionDesinger
                 if (itemZoom_Dict.ContainsKey(itemsEnum))
                 {
                     crrItemEnum = itemsEnum;
-                    float zoomValue = itemZoom_Dict[itemsEnum];
+                    float zoomValue = itemZoom_Dict[itemsEnum].zoomValue;
 
                     //Camera Zoom & UI update...
                     Vector2 pivotValue = itemPivot.Value;
-                    pivotValue.y += zoomOffsetY;
+                    pivotValue.y += itemZoom_Dict[itemsEnum].zoomOffsetY;
                     itemPivot = pivotValue;
 
                     BFDCameraScript.Instance.ZoomCamera((Vector2)itemPivot, zoomValue, 0.5f);

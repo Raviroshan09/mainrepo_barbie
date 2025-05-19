@@ -25,7 +25,6 @@ namespace BarbieFashionDesinger
             }
         }
 
-
         public Vector2? GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum itemEnum)
         {
             return customizableItems[itemEnum].transform.position;
