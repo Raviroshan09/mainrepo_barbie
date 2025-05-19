@@ -17,6 +17,10 @@ namespace BarbieFashionDesinger
         [SerializeField] private GameObject categoryPanel;
         [SerializeField] private GameObject customizePanel;
 
+        [Space]
+        [SerializeField] private GameObject BarbiePopupPanel;
+
+        [Space]
         public Button[] patternBtn;
         public Button[] clothBtn;
 
@@ -45,6 +49,7 @@ namespace BarbieFashionDesinger
             }
             categoryPanel.SetActive(true);
             customizePanel.SetActive(false);
+            BarbiePopupPanel.SetActive(true);
         }
 
         public void Customize_Item_Hat()
@@ -71,8 +76,6 @@ namespace BarbieFashionDesinger
         {
             Customize_Item(BFDConstants.CustomizableItemsEnum.Shoes);
         }
-
-
         void Customize_Item(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
             BFDClothingHandler.Instance.Customize_ItemFn(itemsEnum);
@@ -82,11 +85,15 @@ namespace BarbieFashionDesinger
 
         public void ShowCategoryPanel()
         {
+            BarbiePopupPanel.SetActive(true);
+
             categoryPanel.SetActive(true);
             customizePanel.SetActive(false);
         }
         public void ShowCustomizePanel(BFDConstants.CustomizableItemsEnum itemsEnum, bool havePattern)
         {
+            BarbiePopupPanel.SetActive(false);
+
             GameObject patternUI = customizePanel.transform.GetChild(1).GetChild(0).gameObject;
             patternUI.SetActive(havePattern);
 
@@ -108,16 +115,12 @@ namespace BarbieFashionDesinger
             }
         }
 
-
-
-
         public void SaveCustomization()
         {
             ShowCategoryPanel();
             BFDCameraScript.Instance.ResetCam(0.5f);
 
             //Save the customization ...
-
         }
 
         public void ResetCustomization()
