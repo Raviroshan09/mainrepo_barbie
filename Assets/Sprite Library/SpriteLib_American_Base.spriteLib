@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e6fedc2472449cead18ef23b5cb30d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Library:
+  - m_Name: Palm
+    m_Hash: 420956391
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: palm1
+      m_Hash: 1009426464
+      m_Sprite: {fileID: 21300000, guid: 51c5f3d6fd23d4c88ad5a10164f3d96d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 51c5f3d6fd23d4c88ad5a10164f3d96d, type: 3}
+    - m_Name: palm2
+      m_Hash: 623112602
+      m_Sprite: {fileID: 21300000, guid: 2ca3347214c434b21b9c074863309a7c, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 2ca3347214c434b21b9c074863309a7c, type: 3}
+    - m_Name: palm3
+      m_Hash: 304398604
+      m_Sprite: {fileID: 21300000, guid: a2d9bcb56814447829e534f9c4b3b919, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: a2d9bcb56814447829e534f9c4b3b919, type: 3}
+    - m_Name: palm4
+      m_Hash: 205542575
+      m_Sprite: {fileID: 21300000, guid: 9cb9a9c9c8c6e46499c936d660298dea, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 9cb9a9c9c8c6e46499c936d660298dea, type: 3}
+    - m_Name: palm5
+      m_Hash: 994534457
+      m_Sprite: {fileID: 21300000, guid: 76750e7dbac0c46d8b1226d807331388, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 76750e7dbac0c46d8b1226d807331388, type: 3}
+    - m_Name: palm6
+      m_Hash: 575550851
+      m_Sprite: {fileID: 21300000, guid: 83b13b959fc6f48bdbe4476151d8a10d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 83b13b959fc6f48bdbe4476151d8a10d, type: 3}
+    - m_Name: palm7
+      m_Hash: 357106965
+      m_Sprite: {fileID: 21300000, guid: 7a8790a6400124f4385e7a6f8d29d521, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 7a8790a6400124f4385e7a6f8d29d521, type: 3}
+    - m_Name: palm8
+      m_Hash: 100014212
+      m_Sprite: {fileID: 21300000, guid: 6ea50d0e20da04c2ab3d5fcf19017c98, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 6ea50d0e20da04c2ab3d5fcf19017c98, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 8
+  - m_Name: Mouth
+    m_Hash: 520385427
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: mouth1
+      m_Hash: 757672972
+      m_Sprite: {fileID: 21300000, guid: ca099a2c6fa9f4fb38d0a4acd77b3b81, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: ca099a2c6fa9f4fb38d0a4acd77b3b81, type: 3}
+    - m_Name: mouth2
+      m_Hash: 874544566
+      m_Sprite: {fileID: 21300000, guid: 2713adbc93b194932ac304542d441fb4, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 2713adbc93b194932ac304542d441fb4, type: 3}
+    - m_Name: mouth3
+      m_Hash: 52907296
+      m_Sprite: {fileID: 21300000, guid: 8436a3f1197df4c978e9c9379aca4b0f, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 8436a3f1197df4c978e9c9379aca4b0f, type: 3}
+    - m_Name: mouth4
+      m_Hash: 490985603
+      m_Sprite: {fileID: 21300000, guid: 98203a423bd8b46e898b0e51cdbd7e04, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 98203a423bd8b46e898b0e51cdbd7e04, type: 3}
+    - m_Name: mouth5
+      m_Hash: 709158933
+      m_Sprite: {fileID: 21300000, guid: 103bf402f31c347d5bf11fe6673876d1, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 103bf402f31c347d5bf11fe6673876d1, type: 3}
+    - m_Name: mouth6
+      m_Hash: 860731823
+      m_Sprite: {fileID: 21300000, guid: f475f49501c1e4117b9aaa30ddb9c540, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: f475f49501c1e4117b9aaa30ddb9c540, type: 3}
+    - m_Name: mouth7
+      m_Hash: 71993657
+      m_Sprite: {fileID: 21300000, guid: 04d930248b9ce4ab0a3f27d6dceae269, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 04d930248b9ce4ab0a3f27d6dceae269, type: 3}
+    - m_Name: mouth8
+      m_Hash: 351638696
+      m_Sprite: {fileID: 21300000, guid: 8d700facad1f74ec89306fcd5f308689, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 8d700facad1f74ec89306fcd5f308689, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 8
+  - m_Name: Eyelash
+    m_Hash: 155061095
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: eyelash1
+      m_Hash: 703940369
+      m_Sprite: {fileID: 21300000, guid: 9db0c0021cab54510a5f9d08fdf665bf, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 9db0c0021cab54510a5f9d08fdf665bf, type: 3}
+    - m_Name: eyelash2
+      m_Hash: 821827243
+      m_Sprite: {fileID: 21300000, guid: 2d273811452da4ae68f9309484a03d1a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 2d273811452da4ae68f9309484a03d1a, type: 3}
+    - m_Name: eyelash3
+      m_Hash: 133899837
+      m_Sprite: {fileID: 21300000, guid: fa641ee86d0c6486687c822189a7a9d0, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: fa641ee86d0c6486687c822189a7a9d0, type: 3}
+    - m_Name: eyelash4
+      m_Hash: 429896606
+      m_Sprite: {fileID: 21300000, guid: 55695b2e8f7614b859780ff4ab092671, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 55695b2e8f7614b859780ff4ab092671, type: 3}
+    - m_Name: eyelash5
+      m_Hash: 781746952
+      m_Sprite: {fileID: 21300000, guid: e0484018e598a4db4ac30448df6887a5, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: e0484018e598a4db4ac30448df6887a5, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 5
+  m_PrimaryLibraryGUID: 
+  m_ModificationHash: 638834257885607900
+  m_Version: 1
