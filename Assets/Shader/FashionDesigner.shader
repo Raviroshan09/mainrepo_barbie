@@ -8,9 +8,9 @@ Shader "PB/FashionDesigner"
         [NoScaleOffset] _PatternMaskTex("Pattern Mask", 2D) = "white" {}
         _PatternTex("Pattern Texture", 2D) = "white" {}
         _PatternColor("Pattern Color", Color) = (1,1,1,1)
-        _PatternReferenceSize("Pattern Reference Size", Float) = 1024
+        _PatternReferenceSize("Pattern Reference Size", Float) = 512
         _PatternScrollSpeedX("Pattern Scroll Speed X", Float) = 0
-_PatternScrollSpeedY("Pattern Scroll Speed Y", Float) = 0
+        _PatternScrollSpeedY("Pattern Scroll Speed Y", Float) = 0
     }
     SubShader
     {

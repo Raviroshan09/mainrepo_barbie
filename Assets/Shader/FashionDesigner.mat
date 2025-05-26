@@ -36,7 +36,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OverlayBelowTex:
-        m_Texture: {fileID: 2800000, guid: f6359bb4d05f941beb30ed21ccec9087, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OverlayTex:
@@ -52,8 +52,8 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _PatternTex:
-        m_Texture: {fileID: 2800000, guid: b4e238102c9a84e8dacae94966ecf4c3, type: 3}
-        m_Scale: {x: 0.5, y: 0.5}
+        m_Texture: {fileID: 2800000, guid: 9362ecb1200cf41339c7ee9638e2ff7e, type: 3}
+        m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
@@ -61,7 +61,7 @@ Material:
     - _MaskStrength: 0
     - _Metallic: 0
     - _OverlayTiling: 1.01
-    - _PatternReferenceSize: 250
+    - _PatternReferenceSize: 512
     - _PatternScrollSpeedX: 0
     - _PatternScrollSpeedY: 0
     - _PatternScrollX: 0
