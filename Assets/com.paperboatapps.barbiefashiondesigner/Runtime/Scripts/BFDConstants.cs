@@ -67,6 +67,29 @@ namespace BarbieFashionDesinger
             BackToSchool
         }
 
+        public enum SortingOrderEnum
+        {
+            None,
+            Char_BackHair,
+            Char_Legs,
+            Char_Arm,
+            Char_Torso,
+            Dress_Shoes,
+            Dress_Legs,
+            Top_Arm,
+            Jacket_Arm,
+            Top_Torso,
+            Jacket_Torso,
+            Char_Face,
+            Char_FrontHair,
+            Glasses,
+            Hat,
+            Char_ForeArm,
+            Top_ForeArm,
+            Jacket_ForeArm,
+            Palm
+        }
+
         #endregion
 
     }

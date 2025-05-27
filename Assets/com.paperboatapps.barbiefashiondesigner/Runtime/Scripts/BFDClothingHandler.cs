@@ -45,14 +45,6 @@ namespace BarbieFashionDesinger
         [SerializeField] private ClothingData[] clothingData;
         public BFDConstants.CustomizableItemsEnum crrItemEnum;
 
-        void OnEnable()
-        {
-            BFDEventManager.OnCustomizationBegin += CustomizationBegin;
-        }
-        void OnDisable()
-        {
-            BFDEventManager.OnCustomizationBegin -= CustomizationBegin;
-        }
 
         void Awake()
         {
@@ -60,6 +52,10 @@ namespace BarbieFashionDesinger
             {
                 Instance = this;
             }
+        }
+        void Start()
+        {
+            CustomizationBegin();
         }
 
         void CustomizationBegin()//Event fired from GameManager
@@ -80,28 +76,25 @@ namespace BarbieFashionDesinger
 
         public void Customize_ItemFn(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
-            Vector2? itemPivot = BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum);
-            if (itemPivot != null)
+            Vector2 itemPivot = BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum);
+            if (itemZoom_Dict.ContainsKey(itemsEnum))
             {
-                if (itemZoom_Dict.ContainsKey(itemsEnum))
-                {
-                    crrItemEnum = itemsEnum;
-                    float zoomValue = itemZoom_Dict[itemsEnum].zoomValue;
+                crrItemEnum = itemsEnum;
+                float zoomValue = itemZoom_Dict[itemsEnum].zoomValue;
 
-                    //Camera Zoom & UI update...
-                    Vector2 pivotValue = itemPivot.Value;
-                    pivotValue.y += itemZoom_Dict[itemsEnum].zoomOffsetY;
-                    itemPivot = pivotValue;
+                //Camera Zoom 
+                Vector2 pivotValue = itemPivot;
+                pivotValue.y += itemZoom_Dict[itemsEnum].zoomOffsetY;
+                itemPivot = pivotValue;
 
-                    BFDCameraScript.Instance.ZoomCamera((Vector2)itemPivot, zoomValue, 0.5f);
-                    bool havePattern = itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Pants;
-                    BFDUIManager.Instance.ShowCustomizePanel(itemsEnum, havePattern);
-                }
-                else
-                    Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict' script");
+                BFDCameraScript.Instance.ZoomCamera((Vector2)itemPivot, zoomValue, 0.5f);
+                bool havePattern = itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Pants;
+
+                //UI Setup
+                BFDUIManager.Instance.ShowCustomizePanel(itemsEnum, havePattern);
             }
             else
-                Debug.LogError($"Item pivot not found for {itemsEnum}, please check the 'Character' script");
+                Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict' script");
 
         }
     }
