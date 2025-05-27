@@ -1,0 +1,30 @@
+using System.Collections;
+using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
+using UnityEngine;
+
+namespace BarbieFashionDesinger
+{
+    [CreateAssetMenu(fileName = "BFD_SortingOrderConfig", menuName = "Barbie Fashion Desinger/Sorting Order Config", order = 1)]
+    public class BFDSortingOrderConfig : ScriptableObject
+    {
+        /// <summary>
+        /// Serialized dictionary to hold sorting order values for different layers.
+        /// The key is of type BFDConstants.SortingOrderEnum, which represents different sorting orders. Means all the body parts
+        /// The value is an integer representing the sorting order for that layer.
+        /// </summary>
+        [SerializedDictionary("Layer", "Value")]
+        public SerializedDictionary<BFDConstants.SortingOrderEnum, int> sortingOrder_Dict;
+
+
+
+        /// <summary>
+        /// Serialized dictionary to hold body part mappings for different sorting orders.
+        /// The key is of type BFDConstants.SortingOrderEnum, which represents different sorting orders.
+        /// The value is of type BFDConstants.CustomizableItemsEnum, which represents different body parts.
+        /// Needed for BFDCloth Auto setup.
+        /// </summary>
+        [SerializedDictionary("Layer", "Body Part")]
+        public SerializedDictionary<BFDConstants.SortingOrderEnum, BFDConstants.CustomizableItemsEnum> sortingOrder_toBodyPart_Dict;
+    }
+}
