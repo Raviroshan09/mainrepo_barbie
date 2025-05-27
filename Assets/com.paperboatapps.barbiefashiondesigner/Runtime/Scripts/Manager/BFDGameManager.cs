@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
 namespace BarbieFashionDesinger
@@ -8,16 +9,23 @@ namespace BarbieFashionDesinger
     {
         public static BFDGameManager Instance { get; private set; }
 
+        public BFDSortingOrderConfig sortingOrderConfig;
+
+
         void Awake()
         {
             if (Instance == null)
             {
                 Instance = this;
             }
+            else
+            {
+                Destroy(gameObject);
+            }
+            Application.targetFrameRate = 60;
         }
         void Start()
         {
-            BFDEventManager.OnCustomizationBegin?.Invoke();
         }
     }
 }
