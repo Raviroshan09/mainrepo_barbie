@@ -87,7 +87,8 @@ namespace BarbieFashionDesinger
             Char_ForeArm,
             Top_ForeArm,
             Jacket_ForeArm,
-            Palm
+            Palm,
+            Hat_BG
         }
 
         #endregion
