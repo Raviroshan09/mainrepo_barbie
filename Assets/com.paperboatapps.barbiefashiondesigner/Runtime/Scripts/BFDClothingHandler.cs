@@ -4,6 +4,7 @@ using AYellowpaper.SerializedCollections;
 using TMPro;
 using UnityEngine;
 using System;
+using System.Linq;
 
 
 namespace BarbieFashionDesinger
@@ -15,10 +16,10 @@ namespace BarbieFashionDesinger
         public BFDConstants.ThemesEnum theme;
 
         [SerializedDictionary("Item", "SO")]
-        [SerializeField] private SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> items;
+        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> items;
 
         [SerializedDictionary("Patterns", "SO")]
-        [SerializeField] private SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> itemsPattern;
+        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> itemsPattern;
     }
 
     public class BFDClothingHandler : MonoBehaviour
@@ -40,10 +41,15 @@ namespace BarbieFashionDesinger
         [SerializeField] SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict;
 
 
+        [SerializedDictionary("Patterns", "Support")]
+        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, bool> patternSupport_Dict;
+
         [Space]
-        [Header("Clothing options")]
         [SerializeField] private ClothingData[] clothingData;
+
+        [Header("Runtime Variables")]
         public BFDConstants.CustomizableItemsEnum crrItemEnum;
+        public List<ScriptableObject> crrItemList = new List<ScriptableObject>();
 
 
         void Awake()
@@ -76,26 +82,74 @@ namespace BarbieFashionDesinger
 
         public void Customize_ItemFn(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
-            Vector2 itemPivot = BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum);
+            //Camera Zoom to body part
+            Vector2 itemPos = BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum);
             if (itemZoom_Dict.ContainsKey(itemsEnum))
             {
-                crrItemEnum = itemsEnum;
                 float zoomValue = itemZoom_Dict[itemsEnum].zoomValue;
 
-                //Camera Zoom 
-                Vector2 pivotValue = itemPivot;
-                pivotValue.y += itemZoom_Dict[itemsEnum].zoomOffsetY;
-                itemPivot = pivotValue;
+                itemPos.y += itemZoom_Dict[itemsEnum].zoomOffsetY;
 
-                BFDCameraScript.Instance.ZoomCamera((Vector2)itemPivot, zoomValue, 0.5f);
-                bool havePattern = itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Pants;
-
-                //UI Setup
-                BFDUIManager.Instance.ShowCustomizePanel(itemsEnum, havePattern);
+                BFDCameraScript.Instance.ZoomCamera(itemPos, zoomValue, 0.5f);
             }
             else
-                Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict' script");
+                Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict'");
 
+
+
+
+            //Setting up run time variables
+            crrItemEnum = itemsEnum;
+            crrItemList.Clear();
+
+            //Checking theme content
+            if (BFDGameManager.CurrentTheme != BFDConstants.ThemesEnum.Default)
+            {
+                ClothingData themeClothingData = clothingData.FirstOrDefault(data => data.theme == BFDGameManager.CurrentTheme);
+
+                int themeItemCount = themeClothingData.items[itemsEnum].Length;
+                if (themeItemCount > 0)
+                {
+                    crrItemList.AddRange(themeClothingData.items[itemsEnum]);
+                }
+            }
+
+            //Adding default items
+            ClothingData defaultClothingData = clothingData.FirstOrDefault(data => data.theme == BFDConstants.ThemesEnum.Default);
+            crrItemList.AddRange(defaultClothingData.items[itemsEnum]);
+
+
+
+
+
+            //UI Setup
+            bool havePattern = patternSupport_Dict.ContainsKey(itemsEnum) && patternSupport_Dict[itemsEnum];
+
+            //Create thumbnails array
+            Sprite[] cloths_thumbnails = new Sprite[crrItemList.Count];
+            for (int i = 0; i < crrItemList.Count; i++)
+            {
+                if (crrItemList[i] is BFDWearableBaseSO wearable)
+                {
+                    cloths_thumbnails[i] = wearable.thumbnail;
+                }
+                else
+                {
+                    Debug.LogError($"Item at index {i} is not of type BFDWearableBaseSO");
+                }
+            }
+
+            BFDUIManager.Instance.ShowCustomizePanel(cloths_thumbnails, null);
+        }
+
+
+        public void SelectPattern(int index)
+        {
+
+        }
+        public void SelectCloth(int index)
+        {
+            BFDCharacter.Instance.ChangeCloths(crrItemEnum, crrItemList[index]);
         }
     }
 }
