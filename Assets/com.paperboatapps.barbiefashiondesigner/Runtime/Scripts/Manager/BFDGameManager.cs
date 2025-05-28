@@ -9,8 +9,9 @@ namespace BarbieFashionDesinger
     {
         public static BFDGameManager Instance { get; private set; }
 
-        public BFDSortingOrderConfig sortingOrderConfig;
+        public static BFDConstants.ThemesEnum CurrentTheme;
 
+        public BFDSortingOrderConfig sortingOrderConfig;
 
         void Awake()
         {
@@ -24,8 +25,10 @@ namespace BarbieFashionDesinger
             }
             Application.targetFrameRate = 60;
         }
+
         void Start()
         {
+
         }
     }
 }
