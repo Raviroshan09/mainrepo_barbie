@@ -14,9 +14,8 @@ namespace BarbieFashionDesinger
         /// The value is an integer representing the sorting order for that layer.
         /// </summary>
         [SerializedDictionary("Layer", "Value")]
+        [Tooltip("Refresh: 'Refresh Sorting Order' context menu item.")]
         public SerializedDictionary<BFDConstants.SortingOrderEnum, int> sortingOrder_Dict;
-
-
 
         /// <summary>
         /// Serialized dictionary to hold body part mappings for different sorting orders.
@@ -26,5 +25,15 @@ namespace BarbieFashionDesinger
         /// </summary>
         [SerializedDictionary("Layer", "Body Part")]
         public SerializedDictionary<BFDConstants.SortingOrderEnum, BFDConstants.CustomizableItemsEnum> sortingOrder_toBodyPart_Dict;
+
+        [ContextMenu("Refresh Sorting Order")]
+        public void RefreshSortingOrder()
+        {
+            var keysList = new List<BFDConstants.SortingOrderEnum>(sortingOrder_Dict.Keys);
+            for (int i = 0; i < keysList.Count; i++)
+            {
+                sortingOrder_Dict[keysList[i]] = (i + 1) * 1000;
+            }
+        }
     }
 }
