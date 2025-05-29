@@ -5,8 +5,13 @@ using UnityEngine;
 namespace BarbieFashionDesinger
 {
     [CreateAssetMenu(fileName = "Jackets", menuName = "Barbie Fashion Desinger/Clothing/Jackets")]
-    public class BFDJackets_SO : BFDWearableBaseSO
+    public class BFDJacket_SO : BFDWearableBaseSO
     {
-        public GameObject jacketsPrefab;
+        [SerializeField] private GameObject jacketsPrefab;
+
+        public GameObject Get_JacketPrefab()
+        {
+            return jacketsPrefab;
+        }
     }
 }

@@ -149,7 +149,24 @@ namespace BarbieFashionDesinger
         }
         public void SelectCloth(int index)
         {
-            BFDCharacter.Instance.ChangeCloths(crrItemEnum, crrItemList[index]);
+            if (index == -1)
+                BFDCharacter.Instance.RemoveCloths(crrItemEnum);
+            else
+                BFDCharacter.Instance.WearCloths(crrItemEnum, crrItemList[index]);
+        }
+
+
+        public GameObject H1, H2;
+
+        public void H1Pressed()
+        {
+            H1.SetActive(true);
+            H2.SetActive(false);
+        }
+        public void H2Pressed()
+        {
+            H1.SetActive(false);
+            H2.SetActive(true);
         }
     }
 }

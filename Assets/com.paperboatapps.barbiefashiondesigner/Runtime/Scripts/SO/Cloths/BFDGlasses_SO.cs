@@ -7,6 +7,13 @@ namespace BarbieFashionDesinger
     [CreateAssetMenu(fileName = "Glasses", menuName = "Barbie Fashion Desinger/Clothing/Glasses")]
     public class BFDGlasses_SO : BFDWearableBaseSO
     {
-        public Sprite glassSprite;
+        [SerializeField] private Sprite glassSprite;
+
+        public Sprite Get_GlassesSprite()
+        {
+            return glassSprite;
+        }
     }
+
+
 }

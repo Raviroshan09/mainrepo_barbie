@@ -7,6 +7,11 @@ namespace BarbieFashionDesinger
     [CreateAssetMenu(fileName = "Top", menuName = "Barbie Fashion Desinger/Clothing/Top")]
     public class BFDTop_SO : BFDWearableBaseSO
     {
-        public GameObject topPrefab;
+        [SerializeField] private GameObject topPrefab;
+
+        public GameObject Get_TopPrefab()
+        {
+            return topPrefab;
+        }
     }
 }

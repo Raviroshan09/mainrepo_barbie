@@ -13,7 +13,6 @@ namespace BarbieFashionDesinger
         int clothIndex = 0;
         GameObject oldCloth;
 
-
         void Update()
         {
             if (Input.GetKeyDown(KeyCode.Space))
