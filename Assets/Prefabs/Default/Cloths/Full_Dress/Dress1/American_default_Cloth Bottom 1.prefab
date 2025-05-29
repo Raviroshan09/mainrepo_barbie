@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 824917880624605297}
   - component: {fileID: 537349944352143816}
   m_Layer: 0
-  m_Name: American_default_Cloth 1
+  m_Name: American_default_Cloth Bottom 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -112,6 +112,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6417205456834804313, guid: 9987096606e704ce8bca410f337ec8da, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -6233129579562109197, guid: 9987096606e704ce8bca410f337ec8da, type: 3}
       propertyPath: m_SortingOrder
       value: 6000
@@ -127,6 +131,14 @@ PrefabInstance:
     - target: {fileID: -4029793449084132881, guid: 9987096606e704ce8bca410f337ec8da, type: 3}
       propertyPath: m_SortingOrder
       value: 9002
+      objectReference: {fileID: 0}
+    - target: {fileID: -3394699088072692626, guid: 9987096606e704ce8bca410f337ec8da, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1667496710237855486, guid: 9987096606e704ce8bca410f337ec8da, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 45045988653395557, guid: 9987096606e704ce8bca410f337ec8da, type: 3}
       propertyPath: m_SortingOrder
