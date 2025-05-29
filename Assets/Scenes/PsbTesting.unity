@@ -1286,7 +1286,7 @@ PrefabInstance:
       objectReference: {fileID: 30758014}
     - target: {fileID: 5590816612244835582, guid: 5e75a0c781ee9468d9295fa2d9fd6b1e, type: 3}
       propertyPath: clothPrefab.Array.size
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5590816612244835582, guid: 5e75a0c781ee9468d9295fa2d9fd6b1e, type: 3}
       propertyPath: clothPrefab.Array.data[0]
@@ -1308,6 +1308,10 @@ PrefabInstance:
       propertyPath: clothPrefab.Array.data[4]
       value: 
       objectReference: {fileID: 5574956711994919292, guid: a74e025946c1d438bb5920e6735096d9, type: 3}
+    - target: {fileID: 5590816612244835582, guid: 5e75a0c781ee9468d9295fa2d9fd6b1e, type: 3}
+      propertyPath: clothPrefab.Array.data[5]
+      value: 
+      objectReference: {fileID: 3753983861697730935, guid: 3c3783f84ea39455a8727e3d73975f10, type: 3}
     - target: {fileID: 6034771572885607867, guid: 5e75a0c781ee9468d9295fa2d9fd6b1e, type: 3}
       propertyPath: m_Name
       value: Body
