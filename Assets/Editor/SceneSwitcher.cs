@@ -53,32 +53,35 @@ namespace PBA.Utils.Scene.Switch
             buttonGroupsList = new List<VisualElement>();
             scenePathDict = new Dictionary<string, string>();
 
-            foreach (var scene in EditorBuildSettings.scenes)
+            string[] allSceneGUIDs = AssetDatabase.FindAssets("t:Scene");
+            foreach (string guid in allSceneGUIDs)
             {
-                if (!scene.enabled) continue;
-
-                var scenePath = scene.path;
+                string scenePath = AssetDatabase.GUIDToAssetPath(guid);
                 var sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
-                sceneName = sceneName.Length > 15 ? sceneName.Substring(0, 12) + "..." : sceneName;
+                string displayName = sceneName.Length > 15 ? sceneName.Substring(0, 12) + "..." : sceneName;
 
-                scenePathDict[sceneName] = scenePath;
+                if (!scenePathDict.ContainsKey(displayName)) // Avoid duplicates
+                {
+                    scenePathDict[displayName] = scenePath;
 
-                var buttonGroup = new VisualElement { style = { flexDirection = FlexDirection.Row } };
+                    var buttonGroup = new VisualElement { style = { flexDirection = FlexDirection.Row } };
 
-                var sceneButton = new Button { text = sceneName, tooltip = scenePath, userData = scenePath, style = { flexGrow = 4 } };
-                sceneButton.clicked += () => OpenScene(scenePath);
+                    var sceneButton = new Button { text = displayName, tooltip = scenePath, userData = scenePath, style = { flexGrow = 4 } };
+                    sceneButton.clicked += () => OpenScene(scenePath);
 
-                var locateButton = new Button { text = "Locate", userData = scenePath, style = { flexGrow = 1 } };
-                locateButton.clicked += () => LocateScene(scenePath);
+                    var locateButton = new Button { text = "Locate", userData = scenePath, style = { flexGrow = 1 } };
+                    locateButton.clicked += () => LocateScene(scenePath);
 
-                buttonGroup.Add(sceneButton);
-                buttonGroup.Add(locateButton);
+                    buttonGroup.Add(sceneButton);
+                    buttonGroup.Add(locateButton);
 
-                buttonGroupsList.Add(buttonGroup);
-                scrollView.Add(buttonGroup);
+                    buttonGroupsList.Add(buttonGroup);
+                    scrollView.Add(buttonGroup);
 
-                dropdown.choices.Add(sceneName);
+                    dropdown.choices.Add(displayName);
+                }
             }
+
 
             dropdown.RegisterValueChangedCallback(SetPlayStartScene);
             var savedSceneName = EditorPrefs.GetString(PlayStartScenePrefKey);
