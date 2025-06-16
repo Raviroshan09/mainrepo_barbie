@@ -12,19 +12,19 @@ namespace BarbieFashionDesinger
         [SerializedDictionary("Enum", "Item Pivot")]
         public SerializedDictionary<BFDConstants.CustomizableItemsEnum, GameObject> customizableItems;
 
-        [Header("Hats")]
+        [SerializeField] private Transform rootBone_Char;
+
+        [Space]
         [SerializeField] private SpriteRenderer hat_sr;
         [SerializeField] private SpriteRenderer hat_sr_back;
 
-        [Header("Glasses")]
+        [Space]
         [SerializeField] private SpriteRenderer glasses_sr;
 
-        [Header("Shoes")]
+        [Space]
         [SerializeField] private SpriteRenderer shoes_sr_left;
         [SerializeField] private SpriteRenderer shoes_sr_right;
 
-        [Header("Top, Bottom and Jacket (PSB)")]
-        [SerializeField] private Transform rootBone_Char;
 
         [Space]
         [SerializeField] private Transform topsHolder;
@@ -54,6 +54,7 @@ namespace BarbieFashionDesinger
             return customizableItems[itemEnum].transform.position;
         }
 
+        #region Cloths Management
 
         public void WearCloths(BFDConstants.CustomizableItemsEnum itemEnum, ScriptableObject itemSO)
         {
@@ -140,7 +141,6 @@ namespace BarbieFashionDesinger
             {
                 hat_sr_back.enabled = false;
             }
-
         }
 
         void RemoveHat()
@@ -328,5 +328,85 @@ namespace BarbieFashionDesinger
         }
 
         #endregion
+
+        #endregion
+
+
+        #region Pattern Management
+
+        public void WearPattern(BFDConstants.CustomizableItemsEnum itemEnum, ScriptableObject itemSO)
+        {
+            print("Wearing pattern for item enum: " + itemEnum);
+            switch (itemEnum)
+            {
+                case BFDConstants.CustomizableItemsEnum.Top:
+                    WearPattern_Top(itemSO);
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Pants:
+                    WearPattern_Bottom(itemSO);
+                    break;
+                default:
+                    Debug.LogWarning("Unsupported item enum for patterns: " + itemEnum);
+                    break;
+            }
+
+        }
+
+        public void RemovePattern(BFDConstants.CustomizableItemsEnum itemEnum)
+        {
+            switch (itemEnum)
+            {
+                case BFDConstants.CustomizableItemsEnum.Top:
+                    RemovePattern_Top();
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Pants:
+                    RemovePattern_Bottom();
+                    break;
+                default:
+                    Debug.LogWarning("Unsupported item enum for patterns: " + itemEnum);
+                    break;
+            }
+        }
+
+        #region Pattern Top
+
+        void WearPattern_Top(ScriptableObject itemSO)
+        {
+            BFDTopPattern_SO topPattern_SO = itemSO as BFDTopPattern_SO;
+
+            Texture topPatternTexture = topPattern_SO.Get_PatternTexture();
+            Color topPatternColor = topPattern_SO.Get_PatternColor();
+
+            BFDClothingHandler.Instance.topMat.SetTexture("_PatternTex", topPatternTexture);
+            BFDClothingHandler.Instance.topMat.SetColor("_PatternColor", topPatternColor);
+
+        }
+        void RemovePattern_Top()
+        {
+            BFDClothingHandler.Instance.topMat.SetTexture("_PatternTex", null);
+        }
+
+        #endregion
+
+        #region Pattern Bottom
+
+        void WearPattern_Bottom(ScriptableObject itemSO)
+        {
+            BFDPantsPattern_SO pantsPattern_SO = itemSO as BFDPantsPattern_SO;
+
+            Texture pantsPatternTexture = pantsPattern_SO.Get_PatternTexture();
+            Color pantsPatternColor = pantsPattern_SO.Get_PatternColor();
+
+            BFDClothingHandler.Instance.bottomMat.SetTexture("_PatternTex", pantsPatternTexture);
+            BFDClothingHandler.Instance.bottomMat.SetColor("_PatternColor", pantsPatternColor);
+        }
+        void RemovePattern_Bottom()
+        {
+            BFDClothingHandler.Instance.bottomMat.SetTexture("_PatternTex", null);
+        }
+        #endregion
+
+        #endregion
+
     }
 }

@@ -5647,7 +5647,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &811845438
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10325,20 +10325,6 @@ MonoBehaviour:
       Value:
         zoomValue: 1.5
         zoomOffsetY: 0
-  patternSupport_Dict:
-    _serializedList:
-    - Key: 0
-      Value: 0
-    - Key: 1
-      Value: 0
-    - Key: 2
-      Value: 1
-    - Key: 3
-      Value: 0
-    - Key: 4
-      Value: 1
-    - Key: 5
-      Value: 0
   clothingData:
   - theme: 0
     items:
@@ -10382,11 +10368,20 @@ MonoBehaviour:
     itemsPattern:
       _serializedList:
       - Key: 2
-        Value: []
+        Value:
+        - {fileID: 11400000, guid: 43e0d4238e4b04e8c8c01f6ec432ad8c, type: 2}
+        - {fileID: 11400000, guid: ce606fe02a8a843519d0715742a2c8de, type: 2}
+        - {fileID: 11400000, guid: a5a5b0d4f9d354c21a9f9b53ff25178a, type: 2}
       - Key: 4
-        Value: []
+        Value:
+        - {fileID: 11400000, guid: 0afecbaae7a394940a99196786233ecf, type: 2}
+        - {fileID: 11400000, guid: aa9453c2237db4ba0855f7dd9cc722b8, type: 2}
+        - {fileID: 11400000, guid: 4228af9ec4ef34a2ab59899d90a66a27, type: 2}
+  topMat: {fileID: 2100000, guid: b131503a20232485bbe502e3d212426f, type: 2}
+  bottomMat: {fileID: 2100000, guid: 9e2adbac1777b4222936f0c2c08f7e78, type: 2}
   crrItemEnum: 0
-  crrItemList: []
+  crrItemList_Cloth: []
+  crrItemList_Pattern: []
   H1: {fileID: 1719717651}
   H2: {fileID: 0}
 --- !u!1 &1683730528
@@ -12189,7 +12184,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2020215837
 RectTransform:
   m_ObjectHideFlags: 0

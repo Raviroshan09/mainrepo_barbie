@@ -96,25 +96,25 @@ namespace BarbieFashionDesinger
             customizePanel.SetActive(false);
         }
 
-        public void ShowCustomizePanel(Sprite[] cloths_thumbnails, Sprite[] patterns_thumbnails)
+        public void ShowCustomizePanel(ScriptableObject[] cloths_SO, ScriptableObject[] patterns_SO)
         {
             BarbiePopupPanel.SetActive(false);
 
             categoryPanel.SetActive(false);
             customizePanel.SetActive(true);
 
-            bool havePattern = patterns_thumbnails != null && patterns_thumbnails.Length > 0;
+            bool havePattern = patterns_SO != null && patterns_SO.Length > 0;
             patternScrollView.SetActive(havePattern);
 
 
             //Setup Cloth Buttons
-            if (cloths_thumbnails != null)
+            if (cloths_SO != null)
             {
-                bool isSufficientClothBtn = clothBtn_List.Count >= cloths_thumbnails.Length;
+                bool isSufficientClothBtn = clothBtn_List.Count >= cloths_SO.Length;
                 if (!isSufficientClothBtn)
                 {
                     //Increase the pool size
-                    int additionalCount = cloths_thumbnails.Length - clothBtn_List.Count;
+                    int additionalCount = cloths_SO.Length - clothBtn_List.Count;
                     for (int i = 0; i < additionalCount; i++)
                     {
                         AddButtonToPool(clothBtn_List, clothBtn_Prefab, clothBtn_Parent);
@@ -123,10 +123,12 @@ namespace BarbieFashionDesinger
 
                 for (int i = 0; i < clothBtn_List.Count; i++)
                 {
-                    if (i < cloths_thumbnails.Length)
+                    if (i < cloths_SO.Length)
                     {
+                        BFDWearableBaseSO crrClothSO = cloths_SO[i] as BFDWearableBaseSO;
+
                         clothBtn_List[i].gameObject.SetActive(true);
-                        clothBtn_List[i].GetComponent<Image>().sprite = cloths_thumbnails[i];
+                        clothBtn_List[i].GetComponent<Image>().sprite = crrClothSO.thumbnail;
 
                         int index = i; // Capture the current index for the listener
                         clothBtn_List[i].onClick.RemoveAllListeners();
@@ -140,13 +142,13 @@ namespace BarbieFashionDesinger
             }
 
             //Setup Pattern Buttons
-            if (patterns_thumbnails != null)
+            if (patterns_SO != null)
             {
-                bool isSufficientPatternBtn = patterBtn_List.Count >= patterns_thumbnails.Length;
+                bool isSufficientPatternBtn = patterBtn_List.Count >= patterns_SO.Length;
                 if (!isSufficientPatternBtn)
                 {
                     //Increase the pool size
-                    int additionalCount = patterns_thumbnails.Length - patterBtn_List.Count;
+                    int additionalCount = patterns_SO.Length - patterBtn_List.Count;
                     for (int i = 0; i < additionalCount; i++)
                     {
                         AddButtonToPool(patterBtn_List, patternBtn_Prefab, patternBtn_Parent);
@@ -154,10 +156,12 @@ namespace BarbieFashionDesinger
                 }
                 for (int i = 0; i < patterBtn_List.Count; i++)
                 {
-                    if (i < patterns_thumbnails.Length)
+                    if (i < patterns_SO.Length)
                     {
+                        BFDWearableBaseSO crrPatternSO = patterns_SO[i] as BFDWearableBaseSO;
+
                         patterBtn_List[i].gameObject.SetActive(true);
-                        patterBtn_List[i].GetComponent<Image>().sprite = patterns_thumbnails[i];
+                        patterBtn_List[i].GetComponent<Image>().sprite = crrPatternSO.thumbnail;
 
                         int index = i; // Capture the current index for the listener
                         patterBtn_List[i].onClick.RemoveAllListeners();
@@ -180,7 +184,7 @@ namespace BarbieFashionDesinger
         }
         public void RemovePattern()
         {
-
+            BFDClothingHandler.Instance.SelectPattern(-1);
         }
 
 

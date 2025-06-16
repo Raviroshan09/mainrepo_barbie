@@ -3,6 +3,8 @@ using System.Globalization;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.U2D.Animation;
+using System;
+
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -161,6 +163,31 @@ namespace BarbieFashionDesinger
                 else
                 {
                     Debug.LogError("Sorting order enum not found in dictionary: " + sortingOrderValue);
+                }
+            }
+
+            //Setup Materials
+            for (int i = 0; i < allSprites.Length; i++)
+            {
+                if (allSprites[i].name.Contains("base"))
+                {
+                    BFDSortingLayer parentSortingLayer = allSprites[i].transform.parent.gameObject.GetComponent<BFDSortingLayer>();
+                    if (parentSortingLayer != null)
+                    {
+                        Material topMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Material/TopMat.mat");
+                        Material bottomMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Material/BottomMat.mat");
+
+
+                        BFDConstants.SortingOrderEnum sortingOrderEnum = parentSortingLayer.sortingOrderEnum;
+                        if (sortingOrderEnum.ToString().Contains("Dress"))//Bottom material
+                        {
+                            allSprites[i].material = bottomMat;
+                        }
+                        else if (sortingOrderEnum.ToString().Contains("Top"))
+                        {
+                            allSprites[i].material = topMat;
+                        }
+                    }
                 }
             }
         }

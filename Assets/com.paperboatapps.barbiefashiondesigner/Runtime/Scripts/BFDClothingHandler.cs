@@ -40,16 +40,19 @@ namespace BarbieFashionDesinger
         [SerializedDictionary("Item", "Zoom value")]
         [SerializeField] SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict;
 
-
-        [SerializedDictionary("Patterns", "Support")]
-        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, bool> patternSupport_Dict;
-
         [Space]
         [SerializeField] private ClothingData[] clothingData;
 
+        [Space]
+        public Material topMat;
+        public Material bottomMat;
+
+
         [Header("Runtime Variables")]
         public BFDConstants.CustomizableItemsEnum crrItemEnum;
-        public List<ScriptableObject> crrItemList = new List<ScriptableObject>();
+        public List<ScriptableObject> crrItemList_Cloth = new List<ScriptableObject>();
+        public List<ScriptableObject> crrItemList_Pattern = new List<ScriptableObject>();
+
 
 
         void Awake()
@@ -59,6 +62,7 @@ namespace BarbieFashionDesinger
                 Instance = this;
             }
         }
+
         void Start()
         {
             CustomizationBegin();
@@ -97,54 +101,35 @@ namespace BarbieFashionDesinger
 
 
 
-
             //Setting up run time variables
             crrItemEnum = itemsEnum;
-            crrItemList.Clear();
+            crrItemList_Cloth.Clear();
+            crrItemList_Pattern.Clear();
+
 
             //Checking theme content
             if (BFDGameManager.CurrentTheme != BFDConstants.ThemesEnum.Default)
             {
-                ClothingData themeClothingData = clothingData.FirstOrDefault(data => data.theme == BFDGameManager.CurrentTheme);
-
-                int themeItemCount = themeClothingData.items[itemsEnum].Length;
-                if (themeItemCount > 0)
-                {
-                    crrItemList.AddRange(themeClothingData.items[itemsEnum]);
-                }
+                AddThemeContent(itemsEnum, BFDGameManager.CurrentTheme);
             }
-
             //Adding default items
-            ClothingData defaultClothingData = clothingData.FirstOrDefault(data => data.theme == BFDConstants.ThemesEnum.Default);
-            crrItemList.AddRange(defaultClothingData.items[itemsEnum]);
-
-
-
+            AddThemeContent(itemsEnum, BFDConstants.ThemesEnum.Default);
 
 
             //UI Setup
-            bool havePattern = patternSupport_Dict.ContainsKey(itemsEnum) && patternSupport_Dict[itemsEnum];
-
-            //Create thumbnails array
-            Sprite[] cloths_thumbnails = new Sprite[crrItemList.Count];
-            for (int i = 0; i < crrItemList.Count; i++)
-            {
-                if (crrItemList[i] is BFDWearableBaseSO wearable)
-                {
-                    cloths_thumbnails[i] = wearable.thumbnail;
-                }
-                else
-                {
-                    Debug.LogError($"Item at index {i} is not of type BFDWearableBaseSO");
-                }
-            }
-
-            BFDUIManager.Instance.ShowCustomizePanel(cloths_thumbnails, null);
+            BFDUIManager.Instance.ShowCustomizePanel(crrItemList_Cloth.ToArray(), crrItemList_Pattern.ToArray());
         }
 
 
         public void SelectPattern(int index)
         {
+            // if (index == -1)
+            //     BFDCharacter.Instance.RemovePatterns(crrItemEnum);
+            // else
+            //     BFDCharacter.Instance.WearPatterns(crrItemEnum, crrItemList_Pattern[index]);
+
+            BFDCharacter.Instance.WearPattern(crrItemEnum, crrItemList_Pattern[index]);
+
 
         }
         public void SelectCloth(int index)
@@ -152,7 +137,7 @@ namespace BarbieFashionDesinger
             if (index == -1)
                 BFDCharacter.Instance.RemoveCloths(crrItemEnum);
             else
-                BFDCharacter.Instance.WearCloths(crrItemEnum, crrItemList[index]);
+                BFDCharacter.Instance.WearCloths(crrItemEnum, crrItemList_Cloth[index]);
         }
 
 
@@ -168,5 +153,39 @@ namespace BarbieFashionDesinger
             H1.SetActive(false);
             H2.SetActive(true);
         }
+
+        #region Helpers
+
+        void AddThemeContent(BFDConstants.CustomizableItemsEnum itemsEnum, BFDConstants.ThemesEnum targetTheme)
+        {
+            ClothingData themeClothingData = clothingData.FirstOrDefault(data => data.theme == targetTheme);
+
+            //Cloths
+            if (themeClothingData.items.TryGetValue(itemsEnum, out BFDWearableBaseSO[] themeItems))
+            {
+                int themeItemCount = themeClothingData.items[itemsEnum].Length;
+                if (themeItemCount > 0)
+                {
+                    crrItemList_Cloth.AddRange(themeClothingData.items[itemsEnum]);//Filling cloths
+                }
+            }
+            else
+                Debug.Log($"No items found for {itemsEnum} in theme {BFDGameManager.CurrentTheme}");
+
+
+            //Patterns
+            if (themeClothingData.itemsPattern.TryGetValue(itemsEnum, out BFDWearableBaseSO[] patternSO))
+            {
+                int themeItemCount_Ptrn = patternSO.Length;
+                if (themeItemCount_Ptrn > 0)
+                {
+                    crrItemList_Pattern.AddRange(patternSO);//Filling patterns
+                }
+            }
+            else
+                Debug.Log($"No patterns found for {itemsEnum} in theme {BFDGameManager.CurrentTheme}");
+        }
+
+        #endregion
     }
 }

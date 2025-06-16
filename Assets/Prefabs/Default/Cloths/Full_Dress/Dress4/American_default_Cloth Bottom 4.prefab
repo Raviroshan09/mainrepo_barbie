@@ -46,15 +46,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   allSprites:
-  - {fileID: 240851117473691838}
-  - {fileID: 9156579735426860807}
-  - {fileID: 3452588274795901617}
   - {fileID: 4636165320911983352}
   - {fileID: 1128535118134309515}
   - {fileID: 5468753078660331316}
   - {fileID: 5581796143454111034}
-  - {fileID: 2784759462573672420}
-  - {fileID: 4902656508614484663}
   clothingItems: 020000000400000005000000
 --- !u!1001 &5423707128665905489
 PrefabInstance:
@@ -68,6 +63,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 6000
       objectReference: {fileID: 0}
+    - target: {fileID: -8776839606921798549, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9e2adbac1777b4222936f0c2c08f7e78, type: 2}
     - target: {fileID: -8653719598885068355, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
       propertyPath: m_Name
       value: American_default 4
@@ -128,6 +127,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 9001
       objectReference: {fileID: 0}
+    - target: {fileID: -4538532822859684333, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
+      propertyPath: m_Name
+      value: base
+      objectReference: {fileID: 0}
     - target: {fileID: -4256539020188685350, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
       propertyPath: m_SortingOrder
       value: 6002
@@ -169,11 +172,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1988178496665142641}
   m_SourcePrefab: {fileID: 4843985084834002234, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
---- !u!212 &240851117473691838 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: -4029793449084132881, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
-  m_PrefabInstance: {fileID: 5423707128665905489}
-  m_PrefabAsset: {fileID: 0}
 --- !u!212 &1128535118134309515 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: -4256539020188685350, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
@@ -217,24 +215,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sortingOrderEnum: 6
   sortingOrder_Offset: 0
---- !u!212 &2784759462573672420 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: -1305600652008874315, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
-  m_PrefabInstance: {fileID: 5423707128665905489}
-  m_PrefabAsset: {fileID: 0}
---- !u!212 &3452588274795901617 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: -1968373910172734496, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
-  m_PrefabInstance: {fileID: 5423707128665905489}
-  m_PrefabAsset: {fileID: 0}
 --- !u!212 &4636165320911983352 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: -8425646466502816855, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
-  m_PrefabInstance: {fileID: 5423707128665905489}
-  m_PrefabAsset: {fileID: 0}
---- !u!212 &4902656508614484663 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: -8120732318859281434, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
   m_PrefabInstance: {fileID: 5423707128665905489}
   m_PrefabAsset: {fileID: 0}
 --- !u!212 &5468753078660331316 stripped
@@ -290,8 +273,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sortingOrderEnum: 9
   sortingOrder_Offset: 0
---- !u!212 &9156579735426860807 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: -5452077782231540138, guid: e9356b6bcf3b1458c87fe5b3ca381eb0, type: 3}
-  m_PrefabInstance: {fileID: 5423707128665905489}
-  m_PrefabAsset: {fileID: 0}
