@@ -53,10 +53,12 @@ namespace PBA.Utils.Scene.Switch
             buttonGroupsList = new List<VisualElement>();
             scenePathDict = new Dictionary<string, string>();
 
-            string[] allSceneGUIDs = AssetDatabase.FindAssets("t:Scene");
-            foreach (string guid in allSceneGUIDs)
+            // Only use scenes from Build Settings
+            var buildScenes = EditorBuildSettings.scenes;
+
+            foreach (var buildScene in buildScenes)
             {
-                string scenePath = AssetDatabase.GUIDToAssetPath(guid);
+                string scenePath = buildScene.path;
                 var sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
                 string displayName = sceneName.Length > 15 ? sceneName.Substring(0, 12) + "..." : sceneName;
 
@@ -82,13 +84,13 @@ namespace PBA.Utils.Scene.Switch
                 }
             }
 
-
             dropdown.RegisterValueChangedCallback(SetPlayStartScene);
             var savedSceneName = EditorPrefs.GetString(PlayStartScenePrefKey);
             dropdown.value = dropdown.choices.Contains(savedSceneName) ? savedSceneName : NONE;
 
             UpdateButtonStates();
         }
+
 
         private static void AddPaddingToVisualElement(VisualElement visualElement, float paddingValue)
         {
