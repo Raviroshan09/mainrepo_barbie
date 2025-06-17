@@ -4,6 +4,7 @@ using AYellowpaper.SerializedCollections;
 using TMPro;
 using UnityEngine;
 using System;
+using System.Linq;
 
 
 namespace BarbieFashionDesinger
@@ -15,10 +16,10 @@ namespace BarbieFashionDesinger
         public BFDConstants.ThemesEnum theme;
 
         [SerializedDictionary("Item", "SO")]
-        [SerializeField] private SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> items;
+        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> items;
 
         [SerializedDictionary("Patterns", "SO")]
-        [SerializeField] private SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> itemsPattern;
+        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> itemsPattern;
     }
 
     public class BFDClothingHandler : MonoBehaviour
@@ -39,20 +40,20 @@ namespace BarbieFashionDesinger
         [SerializedDictionary("Item", "Zoom value")]
         [SerializeField] SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict;
 
+        [Space]
+        [SerializeField] private ClothingData[] clothingData;
 
         [Space]
-        [Header("Clothing options")]
-        [SerializeField] private ClothingData[] clothingData;
-        public BFDConstants.CustomizableItemsEnum crrItemEnum;
+        public Material topMat;
+        public Material bottomMat;
 
-        void OnEnable()
-        {
-            BFDEventManager.OnCustomizationBegin += CustomizationBegin;
-        }
-        void OnDisable()
-        {
-            BFDEventManager.OnCustomizationBegin -= CustomizationBegin;
-        }
+
+        [Header("Runtime Variables")]
+        public BFDConstants.CustomizableItemsEnum crrItemEnum;
+        public List<ScriptableObject> crrItemList_Cloth = new List<ScriptableObject>();
+        public List<ScriptableObject> crrItemList_Pattern = new List<ScriptableObject>();
+
+
 
         void Awake()
         {
@@ -60,6 +61,11 @@ namespace BarbieFashionDesinger
             {
                 Instance = this;
             }
+        }
+
+        void Start()
+        {
+            CustomizationBegin();
         }
 
         void CustomizationBegin()//Event fired from GameManager
@@ -80,29 +86,106 @@ namespace BarbieFashionDesinger
 
         public void Customize_ItemFn(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
-            Vector2? itemPivot = BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum);
-            if (itemPivot != null)
+            //Camera Zoom to body part
+            Vector2 itemPos = BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum);
+            if (itemZoom_Dict.ContainsKey(itemsEnum))
             {
-                if (itemZoom_Dict.ContainsKey(itemsEnum))
-                {
-                    crrItemEnum = itemsEnum;
-                    float zoomValue = itemZoom_Dict[itemsEnum].zoomValue;
+                float zoomValue = itemZoom_Dict[itemsEnum].zoomValue;
 
-                    //Camera Zoom & UI update...
-                    Vector2 pivotValue = itemPivot.Value;
-                    pivotValue.y += itemZoom_Dict[itemsEnum].zoomOffsetY;
-                    itemPivot = pivotValue;
+                itemPos.y += itemZoom_Dict[itemsEnum].zoomOffsetY;
 
-                    BFDCameraScript.Instance.ZoomCamera((Vector2)itemPivot, zoomValue, 0.5f);
-                    bool havePattern = itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Pants;
-                    BFDUIManager.Instance.ShowCustomizePanel(itemsEnum, havePattern);
-                }
-                else
-                    Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict' script");
+                BFDCameraScript.Instance.ZoomCamera(itemPos, zoomValue, 0.5f);
             }
             else
-                Debug.LogError($"Item pivot not found for {itemsEnum}, please check the 'Character' script");
+                Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict'");
+
+
+
+            //Setting up run time variables
+            crrItemEnum = itemsEnum;
+            crrItemList_Cloth.Clear();
+            crrItemList_Pattern.Clear();
+
+
+            //Checking theme content
+            if (BFDGameManager.CurrentTheme != BFDConstants.ThemesEnum.Default)
+            {
+                AddThemeContent(itemsEnum, BFDGameManager.CurrentTheme);
+            }
+            //Adding default items
+            AddThemeContent(itemsEnum, BFDConstants.ThemesEnum.Default);
+
+
+            //UI Setup
+            BFDUIManager.Instance.ShowCustomizePanel(crrItemList_Cloth.ToArray(), crrItemList_Pattern.ToArray());
+        }
+
+
+        public void SelectPattern(int index)
+        {
+            // if (index == -1)
+            //     BFDCharacter.Instance.RemovePatterns(crrItemEnum);
+            // else
+            //     BFDCharacter.Instance.WearPatterns(crrItemEnum, crrItemList_Pattern[index]);
+
+            BFDCharacter.Instance.WearPattern(crrItemEnum, crrItemList_Pattern[index]);
+
 
         }
+        public void SelectCloth(int index)
+        {
+            if (index == -1)
+                BFDCharacter.Instance.RemoveCloths(crrItemEnum);
+            else
+                BFDCharacter.Instance.WearCloths(crrItemEnum, crrItemList_Cloth[index]);
+        }
+
+
+        public GameObject H1, H2;
+
+        public void H1Pressed()
+        {
+            H1.SetActive(true);
+            H2.SetActive(false);
+        }
+        public void H2Pressed()
+        {
+            H1.SetActive(false);
+            H2.SetActive(true);
+        }
+
+        #region Helpers
+
+        void AddThemeContent(BFDConstants.CustomizableItemsEnum itemsEnum, BFDConstants.ThemesEnum targetTheme)
+        {
+            ClothingData themeClothingData = clothingData.FirstOrDefault(data => data.theme == targetTheme);
+
+            //Cloths
+            if (themeClothingData.items.TryGetValue(itemsEnum, out BFDWearableBaseSO[] themeItems))
+            {
+                int themeItemCount = themeClothingData.items[itemsEnum].Length;
+                if (themeItemCount > 0)
+                {
+                    crrItemList_Cloth.AddRange(themeClothingData.items[itemsEnum]);//Filling cloths
+                }
+            }
+            else
+                Debug.Log($"No items found for {itemsEnum} in theme {BFDGameManager.CurrentTheme}");
+
+
+            //Patterns
+            if (themeClothingData.itemsPattern.TryGetValue(itemsEnum, out BFDWearableBaseSO[] patternSO))
+            {
+                int themeItemCount_Ptrn = patternSO.Length;
+                if (themeItemCount_Ptrn > 0)
+                {
+                    crrItemList_Pattern.AddRange(patternSO);//Filling patterns
+                }
+            }
+            else
+                Debug.Log($"No patterns found for {itemsEnum} in theme {BFDGameManager.CurrentTheme}");
+        }
+
+        #endregion
     }
 }

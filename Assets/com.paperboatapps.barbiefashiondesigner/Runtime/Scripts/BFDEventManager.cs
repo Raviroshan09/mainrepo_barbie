@@ -7,6 +7,5 @@ namespace BarbieFashionDesinger
 {
     public static class BFDEventManager
     {
-        public static Action OnCustomizationBegin;
     }
 }

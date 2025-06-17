@@ -13,21 +13,30 @@ namespace BarbieFashionDesinger
         public static BFDUIManager Instance { get; private set; }
 
         [Header("Panels")]
-
         [SerializeField] private GameObject categoryPanel;
         [SerializeField] private GameObject customizePanel;
+        [SerializeField] private GameObject patternScrollView;
+
 
         [Space]
         [SerializeField] private GameObject BarbiePopupPanel;
 
-        [Space]
-        public Button[] patternBtn;
-        public Button[] clothBtn;
 
-        [SerializedDictionary("Enum", "Item")]
-        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, Sprite[]> customizableItems;
+        [Header("Pattern Pool")]
 
-        public Color[] clr;
+        [SerializeField] private Button patternBtn_Prefab;
+        [SerializeField] private Transform patternBtn_Parent;
+        [SerializeField] private int patternPoolSize = 10;
+        [SerializeField] private List<Button> patterBtn_List = new List<Button>();
+
+
+        [Header("Cloths Pool")]
+        [SerializeField] private Button clothBtn_Prefab;
+        [SerializeField] private Transform clothBtn_Parent;
+        [SerializeField] private int clothPoolSize = 10;
+        [SerializeField] private List<Button> clothBtn_List = new List<Button>();
+
+
 
         void Awake()
         {
@@ -35,53 +44,49 @@ namespace BarbieFashionDesinger
             {
                 Instance = this;
             }
-            //subscribe pattern button
-            for (int i = 0; i < patternBtn.Length; i++)
-            {
-                int id = i;
-                patternBtn[i].onClick.AddListener(() => ChangePattern(id));
-            }
-            //subscribe cloth button    
-            for (int i = 0; i < clothBtn.Length; i++)
-            {
-                int id = i;
-                clothBtn[i].onClick.AddListener(() => ChangeCloth(id));
-            }
+
             categoryPanel.SetActive(true);
             customizePanel.SetActive(false);
             BarbiePopupPanel.SetActive(true);
+
+            SetupPool();
         }
 
-        public void Customize_Item_Hat()
+        #region Input Methods
+
+        public void Customize_Hat()
         {
             Customize_Item(BFDConstants.CustomizableItemsEnum.Hat);
         }
-        public void Customize_Item_Glasses()
+        public void Customize_Glasses()
         {
             Customize_Item(BFDConstants.CustomizableItemsEnum.Glasses);
         }
-        public void Customize_Item_Top()
+        public void Customize_Top()
         {
             Customize_Item(BFDConstants.CustomizableItemsEnum.Top);
         }
-        public void Customize_Item_Jacket()
+        public void Customize_Jacket()
         {
             Customize_Item(BFDConstants.CustomizableItemsEnum.Jacket);
         }
-        public void Customize_Item_Pants()
+        public void Customize_Pants()
         {
             Customize_Item(BFDConstants.CustomizableItemsEnum.Pants);
         }
-        public void Customize_Item_Shoes()
+        public void Customize_Shoes()
         {
             Customize_Item(BFDConstants.CustomizableItemsEnum.Shoes);
         }
+
+
+        //Final Method
         void Customize_Item(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
             BFDClothingHandler.Instance.Customize_ItemFn(itemsEnum);
         }
 
-
+        #endregion
 
         public void ShowCategoryPanel()
         {
@@ -90,30 +95,111 @@ namespace BarbieFashionDesinger
             categoryPanel.SetActive(true);
             customizePanel.SetActive(false);
         }
-        public void ShowCustomizePanel(BFDConstants.CustomizableItemsEnum itemsEnum, bool havePattern)
+
+        public void ShowCustomizePanel(ScriptableObject[] cloths_SO, ScriptableObject[] patterns_SO)
         {
             BarbiePopupPanel.SetActive(false);
-
-            GameObject patternUI = customizePanel.transform.GetChild(1).GetChild(0).gameObject;
-            patternUI.SetActive(havePattern);
-
 
             categoryPanel.SetActive(false);
             customizePanel.SetActive(true);
 
-            //update customize button images
-            for (int i = 0; i < clothBtn.Length; i++)
+            bool havePattern = patterns_SO != null && patterns_SO.Length > 0;
+            patternScrollView.SetActive(havePattern);
+
+
+            //Setup Cloth Buttons
+            if (cloths_SO != null)
             {
-                clothBtn[i].GetComponent<Image>().sprite = customizableItems[itemsEnum][i];
+                bool isSufficientClothBtn = clothBtn_List.Count >= cloths_SO.Length;
+                if (!isSufficientClothBtn)
+                {
+                    //Increase the pool size
+                    int additionalCount = cloths_SO.Length - clothBtn_List.Count;
+                    for (int i = 0; i < additionalCount; i++)
+                    {
+                        AddButtonToPool(clothBtn_List, clothBtn_Prefab, clothBtn_Parent);
+                    }
+                }
+
+                for (int i = 0; i < clothBtn_List.Count; i++)
+                {
+                    if (i < cloths_SO.Length)
+                    {
+                        BFDWearableBaseSO crrClothSO = cloths_SO[i] as BFDWearableBaseSO;
+
+                        clothBtn_List[i].gameObject.SetActive(true);
+                        clothBtn_List[i].GetComponent<Image>().sprite = crrClothSO.thumbnail;
+
+                        int index = i; // Capture the current index for the listener
+                        clothBtn_List[i].onClick.RemoveAllListeners();
+                        clothBtn_List[i].onClick.AddListener(() => SelectCloth(index));
+                    }
+                    else
+                    {
+                        clothBtn_List[i].gameObject.SetActive(false);
+                    }
+                }
             }
 
-            //set colors to the patterns button
-
-            for (int i = 0; i < patternBtn.Length; i++)
+            //Setup Pattern Buttons
+            if (patterns_SO != null)
             {
-                patternBtn[i].GetComponent<Image>().color = clr[i];
+                bool isSufficientPatternBtn = patterBtn_List.Count >= patterns_SO.Length;
+                if (!isSufficientPatternBtn)
+                {
+                    //Increase the pool size
+                    int additionalCount = patterns_SO.Length - patterBtn_List.Count;
+                    for (int i = 0; i < additionalCount; i++)
+                    {
+                        AddButtonToPool(patterBtn_List, patternBtn_Prefab, patternBtn_Parent);
+                    }
+                }
+                for (int i = 0; i < patterBtn_List.Count; i++)
+                {
+                    if (i < patterns_SO.Length)
+                    {
+                        BFDWearableBaseSO crrPatternSO = patterns_SO[i] as BFDWearableBaseSO;
+
+                        patterBtn_List[i].gameObject.SetActive(true);
+                        patterBtn_List[i].GetComponent<Image>().sprite = crrPatternSO.thumbnail;
+
+                        int index = i; // Capture the current index for the listener
+                        patterBtn_List[i].onClick.RemoveAllListeners();
+                        patterBtn_List[i].onClick.AddListener(() => SelectPattern(index));
+                    }
+                    else
+                    {
+                        patterBtn_List[i].gameObject.SetActive(false);
+                    }
+                }
             }
         }
+
+
+
+
+        public void SelectPattern(int id)
+        {
+            BFDClothingHandler.Instance.SelectPattern(id);
+        }
+        public void RemovePattern()
+        {
+            BFDClothingHandler.Instance.SelectPattern(-1);
+        }
+
+
+        public void SelectCloth(int id)
+        {
+            BFDClothingHandler.Instance.SelectCloth(id);
+        }
+        public void RemoveCloth()
+        {
+            BFDClothingHandler.Instance.SelectCloth(-1);
+        }
+
+
+
+
 
         public void SaveCustomization()
         {
@@ -122,7 +208,6 @@ namespace BarbieFashionDesinger
 
             //Save the customization ...
         }
-
         public void ResetCustomization()
         {
             ShowCategoryPanel();
@@ -149,25 +234,32 @@ namespace BarbieFashionDesinger
             SceneManager.LoadScene(BFDConstants.Scene_Ethnicity);
         }
 
-        public void ChangePattern(int id)
+
+
+
+        #region Helper Methods
+
+        void SetupPool()
         {
-            BFDCharacter crrBarbie = BFDCharacter.Instance;
-            //crrBarbie.customizableItems[ClothingHandler.Instance.crrItemEnum].transform.GetChild(1).GetComponent<TextMeshPro>().text = "P " + (id + 1).ToString();
-            crrBarbie.customizableItems[BFDClothingHandler.Instance.crrItemEnum].transform.GetChild(1).GetComponent<SpriteRenderer>().color = clr[id];
+            //Setup Pattern Button Pool
+            for (int i = 0; i < patternPoolSize; i++)
+            {
+                AddButtonToPool(patterBtn_List, patternBtn_Prefab, patternBtn_Parent);
+            }
 
+            //Setup Cloth Button Pool
+            for (int i = 0; i < clothPoolSize; i++)
+            {
+                AddButtonToPool(clothBtn_List, clothBtn_Prefab, clothBtn_Parent);
+            }
         }
-        public void ChangeCloth(int id)
+
+        void AddButtonToPool(List<Button> buttonList, Button buttonPrefab, Transform parent)
         {
-            BFDCharacter crrBarbie = BFDCharacter.Instance;
-            //crrBarbie.customizableItems[ClothingHandler.Instance.crrItemEnum].transform.GetChild(0).GetComponent<TextMeshPro>().text = (id + 1).ToString();
-
-            Sprite s = customizableItems[BFDClothingHandler.Instance.crrItemEnum][id];
-            crrBarbie.customizableItems[BFDClothingHandler.Instance.crrItemEnum].transform.GetComponent<SpriteRenderer>().sprite = s;
-            crrBarbie.customizableItems[BFDClothingHandler.Instance.crrItemEnum].transform.GetComponent<SpriteMask>().sprite = s;
-
+            Button btn = Instantiate(buttonPrefab, parent);
+            btn.gameObject.SetActive(false);
+            buttonList.Add(btn);
         }
-
-
-
+        #endregion
     }
 }

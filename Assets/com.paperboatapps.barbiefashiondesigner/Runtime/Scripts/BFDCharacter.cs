@@ -9,8 +9,27 @@ namespace BarbieFashionDesinger
     {
         public static BFDCharacter Instance { get; private set; }
 
-        [SerializedDictionary("Enum", "Item")]
+        [SerializedDictionary("Enum", "Item Pivot")]
         public SerializedDictionary<BFDConstants.CustomizableItemsEnum, GameObject> customizableItems;
+
+        [SerializeField] private Transform rootBone_Char;
+
+        [Space]
+        [SerializeField] private SpriteRenderer hat_sr;
+        [SerializeField] private SpriteRenderer hat_sr_back;
+
+        [Space]
+        [SerializeField] private SpriteRenderer glasses_sr;
+
+        [Space]
+        [SerializeField] private SpriteRenderer shoes_sr_left;
+        [SerializeField] private SpriteRenderer shoes_sr_right;
+
+
+        [Space]
+        [SerializeField] private Transform topsHolder;
+        [SerializeField] private Transform bottomsHolder;
+        [SerializeField] private Transform jacketsHolder; // Not used in this code, but can be added later
 
         void Awake()
         {
@@ -25,26 +44,369 @@ namespace BarbieFashionDesinger
             }
         }
 
-        public Vector2? GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum itemEnum)
+        void Start()
+        {
+            RemoveHat();
+        }
+
+        public Vector2 GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum itemEnum)
         {
             return customizableItems[itemEnum].transform.position;
-            // switch (itemEnum)
-            // {
-            //     case Constants.CustomizableItemsEnum.Hat:
-            //         return hat.transform.position;
-            //     case Constants.CustomizableItemsEnum.Glasses:
-            //         return glasses.transform.position;
-            //     case Constants.CustomizableItemsEnum.Top:
-            //         return top.transform.position;
-            //     case Constants.CustomizableItemsEnum.Jacket:
-            //         return jacket.transform.position;
-            //     case Constants.CustomizableItemsEnum.Pants:
-            //         return pants.transform.position;
-            //     case Constants.CustomizableItemsEnum.Shoes:
-            //         return shoes.transform.position;
-            //     default:
-            //         return null;
-            // }
         }
+
+        #region Cloths Management
+
+        public void WearCloths(BFDConstants.CustomizableItemsEnum itemEnum, ScriptableObject itemSO)
+        {
+            switch (itemEnum)
+            {
+                case BFDConstants.CustomizableItemsEnum.Hat:
+                    WearHat(itemSO);
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Glasses:
+                    WearGlasses(itemSO);
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Top:
+                    WearTop(itemSO);
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Jacket:
+                    WearJacket(itemSO);
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Pants:
+                    WearBottom(itemSO);
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Shoes:
+                    WearShoes(itemSO);
+                    break;
+                default:
+                    Debug.LogWarning("Unsupported item enum: " + itemEnum);
+                    break;
+            }
+        }
+
+        public void RemoveCloths(BFDConstants.CustomizableItemsEnum itemEnum)
+        {
+            switch (itemEnum)
+            {
+                case BFDConstants.CustomizableItemsEnum.Hat:
+                    RemoveHat();
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Glasses:
+                    RemoveGlasses();
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Top:
+                    RemoveTop();
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Jacket:
+                    RemoveJacket();
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Pants:
+                    RemoveBottom();
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Shoes:
+                    RemoveShoes();
+                    break;
+                default:
+                    Debug.LogWarning("Unsupported item enum: " + itemEnum);
+                    break;
+            }
+        }
+
+
+        #region Hat
+
+        void WearHat(ScriptableObject itemSO)
+        {
+            BFDHat_SO hatSO = itemSO as BFDHat_SO;
+
+            Sprite hatSprite = hatSO.Get_HatSprite();
+            Sprite hatSpriteBack = hatSO.Get_HatSprite_Back();
+
+            if (hatSprite != null)
+            {
+                hat_sr.sprite = hatSprite;
+                hat_sr.enabled = true;
+            }
+            else
+            {
+                hat_sr.enabled = false;
+            }
+
+            if (hatSpriteBack != null)
+            {
+                hat_sr_back.sprite = hatSpriteBack;
+                hat_sr_back.enabled = true;
+            }
+            else
+            {
+                hat_sr_back.enabled = false;
+            }
+        }
+
+        void RemoveHat()
+        {
+            hat_sr.sprite = null;
+            hat_sr.enabled = false;
+            hat_sr_back.sprite = null;
+            hat_sr_back.enabled = false;
+        }
+
+        #endregion
+
+        #region Glasses
+
+        public void WearGlasses(ScriptableObject itemSO)
+        {
+            BFDGlasses_SO glassesSO = itemSO as BFDGlasses_SO;
+
+            Sprite glassesSprite = glassesSO.Get_GlassesSprite();
+
+            if (glassesSprite != null)
+            {
+                glasses_sr.sprite = glassesSprite;
+                glasses_sr.enabled = true;
+            }
+            else
+            {
+                glasses_sr.enabled = false;
+            }
+        }
+
+        public void RemoveGlasses()
+        {
+            glasses_sr.sprite = null;
+            glasses_sr.enabled = false;
+        }
+
+        #endregion
+
+        #region Shoes
+
+        public void WearShoes(ScriptableObject itemSO)
+        {
+            BFDShoes_SO shoesSO = itemSO as BFDShoes_SO;
+
+            Sprite leftShoeSprite = shoesSO.Get_LeftShoeSprite();
+            Sprite rightShoeSprite = shoesSO.Get_RightShoeSprite();
+
+            if (leftShoeSprite != null)
+            {
+                shoes_sr_left.sprite = leftShoeSprite;
+                shoes_sr_left.enabled = true;
+            }
+            else
+            {
+                shoes_sr_left.enabled = false;
+            }
+
+            if (rightShoeSprite != null)
+            {
+                shoes_sr_right.sprite = rightShoeSprite;
+                shoes_sr_right.enabled = true;
+            }
+            else
+            {
+                shoes_sr_right.enabled = false;
+            }
+        }
+
+        public void RemoveShoes()
+        {
+            shoes_sr_left.sprite = null;
+            shoes_sr_left.enabled = false;
+            shoes_sr_right.sprite = null;
+            shoes_sr_right.enabled = false;
+        }
+
+        #endregion
+
+        #region Tops
+
+        public void WearTop(ScriptableObject itemSO)
+        {
+            BFDTop_SO topSO = itemSO as BFDTop_SO;
+
+            GameObject topPrefab = topSO.Get_TopPrefab();
+
+            if (topPrefab != null)
+            {
+                RemoveTop();
+
+                GameObject topInstance = Instantiate(topPrefab, topsHolder);
+
+                topInstance.transform.localPosition = Vector3.zero;
+                topInstance.transform.localRotation = Quaternion.identity;
+                topInstance.transform.localScale = Vector3.one;
+
+                topInstance.GetComponent<BFDCloth>().SetCloth(rootBone_Char);
+            }
+            else
+            {
+                Debug.LogWarning("Top prefab is null");
+            }
+        }
+
+        public void RemoveTop()
+        {
+            foreach (Transform child in topsHolder)
+            {
+                Destroy(child.gameObject);
+            }
+        }
+
+        #endregion
+
+        #region Bottoms
+
+        public void WearBottom(ScriptableObject itemSO)
+        {
+            BFDBottom_SO bottomSO = itemSO as BFDBottom_SO;
+
+            GameObject bottomPrefab = bottomSO.Get_BottomPrefab();
+
+            if (bottomPrefab != null)
+            {
+                RemoveBottom();
+
+                GameObject bottomInstance = Instantiate(bottomPrefab, bottomsHolder);
+
+                bottomInstance.transform.localPosition = Vector3.zero;
+                bottomInstance.transform.localRotation = Quaternion.identity;
+                bottomInstance.transform.localScale = Vector3.one;
+
+                bottomInstance.GetComponent<BFDCloth>().SetCloth(rootBone_Char);
+            }
+            else
+            {
+                Debug.LogWarning("Bottom prefab is null");
+            }
+
+        }
+
+        public void RemoveBottom()
+        {
+            foreach (Transform child in bottomsHolder)
+            {
+                Destroy(child.gameObject);
+            }
+        }
+
+        #endregion
+
+        #region Jackets
+
+        public void WearJacket(ScriptableObject itemSO)
+        {
+            BFDJacket_SO jacketSO = itemSO as BFDJacket_SO;
+
+            GameObject jacketPrefab = jacketSO.Get_JacketPrefab();
+
+            if (jacketPrefab != null)
+            {
+                RemoveJacket();
+
+                GameObject jacketInstance = Instantiate(jacketPrefab, jacketsHolder);
+
+                jacketInstance.transform.localPosition = Vector3.zero;
+                jacketInstance.transform.localRotation = Quaternion.identity;
+                jacketInstance.transform.localScale = Vector3.one;
+
+                jacketInstance.GetComponent<BFDCloth>().SetCloth(rootBone_Char);
+            }
+            else
+            {
+                Debug.LogWarning("Jacket prefab is null");
+            }
+        }
+
+        public void RemoveJacket()
+        {
+            foreach (Transform child in jacketsHolder)
+            {
+                Destroy(child.gameObject);
+            }
+        }
+
+        #endregion
+
+        #endregion
+
+
+        #region Pattern Management
+
+        public void WearPattern(BFDConstants.CustomizableItemsEnum itemEnum, ScriptableObject itemSO)
+        {
+            print("Wearing pattern for item enum: " + itemEnum);
+            switch (itemEnum)
+            {
+                case BFDConstants.CustomizableItemsEnum.Top:
+                    WearPattern_Top(itemSO);
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Pants:
+                    WearPattern_Bottom(itemSO);
+                    break;
+                default:
+                    Debug.LogWarning("Unsupported item enum for patterns: " + itemEnum);
+                    break;
+            }
+
+        }
+
+        public void RemovePattern(BFDConstants.CustomizableItemsEnum itemEnum)
+        {
+            switch (itemEnum)
+            {
+                case BFDConstants.CustomizableItemsEnum.Top:
+                    RemovePattern_Top();
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Pants:
+                    RemovePattern_Bottom();
+                    break;
+                default:
+                    Debug.LogWarning("Unsupported item enum for patterns: " + itemEnum);
+                    break;
+            }
+        }
+
+        #region Pattern Top
+
+        void WearPattern_Top(ScriptableObject itemSO)
+        {
+            BFDTopPattern_SO topPattern_SO = itemSO as BFDTopPattern_SO;
+
+            Texture topPatternTexture = topPattern_SO.Get_PatternTexture();
+            Color topPatternColor = topPattern_SO.Get_PatternColor();
+
+            BFDClothingHandler.Instance.topMat.SetTexture("_PatternTex", topPatternTexture);
+            BFDClothingHandler.Instance.topMat.SetColor("_PatternColor", topPatternColor);
+
+        }
+        void RemovePattern_Top()
+        {
+            BFDClothingHandler.Instance.topMat.SetTexture("_PatternTex", null);
+        }
+
+        #endregion
+
+        #region Pattern Bottom
+
+        void WearPattern_Bottom(ScriptableObject itemSO)
+        {
+            BFDPantsPattern_SO pantsPattern_SO = itemSO as BFDPantsPattern_SO;
+
+            Texture pantsPatternTexture = pantsPattern_SO.Get_PatternTexture();
+            Color pantsPatternColor = pantsPattern_SO.Get_PatternColor();
+
+            BFDClothingHandler.Instance.bottomMat.SetTexture("_PatternTex", pantsPatternTexture);
+            BFDClothingHandler.Instance.bottomMat.SetColor("_PatternColor", pantsPatternColor);
+        }
+        void RemovePattern_Bottom()
+        {
+            BFDClothingHandler.Instance.bottomMat.SetTexture("_PatternTex", null);
+        }
+        #endregion
+
+        #endregion
+
     }
 }

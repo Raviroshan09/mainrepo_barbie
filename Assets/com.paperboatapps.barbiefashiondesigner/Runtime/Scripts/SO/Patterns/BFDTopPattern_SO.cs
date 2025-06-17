@@ -7,10 +7,16 @@ namespace BarbieFashionDesinger
     [CreateAssetMenu(fileName = "TopPattern", menuName = "Barbie Fashion Desinger/Patterns/TopPattern")]
     public class BFDTopPattern_SO : BFDWearableBaseSO
     {
-        public Sprite torsoPattern;
-        public Sprite leftArmPattern;
-        public Sprite leftForearmPattern;
-        public Sprite rightArmPattern;
-        public Sprite rightForearmPattern;
+        [SerializeField] private Texture patternTexture;
+        [SerializeField] private Color patternColor = Color.red;
+
+        public Texture Get_PatternTexture()
+        {
+            return patternTexture;
+        }
+        public Color Get_PatternColor()
+        {
+            return patternColor;
+        }
     }
 }
