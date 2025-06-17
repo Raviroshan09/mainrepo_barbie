@@ -31,6 +31,16 @@ namespace BarbieFashionDesinger
         [SerializeField] private Transform bottomsHolder;
         [SerializeField] private Transform jacketsHolder; // Not used in this code, but can be added later
 
+
+        [Header("Runtime Variables")]
+        public ScriptableObject crrTop_SO;
+        public ScriptableObject crrBottom_SO;
+        [Space]
+        [SerializedDictionary("Tops SO", "Pattern SO")]
+        public SerializedDictionary<ScriptableObject, ScriptableObject> topsPattern_Dict;
+        public SerializedDictionary<ScriptableObject, ScriptableObject> bottomPattern_Dict;
+
+
         void Awake()
         {
             if (Instance == null)
@@ -224,6 +234,7 @@ namespace BarbieFashionDesinger
 
         public void WearTop(ScriptableObject itemSO)
         {
+            crrTop_SO = itemSO;
             BFDTop_SO topSO = itemSO as BFDTop_SO;
 
             GameObject topPrefab = topSO.Get_TopPrefab();
@@ -244,6 +255,16 @@ namespace BarbieFashionDesinger
             {
                 Debug.LogWarning("Top prefab is null");
             }
+
+            // Check if there's a pattern for the top
+            if (topsPattern_Dict.TryGetValue(itemSO, out ScriptableObject patternSO))
+            {
+                WearPattern_Top(patternSO);
+            }
+            else
+            {
+                RemovePattern_Top();
+            }
         }
 
         public void RemoveTop()
@@ -260,6 +281,7 @@ namespace BarbieFashionDesinger
 
         public void WearBottom(ScriptableObject itemSO)
         {
+            crrBottom_SO = itemSO;
             BFDBottom_SO bottomSO = itemSO as BFDBottom_SO;
 
             GameObject bottomPrefab = bottomSO.Get_BottomPrefab();
@@ -279,6 +301,16 @@ namespace BarbieFashionDesinger
             else
             {
                 Debug.LogWarning("Bottom prefab is null");
+            }
+
+            // Check if there's a pattern for the bottom
+            if (bottomPattern_Dict.TryGetValue(itemSO, out ScriptableObject patternSO))
+            {
+                WearPattern_Bottom(patternSO);
+            }
+            else
+            {
+                RemovePattern_Bottom();
             }
 
         }
@@ -380,11 +412,26 @@ namespace BarbieFashionDesinger
             BFDClothingHandler.Instance.topMat.SetTexture("_PatternTex", topPatternTexture);
             BFDClothingHandler.Instance.topMat.SetColor("_PatternColor", topPatternColor);
 
+            // Update the pattern dictionary
+            if (!topsPattern_Dict.ContainsKey(crrTop_SO))
+            {
+                topsPattern_Dict.Add(crrTop_SO, itemSO);
+            }
+            else
+            {
+                topsPattern_Dict[crrTop_SO] = itemSO;
+            }
         }
         void RemovePattern_Top()
         {
             print("Removing pattern from top");
             BFDClothingHandler.Instance.topMat.SetTexture("_PatternTex", null);
+
+            // Update the pattern dictionary
+            if (topsPattern_Dict.ContainsKey(crrTop_SO))
+            {
+                topsPattern_Dict.Remove(crrTop_SO);
+            }
         }
 
         #endregion
@@ -400,10 +447,26 @@ namespace BarbieFashionDesinger
 
             BFDClothingHandler.Instance.bottomMat.SetTexture("_PatternTex", pantsPatternTexture);
             BFDClothingHandler.Instance.bottomMat.SetColor("_PatternColor", pantsPatternColor);
+
+            // Update the pattern dictionary
+            if (!bottomPattern_Dict.ContainsKey(crrBottom_SO))
+            {
+                bottomPattern_Dict.Add(crrBottom_SO, itemSO);
+            }
+            else
+            {
+                bottomPattern_Dict[crrBottom_SO] = itemSO;
+            }
         }
         void RemovePattern_Bottom()
         {
             BFDClothingHandler.Instance.bottomMat.SetTexture("_PatternTex", null);
+
+            // Update the pattern dictionary
+            if (bottomPattern_Dict.ContainsKey(crrBottom_SO))
+            {
+                bottomPattern_Dict.Remove(crrBottom_SO);
+            }
         }
         #endregion
 
