@@ -49,6 +49,7 @@ namespace BarbieFashionDesinger
 
 
         [Header("Runtime Variables")]
+        public bool isCustomizing = false;
         public BFDConstants.CustomizableItemsEnum crrItemEnum;
         public List<ScriptableObject> crrItemList_Cloth = new List<ScriptableObject>();
         public List<ScriptableObject> crrItemList_Pattern = new List<ScriptableObject>();
@@ -86,6 +87,8 @@ namespace BarbieFashionDesinger
 
         public void Customize_ItemFn(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
+            isCustomizing = true;
+
             //Camera Zoom to body part
             Vector2 itemPos = BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum);
             if (itemZoom_Dict.ContainsKey(itemsEnum))
@@ -98,8 +101,6 @@ namespace BarbieFashionDesinger
             }
             else
                 Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict'");
-
-
 
             //Setting up run time variables
             crrItemEnum = itemsEnum;
@@ -115,23 +116,42 @@ namespace BarbieFashionDesinger
             //Adding default items
             AddThemeContent(itemsEnum, BFDConstants.ThemesEnum.Default);
 
-
             //UI Setup
             BFDUIManager.Instance.ShowCustomizePanel(crrItemList_Cloth.ToArray(), crrItemList_Pattern.ToArray());
+        }
+
+        public void BackToCategory()
+        {
+            isCustomizing = false;
+
+            //Reset Camera
+            BFDCameraScript.Instance.ResetCam(0.5f);
+
+            //Save the customization ...
+
+        }
+
+        public void Customize_NextItem()
+        {
+            int crrItemIndex = (int)crrItemEnum;
+            crrItemIndex++;
+            if (crrItemIndex >= Enum.GetValues(typeof(BFDConstants.CustomizableItemsEnum)).Length)
+            {
+                crrItemIndex = 0; // Loop back to the first item
+            }
+            BFDConstants.CustomizableItemsEnum nextItemEnum = (BFDConstants.CustomizableItemsEnum)crrItemIndex;
+            Customize_ItemFn(nextItemEnum);
         }
 
 
         public void SelectPattern(int index)
         {
-            // if (index == -1)
-            //     BFDCharacter.Instance.RemovePatterns(crrItemEnum);
-            // else
-            //     BFDCharacter.Instance.WearPatterns(crrItemEnum, crrItemList_Pattern[index]);
-
-            BFDCharacter.Instance.WearPattern(crrItemEnum, crrItemList_Pattern[index]);
-
-
+            if (index == -1)
+                BFDCharacter.Instance.RemovePattern(crrItemEnum);
+            else
+                BFDCharacter.Instance.WearPattern(crrItemEnum, crrItemList_Pattern[index]);
         }
+
         public void SelectCloth(int index)
         {
             if (index == -1)

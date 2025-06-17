@@ -83,7 +83,12 @@ namespace BarbieFashionDesinger
         //Final Method
         void Customize_Item(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
+            if (BFDClothingHandler.Instance.isCustomizing) return;
             BFDClothingHandler.Instance.Customize_ItemFn(itemsEnum);
+        }
+        public void Customize_NextItem()
+        {
+            BFDClothingHandler.Instance.Customize_NextItem();
         }
 
         #endregion
@@ -175,9 +180,6 @@ namespace BarbieFashionDesinger
             }
         }
 
-
-
-
         public void SelectPattern(int id)
         {
             BFDClothingHandler.Instance.SelectPattern(id);
@@ -198,15 +200,11 @@ namespace BarbieFashionDesinger
         }
 
 
-
-
-
-        public void SaveCustomization()
+        public void BackToCategory()
         {
             ShowCategoryPanel();
-            BFDCameraScript.Instance.ResetCam(0.5f);
 
-            //Save the customization ...
+            BFDClothingHandler.Instance.BackToCategory();
         }
         public void ResetCustomization()
         {

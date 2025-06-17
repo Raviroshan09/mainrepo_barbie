@@ -2480,8 +2480,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 810975263}
-        m_TargetAssemblyTypeName: BarbieFashionDesinger.UIManager, BarbieFashionDesinger
-        m_MethodName: SaveCustomization
+        m_TargetAssemblyTypeName: BarbieFashionDesinger.BFDUIManager, BarbieFashionDesinger
+        m_MethodName: BackToCategory
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3479,8 +3479,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 810975263}
-        m_TargetAssemblyTypeName: BarbieFashionDesinger.UIManager, BarbieFashionDesinger
-        m_MethodName: SaveCustomization
+        m_TargetAssemblyTypeName: BarbieFashionDesinger.BFDUIManager, BarbieFashionDesinger
+        m_MethodName: Customize_NextItem
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6709,12 +6709,12 @@ MonoBehaviour:
       Value: {fileID: 259525313}
     - Key: 5
       Value: {fileID: 208045255}
+  rootBone_Char: {fileID: 1194951942}
   hat_sr: {fileID: 2066632945}
   hat_sr_back: {fileID: 458839326}
   glasses_sr: {fileID: 1019182913}
   shoes_sr_left: {fileID: 61393423}
   shoes_sr_right: {fileID: 1406350545}
-  rootBone_Char: {fileID: 1194951942}
   topsHolder: {fileID: 1509288680}
   bottomsHolder: {fileID: 1797998183}
   jacketsHolder: {fileID: 1683730529}
@@ -7682,7 +7682,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6977685468845610808, guid: 5e75a0c781ee9468d9295fa2d9fd6b1e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7081069882978272101, guid: 5e75a0c781ee9468d9295fa2d9fd6b1e, type: 3}
       propertyPath: m_SortingOrder
@@ -10315,7 +10315,7 @@ MonoBehaviour:
         zoomOffsetY: -0.5
     - Key: 3
       Value:
-        zoomValue: 1.5
+        zoomValue: 1.75
         zoomOffsetY: -0.5
     - Key: 4
       Value:
@@ -10379,6 +10379,7 @@ MonoBehaviour:
         - {fileID: 11400000, guid: 4228af9ec4ef34a2ab59899d90a66a27, type: 2}
   topMat: {fileID: 2100000, guid: b131503a20232485bbe502e3d212426f, type: 2}
   bottomMat: {fileID: 2100000, guid: 9e2adbac1777b4222936f0c2c08f7e78, type: 2}
+  isCustomizing: 0
   crrItemEnum: 0
   crrItemList_Cloth: []
   crrItemList_Pattern: []
@@ -12785,12 +12786,12 @@ MonoBehaviour:
       Value: {fileID: 1956755933837200529}
     - Key: 5
       Value: {fileID: 7372418280270504991}
+  rootBone_Char: {fileID: 0}
   hat_sr: {fileID: 0}
   hat_sr_back: {fileID: 0}
   glasses_sr: {fileID: 0}
   shoes_sr_left: {fileID: 0}
   shoes_sr_right: {fileID: 0}
-  rootBone_Char: {fileID: 0}
   topsHolder: {fileID: 0}
   bottomsHolder: {fileID: 0}
   jacketsHolder: {fileID: 0}

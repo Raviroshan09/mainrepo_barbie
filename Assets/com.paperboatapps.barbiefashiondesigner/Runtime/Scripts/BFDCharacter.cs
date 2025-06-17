@@ -383,6 +383,7 @@ namespace BarbieFashionDesinger
         }
         void RemovePattern_Top()
         {
+            print("Removing pattern from top");
             BFDClothingHandler.Instance.topMat.SetTexture("_PatternTex", null);
         }
 
