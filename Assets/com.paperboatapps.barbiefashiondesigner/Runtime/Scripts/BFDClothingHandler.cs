@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using System;
 using System.Linq;
+using pblib;
 
 
 namespace BarbieFashionDesinger
@@ -24,11 +25,6 @@ namespace BarbieFashionDesinger
 
     public class BFDClothingHandler : MonoBehaviour
     {
-        public static BFDClothingHandler Instance { get; private set; }
-
-        //[SerializeField] private CharacterSO[] allCharacters;
-
-        //public Character character;
         [Serializable]
         public struct zoomOffset
         {
@@ -36,11 +32,23 @@ namespace BarbieFashionDesinger
             public float zoomOffsetY;
         }
 
-        [Header("Camera controls")]
-        [SerializedDictionary("Item", "Zoom value")]
-        [SerializeField] SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict;
+        public static BFDClothingHandler Instance { get; private set; }
+
+        //[SerializeField] private CharacterSO[] allCharacters;
+
+        //public Character character;
+        [Header("Scene Values")]
+        [SerializeField] private float camSize_iPad = 5.0f;
+        [SerializeField] private float camSize_iPhone = 8f;
 
         [Space]
+        [SerializedDictionary("Item", "Zoom value")]
+        [SerializeField] SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict_iPad;
+        [SerializeField] SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict_iPhone;
+
+        SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict;
+
+        [Header("Clothing Values")]
         [SerializeField] private ClothingData[] clothingData;
 
         [Space]
@@ -63,11 +71,19 @@ namespace BarbieFashionDesinger
                 Instance = this;
             }
         }
+        void OnValidate()
+        {
+            UpdateZoomInfo_Dict();
+        }
 
         void Start()
         {
+            SetupCameraZoom_Initial();
+            UpdateZoomInfo_Dict();
+
             CustomizationBegin();
         }
+
 
         void CustomizationBegin()//Event fired from GameManager
         {
@@ -160,6 +176,42 @@ namespace BarbieFashionDesinger
                 BFDCharacter.Instance.WearCloths(crrItemEnum, crrItemList_Cloth[index]);
         }
 
+        public void WearRandomCloths()
+        {
+            //Hat
+            ScriptableObject hat_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Hat);
+            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Hat, hat_SO);
+
+            //Glasses
+            ScriptableObject glasses_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Glasses);
+            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Glasses, glasses_SO);
+
+            //Top
+            ScriptableObject top_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Top);
+            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Top, top_SO);
+
+            //Jacket
+            ScriptableObject jacket_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Jacket);
+            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Jacket, jacket_SO);
+
+            //Bottom
+            ScriptableObject bottom_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Pants);
+            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Pants, bottom_SO);
+
+            //Shoes
+            ScriptableObject shoes_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Shoes);
+            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Shoes, shoes_SO);
+
+            //Patterns Top
+            ScriptableObject topPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Top);
+            BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Top, topPatternSo);
+
+            //Patterns Bottom
+            ScriptableObject bottomPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Pants);
+            BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Pants, bottomPatternSo);
+
+        }
+
 
         public GameObject H1, H2;
 
@@ -206,6 +258,52 @@ namespace BarbieFashionDesinger
                 Debug.Log($"No patterns found for {itemsEnum} in theme {BFDGameManager.CurrentTheme}");
         }
 
+        ScriptableObject GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum itemEnum)
+        {
+            int randomThemeIndex = UnityEngine.Random.Range(0, clothingData.Length);
+            int randomItemIndex = UnityEngine.Random.Range(0, clothingData[randomThemeIndex].items[itemEnum].Length);
+
+            return clothingData[randomThemeIndex].items[itemEnum][randomItemIndex];
+        }
+
+        ScriptableObject GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum itemEnum)
+        {
+            int randomThemeIndex = UnityEngine.Random.Range(0, clothingData.Length);
+            int randomItemIndex = UnityEngine.Random.Range(0, clothingData[randomThemeIndex].itemsPattern[itemEnum].Length);
+
+            return clothingData[randomThemeIndex].itemsPattern[itemEnum][randomItemIndex];
+        }
+
+        void SetupCameraZoom_Initial()
+        {
+            //Setting up camera zoom values
+            if (DeviceInfo.IsPhone)
+            {
+                Vector3 camPos_iPhone = BFDCameraScript.Instance.transform.position;
+                camPos_iPhone.y -= 1;
+                BFDCameraScript.Instance.transform.position = camPos_iPhone;
+
+                BFDCameraScript.Instance.SetZoom_Instant(camSize_iPhone);
+            }
+            else
+            {
+                BFDCameraScript.Instance.SetZoom_Instant(camSize_iPad);
+            }
+
+            BFDCameraScript.Instance.SetOG_Values();
+        }
+
+        void UpdateZoomInfo_Dict()
+        {
+            if (DeviceInfo.IsPhone)
+            {
+                itemZoom_Dict = itemZoom_Dict_iPhone;
+            }
+            else
+            {
+                itemZoom_Dict = itemZoom_Dict_iPad;
+            }
+        }
         #endregion
     }
 }

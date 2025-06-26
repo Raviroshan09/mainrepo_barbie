@@ -217,8 +217,7 @@ namespace BarbieFashionDesinger
 
         public void RandomCostume()
         {
-            //Randomize the costume...
-            print("Random Costume");
+            BFDClothingHandler.Instance.WearRandomCloths();
         }
 
         public void Open_StudioMode()

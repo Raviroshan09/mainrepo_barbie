@@ -9,11 +9,10 @@ namespace BarbieFashionDesinger
     {
         public static BFDCameraScript Instance { get; private set; }
 
-        private Camera camera;
+        private Camera mCam;
 
         private Vector3 ogPosition;
         private float ogSize;
-        public Vector2 offset;
 
 
         void Awake()
@@ -22,31 +21,38 @@ namespace BarbieFashionDesinger
             {
                 Instance = this;
             }
-            camera = GetComponent<Camera>();
+            mCam = GetComponent<Camera>();
             SetOG_Values();
         }
 
-        void SetOG_Values()
+        public void SetOG_Values()
         {
             ogPosition = transform.position;
-            ogSize = camera.orthographicSize;
+            ogSize = mCam.orthographicSize;
         }
+
+
 
 
         public void ZoomCamera(Vector2 position, float zoomValue, float duration)
         {
-            Vector3 finalPosition = position + offset;
+            Vector3 finalPosition = position;
             finalPosition.z = ogPosition.z;
 
             transform.DOMove(finalPosition, duration).SetEase(Ease.OutQuart);
-            camera.DOOrthoSize(zoomValue, duration).SetEase(Ease.OutQuart);
+            mCam.DOOrthoSize(zoomValue, duration).SetEase(Ease.OutQuart);
         }
 
 
         public void ResetCam(float duration)
         {
             transform.DOMove(ogPosition, duration).SetEase(Ease.OutQuart);
-            camera.DOOrthoSize(ogSize, duration).SetEase(Ease.OutQuart);
+            mCam.DOOrthoSize(ogSize, duration).SetEase(Ease.OutQuart);
+        }
+
+        public void SetZoom_Instant(float zoomValue)
+        {
+            mCam.orthographicSize = zoomValue;
         }
     }
 }
