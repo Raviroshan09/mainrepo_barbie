@@ -9,11 +9,10 @@ namespace BarbieFashionDesinger
     {
         public static BFDCharacter Instance { get; private set; }
 
-        [SerializedDictionary("Enum", "Item Pivot")]
-        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, GameObject> customizableItems;
+        [Header("Main Character Reference")]
+        [SerializeField] private BFDCharacterBody characterBody;
 
-        [SerializeField] private Transform rootBone_Char;
-
+        [Header("Sprite Renderer Reference / Dress Holders")]
         [Space]
         [SerializeField] private SpriteRenderer hat_sr;
         [SerializeField] private SpriteRenderer hat_sr_back;
@@ -35,6 +34,7 @@ namespace BarbieFashionDesinger
         [Header("Runtime Variables")]
         public ScriptableObject crrTop_SO;
         public ScriptableObject crrBottom_SO;
+
         [Space]
         [SerializedDictionary("Tops SO", "Pattern SO")]
         public SerializedDictionary<ScriptableObject, ScriptableObject> topsPattern_Dict;
@@ -57,11 +57,74 @@ namespace BarbieFashionDesinger
         void Start()
         {
             RemoveHat();
+            RemoveGlasses();
+            RemoveShoes();
+
+            Attach_Accessories();
         }
+
+        #region Setup Character Body
+
+        public void SetupCharacterBody(BFDCharacterBody body)
+        {
+            characterBody = body;
+            Attach_Accessories();
+        }
+
+        void Attach_Accessories()
+        {
+            if (characterBody == null)
+            {
+                Debug.LogError("Character Body is not assigned in BFDCharacter.");
+                return;
+            }
+
+
+            /// ----HAT SETUP----
+            Transform hatPivot = characterBody.Get_HatPivot();
+
+            hat_sr.transform.SetParent(hatPivot);
+            hat_sr.transform.localPosition = Vector3.zero;
+            hat_sr.transform.localRotation = Quaternion.identity;
+            hat_sr.transform.localScale = Vector3.one;
+
+            hat_sr_back.transform.SetParent(hatPivot);
+            hat_sr_back.transform.localPosition = Vector3.zero;
+            hat_sr_back.transform.localRotation = Quaternion.identity;
+            hat_sr_back.transform.localScale = Vector3.one;
+
+
+            /// ----GLASSES SETUP----
+            Transform glassesPivot = characterBody.Get_GlassesPivot();
+
+            glasses_sr.transform.SetParent(glassesPivot);
+            glasses_sr.transform.localPosition = Vector3.zero;
+            glasses_sr.transform.localRotation = Quaternion.identity;
+            glasses_sr.transform.localScale = Vector3.one;
+
+
+            /// ----SHOES SETUP----
+            /// Left Shoe
+            Transform shoeLeftPivot = characterBody.Get_ShoeLeftPivot();
+            shoes_sr_left.transform.SetParent(shoeLeftPivot);
+            shoes_sr_left.transform.localPosition = Vector3.zero;
+            shoes_sr_left.transform.localRotation = Quaternion.identity;
+            shoes_sr_left.transform.localScale = Vector3.one;
+
+            /// Right Shoe
+            Transform shoeRightPivot = characterBody.Get_ShoeRightPivot();
+            shoes_sr_right.transform.SetParent(shoeRightPivot);
+            shoes_sr_right.transform.localPosition = Vector3.zero;
+            shoes_sr_right.transform.localRotation = Quaternion.identity;
+            shoes_sr_right.transform.localScale = Vector3.one;
+
+        }
+        #endregion
+
 
         public Vector2 GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum itemEnum)
         {
-            return customizableItems[itemEnum].transform.position;
+            return characterBody.Get_CustomizableItems()[itemEnum].transform.position;
         }
 
         #region Cloths Management
@@ -249,7 +312,7 @@ namespace BarbieFashionDesinger
                 topInstance.transform.localRotation = Quaternion.identity;
                 topInstance.transform.localScale = Vector3.one;
 
-                topInstance.GetComponent<BFDCloth>().SetCloth(rootBone_Char);
+                topInstance.GetComponent<BFDCloth>().SetCloth(characterBody.Get_RootBone());
             }
             else
             {
@@ -296,7 +359,7 @@ namespace BarbieFashionDesinger
                 bottomInstance.transform.localRotation = Quaternion.identity;
                 bottomInstance.transform.localScale = Vector3.one;
 
-                bottomInstance.GetComponent<BFDCloth>().SetCloth(rootBone_Char);
+                bottomInstance.GetComponent<BFDCloth>().SetCloth(characterBody.Get_RootBone());
             }
             else
             {
@@ -343,7 +406,7 @@ namespace BarbieFashionDesinger
                 jacketInstance.transform.localRotation = Quaternion.identity;
                 jacketInstance.transform.localScale = Vector3.one;
 
-                jacketInstance.GetComponent<BFDCloth>().SetCloth(rootBone_Char);
+                jacketInstance.GetComponent<BFDCloth>().SetCloth(characterBody.Get_RootBone());
             }
             else
             {
@@ -362,7 +425,6 @@ namespace BarbieFashionDesinger
         #endregion
 
         #endregion
-
 
         #region Pattern Management
 
@@ -471,6 +533,7 @@ namespace BarbieFashionDesinger
         #endregion
 
         #endregion
+
 
     }
 }

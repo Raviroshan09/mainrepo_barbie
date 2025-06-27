@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using pblib;
-using Codice.Client.BaseCommands.Merge.IncomingChanges;
 using UnityEngine.UI;
 
 namespace BarbieFashionDesinger
@@ -16,6 +15,10 @@ namespace BarbieFashionDesinger
         public float scale_iPad = 1.0f;
         public float scale_iPhone = 1.0f;
 
+        [Header("Body Type Scene")]
+        public bool isBodyTypeScene = false;
+        public float bodyTypeCameraSize_iPad = 21f;
+        public float bodyTypeCameraSize_iPhone = 35f;
 
         private void OnEnable()
         {
@@ -24,6 +27,10 @@ namespace BarbieFashionDesinger
             if (isChangeScale)
             {
                 ChangeScale();
+            }
+            else if (isBodyTypeScene)
+            {
+                SetupCamera_InBodyType();
             }
         }
 
@@ -39,6 +46,20 @@ namespace BarbieFashionDesinger
             {
                 transform.localScale = Vector3.one * scale_iPad;
             }
+        }
+
+        void SetupCamera_InBodyType()
+        {
+            Camera cam = GetComponent<Camera>();
+            if (isMobile)
+            {
+                cam.orthographicSize = bodyTypeCameraSize_iPhone; // Adjust for mobile
+            }
+            else
+            {
+                cam.orthographicSize = bodyTypeCameraSize_iPad; // Adjust for iPad or larger screens
+            }
+
         }
 
         void SetEthnicityPanel_GridLayout()

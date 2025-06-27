@@ -166,6 +166,7 @@ namespace BarbieFashionDesinger
                 }
             }
 
+#if UNITY_EDITOR
             //Setup Materials
             for (int i = 0; i < allSprites.Length; i++)
             {
@@ -176,7 +177,6 @@ namespace BarbieFashionDesinger
                     {
                         Material topMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Material/TopMat.mat");
                         Material bottomMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Material/BottomMat.mat");
-
 
                         BFDConstants.SortingOrderEnum sortingOrderEnum = parentSortingLayer.sortingOrderEnum;
                         if (sortingOrderEnum.ToString().Contains("Dress"))//Bottom material
@@ -190,6 +190,8 @@ namespace BarbieFashionDesinger
                     }
                 }
             }
+#endif
+
         }
 
         Dictionary<BFDConstants.SortingOrderEnum, BFDConstants.CustomizableItemsEnum> Get_SortingOrder_toBodyPart_Dictionary()
