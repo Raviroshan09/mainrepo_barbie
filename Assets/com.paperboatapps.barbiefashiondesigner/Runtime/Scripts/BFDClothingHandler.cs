@@ -94,9 +94,9 @@ namespace BarbieFashionDesinger
         void SetupCharacter()
         {
 
-            TextMeshPro charName = BFDCharacter.Instance.gameObject.transform.Find("Text3D").GetComponent<TextMeshPro>();
-            charName.text = BFDConstants.CURRENT_ETHNICITY.ToString() + "\n" +
-                BFDConstants.CURRENT_BODY_TYPE.ToString();
+            // TextMeshPro charName = BFDCharacter.Instance.gameObject.transform.Find("Text3D").GetComponent<TextMeshPro>();
+            // charName.text = BFDConstants.CURRENT_ETHNICITY.ToString() + "\n" +
+            //     BFDConstants.CURRENT_BODY_TYPE.ToString();
 
             //Now i have to spawn respective barbie character...
         }
