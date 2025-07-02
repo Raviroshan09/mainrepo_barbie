@@ -651,9 +651,9 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0, y: 0, z: 0}
-        inSlope: {x: 0, y: 0, z: 98.97}
-        outSlope: {x: 0, y: 0, z: 98.97}
+        value: {x: 0, y: 0, z: 1.2135358}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -661,8 +661,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.16666667
         value: {x: 0, y: 0, z: 16.495}
-        inSlope: {x: 0, y: 0, z: 148.636}
-        outSlope: {x: 0, y: 0, z: 148.636}
+        inSlope: {x: 0, y: 0, z: 143.78186}
+        outSlope: {x: 0, y: 0, z: 143.78186}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -5928,7 +5928,7 @@ AnimationClip:
         value: 0
         inSlope: 0
         outSlope: 0
-        tangentMode: 34
+        tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
@@ -6057,7 +6057,7 @@ AnimationClip:
         value: 0
         inSlope: 0
         outSlope: 0
-        tangentMode: 34
+        tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
@@ -6183,18 +6183,18 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0
-        inSlope: 98.97
-        outSlope: 98.97
-        tangentMode: 34
+        value: 1.2135358
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.16666667
         value: 16.495
-        inSlope: 148.636
-        outSlope: 148.636
+        inSlope: 143.78186
+        outSlope: 143.78186
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
@@ -11823,7 +11823,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder/palm_l_sprite
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -11835,7 +11835,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder/palm_l_sprite
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -11847,7 +11847,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder/palm_l_sprite
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -12363,7 +12363,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder/palm_l_sprite
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -12375,7 +12375,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder/palm_l_sprite
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -12387,7 +12387,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder/palm_l_sprite
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l/bn_forearm_l/palm_l_holder
     classID: 4
     script: {fileID: 0}
     flags: 0
