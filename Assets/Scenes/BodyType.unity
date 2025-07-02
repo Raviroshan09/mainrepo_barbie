@@ -1073,7 +1073,7 @@ GameObject:
   - component: {fileID: 408241183}
   - component: {fileID: 408241182}
   m_Layer: 0
-  m_Name: New LimbSolver2D (1)
+  m_Name: right_leg_ik
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -1120,12 +1120,12 @@ Transform:
   m_GameObject: {fileID: 408241181}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.57, y: 0.74, z: 0}
+  m_LocalPosition: {x: 1.5700003, y: 0.73999953, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1306025339}
-  m_Father: {fileID: 711593898}
+  m_Father: {fileID: 1132459153}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &429270453
 GameObject:
@@ -2165,10 +2165,7 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -7552582706839291426, guid: 98fe9b786cc04487d909700796869297, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1318774993}
-    - targetCorrespondingSourceObject: {fileID: -7552582706839291426, guid: 98fe9b786cc04487d909700796869297, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 408241183}
+      addedObject: {fileID: 1132459153}
     - targetCorrespondingSourceObject: {fileID: 7393088934173271472, guid: 98fe9b786cc04487d909700796869297, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1819281315}
@@ -4427,6 +4424,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 936300151}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
+--- !u!1 &1132459152
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1132459153}
+  m_Layer: 0
+  m_Name: ik_controls
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1132459153
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132459152}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1318774993}
+  - {fileID: 408241183}
+  m_Father: {fileID: 711593898}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1191776267
 GameObject:
   m_ObjectHideFlags: 0
@@ -4934,7 +4964,7 @@ GameObject:
   - component: {fileID: 1318774993}
   - component: {fileID: 1318774992}
   m_Layer: 0
-  m_Name: New LimbSolver2D
+  m_Name: left_leg_ik
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -4981,12 +5011,12 @@ Transform:
   m_GameObject: {fileID: 1318774991}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.71, y: 0.69, z: 0}
+  m_LocalPosition: {x: -1.71, y: 0.68999976, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 582727214}
-  m_Father: {fileID: 711593898}
+  m_Father: {fileID: 1132459153}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1330273894
 PrefabInstance:
