@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 200961007660458367}
   - component: {fileID: 1992017115888906941}
+  - component: {fileID: 2137876299237339981}
   m_Layer: 5
   m_Name: Barbie_Popup_UI
   m_TagString: Untagged
@@ -54,7 +55,23 @@ MonoBehaviour:
   isChangeScale: 1
   scale_iPad: 1.6
   scale_iPhone: 2
-  isEthnicityPanel_GridLayout: 0
+  isBodyTypeScene: 0
+  bodyTypeCameraSize_iPad: 21
+  bodyTypeCameraSize_iPhone: 35
+--- !u!114 &2137876299237339981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2434418831708825657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77237b22b912447bd94d5c149c722388, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeleton: {fileID: 3992118136640768914}
+  animName: Idle
 --- !u!1 &2646175814353791276
 GameObject:
   m_ObjectHideFlags: 0
@@ -164,7 +181,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 120, y: 53}
+  m_AnchoredPosition: {x: 120, y: 78}
   m_SizeDelta: {x: 808.3884, y: 1633.5405}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9150470625118342473
@@ -199,7 +216,7 @@ MonoBehaviour:
   initialSkinName: 
   initialFlipX: 0
   initialFlipY: 0
-  startingAnimation: HomeScreen/ThumbsUp_OneHand_white
+  startingAnimation: HomeScreen/Idle
   startingLoop: 1
   timeScale: 1
   freeze: 0
