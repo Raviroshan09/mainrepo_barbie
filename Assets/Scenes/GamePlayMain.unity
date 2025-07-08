@@ -4014,17 +4014,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1404907803316958734, guid: 562e6c4b8810e48c3ab3bfe78c77300e, type: 3}
   m_PrefabInstance: {fileID: 1701949520294275918}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &650088491 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6213077711732995829, guid: 562e6c4b8810e48c3ab3bfe78c77300e, type: 3}
-  m_PrefabInstance: {fileID: 1701949520294275918}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bbad9f104a75945f3854754e07704606, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &677341763
 GameObject:
   m_ObjectHideFlags: 0
@@ -6002,6 +5991,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5177243723264727182, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
   m_PrefabInstance: {fileID: 7118329101904497956}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &959443068 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7748424101796478242, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
+  m_PrefabInstance: {fileID: 7118329101904497956}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbad9f104a75945f3854754e07704606, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1014552848
 GameObject:
   m_ObjectHideFlags: 0
@@ -12583,6 +12583,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4706399391573252242}
     m_Modifications:
+    - target: {fileID: 2372314250414685916, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.98900044
+      objectReference: {fileID: 0}
+    - target: {fileID: 2372314250414685916, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.14791277
+      objectReference: {fileID: 0}
+    - target: {fileID: 5177243723264727182, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5177243723264727182, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -12623,6 +12635,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5177243723264727182, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6694852129291313489, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
       propertyPath: m_Name
       value: Barbie_Original_Body
@@ -12630,6 +12646,22 @@ PrefabInstance:
     - target: {fileID: 6694852129291313489, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8016719413356612593, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9990599
+      objectReference: {fileID: 0}
+    - target: {fileID: 8016719413356612593, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.04335237
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630042250667837248, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.01858605
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630042250667837248, guid: 1906a86e6e01349ad8e53c53380a9f7a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.9998273
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13068,7 +13100,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccf3d6348d60c46ddaf39a08a629d988, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterBody: {fileID: 650088491}
+  characterBody: {fileID: 959443068}
   hat_sr: {fileID: 1096761638}
   hat_sr_back: {fileID: 1822838680}
   glasses_sr: {fileID: 725482390}

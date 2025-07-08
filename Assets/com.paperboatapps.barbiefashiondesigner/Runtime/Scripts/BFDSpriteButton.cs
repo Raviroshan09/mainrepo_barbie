@@ -8,7 +8,6 @@ namespace BarbieFashionDesinger
 {
 
     public class BFDSpriteButton : MonoBehaviour, IPointerDownHandler
-
     {
         public UnityEvent onClick;
 

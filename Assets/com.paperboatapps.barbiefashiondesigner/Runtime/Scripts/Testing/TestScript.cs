@@ -15,6 +15,7 @@ namespace BarbieFashionDesinger
 
         void Start()
         {
+            animator = GetComponent<Animator>();
             if (animator == null || animator.runtimeAnimatorController == null)
             {
                 Debug.LogError("Animator or AnimatorController is missing.");
@@ -40,7 +41,7 @@ namespace BarbieFashionDesinger
             if (animationNames.Count == 0) return;
 
             string nextAnim = animationNames[currentIndex];
-            animator.Play(nextAnim);
+            animator.CrossFadeInFixedTime(nextAnim, 0);
             Debug.Log("Playing animation: " + nextAnim);
 
             currentIndex = (currentIndex + 1) % animationNames.Count;
