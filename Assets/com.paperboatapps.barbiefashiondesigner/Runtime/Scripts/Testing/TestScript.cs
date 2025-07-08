@@ -7,42 +7,84 @@ namespace BarbieFashionDesinger
 {
     public class TestScript : MonoBehaviour
     {
-        [SerializeField] private Transform clothsHolder;
-        [SerializeField] private GameObject[] clothPrefab;
-        [SerializeField] private Transform rootBone;
-        int clothIndex = 0;
-        GameObject oldCloth;
 
+        public Animator animator;
+
+        private List<string> animationNames = new List<string>();
+        private int currentIndex = 0;
+
+        void Start()
+        {
+            if (animator == null || animator.runtimeAnimatorController == null)
+            {
+                Debug.LogError("Animator or AnimatorController is missing.");
+                return;
+            }
+
+            // Get all animation clip names
+            foreach (var clip in animator.runtimeAnimatorController.animationClips)
+            {
+                animationNames.Add(clip.name);
+            }
+        }
         void Update()
         {
             if (Input.GetKeyDown(KeyCode.Space))
             {
-                spawnCloths();
+                PlayNextAnimation();
             }
         }
 
-        public void spawnCloths()
+        void PlayNextAnimation()
         {
-            if (oldCloth != null)
-            {
-                Destroy(oldCloth);
-            }
-            GameObject cloth = Instantiate(clothPrefab[clothIndex], clothsHolder);
-            oldCloth = cloth;
-            clothIndex++;
-            if (clothIndex >= clothPrefab.Length)
-            {
-                clothIndex = 0;
-            }
+            if (animationNames.Count == 0) return;
 
-            cloth.transform.localPosition = Vector3.zero;
-            cloth.transform.localRotation = Quaternion.identity;
-            cloth.transform.localScale = Vector3.one;
+            string nextAnim = animationNames[currentIndex];
+            animator.Play(nextAnim);
+            Debug.Log("Playing animation: " + nextAnim);
 
-            cloth.gameObject.GetComponent<BFDCloth>().SetCloth(rootBone);
+            currentIndex = (currentIndex + 1) % animationNames.Count;
         }
 
 
+        //Cloth work start
+
+        // [SerializeField] private Transform clothsHolder;
+        // [SerializeField] private GameObject[] clothPrefab;
+        // [SerializeField] private Transform rootBone;
+        // int clothIndex = 0;
+        // GameObject oldCloth;
+
+        // void Update()
+        // {
+        //     if (Input.GetKeyDown(KeyCode.Space))
+        //     {
+        //         spawnCloths();
+        //     }
+        // }
+
+        // public void spawnCloths()
+        // {
+        //     if (oldCloth != null)
+        //     {
+        //         Destroy(oldCloth);
+        //     }
+        //     GameObject cloth = Instantiate(clothPrefab[clothIndex], clothsHolder);
+        //     oldCloth = cloth;
+        //     clothIndex++;
+        //     if (clothIndex >= clothPrefab.Length)
+        //     {
+        //         clothIndex = 0;
+        //     }
+
+        //     cloth.transform.localPosition = Vector3.zero;
+        //     cloth.transform.localRotation = Quaternion.identity;
+        //     cloth.transform.localScale = Vector3.one;
+
+        //     cloth.gameObject.GetComponent<BFDCloth>().SetCloth(rootBone);
+        // }
+
+        //Cloth work end
 
         // SpriteRenderer sr;
         // public Camera targetCamera;
