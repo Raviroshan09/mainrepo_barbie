@@ -1,0 +1,1550 @@
+fileFormatVersion: 2
+guid: 7a7f02d33cd1f4603ae7c776c611a056
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 1
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  spriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  mosaicSpriteImportData: []
+  rigSpriteImportData:
+  - name: hair_fornt
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1164
+      y: 1649
+      width: 291
+      height: 255
+    spriteID: 2a8bf3c83880d4ae4aa66000dec40466
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1164, y: 1649}
+    spritePosition: {x: 657, y: 2889}
+  - name: eyebrow_l
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 2007
+      width: 92
+      height: 29
+    spriteID: dc90c81b65b064ff6962221a1343d040
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 2007}
+    spritePosition: {x: 819, y: 2938}
+  - name: eyebrow_r
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 104
+      y: 2007
+      width: 92
+      height: 28
+    spriteID: 61a9215d0a38b40ba8e430bb36c70db2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 104, y: 2007}
+    spritePosition: {x: 691, y: 2938}
+  - name: face
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1616
+      width: 272
+      height: 383
+    spriteID: 9b7fbbe08b4af4767a21f6b3e8ccb1ea
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1616}
+    spritePosition: {x: 663, y: 2744}
+  - name: eyeball_l
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1390
+      y: 1912
+      width: 36
+      height: 36
+    spriteID: 4fef11e23b1594f338148d798110a7dc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1390, y: 1912}
+    spritePosition: {x: 1321, y: 2987}
+  - name: eyeball_r
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 204
+      y: 2007
+      width: 36
+      height: 36
+    spriteID: f3997b3244d4e4f56a7860b87725411a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 204, y: 2007}
+    spritePosition: {x: 1193, y: 2988}
+  - name: eye patch
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1164
+      y: 1912
+      width: 218
+      height: 50
+    spriteID: f70d50d8be2954cc98786c94bc89b7d1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1164, y: 1912}
+    spritePosition: {x: 1167, y: 2900}
+  - name: forearm_r
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 991
+      y: 1120
+      width: 165
+      height: 521
+    spriteID: c126ffc7fe8c148d8b5717d81fd23e44
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 991, y: 1120}
+    spritePosition: {x: 376, y: 1686}
+  - name: arm_r
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 479
+      y: 1146
+      width: 202
+      height: 486
+    spriteID: 6d1798b94d8a14d82bc85a197ee27467
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 479, y: 1146}
+    spritePosition: {x: 455, y: 2120}
+  - name: forearm_l
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1164
+      y: 1120
+      width: 165
+      height: 521
+    spriteID: 11c067cda643544aa95c9e39ba92030e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1164, y: 1120}
+    spritePosition: {x: 1063, y: 1686}
+  - name: arm_l
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 689
+      y: 1146
+      width: 202
+      height: 486
+    spriteID: 99ab9c3d875734108b857373e26d4b4d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 689, y: 1146}
+    spritePosition: {x: 947, y: 2120}
+  - name: torso
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 479
+      y: 4
+      width: 504
+      height: 1134
+    spriteID: 0dd60d67f2137425ebfe698f51187bf9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 479, y: 4}
+    spritePosition: {x: 549, y: 1728}
+  - name: feet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1466
+      y: 4
+      width: 402
+      height: 206
+    spriteID: b71357463c91f4b71b6717355e862d6e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1466, y: 4}
+    spritePosition: {x: 597, y: 215}
+  - name: legs
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 467
+      height: 1604
+    spriteID: f219a6b1f9f524f9b99a29f4433e81f7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 565, y: 345}
+  - name: hairback
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 991
+      y: 4
+      width: 467
+      height: 1108
+    spriteID: d2e16072ca6fe4bc78997ce962b1a02b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 991, y: 4}
+    spritePosition: {x: 1, y: 1896}
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  sharedRigSpriteImportData:
+  - name: hair_fornt
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1164
+      y: 1649
+      width: 291
+      height: 255
+    spriteID: 7b629f36ae33044d6a9f24651681819b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1164, y: 1649}
+    spritePosition: {x: 657, y: 2889}
+  - name: eyebrow_l
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 2007
+      width: 92
+      height: 29
+    spriteID: 0ee3cd8708e884c819334c2ea9919900
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 2007}
+    spritePosition: {x: 819, y: 2938}
+  - name: eyebrow_r
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 104
+      y: 2007
+      width: 92
+      height: 28
+    spriteID: e1ef105cfcedc4d8c8a2a6148a7768bc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 104, y: 2007}
+    spritePosition: {x: 691, y: 2938}
+  - name: face
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1616
+      width: 272
+      height: 383
+    spriteID: d54f1549cbb8e4cc7acfaa022c8fb945
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1616}
+    spritePosition: {x: 663, y: 2744}
+  - name: eyeball_l
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1390
+      y: 1912
+      width: 36
+      height: 36
+    spriteID: f7bdbc3b7a02944c480733639dc9f3bb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1390, y: 1912}
+    spritePosition: {x: 1321, y: 2987}
+  - name: eyeball_r
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 204
+      y: 2007
+      width: 36
+      height: 36
+    spriteID: 7f9a82025a6c542d9b5f1dfc040e225f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 204, y: 2007}
+    spritePosition: {x: 1193, y: 2988}
+  - name: eye patch
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1164
+      y: 1912
+      width: 218
+      height: 50
+    spriteID: 2633d145211294512be5849578de9de7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1164, y: 1912}
+    spritePosition: {x: 1167, y: 2900}
+  - name: forearm_r
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 991
+      y: 1120
+      width: 165
+      height: 521
+    spriteID: 79e9279a719c445c3a50429eb0fb5639
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 991, y: 1120}
+    spritePosition: {x: 376, y: 1686}
+  - name: arm_r
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 479
+      y: 1146
+      width: 202
+      height: 486
+    spriteID: a655bb6aee574454b8570b7ca2427bfa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 479, y: 1146}
+    spritePosition: {x: 455, y: 2120}
+  - name: forearm_l
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1164
+      y: 1120
+      width: 165
+      height: 521
+    spriteID: 3b181556bd6144098a3ff0dc72d279dc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1164, y: 1120}
+    spritePosition: {x: 1063, y: 1686}
+  - name: arm_l
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 689
+      y: 1146
+      width: 202
+      height: 486
+    spriteID: e8fb9379164364fd7bbeeb2135ba38fb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 689, y: 1146}
+    spritePosition: {x: 947, y: 2120}
+  - name: torso
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 479
+      y: 4
+      width: 504
+      height: 1134
+    spriteID: 2b23ef04d71624805baedd8e9af25913
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 479, y: 4}
+    spritePosition: {x: 549, y: 1728}
+  - name: legs
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 467
+      height: 1604
+    spriteID: d8153b66c305240ed8c0f505b2bd17da
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 565, y: 345}
+  - name: hairback
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 991
+      y: 4
+      width: 467
+      height: 1108
+    spriteID: cebca519cdb6f45be9f62361a3a980d1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 991, y: 4}
+    spritePosition: {x: 1, y: 1896}
+  sharedRigCharacterData:
+    bones:
+    - name: bn_hips
+      guid: a621cc84dcf5b4df78ba61678cd80662
+      position: {x: 802.71106, y: 1797.9432, z: 0}
+      rotation: {x: 0, y: 0, z: 0.70778257, w: 0.7064304}
+      length: 296.23288
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4278190335
+    - name: bn_spine2
+      guid: 68d29786cab0e4ff297b08021cdbb713
+      position: {x: 212.9145, y: 0.0011225645, z: 0}
+      rotation: {x: 0, y: 0, z: 0.0032388917, w: 0.99999475}
+      length: 371.36868
+      parentId: 5
+      color:
+        serializedVersion: 2
+        rgba: 4278255615
+    - name: bn_neck
+      guid: 20cebda6a1cdb4e0bbe2be660defaffa
+      position: {x: 371.36874, y: -0.0020744419, z: 0}
+      rotation: {x: 0, y: 0, z: -0.0074432865, w: 0.9999723}
+      length: 70.3613
+      parentId: 1
+      color:
+        serializedVersion: 2
+        rgba: 4278255360
+    - name: bn_shoulder_l
+      guid: c6ffce9f2af37453cbf17761c110723f
+      position: {x: 290.07648, y: 91.311775, z: 0}
+      rotation: {x: 0, y: -0, z: 0.8103554, w: 0.58593875}
+      length: 138.63432
+      parentId: 1
+      color:
+        serializedVersion: 2
+        rgba: 4294967040
+    - name: bn_shoulder_r
+      guid: 725d4627049da470cb46cf3e8b65dc0d
+      position: {x: 278.6926, y: -92.82252, z: 0}
+      rotation: {x: 0, y: -0, z: -0.7950654, w: 0.60652375}
+      length: 132.44774
+      parentId: 1
+      color:
+        serializedVersion: 2
+        rgba: 4294901760
+    - name: bn_spine1
+      guid: a2616be98166b43ac80c9f969a25a2f0
+      position: {x: 296.2329, y: -0.00004262479, z: 0}
+      rotation: {x: 0, y: 0, z: 0.00064590096, w: 0.9999999}
+      length: 212.91443
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4294902015
+    - name: bn_upper_arm_l
+      guid: 74e30d883861f4050b728ab82ba511d7
+      position: {x: 138.63431, y: -0.00016761378, z: 0}
+      rotation: {x: 0, y: 0, z: 0.49372557, w: 0.8696178}
+      length: 395.41605
+      parentId: 3
+      color:
+        serializedVersion: 2
+        rgba: 4278223103
+    - name: bn_forearm_l
+      guid: 89b2e8a9dce0c4b07bc7737b438a4830
+      position: {x: 395.4162, y: -0.000093694325, z: 0}
+      rotation: {x: 0, y: 0, z: 0.0028434652, w: 0.999996}
+      length: 479.20062
+      parentId: 6
+      color:
+        serializedVersion: 2
+        rgba: 4278255488
+    - name: bn_upper_arm_r
+      guid: dbae34281ad6d4eb2bf77ab037002934
+      position: {x: 132.44771, y: 0.00009713214, z: 0}
+      rotation: {x: 0, y: 0, z: -0.5167761, w: 0.8561206}
+      length: 398.08115
+      parentId: 4
+      color:
+        serializedVersion: 2
+        rgba: 4294934528
+    - name: bn_forearm_r
+      guid: aeb08f47fba1e4d6f880e15f4281b92a
+      position: {x: 398.0812, y: -0.0000760882, z: 0}
+      rotation: {x: 0, y: 0, z: -0.011578997, w: 0.999933}
+      length: 475.08582
+      parentId: 8
+      color:
+        serializedVersion: 2
+        rgba: 4294901888
+    - name: bn_thigh_l
+      guid: 17c098dc36b80462b88e771b12d17e14
+      position: {x: 16.230543, y: 132.6988, z: 0}
+      rotation: {x: 0, y: -0, z: -0.9999898, w: 0.0045148735}
+      length: 710.8437
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4278255615
+    - name: bn_leg_l
+      guid: a4ae28b0fd26c4dcd9b521c1427d0e1f
+      position: {x: 710.84375, y: 0.00037836446, z: 0}
+      rotation: {x: 0, y: 0, z: -0.00042286402, w: 0.99999994}
+      length: 722.79175
+      parentId: 10
+      color:
+        serializedVersion: 2
+        rgba: 4278255360
+    - name: bn_foot_l
+      guid: bcff4435e939348febb417c29613e2db
+      position: {x: 722.79175, y: 0.05163167, z: 0}
+      rotation: {x: 0, y: 0, z: -0.15082243, w: 0.98856086}
+      length: 141.27875
+      parentId: 11
+      color:
+        serializedVersion: 2
+        rgba: 4294967040
+    - name: bn_thigh_r
+      guid: 40e336b4e41d544c5a2e347b484d3aad
+      position: {x: 24.77523, y: -132.6556, z: 0}
+      rotation: {x: 0, y: -0, z: 0.9999913, w: 0.0041753687}
+      length: 721.3844
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4294901760
+    - name: bn_leg_r
+      guid: f45616e3f3aa548db817e34c266c081e
+      position: {x: 721.3844, y: 0.0023893262, z: 0}
+      rotation: {x: 0, y: 0, z: -0.013646784, w: 0.9999069}
+      length: 712.4918
+      parentId: 13
+      color:
+        serializedVersion: 2
+        rgba: 4294902015
+    - name: bn_foot_r
+      guid: 4899d0d9eb33549919e6e8715eaec2ac
+      position: {x: 712.4918, y: -0.0011135915, z: 0}
+      rotation: {x: 0, y: 0, z: 0.20654596, w: 0.97843695}
+      length: 148.7656
+      parentId: 14
+      color:
+        serializedVersion: 2
+        rgba: 4278190335
+    - name: bn_head
+      guid: 6035b2c49fe3d473693cb3a2295866c6
+      position: {x: 70.36138, y: 0.00017689097, z: 0}
+      rotation: {x: 0, y: 0, z: 0.010691246, w: 0.99994284}
+      length: 160.134
+      parentId: 2
+      color:
+        serializedVersion: 2
+        rgba: 4278255488
+    - name: bn_hair1
+      guid: 34bea2ebda4e34a0ba26ba66b7b40830
+      position: {x: 308.89288, y: 576.90027, z: 0}
+      rotation: {x: 0, y: -0, z: 0.9999953, w: 0.0030736437}
+      length: 195.61017
+      parentId: 16
+      color:
+        serializedVersion: 2
+        rgba: 4286643968
+    - name: bn_hair2
+      guid: cf198f613f87a4435a42a424032722e4
+      position: {x: 195.61018, y: 0.0019262983, z: 0}
+      rotation: {x: 0, y: 0, z: -0.01856673, w: 0.9998276}
+      length: 152.71597
+      parentId: 17
+      color:
+        serializedVersion: 2
+        rgba: 4294934528
+    - name: bn_hair3
+      guid: 7539323d6027e46548f0ac212c4f7e43
+      position: {x: 152.71599, y: -0.0000070806045, z: 0}
+      rotation: {x: 0, y: 0, z: 0.014867545, w: 0.9998895}
+      length: 190.07364
+      parentId: 18
+      color:
+        serializedVersion: 2
+        rgba: 4294901888
+    - name: bn_hair4
+      guid: 2281ed1c5cb30432d94e6b11c16d0132
+      position: {x: 190.07356, y: 0.00008753196, z: 0}
+      rotation: {x: 0, y: 0, z: 0.0021904318, w: 0.9999977}
+      length: 205.11343
+      parentId: 19
+      color:
+        serializedVersion: 2
+        rgba: 4286578943
+    - name: bn_eyebrow_r
+      guid: 6b90b14fa02654d1892d6e1a85cce76c
+      position: {x: 206.93443, y: -112.65706, z: 0}
+      rotation: {x: 0, y: 0, z: 0.67947847, w: 0.73369545}
+      length: 73.46675
+      parentId: 16
+      color:
+        serializedVersion: 2
+        rgba: 4278223103
+    - name: bn_eyebrow_l
+      guid: 1dba0860c84ba4197b41305ca9ef8322
+      position: {x: 216.70279, y: 98.42036, z: 0}
+      rotation: {x: 0, y: 0, z: -0.6866334, w: 0.7270038}
+      length: 56.7592
+      parentId: 16
+      color:
+        serializedVersion: 2
+        rgba: 4278255360
+    - name: bn_eyeball_r
+      guid: fae3bcbf771c44e6ebd6644fe393bd31
+      position: {x: 385.40588, y: -591.42883, z: 0}
+      rotation: {x: 0, y: 0, z: -0.059805237, w: 0.9982101}
+      length: 14.828873
+      parentId: 16
+      color:
+        serializedVersion: 2
+        rgba: 4294967040
+    - name: bn_eyeball_l
+      guid: 066cbef916d1a4a2581c010a36267a9d
+      position: {x: 391.53207, y: -466.25522, z: 0}
+      rotation: {x: 0, y: 0, z: -0.059550557, w: 0.99822533}
+      length: 18.022501
+      parentId: 16
+      color:
+        serializedVersion: 2
+        rgba: 4294901760
+    - name: bn_eyepatch
+      guid: f6be924973d524b79b4b2883ae63eefc
+      position: {x: 308.3286, y: -531.4598, z: 0}
+      rotation: {x: 0, y: 0, z: 0.005126954, w: 0.9999869}
+      length: 15.162768
+      parentId: 16
+      color:
+        serializedVersion: 2
+        rgba: 4278190335
+    parts:
+    - spritePosition:
+        x: 657
+        y: 2889
+        width: 291
+        height: 255
+      spriteId: 7b629f36ae33044d6a9f24651681819b
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 819
+        y: 2938
+        width: 92
+        height: 29
+      spriteId: 0ee3cd8708e884c819334c2ea9919900
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 691
+        y: 2938
+        width: 92
+        height: 28
+      spriteId: e1ef105cfcedc4d8c8a2a6148a7768bc
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 663
+        y: 2744
+        width: 272
+        height: 383
+      spriteId: d54f1549cbb8e4cc7acfaa022c8fb945
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 1321
+        y: 2987
+        width: 36
+        height: 36
+      spriteId: f7bdbc3b7a02944c480733639dc9f3bb
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 1193
+        y: 2988
+        width: 36
+        height: 36
+      spriteId: 7f9a82025a6c542d9b5f1dfc040e225f
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 1167
+        y: 2900
+        width: 218
+        height: 50
+      spriteId: 2633d145211294512be5849578de9de7
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 376
+        y: 1686
+        width: 165
+        height: 521
+      spriteId: 79e9279a719c445c3a50429eb0fb5639
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 455
+        y: 2120
+        width: 202
+        height: 486
+      spriteId: a655bb6aee574454b8570b7ca2427bfa
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 1063
+        y: 1686
+        width: 165
+        height: 521
+      spriteId: 3b181556bd6144098a3ff0dc72d279dc
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 947
+        y: 2120
+        width: 202
+        height: 486
+      spriteId: e8fb9379164364fd7bbeeb2135ba38fb
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 549
+        y: 1728
+        width: 504
+        height: 1134
+      spriteId: 2b23ef04d71624805baedd8e9af25913
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 565
+        y: 345
+        width: 467
+        height: 1604
+      spriteId: d8153b66c305240ed8c0f505b2bd17da
+      bones: 
+      parentGroup: 0
+      order: 0
+    - spritePosition:
+        x: 1
+        y: 1896
+        width: 467
+        height: 1108
+      spriteId: cebca519cdb6f45be9f62361a3a980d1
+      bones: 
+      parentGroup: 0
+      order: 0
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0.5, y: 0}
+    boneReadOnly: 0
+  platformSettings:
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Android
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: iPhone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0.5, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  skeletonAssetReferenceID: 98fe9b786cc04487d909700796869297
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  padding: 4
+  spriteSizeExpand: 0
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  mosaicPSDLayers: []
+  rigPSDLayers:
+  - name: Doll 5_Tall
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 9469a4a3305b94eb7b75ddc7c7c2e7fd
+    layerID: 2115
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: hair_front
+    spriteName: 
+    isGroup: 1
+    parentIndex: 0
+    spriteID: d8280af33820042faaa8cf7dec6f39b5
+    layerID: 2137
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: hair_fornt
+    spriteName: hair_fornt
+    isGroup: 0
+    parentIndex: 1
+    spriteID: 2a8bf3c83880d4ae4aa66000dec40466
+    layerID: 2136
+    mosaicPosition: {x: 1164, y: 1649}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: face
+    spriteName: 
+    isGroup: 1
+    parentIndex: 0
+    spriteID: aff01cbb8f4864839b54241d990722e8
+    layerID: 2134
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: eyebrow_l
+    spriteName: eyebrow_l
+    isGroup: 0
+    parentIndex: 3
+    spriteID: dc90c81b65b064ff6962221a1343d040
+    layerID: 2133
+    mosaicPosition: {x: 4, y: 2007}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: eyebrow_r
+    spriteName: eyebrow_r
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 61a9215d0a38b40ba8e430bb36c70db2
+    layerID: 2132
+    mosaicPosition: {x: 104, y: 2007}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: face
+    spriteName: face
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 9b7fbbe08b4af4767a21f6b3e8ccb1ea
+    layerID: 2131
+    mosaicPosition: {x: 4, y: 1616}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: eyeball_l
+    spriteName: eyeball_l
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 4fef11e23b1594f338148d798110a7dc
+    layerID: 2130
+    mosaicPosition: {x: 1390, y: 1912}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: eyeball_r
+    spriteName: eyeball_r
+    isGroup: 0
+    parentIndex: 3
+    spriteID: f3997b3244d4e4f56a7860b87725411a
+    layerID: 2129
+    mosaicPosition: {x: 204, y: 2007}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: eye patch
+    spriteName: eye patch
+    isGroup: 0
+    parentIndex: 3
+    spriteID: f70d50d8be2954cc98786c94bc89b7d1
+    layerID: 2128
+    mosaicPosition: {x: 1164, y: 1912}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: body
+    spriteName: 
+    isGroup: 1
+    parentIndex: 0
+    spriteID: 1ba3a8275ee6a4ea790b252685eee8be
+    layerID: 2122
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: forearm_r
+    spriteName: forearm_r
+    isGroup: 0
+    parentIndex: 10
+    spriteID: c126ffc7fe8c148d8b5717d81fd23e44
+    layerID: 2121
+    mosaicPosition: {x: 991, y: 1120}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: arm_r
+    spriteName: arm_r
+    isGroup: 0
+    parentIndex: 10
+    spriteID: 6d1798b94d8a14d82bc85a197ee27467
+    layerID: 2120
+    mosaicPosition: {x: 479, y: 1146}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: forearm_l
+    spriteName: forearm_l
+    isGroup: 0
+    parentIndex: 10
+    spriteID: 11c067cda643544aa95c9e39ba92030e
+    layerID: 2118
+    mosaicPosition: {x: 1164, y: 1120}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: arm_l
+    spriteName: arm_l
+    isGroup: 0
+    parentIndex: 10
+    spriteID: 99ab9c3d875734108b857373e26d4b4d
+    layerID: 2119
+    mosaicPosition: {x: 689, y: 1146}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: torso
+    spriteName: torso
+    isGroup: 0
+    parentIndex: 10
+    spriteID: 0dd60d67f2137425ebfe698f51187bf9
+    layerID: 2116
+    mosaicPosition: {x: 479, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: feet
+    spriteName: feet
+    isGroup: 0
+    parentIndex: 10
+    spriteID: b71357463c91f4b71b6717355e862d6e
+    layerID: 2479
+    mosaicPosition: {x: 1466, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: legs
+    spriteName: legs
+    isGroup: 0
+    parentIndex: 10
+    spriteID: f219a6b1f9f524f9b99a29f4433e81f7
+    layerID: 2117
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: hair_back
+    spriteName: 
+    isGroup: 1
+    parentIndex: 0
+    spriteID: 4527f4df580584541bbaf651584fe338
+    layerID: 2126
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: hairback
+    spriteName: hairback
+    isGroup: 0
+    parentIndex: 18
+    spriteID: d2e16072ca6fe4bc78997ce962b1a02b
+    layerID: 2125
+    mosaicPosition: {x: 991, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  sharedRigPSDLayers:
+  - name: Doll 5_Tall
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 91d20f394eec041a7962d5d2dbb1cc60
+    layerID: 2115
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: hair_front
+    spriteName: 
+    isGroup: 1
+    parentIndex: 0
+    spriteID: 6db1b821cf0184b1f9d22239b29550ed
+    layerID: 2137
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: hair_fornt
+    spriteName: hair_fornt
+    isGroup: 0
+    parentIndex: 1
+    spriteID: 7b629f36ae33044d6a9f24651681819b
+    layerID: 2136
+    mosaicPosition: {x: 1164, y: 1649}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: face
+    spriteName: 
+    isGroup: 1
+    parentIndex: 0
+    spriteID: 40e1f7a43a2574c39805c27b42ab163c
+    layerID: 2134
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: eyebrow_l
+    spriteName: eyebrow_l
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 0ee3cd8708e884c819334c2ea9919900
+    layerID: 2133
+    mosaicPosition: {x: 4, y: 2007}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: eyebrow_r
+    spriteName: eyebrow_r
+    isGroup: 0
+    parentIndex: 3
+    spriteID: e1ef105cfcedc4d8c8a2a6148a7768bc
+    layerID: 2132
+    mosaicPosition: {x: 104, y: 2007}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: face
+    spriteName: face
+    isGroup: 0
+    parentIndex: 3
+    spriteID: d54f1549cbb8e4cc7acfaa022c8fb945
+    layerID: 2131
+    mosaicPosition: {x: 4, y: 1616}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: eyeball_l
+    spriteName: eyeball_l
+    isGroup: 0
+    parentIndex: 3
+    spriteID: f7bdbc3b7a02944c480733639dc9f3bb
+    layerID: 2130
+    mosaicPosition: {x: 1390, y: 1912}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: eyeball_r
+    spriteName: eyeball_r
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 7f9a82025a6c542d9b5f1dfc040e225f
+    layerID: 2129
+    mosaicPosition: {x: 204, y: 2007}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: eye patch
+    spriteName: eye patch
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 2633d145211294512be5849578de9de7
+    layerID: 2128
+    mosaicPosition: {x: 1164, y: 1912}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: body
+    spriteName: 
+    isGroup: 1
+    parentIndex: 0
+    spriteID: 285d9feaf801148d6ba63d5961c8214b
+    layerID: 2122
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: forearm_r
+    spriteName: forearm_r
+    isGroup: 0
+    parentIndex: 10
+    spriteID: 79e9279a719c445c3a50429eb0fb5639
+    layerID: 2121
+    mosaicPosition: {x: 991, y: 1120}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: arm_r
+    spriteName: arm_r
+    isGroup: 0
+    parentIndex: 10
+    spriteID: a655bb6aee574454b8570b7ca2427bfa
+    layerID: 2120
+    mosaicPosition: {x: 479, y: 1146}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: forearm_l
+    spriteName: forearm_l
+    isGroup: 0
+    parentIndex: 10
+    spriteID: 3b181556bd6144098a3ff0dc72d279dc
+    layerID: 2118
+    mosaicPosition: {x: 1164, y: 1120}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: arm_l
+    spriteName: arm_l
+    isGroup: 0
+    parentIndex: 10
+    spriteID: e8fb9379164364fd7bbeeb2135ba38fb
+    layerID: 2119
+    mosaicPosition: {x: 689, y: 1146}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: torso
+    spriteName: torso
+    isGroup: 0
+    parentIndex: 10
+    spriteID: 2b23ef04d71624805baedd8e9af25913
+    layerID: 2116
+    mosaicPosition: {x: 479, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: legs
+    spriteName: legs
+    isGroup: 0
+    parentIndex: 10
+    spriteID: d8153b66c305240ed8c0f505b2bd17da
+    layerID: 2117
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: hair_back
+    spriteName: 
+    isGroup: 1
+    parentIndex: 0
+    spriteID: 2bae40be0fb13400b9c2b1b340318d0b
+    layerID: 2126
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: hairback
+    spriteName: hairback
+    isGroup: 0
+    parentIndex: 17
+    spriteID: cebca519cdb6f45be9f62361a3a980d1
+    layerID: 2125
+    mosaicPosition: {x: 991, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  pSDLayerImportSetting: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 1
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []

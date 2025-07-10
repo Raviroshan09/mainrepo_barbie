@@ -32,8 +32,6 @@ namespace BarbieFashionDesinger
         {
             return rootBone_Char;
         }
-
-
         public SerializedDictionary<BFDConstants.CustomizableItemsEnum, GameObject> Get_CustomizableItems()
         {
             return customizableItems;
@@ -56,7 +54,5 @@ namespace BarbieFashionDesinger
         {
             return shoe_right_Pivot;
         }
-
-
     }
 }
