@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEditor.Animations; // Required to access AnimatorState
 
 
 namespace BarbieFashionDesinger
@@ -136,32 +135,22 @@ namespace BarbieFashionDesinger
             }
         }
 
-        float GetAnimLength(string stateName, int barbieIndex)
+        float GetAnimLength(string clipName, int barbieIndex)
         {
             var animator = barbieAnimators[barbieIndex];
-            var controller = animator.runtimeAnimatorController;
+            var clips = animator.runtimeAnimatorController.animationClips;
 
-            // Check if it's a proper AnimatorController
-            if (controller is AnimatorController animatorController)
+            foreach (var clip in clips)
             {
-                foreach (var layer in animatorController.layers)
+                if (clip.name == clipName)
                 {
-                    foreach (var state in layer.stateMachine.states)
-                    {
-                        if (state.state.name == stateName)
-                        {
-                            var motion = state.state.motion;
-                            if (motion is AnimationClip clip)
-                            {
-                                return clip.length;
-                            }
-                        }
-                    }
+                    return clip.length;
                 }
             }
-            // If we reach here, the state was not found or is not an AnimationClip
-            Debug.LogWarning($"Animation state '{stateName}' not found in AnimatorController for Barbie index {barbieIndex}.");
-            return 0f; // Return 0 if the animation is
+
+            Debug.LogWarning($"Animation clip '{clipName}' not found.");
+            return 0f;
         }
+
     }
 }
