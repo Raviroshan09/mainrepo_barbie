@@ -31,8 +31,8 @@ namespace BarbieFashionDesinger
 
         public enum Ethnicity
         {
-            AfricanAmerican,
-            European,
+            American,
+            African,
             Indian,
             Asian
         }
