@@ -25,6 +25,9 @@ namespace BarbieFashionDesinger
         [SerializeField] private Transform eyelash;
         [SerializeField] private Transform palmLeft;
         [SerializeField] private Transform palmRight;
+        [SerializeField] private Transform footLeft;
+        [SerializeField] private Transform footRight;
+
 
 
 

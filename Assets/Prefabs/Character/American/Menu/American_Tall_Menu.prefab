@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 759613732681743618, guid: 465a5b9f8307c4037b210440769f8493, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 61a3e5bdbb0ee470aa0a1f2bad947478, type: 2}
     - target: {fileID: 8713480688603320137, guid: 465a5b9f8307c4037b210440769f8493, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -50,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8793032858943905608, guid: 465a5b9f8307c4037b210440769f8493, type: 3}
       propertyPath: m_Name
-      value: Barbie_Tall_Base
+      value: American_Tall_Menu
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
