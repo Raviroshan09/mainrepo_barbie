@@ -102,7 +102,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 992
-      y: 1789
+      y: 1575
       width: 291
       height: 255
     spriteID: 5bd83b64fe7d4475ea6e6a0a7dc951f9
@@ -113,7 +113,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 992, y: 1789}
+    uvTransform: {x: 992, y: 1575}
     spritePosition: {x: 656, y: 2804}
   - name: eyebrow_l
     originalName: 
@@ -206,8 +206,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 1411
-      y: 1575
+      x: 4
+      y: 1994
       width: 36
       height: 36
     spriteID: 0fb6be73b585e44c6a6c4d5804728fc7
@@ -218,7 +218,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 1411, y: 1575}
+    uvTransform: {x: 4, y: 1994}
     spritePosition: {x: 1193, y: 2988}
   - name: eye patch
     originalName: 
@@ -248,8 +248,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 1193
-      y: 1120
+      x: 1291
+      y: 1575
       width: 156
       height: 436
     spriteID: e8e345713bf794bbfa07bb5ed7b79c10
@@ -260,7 +260,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 1193, y: 1120}
+    uvTransform: {x: 1291, y: 1575}
     spritePosition: {x: 385, y: 1727}
   - name: arm_r
     originalName: 
@@ -290,8 +290,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 486
-      y: 1095
+      x: 1193
+      y: 1120
       width: 156
       height: 436
     spriteID: c2c83a1e65f0f4073aa4f1baf1785acc
@@ -302,7 +302,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 486, y: 1095}
+    uvTransform: {x: 1193, y: 1120}
     spritePosition: {x: 1061, y: 1727}
   - name: arm_l
     originalName: 
@@ -346,27 +346,6 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 486, y: 4}
     spritePosition: {x: 553, y: 1692}
-  - name: feet
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    rect:
-      serializedVersion: 2
-      x: 992
-      y: 1575
-      width: 411
-      height: 206
-    spriteID: a8ae3dd9c63fa4552ae45a929fdb527e
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 992, y: 1575}
-    spritePosition: {x: 596, y: 247}
   - name: legs
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -733,7 +712,7 @@ ScriptedImporter:
         rgba: 4278255615
     - name: bn_neck
       guid: 20cebda6a1cdb4e0bbe2be660defaffa
-      position: {x: 283.90424, y: -0.0026613004, z: 0}
+      position: {x: 283.90424, y: -0.002783369, z: 0}
       rotation: {x: 0, y: 0, z: 0.008628222, w: 0.9999628}
       length: 78.91238
       parentId: 1
@@ -843,14 +822,14 @@ ScriptedImporter:
       guid: f45616e3f3aa548db817e34c266c081e
       position: {x: 760.7723, y: 0.00020705139, z: 0}
       rotation: {x: 0, y: 0, z: -0.05824533, w: 0.99830234}
-      length: 644.1
+      length: 644.10004
       parentId: 13
       color:
         serializedVersion: 2
         rgba: 4294902015
     - name: bn_foot_r
       guid: 4899d0d9eb33549919e6e8715eaec2ac
-      position: {x: 644.10004, y: 0.00010357986, z: 0}
+      position: {x: 644.10004, y: -0.000018242063, z: 0}
       rotation: {x: 0, y: 0, z: -0.15589654, w: -0.9877734}
       length: 168.89258
       parentId: 14
@@ -859,7 +838,7 @@ ScriptedImporter:
         rgba: 4278190335
     - name: bn_head
       guid: 6035b2c49fe3d473693cb3a2295866c6
-      position: {x: 78.91237, y: -0.00023907683, z: 0}
+      position: {x: 78.91237, y: -0.00023904616, z: 0}
       rotation: {x: 0, y: 0, z: -0.018382052, w: 0.9998311}
       length: 237.67097
       parentId: 2
@@ -877,7 +856,7 @@ ScriptedImporter:
         rgba: 4286643968
     - name: bn_hair2
       guid: cf198f613f87a4435a42a424032722e4
-      position: {x: 163.82857, y: -0.0011194393, z: 0}
+      position: {x: 163.82857, y: -0.0011194426, z: 0}
       rotation: {x: 0, y: 0, z: 0, w: 1}
       length: 130.42516
       parentId: 17
@@ -886,7 +865,7 @@ ScriptedImporter:
         rgba: 4294934528
     - name: bn_hair3
       guid: 7539323d6027e46548f0ac212c4f7e43
-      position: {x: 130.42511, y: 0.004924715, z: 0}
+      position: {x: 130.42511, y: 0.004924712, z: 0}
       rotation: {x: 0, y: 0, z: 0.004846053, w: 0.99998826}
       length: 218.66705
       parentId: 18
@@ -895,8 +874,8 @@ ScriptedImporter:
         rgba: 4294901888
     - name: bn_hair4
       guid: 2281ed1c5cb30432d94e6b11c16d0132
-      position: {x: 218.66704, y: 0.00041489463, z: 0}
-      rotation: {x: 0, y: 0, z: 0.001370579, w: 0.9999991}
+      position: {x: 218.66704, y: 0.0004454118, z: 0}
+      rotation: {x: 0, y: 0, z: 0.0013706627, w: 0.9999991}
       length: 266.2575
       parentId: 19
       color:
@@ -1173,7 +1152,7 @@ ScriptedImporter:
     parentIndex: 1
     spriteID: 5bd83b64fe7d4475ea6e6a0a7dc951f9
     layerID: 1446
-    mosaicPosition: {x: 992, y: 1789}
+    mosaicPosition: {x: 992, y: 1575}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -1233,7 +1212,7 @@ ScriptedImporter:
     parentIndex: 3
     spriteID: 0fb6be73b585e44c6a6c4d5804728fc7
     layerID: 1462
-    mosaicPosition: {x: 1411, y: 1575}
+    mosaicPosition: {x: 4, y: 1994}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -1263,7 +1242,7 @@ ScriptedImporter:
     parentIndex: 10
     spriteID: e8e345713bf794bbfa07bb5ed7b79c10
     layerID: 1472
-    mosaicPosition: {x: 1193, y: 1120}
+    mosaicPosition: {x: 1291, y: 1575}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -1283,7 +1262,7 @@ ScriptedImporter:
     parentIndex: 10
     spriteID: c2c83a1e65f0f4073aa4f1baf1785acc
     layerID: 1469
-    mosaicPosition: {x: 486, y: 1095}
+    mosaicPosition: {x: 1193, y: 1120}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -1304,16 +1283,6 @@ ScriptedImporter:
     spriteID: 69c7b18755aed4cefb84c27cb6204bd8
     layerID: 1468
     mosaicPosition: {x: 486, y: 4}
-    flatten: 0
-    isImported: 1
-    isVisible: 1
-  - name: feet
-    spriteName: feet
-    isGroup: 0
-    parentIndex: 10
-    spriteID: a8ae3dd9c63fa4552ae45a929fdb527e
-    layerID: 2853
-    mosaicPosition: {x: 992, y: 1575}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -1340,7 +1309,7 @@ ScriptedImporter:
   - name: hairback
     spriteName: hairback
     isGroup: 0
-    parentIndex: 18
+    parentIndex: 17
     spriteID: dbe6be7d300e04bb8a38948a1aaea396
     layerID: 1473
     mosaicPosition: {x: 992, y: 4}
