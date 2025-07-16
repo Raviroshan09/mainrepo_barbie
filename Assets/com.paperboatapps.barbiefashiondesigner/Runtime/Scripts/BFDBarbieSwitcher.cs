@@ -14,18 +14,7 @@ namespace BarbieFashionDesinger
         [Header("Sprite Library")]
         public SpriteLibrary[] spriteLibraries;
 
-        [Header("Front Hair")]
-        public SpriteRenderer frontHair_sr;
-        public SpriteRenderer hairShadow_sr;
 
-        [Header("Face")]
-        public SpriteRenderer Nose_sr;
-        public SpriteRenderer eyebrow_l_sr;
-        public SpriteRenderer eyebrow_r_sr;
-        public SpriteRenderer face_sr;
-        public SpriteRenderer eyeball_r_sr;
-        public SpriteRenderer eyeball_l_sr;
-        public SpriteRenderer eyepatch_sr;
 
         [Header("Body")]
         public SpriteRenderer forearm_r_sr;
@@ -35,15 +24,16 @@ namespace BarbieFashionDesinger
         public SpriteRenderer torso_sr;
         public SpriteRenderer legs_sr;
 
-        [Header("Back Hair")]
-        public SpriteRenderer backOfHead_sr;
-        public SpriteRenderer hariStraight_sr;
-
-
-
-        [Header("Feet")]
+        [Space]
         public SpriteRenderer feet_l_sr;
         public SpriteRenderer feet_r_sr;
+
+        [Space]
+        public GameObject mFace;
+
+
+
+
 
         void Update()
         {
@@ -54,7 +44,14 @@ namespace BarbieFashionDesinger
             else if (Input.GetKeyDown(KeyCode.W))
             {
                 SwitchEthnicity(BFDConstants.Ethnicity.American);
-
+            }
+            else if (Input.GetKeyDown(KeyCode.E))
+            {
+                SwitchEthnicity(BFDConstants.Ethnicity.Asian);
+            }
+            else if (Input.GetKeyDown(KeyCode.R))
+            {
+                SwitchEthnicity(BFDConstants.Ethnicity.Indian);
             }
         }
 
@@ -73,31 +70,20 @@ namespace BarbieFashionDesinger
                     // resolver.SetCategoryAndLabel(resolver.GetCategory(), resolver.GetLabel());
                 }
 
-                AssignSprite(barbieSprites.frontHair, frontHair_sr);
-                AssignSprite(barbieSprites.hairShadow, hairShadow_sr);
 
-                AssignSprite(barbieSprites.Nose, Nose_sr);
-                AssignSprite(barbieSprites.eyebrow_l, eyebrow_l_sr);
-                AssignSprite(barbieSprites.eyebrow_r, eyebrow_r_sr);
-                AssignSprite(barbieSprites.face, face_sr);
-                AssignSprite(barbieSprites.eyeball_r, eyeball_r_sr);
-                AssignSprite(barbieSprites.eyeball_l, eyeball_l_sr);
-                AssignSprite(barbieSprites.eyepatch, eyepatch_sr);
-
-                AssignSprite(barbieSprites.forearm_r, forearm_r_sr);
-                AssignSprite(barbieSprites.arm_r, arm_r_sr);
-                AssignSprite(barbieSprites.forearm_l, forearm_l_sr);
-                AssignSprite(barbieSprites.arm_l, arm_l_sr);
-                AssignSprite(barbieSprites.torso, torso_sr);
-                AssignSprite(barbieSprites.legs, legs_sr);
-
-                AssignSprite(barbieSprites.backOfHead, backOfHead_sr);
-                AssignSprite(barbieSprites.hariStraight, hariStraight_sr);
-
-
+                AssignTexture(barbieSprites.forearm_r, forearm_r_sr);
+                AssignTexture(barbieSprites.arm_r, arm_r_sr);
+                AssignTexture(barbieSprites.forearm_l, forearm_l_sr);
+                AssignTexture(barbieSprites.arm_l, arm_l_sr);
+                AssignTexture(barbieSprites.torso, torso_sr);
+                AssignTexture(barbieSprites.legs, legs_sr);
 
                 AssignSprite(barbieSprites.feet, feet_l_sr);
                 AssignSprite(barbieSprites.feet, feet_r_sr);
+
+                AssignFace(barbieSprites.facePrefab);
+
+
             }
         }
 
@@ -115,6 +101,25 @@ namespace BarbieFashionDesinger
             }
         }
 
+        public void AssignTexture(Texture texture, SpriteRenderer spriteRenderer)
+        {
+            if (texture == null)
+            {
+                Material mat = spriteRenderer.material;
+
+                mat.SetTexture("_OverlayTex", null);
+                mat.SetFloat("_BaseOpacity", 1);
+            }
+            else
+            {
+                // Assuming the texture is used as a sprite
+                Material mat = spriteRenderer.material;
+
+                mat.SetTexture("_OverlayTex", texture);
+                mat.SetFloat("_BaseOpacity", 0);
+            }
+        }
+
         public void AssignSpriteLibrary(SpriteLibraryAsset spriteLibraryAsset, SpriteLibrary spriteLibrary)
         {
             if (spriteLibraryAsset == null)
@@ -125,6 +130,24 @@ namespace BarbieFashionDesinger
             {
                 spriteLibrary.gameObject.SetActive(true);
                 spriteLibrary.spriteLibraryAsset = spriteLibraryAsset;
+            }
+        }
+
+        public void AssignFace(GameObject facePrefab)
+        {
+            if (facePrefab == null)
+            {
+                Debug.LogError("Face prefab is null. Please assign a valid face prefab.");
+            }
+            else
+            {
+
+
+                GameObject newFace = Instantiate(facePrefab, mFace.transform.parent);
+
+                Destroy(mFace);
+                mFace = newFace;
+
             }
         }
 
