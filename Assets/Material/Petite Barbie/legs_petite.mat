@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: legs_petite
+  m_Shader: {fileID: 4800000, guid: 354f9e2832a394ddaa36e4771229bf73, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _ENABLEPATTERNSCALING_ON
+  - _MAINTAINASPECTRATIO_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OverlayAboveTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OverlayBelowTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OverlayTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PatternMaskTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PatternTex:
+        m_Texture: {fileID: 2800000, guid: 2b1ff95818e7e48cb873d656ab3f10f3, type: 3}
+        m_Scale: {x: 0.9, y: 0.9}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 1
+    - _BaseOpacity: 1
+    - _BlendMode: 0
+    - _CanMask: 1
+    - _ColorBlendMode: 0
+    - _DetailPreservation: 0.9
+    - _EnablePatternScaling: 1
+    - _HighlightPreservation: 0.8
+    - _MaintainAspectRatio: 1
+    - _OverlayOpacity: 1
+    - _PatternReferenceSize: 324.2
+    - _PatternRotation: 0
+    - _PatternScrollSpeedX: 0
+    - _PatternScrollSpeedY: 0
+    - _ShadowPreservation: 0.8
+    - _UseWorldPosition: 0
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 0, g: 0, b: 0, a: 1}
+    - _OriginalSpriteResolution: {r: 1024, g: 1024, b: 0, a: 0}
+    - _OverlayColor: {r: 1, g: 1, b: 1, a: 1}
+    - _OverlayOffset: {r: -0.234, g: 0.12, b: 0, a: 0}
+    - _OverlayOriginalSize: {r: 474, g: 1661, b: 0, a: 0}
+    - _OverlayScale: {r: 1, g: 1, b: 0, a: 0}
+    - _OverlayTint: {r: 1, g: 1, b: 1, a: 1}
+    - _PatternColor: {r: 1, g: 1, b: 1, a: 1}
+    - _PatternOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _PatternScale: {r: 1, g: 1, b: 0, a: 0}
+    - _PatternSpriteSize: {r: 474, g: 1661, b: 0, a: 0}
+  m_BuildTextureStacks: []
