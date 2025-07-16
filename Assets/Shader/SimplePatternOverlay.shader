@@ -4,7 +4,7 @@ Shader "PB/SimplePatternOverlay"
 Properties
 {
 [NoScaleOffset] _MainTex("Base Sprite (PSB)", 2D) = "white" {}
-[NoScaleOffset] _OverlayTex("Overlay Sprite (PNG)", 2D) = "white" {}
+[NoScaleOffset] _OverlayTex("Overlay Texture", 2D) = "white" {}
 _OverlayOffset("Overlay Offset (X, Y)", Vector) = (0, 0, 0, 0)
 _BaseOpacity("Base Opacity", Range(0, 1)) = 1
 }
