@@ -179,7 +179,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'African American
+  m_text: 'African
 
     Barbie
 
@@ -273,7 +273,7 @@ GameObject:
   - component: {fileID: 168237474}
   - component: {fileID: 168237473}
   m_Layer: 5
-  m_Name: African American
+  m_Name: African
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -350,7 +350,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -586,7 +586,7 @@ GameObject:
   - component: {fileID: 657077396}
   - component: {fileID: 657077395}
   m_Layer: 5
-  m_Name: European
+  m_Name: American
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -663,7 +663,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1
+          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -993,8 +993,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 168237472}
   - {fileID: 657077394}
+  - {fileID: 168237472}
   - {fileID: 1191776268}
   - {fileID: 802066658}
   m_Father: {fileID: 2029236938}
@@ -1594,6 +1594,7 @@ MonoBehaviour:
   minTime: 0.5
   maxTime: 1.5
   transitionTime: 0.2
+  barbieAnimIndex: 
   selection_Animation: FinalSelection
 --- !u!1 &1601462100
 GameObject:
@@ -2240,7 +2241,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'European
+  m_text: 'American
 
     Barbie
 

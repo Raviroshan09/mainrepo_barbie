@@ -6,13 +6,17 @@ using UnityEngine.U2D.Animation;
 
 namespace BarbieFashionDesinger
 {
-    public class BFDBarbieSwitcher : MonoBehaviour
+    public class BFDBarbieAppearance : MonoBehaviour
     {
-        [SerializedDictionary("Ethnicity", "Barbie SO")]
-        [SerializeField] SerializedDictionary<BFDConstants.Ethnicity, BFDBarbieSpritesSO> barbieSO;
+        public bool autoSwitchEthnicity = true;
 
-        [Header("Sprite Library")]
-        public SpriteLibrary[] spriteLibraries;
+        public BFDGameDataSO gameDataSO;
+
+        [Space]
+        public BFDConstants.Ethnicity ethnicity;
+        public BFDConstants.BodyType bodyType;
+
+
 
 
 
@@ -31,9 +35,17 @@ namespace BarbieFashionDesinger
         [Space]
         public GameObject mFace;
 
+        [Header("Sprite Library")]
+        public SpriteLibrary[] spriteLibraries;
 
-
-
+        void Awake()
+        {
+            if (autoSwitchEthnicity)
+            {
+                print("CURRENT_ETHNICITY: " + BFDConstants.CURRENT_ETHNICITY);
+                SwitchEthnicity(BFDConstants.CURRENT_ETHNICITY);
+            }
+        }
 
         void Update()
         {
@@ -57,34 +69,29 @@ namespace BarbieFashionDesinger
 
         void SwitchEthnicity(BFDConstants.Ethnicity ethnicity)
         {
-            if (barbieSO.ContainsKey(ethnicity))
+            BFDCharacterSO barbieSprites = gameDataSO.GetCharacter(ethnicity, bodyType);
+
+            for (int i = 0; i < spriteLibraries.Length; i++)
             {
-                BFDBarbieSpritesSO barbieSprites = barbieSO[ethnicity];
+                AssignSpriteLibrary(barbieSprites.m_spriteLibraryAsset, spriteLibraries[i]);
 
-                for (int i = 0; i < spriteLibraries.Length; i++)
-                {
-                    AssignSpriteLibrary(barbieSprites.m_spriteLibraryAsset, spriteLibraries[i]);
-
-                    //force update
-                    // SpriteResolver resolver = spriteLibraries[i].GetComponent<SpriteResolver>();
-                    // resolver.SetCategoryAndLabel(resolver.GetCategory(), resolver.GetLabel());
-                }
-
-
-                AssignTexture(barbieSprites.forearm_r, forearm_r_sr);
-                AssignTexture(barbieSprites.arm_r, arm_r_sr);
-                AssignTexture(barbieSprites.forearm_l, forearm_l_sr);
-                AssignTexture(barbieSprites.arm_l, arm_l_sr);
-                AssignTexture(barbieSprites.torso, torso_sr);
-                AssignTexture(barbieSprites.legs, legs_sr);
-
-                AssignSprite(barbieSprites.feet, feet_l_sr);
-                AssignSprite(barbieSprites.feet, feet_r_sr);
-
-                AssignFace(barbieSprites.facePrefab);
-
-
+                //force update
+                // SpriteResolver resolver = spriteLibraries[i].GetComponent<SpriteResolver>();
+                // resolver.SetCategoryAndLabel(resolver.GetCategory(), resolver.GetLabel());
             }
+
+
+            AssignTexture(barbieSprites.forearm_r, forearm_r_sr);
+            AssignTexture(barbieSprites.arm_r, arm_r_sr);
+            AssignTexture(barbieSprites.forearm_l, forearm_l_sr);
+            AssignTexture(barbieSprites.arm_l, arm_l_sr);
+            AssignTexture(barbieSprites.torso, torso_sr);
+            AssignTexture(barbieSprites.legs, legs_sr);
+
+            AssignSprite(barbieSprites.feet, feet_l_sr);
+            AssignSprite(barbieSprites.feet, feet_r_sr);
+
+            AssignFace(barbieSprites.facePrefab);
         }
 
 

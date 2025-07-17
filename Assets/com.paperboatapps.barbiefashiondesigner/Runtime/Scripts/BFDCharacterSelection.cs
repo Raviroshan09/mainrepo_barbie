@@ -46,21 +46,6 @@ namespace BarbieFashionDesinger
                 StartCoroutine(PlayBarbieAnimation(i));
         }
 
-        IEnumerator PlayBarbieAnimation(int index)
-        {
-            PlayAnimation(barbieAnimators[index], "Pose" + barbieAnimIndex[index]);
-
-            //Get total number of animation in this animator
-            int totalAnimations = barbieAnimators[index].runtimeAnimatorController.animationClips.Length;
-
-            print("Animation :" + barbieAnimIndex[index] + " || " + totalAnimations);
-
-            IncreaseCounter(ref barbieAnimIndex[index], totalAnimations - 2);
-
-            yield return new WaitForSeconds(Random.Range(minTime, maxTime));
-            StartCoroutine(PlayBarbieAnimation(index));
-        }
-
         public void SelectEthnicity(int index)
         {
             BFDConstants.CURRENT_ETHNICITY = (BFDConstants.Ethnicity)index;
@@ -69,6 +54,7 @@ namespace BarbieFashionDesinger
 
             Invoke(nameof(LoadScene_BodyType), 1f);
         }
+
 
         public void SelectBodyType(int index)
         {
@@ -150,6 +136,21 @@ namespace BarbieFashionDesinger
 
             Debug.LogWarning($"Animation clip '{clipName}' not found.");
             return 0f;
+        }
+
+        IEnumerator PlayBarbieAnimation(int index)
+        {
+            PlayAnimation(barbieAnimators[index], "Pose" + barbieAnimIndex[index]);
+
+            //Get total number of animation in this animator
+            int totalAnimations = barbieAnimators[index].runtimeAnimatorController.animationClips.Length;
+
+            print("Animation :" + barbieAnimIndex[index] + " || " + totalAnimations);
+
+            IncreaseCounter(ref barbieAnimIndex[index], totalAnimations - 2);
+
+            yield return new WaitForSeconds(Random.Range(minTime, maxTime));
+            StartCoroutine(PlayBarbieAnimation(index));
         }
 
     }
