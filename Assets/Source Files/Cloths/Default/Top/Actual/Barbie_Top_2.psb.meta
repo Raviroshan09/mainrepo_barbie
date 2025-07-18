@@ -1,0 +1,658 @@
+fileFormatVersion: 2
+guid: 2fb6e92966b9d466d99e585a190fa144
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 1
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  spriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  mosaicSpriteImportData: []
+  rigSpriteImportData:
+  - name: Top_Torso_Highlight
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 642
+      width: 439
+      height: 68
+    spriteID: 3e515f0b76a3d4fc08304e757879d26b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 642}
+    spritePosition: {x: 583, y: 2518}
+  - name: Top_Torso_Multiply
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 451
+      y: 4
+      width: 400
+      height: 623
+    spriteID: 8e6f22227f38b4239ba4ff5725b4b6ec
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 451, y: 4}
+    spritePosition: {x: 603, y: 1956}
+  - name: Top_Torso_Base
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 439
+      height: 630
+    spriteID: 1f1de132e98eb47638a5dd8ac11688e3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 3, y: 3}
+    spritePosition: {x: 583, y: 1956}
+  - name: Top_Arm_R_Highlight
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1891
+      y: 4
+      width: 108
+      height: 395
+    spriteID: 79dcba7be8ae54344b3a1d2f68890ad1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1891, y: 4}
+    spritePosition: {x: 1047, y: 2118}
+  - name: Top_Arm_R_Multiply
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1307
+      y: 4
+      width: 197
+      height: 391
+    spriteID: 11fcd105ef9794ec9a0c4a87f6c1c499
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1307, y: 4}
+    spritePosition: {x: 957, y: 2080}
+  - name: Top_Arm_R_Base
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 859
+      y: 4
+      width: 216
+      height: 456
+    spriteID: 70ce9a939bdbb4328bb58cf8cbc91521
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 853, y: 3}
+    spritePosition: {x: 940, y: 2071}
+  - name: Top_ForeArm_R_Highlight
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1148
+      y: 468
+      width: 71
+      height: 345
+    spriteID: 56931448bd85f4e75832c59f40971516
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1148, y: 468}
+    spritePosition: {x: 1149, y: 1771}
+  - name: Top_ForeArm_R_Multiply
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 451
+      y: 635
+      width: 160
+      height: 351
+    spriteID: fe2b3863d27db4075b52ce9e35502f4a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 451, y: 635}
+    spritePosition: {x: 1060, y: 1758}
+  - name: Top_ForeArm_R_Base
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 859
+      y: 468
+      width: 165
+      height: 414
+    spriteID: e75884b9997fb4993ab4aace538adc79
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 854, y: 464}
+    spritePosition: {x: 1055, y: 1758}
+  - name: Top_Arm_R_Highlight
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1032
+      y: 468
+      width: 108
+      height: 395
+    spriteID: 6cd02858f047f4f0d9c49be4f4568385
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1032, y: 468}
+    spritePosition: {x: 451, y: 2118}
+  - name: Top_Arm_R_Multiply
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1512
+      y: 4
+      width: 197
+      height: 391
+    spriteID: 607b843f6926843158c34d0dc92f6aa1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1512, y: 4}
+    spritePosition: {x: 452, y: 2080}
+  - name: Top_Arm_R_Base
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1083
+      y: 4
+      width: 216
+      height: 456
+    spriteID: c682d379a76534da081a8b3ea6a19214
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1082, y: 3}
+    spritePosition: {x: 450, y: 2071}
+  - name: Top_ForeArm_R_Highlight
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1227
+      y: 468
+      width: 71
+      height: 345
+    spriteID: c237dec193ef64d16877a64044e45e74
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1227, y: 468}
+    spritePosition: {x: 386, y: 1771}
+  - name: Top_ForeArm_R_Multiply
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 619
+      y: 635
+      width: 160
+      height: 351
+    spriteID: 805d3490f55174368b6111a64c8b47d9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 619, y: 635}
+    spritePosition: {x: 386, y: 1758}
+  - name: Top_ForeArm_R_Base
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 1717
+      y: 4
+      width: 166
+      height: 414
+    spriteID: 499e24ec9b9a34929b0557563c5a63d1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1715, y: 0}
+    spritePosition: {x: 386, y: 1758}
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  sharedRigSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  padding: 4
+  spriteSizeExpand: 0
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  mosaicPSDLayers: []
+  rigPSDLayers:
+  - name: Top_Torso
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: b3a55dfae310f4f39b62aaabae042919
+    layerID: 1198
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Top_Torso_Highlight
+    spriteName: Top_Torso_Highlight
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 3e515f0b76a3d4fc08304e757879d26b
+    layerID: 1197
+    mosaicPosition: {x: 4, y: 642}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_Torso_Multiply
+    spriteName: Top_Torso_Multiply
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 8e6f22227f38b4239ba4ff5725b4b6ec
+    layerID: 1196
+    mosaicPosition: {x: 451, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_Torso_Base
+    spriteName: Top_Torso_Base
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 1f1de132e98eb47638a5dd8ac11688e3
+    layerID: 1193
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_Arm_R
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: d23c28bfa06c9457b9c49a59485ca909
+    layerID: 1179
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Top_Arm_R_Highlight
+    spriteName: Top_Arm_R_Highlight
+    isGroup: 0
+    parentIndex: 4
+    spriteID: 79dcba7be8ae54344b3a1d2f68890ad1
+    layerID: 1178
+    mosaicPosition: {x: 1891, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_Arm_R_Multiply
+    spriteName: Top_Arm_R_Multiply
+    isGroup: 0
+    parentIndex: 4
+    spriteID: 11fcd105ef9794ec9a0c4a87f6c1c499
+    layerID: 1177
+    mosaicPosition: {x: 1307, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_Arm_R_Base
+    spriteName: Top_Arm_R_Base
+    isGroup: 0
+    parentIndex: 4
+    spriteID: 70ce9a939bdbb4328bb58cf8cbc91521
+    layerID: 1176
+    mosaicPosition: {x: 859, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_ForeArm_R
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 2cddc5286b2dc40c09576938a7657eb8
+    layerID: 1174
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Top_ForeArm_R_Highlight
+    spriteName: Top_ForeArm_R_Highlight
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 56931448bd85f4e75832c59f40971516
+    layerID: 1171
+    mosaicPosition: {x: 1148, y: 468}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_ForeArm_R_Multiply
+    spriteName: Top_ForeArm_R_Multiply
+    isGroup: 0
+    parentIndex: 8
+    spriteID: fe2b3863d27db4075b52ce9e35502f4a
+    layerID: 1173
+    mosaicPosition: {x: 451, y: 635}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_ForeArm_R_Base
+    spriteName: Top_ForeArm_R_Base
+    isGroup: 0
+    parentIndex: 8
+    spriteID: e75884b9997fb4993ab4aace538adc79
+    layerID: 1169
+    mosaicPosition: {x: 859, y: 468}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_Arm_L
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 72fd309d390fa4c66b4a9db234bfdb9c
+    layerID: 1213
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Top_Arm_R_Highlight
+    spriteName: Top_Arm_R_Highlight
+    isGroup: 0
+    parentIndex: 12
+    spriteID: 6cd02858f047f4f0d9c49be4f4568385
+    layerID: 1212
+    mosaicPosition: {x: 1032, y: 468}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_Arm_R_Multiply
+    spriteName: Top_Arm_R_Multiply
+    isGroup: 0
+    parentIndex: 12
+    spriteID: 607b843f6926843158c34d0dc92f6aa1
+    layerID: 1211
+    mosaicPosition: {x: 1512, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_Arm_R_Base
+    spriteName: Top_Arm_R_Base
+    isGroup: 0
+    parentIndex: 12
+    spriteID: c682d379a76534da081a8b3ea6a19214
+    layerID: 1210
+    mosaicPosition: {x: 1083, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_ForeArm_L
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 3f663bccebdbd44f7a08f52e91bbfd26
+    layerID: 1228
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Top_ForeArm_R_Highlight
+    spriteName: Top_ForeArm_R_Highlight
+    isGroup: 0
+    parentIndex: 16
+    spriteID: c237dec193ef64d16877a64044e45e74
+    layerID: 1227
+    mosaicPosition: {x: 1227, y: 468}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_ForeArm_R_Multiply
+    spriteName: Top_ForeArm_R_Multiply
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 805d3490f55174368b6111a64c8b47d9
+    layerID: 1226
+    mosaicPosition: {x: 619, y: 635}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Top_ForeArm_R_Base
+    spriteName: Top_ForeArm_R_Base
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 499e24ec9b9a34929b0557563c5a63d1
+    layerID: 1225
+    mosaicPosition: {x: 1717, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  sharedRigPSDLayers: []
+  pSDLayerImportSetting: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []
