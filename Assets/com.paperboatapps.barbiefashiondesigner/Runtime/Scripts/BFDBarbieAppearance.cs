@@ -69,7 +69,7 @@ namespace BarbieFashionDesinger
 
         void SwitchEthnicity(BFDConstants.Ethnicity ethnicity)
         {
-            BFDCharacterSO barbieSprites = gameDataSO.GetCharacter(ethnicity, bodyType);
+            BFDBarbieProfileSO barbieSprites = gameDataSO.GetCharacter(ethnicity, bodyType);
 
             for (int i = 0; i < spriteLibraries.Length; i++)
             {

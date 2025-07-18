@@ -9,6 +9,8 @@ namespace BarbieFashionDesinger
     {
         public static BFDCharacter Instance { get; private set; }
 
+        public BFDGameDataSO gameDataSO;
+
         [Header("Main Character Reference")]
         [SerializeField] private BFDCharacterBody characterBody;
 
@@ -40,6 +42,8 @@ namespace BarbieFashionDesinger
         public SerializedDictionary<ScriptableObject, ScriptableObject> topsPattern_Dict;
         public SerializedDictionary<ScriptableObject, ScriptableObject> bottomPattern_Dict;
 
+        [Header("Testing Variables")]
+        public bool originalOnlyTestingPurpose = false; // For testing purposes, to only use original body type
 
         void Awake()
         {
@@ -52,6 +56,16 @@ namespace BarbieFashionDesinger
             {
                 Destroy(gameObject);
             }
+
+            print("body type: " + BFDConstants.CURRENT_BODY_TYPE);
+
+            if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Curvy)
+            {
+                if (originalOnlyTestingPurpose) return;
+                if (characterBody != null) Destroy(characterBody.gameObject);
+                characterBody = Instantiate(gameDataSO.barbie_Curvy, transform).GetComponent<BFDCharacterBody>();
+            }
+
         }
 
         void Start()
@@ -260,7 +274,7 @@ namespace BarbieFashionDesinger
             BFDShoes_SO shoesSO = itemSO as BFDShoes_SO;
 
             Sprite leftShoeSprite = shoesSO.Get_LeftShoeSprite();
-            Sprite rightShoeSprite = shoesSO.Get_RightShoeSprite();
+            Sprite rightShoeSprite = shoesSO.Get_LeftShoeSprite();
 
             if (leftShoeSprite != null)
             {

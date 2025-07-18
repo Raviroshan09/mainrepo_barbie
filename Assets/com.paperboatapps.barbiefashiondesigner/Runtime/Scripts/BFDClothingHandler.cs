@@ -70,6 +70,8 @@ namespace BarbieFashionDesinger
             {
                 Instance = this;
             }
+            SetupCameraZoom_Initial();
+
         }
         void OnValidate()
         {
@@ -78,7 +80,6 @@ namespace BarbieFashionDesinger
 
         void Start()
         {
-            SetupCameraZoom_Initial();
             UpdateZoomInfo_Dict();
 
             CustomizationBegin();

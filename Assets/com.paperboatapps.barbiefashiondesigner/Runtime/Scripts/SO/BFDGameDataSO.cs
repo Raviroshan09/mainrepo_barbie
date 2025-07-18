@@ -13,26 +13,30 @@ namespace BarbieFashionDesinger
         public class CharacterClass
         {
             public BFDConstants.Ethnicity ethnicity;
-            public SerializedDictionary<BFDConstants.BodyType, BFDCharacterSO> barbieSO;
+            public SerializedDictionary<BFDConstants.BodyType, BFDBarbieProfileSO> barbieSO;
 
         }
-        [Header("Characters")]
-        public List<CharacterClass> allCharacters = new List<CharacterClass>();
+        [Header("Character Profiles")]
+        public List<CharacterClass> barbieProfiles = new List<CharacterClass>();
+
+        [Header("Character Prefab")]
+        public GameObject barbie_Original;
+        public GameObject barbie_Curvy;
 
 
 
         /// <summary>
         /// Get perticular character SO based on ethnicity and body type
         /// </summary>
-        public BFDCharacterSO GetCharacter(BFDConstants.Ethnicity ethnicity, BFDConstants.BodyType bodyType)
+        public BFDBarbieProfileSO GetCharacter(BFDConstants.Ethnicity ethnicity, BFDConstants.BodyType bodyType)
         {
-            foreach (CharacterClass character in allCharacters)
+            foreach (CharacterClass bProfile in barbieProfiles)
             {
-                if (character.ethnicity == ethnicity)
+                if (bProfile.ethnicity == ethnicity)
                 {
-                    if (character.barbieSO.ContainsKey(bodyType))
+                    if (bProfile.barbieSO.ContainsKey(bodyType))
                     {
-                        return character.barbieSO[bodyType];
+                        return bProfile.barbieSO[bodyType];
                     }
                 }
             }
