@@ -243,7 +243,6 @@ GameObject:
   - component: {fileID: 2566298144507440681}
   - component: {fileID: 6999508971795193135}
   - component: {fileID: 7152775232460473354}
-  - component: {fileID: 3665425014968462768}
   m_Layer: 0
   m_Name: eyelash
   m_TagString: Untagged
@@ -348,20 +347,6 @@ MonoBehaviour:
   m_labelHash: 1.0892514e-13
   m_SpriteKey: 0
   m_SpriteHash: 599681365
---- !u!114 &3665425014968462768
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1370014992252000587}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sortingOrderEnum: 11
-  sortingOrder_Offset: 100
 --- !u!1 &1529345929030472727
 GameObject:
   m_ObjectHideFlags: 0
@@ -608,7 +593,6 @@ GameObject:
   - component: {fileID: 3973003535397008563}
   - component: {fileID: 1363146995581939093}
   - component: {fileID: 4630386061483002624}
-  - component: {fileID: 5459569003912406077}
   m_Layer: 0
   m_Name: mouth open
   m_TagString: Untagged
@@ -713,20 +697,6 @@ MonoBehaviour:
   m_labelHash: 9.616318e-12
   m_SpriteKey: 0
   m_SpriteHash: 560095605
---- !u!114 &5459569003912406077
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3979373248319943148}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sortingOrderEnum: 11
-  sortingOrder_Offset: 100
 --- !u!1 &4261239630383494056
 GameObject:
   m_ObjectHideFlags: 0
@@ -1039,7 +1009,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 13001
+  m_SortingOrder: 13000
   m_Sprite: {fileID: 21300000, guid: 5344727d209594cd08346bf965fd04fc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
