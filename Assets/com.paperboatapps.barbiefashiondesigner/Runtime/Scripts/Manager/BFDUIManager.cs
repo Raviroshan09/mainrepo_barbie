@@ -25,6 +25,7 @@ namespace BarbieFashionDesinger
         [Header("Pattern Pool")]
 
         [SerializeField] private Button patternBtn_Prefab;
+        [SerializeField] private Button patternRemoveBtn_Prefab;
         [SerializeField] private Transform patternBtn_Parent;
         [SerializeField] private int patternPoolSize = 10;
         [SerializeField] private List<Button> patterBtn_List = new List<Button>();
@@ -32,6 +33,7 @@ namespace BarbieFashionDesinger
 
         [Header("Cloths Pool")]
         [SerializeField] private Button clothBtn_Prefab;
+        [SerializeField] private Button clothRemoveBtn_Prefab;
         [SerializeField] private Transform clothBtn_Parent;
         [SerializeField] private int clothPoolSize = 10;
         [SerializeField] private List<Button> clothBtn_List = new List<Button>();
@@ -101,7 +103,7 @@ namespace BarbieFashionDesinger
             customizePanel.SetActive(false);
         }
 
-        public void ShowCustomizePanel(ScriptableObject[] cloths_SO, ScriptableObject[] patterns_SO)
+        public void ShowCustomizePanel(ScriptableObject[] cloths_SO, ScriptableObject[] patterns_SO, BFDConstants.CustomizableItemsEnum itemsEnum)
         {
             BarbiePopupPanel.SetActive(false);
 
@@ -111,8 +113,12 @@ namespace BarbieFashionDesinger
             bool havePattern = patterns_SO != null && patterns_SO.Length > 0;
             patternScrollView.SetActive(havePattern);
 
-
             //Setup Cloth Buttons
+            if (itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Pants)
+                AlterRemoveButtons(false);
+            else
+                AlterRemoveButtons(true);
+
             if (cloths_SO != null)
             {
                 bool isSufficientClothBtn = clothBtn_List.Count >= cloths_SO.Length;
@@ -256,6 +262,12 @@ namespace BarbieFashionDesinger
             Button btn = Instantiate(buttonPrefab, parent);
             btn.gameObject.SetActive(false);
             buttonList.Add(btn);
+        }
+
+        void AlterRemoveButtons(bool status)
+        {
+            patternRemoveBtn_Prefab.gameObject.SetActive(status);
+            clothRemoveBtn_Prefab.gameObject.SetActive(status);
         }
         #endregion
     }

@@ -134,7 +134,7 @@ namespace BarbieFashionDesinger
             AddThemeContent(itemsEnum, BFDConstants.ThemesEnum.Default);
 
             //UI Setup
-            BFDUIManager.Instance.ShowCustomizePanel(crrItemList_Cloth.ToArray(), crrItemList_Pattern.ToArray());
+            BFDUIManager.Instance.ShowCustomizePanel(crrItemList_Cloth.ToArray(), crrItemList_Pattern.ToArray(), itemsEnum);
         }
 
         public void BackToCategory()

@@ -19,12 +19,24 @@ namespace BarbieFashionDesinger
         private static FieldInfo boneFieldInfo;
         private static PropertyInfo rootBoneProperty;
 
+        [SerializeField] private Transform rootBoneTest;
+
         private void Awake()
         {
             if (allSprites == null || allSprites.Length == 0)
                 SetupBFDCloth();
 
             CacheReflectionInfo();
+        }
+
+        void Start()
+        {
+#if UNITY_EDITOR
+            if (rootBoneTest != null)
+            {
+                SetCloth(rootBoneTest);
+            }
+#endif
         }
 
         public void SetCloth(Transform characterRootBone)

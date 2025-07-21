@@ -38,7 +38,7 @@ namespace BarbieFashionDesinger
         [Header("Sprite Library")]
         public SpriteLibrary[] spriteLibraries;
 
-        void Awake()
+        void Start()
         {
             if (autoSwitchEthnicity)
             {

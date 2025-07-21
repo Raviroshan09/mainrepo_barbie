@@ -25,10 +25,13 @@ namespace BarbieFashionDesinger
         [Space]
         [SerializeField] private string selection_Animation = "FinalSelection";
 
+        public BFDConstants.Ethnicity defaultEthnicity;//Testing
+
         //[SerializeField] private CharacterSO[] characterSO;
 
         private void Awake()
         {
+            BFDConstants.CURRENT_ETHNICITY = defaultEthnicity;
             Application.targetFrameRate = 60;
             if (Instance == null)
             {
