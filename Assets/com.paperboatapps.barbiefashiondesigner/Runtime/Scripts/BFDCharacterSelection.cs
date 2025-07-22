@@ -25,13 +25,20 @@ namespace BarbieFashionDesinger
         [Space]
         [SerializeField] private string selection_Animation = "FinalSelection";
 
+        [Header("Testing")]
         public BFDConstants.Ethnicity defaultEthnicity;//Testing
 
         //[SerializeField] private CharacterSO[] characterSO;
 
         private void Awake()
         {
+
+#if UNITY_EDITOR
             BFDConstants.CURRENT_ETHNICITY = defaultEthnicity;
+#endif
+
+
+
             Application.targetFrameRate = 60;
             if (Instance == null)
             {
@@ -44,6 +51,12 @@ namespace BarbieFashionDesinger
 
         void Start()
         {
+            if (BFDCharacter.Instance != null)
+            {
+                Destroy(BFDCharacter.Instance.gameObject);
+                BFDCharacter.Instance = null;
+            }
+
             //play random animation on barbie
             for (int i = 0; i < barbieAnimators.Length; i++)
                 StartCoroutine(PlayBarbieAnimation(i));

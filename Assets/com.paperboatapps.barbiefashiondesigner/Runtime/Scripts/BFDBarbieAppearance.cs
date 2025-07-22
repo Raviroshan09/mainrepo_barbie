@@ -38,6 +38,11 @@ namespace BarbieFashionDesinger
         [Header("Sprite Library")]
         public SpriteLibrary[] spriteLibraries;
 
+
+        [Header("Default Dress")]
+        public GameObject defaultTop;
+        public GameObject defaultBottom;
+
         void Start()
         {
             if (autoSwitchEthnicity)

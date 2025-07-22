@@ -20,13 +20,7 @@ namespace BarbieFashionDesinger
         [SerializeField] private Transform shoe_left_Pivot;
         [SerializeField] private Transform shoe_right_Pivot;
 
-        [Header("References")]
-        [SerializeField] private Transform mouth;
-        [SerializeField] private Transform eyelash;
-        [SerializeField] private Transform palmLeft;
-        [SerializeField] private Transform palmRight;
-        [SerializeField] private Transform footLeft;
-        [SerializeField] private Transform footRight;
+
 
 
 

@@ -7,7 +7,7 @@ namespace BarbieFashionDesinger
 {
     public class BFDCharacter : MonoBehaviour
     {
-        public static BFDCharacter Instance { get; private set; }
+        public static BFDCharacter Instance { get; set; }
 
         public BFDGameDataSO gameDataSO;
 

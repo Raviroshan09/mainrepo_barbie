@@ -52,6 +52,7 @@ namespace BarbieFashionDesinger
             if (BFDCharacter.Instance != null)
             {
                 Destroy(BFDCharacter.Instance.gameObject);
+                BFDCharacter.Instance = null;
             }
 
             //ClearContentUI();
