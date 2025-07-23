@@ -31,12 +31,10 @@ namespace BarbieFashionDesinger
 
         void Start()
         {
-#if UNITY_EDITOR
             if (rootBoneTest != null)
             {
                 SetCloth(rootBoneTest);
             }
-#endif
         }
 
         public void SetCloth(Transform characterRootBone)

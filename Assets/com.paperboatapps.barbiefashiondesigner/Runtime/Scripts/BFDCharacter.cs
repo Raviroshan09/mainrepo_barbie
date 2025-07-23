@@ -43,10 +43,16 @@ namespace BarbieFashionDesinger
         public SerializedDictionary<ScriptableObject, ScriptableObject> bottomPattern_Dict;
 
         [Header("Testing Variables")]
-        public bool originalOnlyTestingPurpose = false; // For testing purposes, to only use original body type
+        public BFDConstants.Ethnicity testEthnicity;
+        public BFDConstants.BodyType testBodyType; // For testing purposes
 
         void Awake()
         {
+#if UNITY_EDITOR
+
+            BFDConstants.CURRENT_ETHNICITY = testEthnicity;
+            BFDConstants.CURRENT_BODY_TYPE = testBodyType;
+#endif
             if (Instance == null)
             {
                 Instance = this;
@@ -61,15 +67,17 @@ namespace BarbieFashionDesinger
 
             if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Curvy)
             {
-                if (originalOnlyTestingPurpose) return;
                 if (characterBody != null) Destroy(characterBody.gameObject);
                 characterBody = Instantiate(gameDataSO.barbie_Curvy, transform).GetComponent<BFDCharacterBody>();
             }
+
+            characterBody.GetComponent<BFDBarbieAppearance>().SwitchEthnicity(BFDConstants.CURRENT_ETHNICITY);
 
         }
 
         void Start()
         {
+
             RemoveHat();
             RemoveGlasses();
             RemoveShoes();
@@ -93,9 +101,12 @@ namespace BarbieFashionDesinger
                 return;
             }
 
+            print("body name: " + characterBody.name);
 
             /// ----HAT SETUP----
             Transform hatPivot = characterBody.Get_HatPivot();
+
+            print("Hat Pivot: " + hatPivot.name);
 
             hat_sr.transform.SetParent(hatPivot);
             hat_sr.transform.localPosition = Vector3.zero;
@@ -228,6 +239,10 @@ namespace BarbieFashionDesinger
             {
                 hat_sr_back.enabled = false;
             }
+
+            // Custom African hair bun check
+            bool showAfricanHairBun = hatSO.hide_African_HairBun;
+            Alter_AfricanHairBun(!showAfricanHairBun);
         }
 
         void RemoveHat()
@@ -273,8 +288,8 @@ namespace BarbieFashionDesinger
         {
             BFDShoes_SO shoesSO = itemSO as BFDShoes_SO;
 
-            Sprite leftShoeSprite = shoesSO.Get_LeftShoeSprite();
-            Sprite rightShoeSprite = shoesSO.Get_LeftShoeSprite();
+            Sprite leftShoeSprite = shoesSO.Get_ShoeSprite();
+            Sprite rightShoeSprite = shoesSO.Get_ShoeSprite();
 
             if (leftShoeSprite != null)
             {
@@ -295,6 +310,10 @@ namespace BarbieFashionDesinger
             {
                 shoes_sr_right.enabled = false;
             }
+
+            //Custom check to hide foot
+            bool showLegs = shoesSO.showLegs;
+            characterBody.GetComponent<BFDBarbieAppearance>().Set_FeetsVisibility(showLegs);
         }
 
         public void RemoveShoes()
@@ -303,6 +322,9 @@ namespace BarbieFashionDesinger
             shoes_sr_left.enabled = false;
             shoes_sr_right.sprite = null;
             shoes_sr_right.enabled = false;
+
+            characterBody.GetComponent<BFDBarbieAppearance>().Set_FeetsVisibility(true);
+
         }
 
         #endregion
@@ -549,5 +571,12 @@ namespace BarbieFashionDesinger
         #endregion
 
 
+        #region Helper Methods
+
+        void Alter_AfricanHairBun(bool isActive)
+        {
+            characterBody.GetComponent<BFDBarbieAppearance>().Alter_AfricanHairBun(isActive);
+        }
+        #endregion
     }
 }

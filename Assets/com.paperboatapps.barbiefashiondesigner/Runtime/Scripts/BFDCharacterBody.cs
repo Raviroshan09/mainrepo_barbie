@@ -15,14 +15,10 @@ namespace BarbieFashionDesinger
         [SerializeField] private SerializedDictionary<BFDConstants.CustomizableItemsEnum, GameObject> customizableItems;
 
         [Space]
-        [SerializeField] private Transform hat_Pivot;
-        [SerializeField] private Transform glasses_Pivot;
         [SerializeField] private Transform shoe_left_Pivot;
         [SerializeField] private Transform shoe_right_Pivot;
 
-
-
-
+        BFDBarbieFace barbieFace;
 
 
         public Transform Get_RootBone()
@@ -37,11 +33,11 @@ namespace BarbieFashionDesinger
 
         public Transform Get_HatPivot()
         {
-            return hat_Pivot;
+            return GetComponent<BFDBarbieAppearance>().mFace.GetComponent<BFDBarbieFace>().Get_HatPivot();
         }
         public Transform Get_GlassesPivot()
         {
-            return glasses_Pivot;
+            return GetComponent<BFDBarbieAppearance>().mFace.GetComponent<BFDBarbieFace>().Get_GlassesPivot();
         }
         public Transform Get_ShoeLeftPivot()
         {

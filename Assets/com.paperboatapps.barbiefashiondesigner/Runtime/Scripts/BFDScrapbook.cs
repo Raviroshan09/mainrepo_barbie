@@ -40,20 +40,25 @@ namespace BarbieFashionDesinger
             BFDUILongPressController.onItemDeleted -= DeleteFile;
         }
 
-        void Start()
+        IEnumerator Start()
         {
-            //Whenever the scrapbook is opened, we need to update the images path, as the images can be added or deleted
-            BFDImageProvider.Instance.LoadImagePaths();
-
-            pictureCount_Loaded = BFDImageProvider.Instance.initialPictureCount;
-            pictureCount_NeedsToLoad = pictureCount_Loaded;
-
-            //Temp
             if (BFDCharacter.Instance != null)
             {
                 Destroy(BFDCharacter.Instance.gameObject);
                 BFDCharacter.Instance = null;
             }
+
+            //Whenever the scrapbook is opened, we need to update the images path, as the images can be added or deleted
+            //BFDImageProvider.Instance.LoadImagePaths();
+            yield return new WaitForSeconds(.5f);
+            BFDImageProvider.Instance.SetupImageProvider();
+            yield return new WaitForSeconds(.5f);
+
+
+            pictureCount_Loaded = BFDImageProvider.Instance.initialPictureCount;
+            pictureCount_NeedsToLoad = pictureCount_Loaded;
+
+
 
             //ClearContentUI();
             LoadPictures_Initial();

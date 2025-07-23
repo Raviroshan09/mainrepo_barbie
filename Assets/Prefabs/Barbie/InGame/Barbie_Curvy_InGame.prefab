@@ -1,67 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1495777562616256776
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6842067246102195604}
-  m_Layer: 0
-  m_Name: Glasses_Pivot
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6842067246102195604
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1495777562616256776}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.7159583, w: 0.6981431}
-  m_LocalPosition: {x: 1.754, y: -0.04499889, z: 0}
-  m_LocalScale: {x: 0.6, y: 0.6, z: 0.59999996}
-  m_ConstrainProportionsScale: 1
-  m_Children: []
-  m_Father: {fileID: 1544288080950740420}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
---- !u!1 &4024705935071769439
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7616608581382547674}
-  m_Layer: 0
-  m_Name: Hat_Pivot
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7616608581382547674
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4024705935071769439}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.7159583, w: 0.6981431}
-  m_LocalPosition: {x: 3.700002, y: -0.029999817, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 1
-  m_Children: []
-  m_Father: {fileID: 1544288080950740420}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
 --- !u!1001 &961116907874565272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -256,7 +194,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8400140331282252854, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_Name
-      value: American_Curvy_InGame
+      value: Barbie_Curvy_InGame
       objectReference: {fileID: 0}
     - target: {fileID: 8648982200137659577, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalRotation.w
@@ -280,40 +218,14 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8411322281165918976, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6430399903749032046}
-    - targetCorrespondingSourceObject: {fileID: 364039712310562670, guid: 05757ce899b88480d9418853c6911aae, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7616608581382547674}
-    - targetCorrespondingSourceObject: {fileID: 364039712310562670, guid: 05757ce899b88480d9418853c6911aae, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6842067246102195604}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8400140331282252854, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 709299953674060796}
   m_SourcePrefab: {fileID: 100100000, guid: 05757ce899b88480d9418853c6911aae, type: 3}
---- !u!4 &649616984779724754 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1828702069528419704, guid: 05757ce899b88480d9418853c6911aae, type: 3}
-  m_PrefabInstance: {fileID: 1180855573937670826}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1069616277796660946 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2214424893310889080, guid: 05757ce899b88480d9418853c6911aae, type: 3}
-  m_PrefabInstance: {fileID: 1180855573937670826}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1361041096053096741 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 180247653683841935, guid: 05757ce899b88480d9418853c6911aae, type: 3}
-  m_PrefabInstance: {fileID: 1180855573937670826}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1544288080950740420 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 364039712310562670, guid: 05757ce899b88480d9418853c6911aae, type: 3}
-  m_PrefabInstance: {fileID: 1180855573937670826}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &3857362058846886359 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2732321277140996989, guid: 05757ce899b88480d9418853c6911aae, type: 3}
   m_PrefabInstance: {fileID: 1180855573937670826}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &4852297372961534414 stripped
@@ -324,11 +236,6 @@ Transform:
 --- !u!95 &5124969353354999299 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 6304108855154752681, guid: 05757ce899b88480d9418853c6911aae, type: 3}
-  m_PrefabInstance: {fileID: 1180855573937670826}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &6308956500878062918 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5183317035809128428, guid: 05757ce899b88480d9418853c6911aae, type: 3}
   m_PrefabInstance: {fileID: 1180855573937670826}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7266620601729636778 stripped
@@ -369,23 +276,5 @@ MonoBehaviour:
       Value: {fileID: 1879562696950951745}
     - Key: 5
       Value: {fileID: 7708955213255206975}
-  hat_Pivot: {fileID: 7616608581382547674}
-  glasses_Pivot: {fileID: 6842067246102195604}
   shoe_left_Pivot: {fileID: 1361041096053096741}
   shoe_right_Pivot: {fileID: 4852297372961534414}
-  mouth: {fileID: 8542869790540030940}
-  eyelash: {fileID: 6308956500878062918}
-  palmLeft: {fileID: 1069616277796660946}
-  palmRight: {fileID: 7559776655577469776}
-  footLeft: {fileID: 649616984779724754}
-  footRight: {fileID: 3857362058846886359}
---- !u!4 &7559776655577469776 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8685901288906693114, guid: 05757ce899b88480d9418853c6911aae, type: 3}
-  m_PrefabInstance: {fileID: 1180855573937670826}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &8542869790540030940 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7416693204865886582, guid: 05757ce899b88480d9418853c6911aae, type: 3}
-  m_PrefabInstance: {fileID: 1180855573937670826}
-  m_PrefabAsset: {fileID: 0}

@@ -8,6 +8,9 @@ namespace BarbieFashionDesinger
         [SerializeField] private Sprite hatSprite;
         [SerializeField] private Sprite hatSprite_back;
 
+        [Space]
+        public bool hide_African_HairBun = false;
+
 
         public Sprite Get_HatSprite()
         {

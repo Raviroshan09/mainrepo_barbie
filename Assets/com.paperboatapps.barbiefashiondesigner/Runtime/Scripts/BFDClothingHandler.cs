@@ -10,19 +10,6 @@ using pblib;
 
 namespace BarbieFashionDesinger
 {
-
-    [Serializable]
-    public struct ClothingData
-    {
-        public BFDConstants.ThemesEnum theme;
-
-        [SerializedDictionary("Item", "SO")]
-        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> items;
-
-        [SerializedDictionary("Patterns", "SO")]
-        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> itemsPattern;
-    }
-
     public class BFDClothingHandler : MonoBehaviour
     {
         [Serializable]
@@ -34,7 +21,6 @@ namespace BarbieFashionDesinger
 
         public static BFDClothingHandler Instance { get; private set; }
 
-        //[SerializeField] private CharacterSO[] allCharacters;
 
         //public Character character;
         [Header("Scene Values")]
@@ -48,8 +34,8 @@ namespace BarbieFashionDesinger
 
         SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict;
 
-        [Header("Clothing Values")]
-        [SerializeField] private ClothingData[] clothingData;
+        [Header("Clothing Database")]
+        public BFDClothingDataSO clothingDataSO;
 
         [Space]
         public Material topMat;
@@ -231,7 +217,7 @@ namespace BarbieFashionDesinger
 
         void AddThemeContent(BFDConstants.CustomizableItemsEnum itemsEnum, BFDConstants.ThemesEnum targetTheme)
         {
-            ClothingData themeClothingData = clothingData.FirstOrDefault(data => data.theme == targetTheme);
+            ClothingData themeClothingData = clothingDataSO.clothingData.FirstOrDefault(data => data.theme == targetTheme);
 
             //Cloths
             if (themeClothingData.items.TryGetValue(itemsEnum, out BFDWearableBaseSO[] themeItems))
@@ -261,18 +247,18 @@ namespace BarbieFashionDesinger
 
         ScriptableObject GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum itemEnum)
         {
-            int randomThemeIndex = UnityEngine.Random.Range(0, clothingData.Length);
-            int randomItemIndex = UnityEngine.Random.Range(0, clothingData[randomThemeIndex].items[itemEnum].Length);
+            int randomThemeIndex = UnityEngine.Random.Range(0, clothingDataSO.clothingData.Length);
+            int randomItemIndex = UnityEngine.Random.Range(0, clothingDataSO.clothingData[randomThemeIndex].items[itemEnum].Length);
 
-            return clothingData[randomThemeIndex].items[itemEnum][randomItemIndex];
+            return clothingDataSO.clothingData[randomThemeIndex].items[itemEnum][randomItemIndex];
         }
 
         ScriptableObject GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum itemEnum)
         {
-            int randomThemeIndex = UnityEngine.Random.Range(0, clothingData.Length);
-            int randomItemIndex = UnityEngine.Random.Range(0, clothingData[randomThemeIndex].itemsPattern[itemEnum].Length);
+            int randomThemeIndex = UnityEngine.Random.Range(0, clothingDataSO.clothingData.Length);
+            int randomItemIndex = UnityEngine.Random.Range(0, clothingDataSO.clothingData[randomThemeIndex].itemsPattern[itemEnum].Length);
 
-            return clothingData[randomThemeIndex].itemsPattern[itemEnum][randomItemIndex];
+            return clothingDataSO.clothingData[randomThemeIndex].itemsPattern[itemEnum][randomItemIndex];
         }
 
         void SetupCameraZoom_Initial()

@@ -103,6 +103,7 @@ namespace BarbieFashionDesinger
 #endif
 
             totalPicturesCount = m_sprites_path.Count;
+            print("Total Pictures Count: " + totalPicturesCount);
         }
 
 
@@ -117,6 +118,7 @@ namespace BarbieFashionDesinger
 
             for (int i = 0; i < initialPictureCount; i++)
             {
+                print("Loading sprite from path: " + m_sprites_path[i]);
                 m_sprites.Add(GetSprite_FromPath(m_sprites_path[i]));
             }
         }
@@ -128,6 +130,7 @@ namespace BarbieFashionDesinger
         {
             if (File.Exists(filePath))
             {
+                print("File exists: " + filePath);
                 byte[] imageBytes = File.ReadAllBytes(filePath);
 
                 Texture2D tex = new Texture2D(2, 2);
@@ -140,7 +143,7 @@ namespace BarbieFashionDesinger
             }
             else
             {
-                Debug.LogWarning("Sprite image not found at: " + filePath);
+                print("File does not exist: " + filePath);
                 return null;
             }
         }

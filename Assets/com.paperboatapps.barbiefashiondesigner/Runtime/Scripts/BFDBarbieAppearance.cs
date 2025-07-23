@@ -17,9 +17,6 @@ namespace BarbieFashionDesinger
         public BFDConstants.BodyType bodyType;
 
 
-
-
-
         [Header("Body")]
         public SpriteRenderer forearm_r_sr;
         public SpriteRenderer arm_r_sr;
@@ -43,12 +40,12 @@ namespace BarbieFashionDesinger
         public GameObject defaultTop;
         public GameObject defaultBottom;
 
-        void Start()
+        void Awake()
         {
             if (autoSwitchEthnicity)
             {
                 print("CURRENT_ETHNICITY: " + BFDConstants.CURRENT_ETHNICITY);
-                SwitchEthnicity(BFDConstants.CURRENT_ETHNICITY);
+                SwitchEthnicity(BFDConstants.CURRENT_ETHNICITY);//Need to do in awake or else glasses and hats will not work, as they will move inside of it and then it will be deleted
             }
         }
 
@@ -72,7 +69,7 @@ namespace BarbieFashionDesinger
             }
         }
 
-        void SwitchEthnicity(BFDConstants.Ethnicity ethnicity)
+        public void SwitchEthnicity(BFDConstants.Ethnicity ethnicity)
         {
             BFDBarbieProfileSO barbieSprites = gameDataSO.GetCharacter(ethnicity, bodyType);
 
@@ -84,7 +81,6 @@ namespace BarbieFashionDesinger
                 // SpriteResolver resolver = spriteLibraries[i].GetComponent<SpriteResolver>();
                 // resolver.SetCategoryAndLabel(resolver.GetCategory(), resolver.GetLabel());
             }
-
 
             AssignTexture(barbieSprites.forearm_r, forearm_r_sr);
             AssignTexture(barbieSprites.arm_r, arm_r_sr);
@@ -163,5 +159,18 @@ namespace BarbieFashionDesinger
             }
         }
 
+        public void Alter_AfricanHairBun(bool isActive)
+        {
+            BFDBarbieFace barbieFace = mFace.GetComponent<BFDBarbieFace>();
+            barbieFace.Alter_AfricanHairBun(isActive);
+        }
+
+        public void Set_FeetsVisibility(bool isActive)
+        {
+            feet_l_sr.gameObject.SetActive(isActive);
+            feet_r_sr.gameObject.SetActive(isActive);
+        }
     }
+
 }
+
