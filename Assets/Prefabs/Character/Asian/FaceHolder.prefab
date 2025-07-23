@@ -532,6 +532,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5869531790438127831}
+  - component: {fileID: 4072051131536128907}
   m_Layer: 0
   m_Name: FaceHolder
   m_TagString: Untagged
@@ -555,8 +556,25 @@ Transform:
   - {fileID: 2967796433993364787}
   - {fileID: 7980239935403941591}
   - {fileID: 106464954750131469}
+  - {fileID: 5689427987726758169}
+  - {fileID: 1239410038531029339}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
+--- !u!114 &4072051131536128907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2669216309756895698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efb7835e79f4b404193dd560c0b2bfe1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ethnicity: 3
+  hatPivot: {fileID: 5689427987726758169}
+  glassesPivot: {fileID: 1239410038531029339}
 --- !u!1 &2974033235457163936
 GameObject:
   m_ObjectHideFlags: 0
@@ -641,6 +659,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &2993887202866033476
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1239410038531029339}
+  m_Layer: 0
+  m_Name: Glasses_Pivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1239410038531029339
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2993887202866033476}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.00000029802317, w: 1}
+  m_LocalPosition: {x: 0.001999855, y: 1.6620045, z: 0}
+  m_LocalScale: {x: 0.4699998, y: 0.4699998, z: 0.47}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5869531790438127831}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
 --- !u!1 &3826141022522827769
 GameObject:
   m_ObjectHideFlags: 0
@@ -1042,6 +1091,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1801581162465332021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7418859238238817748
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5689427987726758169}
+  m_Layer: 0
+  m_Name: Hat_Pivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5689427987726758169
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7418859238238817748}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.00000029802317, w: 1}
+  m_LocalPosition: {x: 0.196, y: 3.188, z: 0}
+  m_LocalScale: {x: 1.0999997, y: 1.0999997, z: 1.1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5869531790438127831}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
 --- !u!1 &7741404733830186325
 GameObject:
   m_ObjectHideFlags: 0
