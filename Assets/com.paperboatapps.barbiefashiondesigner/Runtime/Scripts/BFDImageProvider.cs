@@ -19,6 +19,7 @@ namespace BarbieFashionDesinger
         /// The rest will be loaded when the user scrolls.
         /// </summary>
         public int initialPictureCount = 10;
+        [HideInInspector] public int initialPictureCount_Actual = 0;
 
         /// <summary>
         /// Total number of images in the scrapbook.
@@ -51,7 +52,7 @@ namespace BarbieFashionDesinger
             {
                 Destroy(gameObject);
             }
-
+            initialPictureCount_Actual = initialPictureCount;
             SetupImageProvider();
         }
 
@@ -84,6 +85,8 @@ namespace BarbieFashionDesinger
         /// </summary>
         public void LoadImagePaths()
         {
+            m_sprites_path.Clear();
+
             string directoryPath = Application.persistentDataPath + "/" + BFDConstants.ScrapbookFolder;
             if (!Directory.Exists(directoryPath)) Directory.CreateDirectory(directoryPath);
 
@@ -113,6 +116,8 @@ namespace BarbieFashionDesinger
         /// </summary>
         void LoadInitialSprites()
         {
+            m_sprites.Clear();
+
             //m_sprites = new Sprite[m_sprites_path.Count];
             if (m_sprites_path.Count < initialPictureCount) initialPictureCount = m_sprites_path.Count;
 
@@ -182,6 +187,30 @@ namespace BarbieFashionDesinger
                     break;
                 }
             }
+        }
+
+        /// <summary>
+        /// When user clicks a picture add sticker and presses the save button in the game [Studio Scene]
+        /// </summary>
+        public void AddImage(string imageName, string imagePath, Texture2D tex)
+        {
+            if (tex == null)
+            {
+                Debug.LogError("Texture is null. Cannot add image.");
+                return;
+            }
+
+            print("Adding image in msprites_path");
+            m_sprites_path.Add(imagePath);
+
+
+            print("Adding image in m_sprites");
+            Sprite sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f));
+            m_sprites.Add(sprite);
+            sprite.name = imageName;
+
+            totalPicturesCount += 1;
+            if (initialPictureCount < initialPictureCount_Actual) initialPictureCount += 1;
         }
     }
 }

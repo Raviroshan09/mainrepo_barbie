@@ -77,14 +77,17 @@ namespace BarbieFashionDesinger
         IEnumerator SavePictureCoroutine()
         {
             BFDStickersManager.Instance.PictureClickSetup();
-            CaptureUI();
-            yield return null;
+            yield return StartCoroutine(CaptureUI());
+
+            // yield return new WaitForSeconds(.1f);
+
             SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
         }
 
 
+
         //Saving 
-        public void CaptureUI()
+        IEnumerator CaptureUI()
         {
             // Convert UI RectTransform to screen coordinates
             Vector3[] corners = new Vector3[4];
@@ -95,12 +98,8 @@ namespace BarbieFashionDesinger
             float width = corners[2].x - corners[0].x;
             float height = corners[2].y - corners[0].y;
 
-            // Wait for end of frame to ensure UI is fully rendered
-            StartCoroutine(Capture(new Rect(x, y, width, height)));
-        }
+            Rect rect = new Rect(x, y, width, height);
 
-        IEnumerator Capture(Rect rect)
-        {
             yield return new WaitForEndOfFrame();
 
             // Read pixels from screen
@@ -118,6 +117,9 @@ namespace BarbieFashionDesinger
             string path = Path.Combine(directoryPath, imageName + ".png");
             File.WriteAllBytes(path, bytes);
             Debug.Log("Saved to: " + path);
+
+            // Add image to BFDImageProvider
+            BFDImageProvider.Instance.AddImage(imageName + ".png", path, tex);
         }
 
     }
