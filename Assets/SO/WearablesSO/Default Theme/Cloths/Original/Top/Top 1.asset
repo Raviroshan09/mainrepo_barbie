@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0482e3c0239b43038cff32e8974cd05, type: 3}
+  m_Name: Top 1
+  m_EditorClassIdentifier: 
+  id: 0
+  thumbnail: {fileID: 21300000, guid: cf2fc448c172746dcb711fd2bd416586, type: 3}
+  theme: 0
+  isLocked: 0
+  topPrefab: {fileID: 5699975492295725450, guid: 40328b1f459514df59ff479bfd4d4fd2, type: 3}
+  topData:
+    topName: Top 1
+    clothLayers:
+    - layerName: Torso
+      sortingOffset: 0
+      highlightTexture: {fileID: 2800000, guid: b4e5d4a048063433b9ad13aa3d708cd2, type: 3}
+      highlightColor: {r: 0, g: 0, b: 0, a: 0}
+      highlightOffset: {x: 0, y: 0}
+      shadowTexture: {fileID: 2800000, guid: 1866365247b1543e7be12297c5af45ca, type: 3}
+      shadowColor: {r: 0, g: 0, b: 0, a: 0}
+      shadowOffset: {x: 0, y: 0}
+      baseShapeTexture: {fileID: 0}
+      baseShapeColor: {r: 0, g: 0, b: 0, a: 0}
+      baseShapeOffset: {x: 0, y: 0}
