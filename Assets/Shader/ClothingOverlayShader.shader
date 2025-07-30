@@ -1,103 +1,167 @@
 Shader "PB/ClothingOverlayShader"
 {
-Properties
-{
-[NoScaleOffset] _MainTex("Base Sprite (PSB)", 2D) = "white" {}
-[NoScaleOffset] _OverlayTex("Overlay Texture", 2D) = "white" {}
-_OverlayOffset("Overlay Offset (X, Y)", Vector) = (0, 0, 0, 0)
-_OverlayColor("Overlay Color", Color) = (1, 1, 1, 1)
-_BaseOpacity("Base Opacity", Range(0, 1)) = 1
-}
-
-SubShader
-{
-Tags { "Queue" = "Transparent" "RenderType" = "Transparent" }
-LOD 100
-
-Pass
-{
-Blend SrcAlpha OneMinusSrcAlpha
-Cull Off
-ZWrite Off
-
-CGPROGRAM
-#pragma vertex vert
-#pragma fragment frag
-#include "UnityCG.cginc"
-
-sampler2D _MainTex;
-sampler2D _OverlayTex;
-float4 _MainTex_TexelSize;
-float4 _OverlayTex_TexelSize;
-float4 _OverlayOffset;
-float4 _OverlayColor;
-float _BaseOpacity;
-
-struct appdata
-{
-float4 vertex : POSITION;
-float2 uv : TEXCOORD0;
-float4 color : COLOR;
-};
-
-struct v2f
-{
-float2 uv : TEXCOORD0;
-float4 vertex : SV_POSITION;
-float4 color : COLOR;
-};
-
-v2f vert(appdata v)
-{
-v2f o;
-o.vertex = UnityObjectToClipPos(v.vertex);
-o.uv = v.uv;
-o.color = v.color;
-return o;
-}
-
-fixed4 frag(v2f i) : SV_Target
-{
-// Sample base color
-fixed4 baseCol = tex2D(_MainTex, i.uv) * i.color;
-float baseAlpha = baseCol.a;
-
-// When base opacity is 0, show overlay only (masked)
-if (_BaseOpacity <= 0.001)
-{
-float2 baseSize = float2(1.0 / _MainTex_TexelSize.x, 1.0 / _MainTex_TexelSize.y);
-float2 overlaySize = float2(1.0 / _OverlayTex_TexelSize.x, 1.0 / _OverlayTex_TexelSize.y);
-float2 scale = baseSize / overlaySize;
-
-float2 overlayUV = (i.uv - 0.5) * scale + 0.5 + _OverlayOffset.xy;
-fixed4 overlayCol = tex2D(_OverlayTex, overlayUV) * _OverlayColor;
-overlayCol.a *= baseAlpha;
-return overlayCol;
-}
-
-fixed4 finalBaseCol = fixed4(baseCol.rgb, baseCol.a * _BaseOpacity);
-
-bool hasOverlay = _OverlayTex_TexelSize.x > 0 && _OverlayTex_TexelSize.y > 0;
-if (!hasOverlay) return finalBaseCol;
-
-float2 baseSize = float2(1.0 / _MainTex_TexelSize.x, 1.0 / _MainTex_TexelSize.y);
-float2 overlaySize = float2(1.0 / _OverlayTex_TexelSize.x, 1.0 / _OverlayTex_TexelSize.y);
-float2 scale = baseSize / overlaySize;
-
-float2 overlayUV = (i.uv - 0.5) * scale + 0.5 + _OverlayOffset.xy;
-fixed4 overlayCol = tex2D(_OverlayTex, overlayUV) * _OverlayColor;
-
-if (overlayCol.a < 0.001 || (overlayCol.r > 0.99 && overlayCol.g > 0.99 && overlayCol.b > 0.99))
-return finalBaseCol;
-
-overlayCol.a *= baseAlpha;
-
-fixed3 finalRGB = lerp(finalBaseCol.rgb, overlayCol.rgb, overlayCol.a);
-float finalAlpha = max(finalBaseCol.a, overlayCol.a);
-
-return fixed4(finalRGB, finalAlpha);
-}
-ENDCG
-}
-}
-}
+    Properties
+    {
+    [NoScaleOffset] _MainTex ("Main Texture", 2D) = "white" {}
+    _MainColor("Main color", Color) = (1,1,1,1)
+    
+    //This is psb file resolution, checked in finder
+    _ReferenceResolution("Reference Resolution", Vector) = (1612, 3486, 0, 0)
+    
+    [NoScaleOffset] _Highlight("Highlight", 2D) = "white" {}
+    _HighlightColor("Highlight Color", Color) = (1,1,1,1)
+    _Highlight_ST("Highlight Tiling & Offset", Vector) = (1,1,0,0)
+    
+    [NoScaleOffset] _ShadowTex("Shadow", 2D) = "white" {}
+    _ShadowColor("Shadow Color", Color) = (1,1,1,1)
+    _ShadowTex_ST("Shadow Tiling & Offset", Vector) = (1,1,0,0)
+    
+    [NoScaleOffset] _PatternTex("Pattern", 2D) = "white" {}
+    _PatternColor("Pattern Color", Color) = (1,1,1,1)
+    _PatternTex_ST("Pattern Tiling & Offset", Vector) = (1,1,0,0)
+    
+    [NoScaleOffset]_BaseTex("Base Texture", 2D) = "white" {}
+    _BaseColor("Base Color", Color) = (1,1,1,1)
+    _BaseTex_ST("Base Tiling & Offset", Vector) = (1,1,0,0)
+    }
+    
+    SubShader
+    {
+        Tags { "Queue"="Transparent" "RenderType"="Transparent" }
+    
+    LOD 100
+    
+    Pass
+    {
+    Tags { "Queue"="Transparent" "RenderType"="Transparent" }
+    Blend One OneMinusSrcAlpha
+    
+    CGPROGRAM
+    #pragma vertex vert
+    #pragma fragment frag
+    #include "UnityCG.cginc"
+    
+    struct appdata
+    {
+    float4 vertex : POSITION;
+    float2 uv : TEXCOORD0;
+    float4 color : COLOR;
+    };
+    
+    struct v2f
+    {
+    float2 uv : TEXCOORD0;
+    float4 vertex : SV_POSITION;
+    float4 color : COLOR;
+    };
+    
+    sampler2D _MainTex;
+    sampler2D _BaseTex;
+    sampler2D _Highlight;
+    sampler2D _ShadowTex;
+    sampler2D _PatternTex;
+    
+    float4 _MainTex_ST;
+    float4 _MainTex_TexelSize;
+    float4 _BaseTex_TexelSize;
+    float4 _ShadowTex_TexelSize;
+    float4 _Highlight_TexelSize;
+    float4 _PatternTex_TexelSize;
+    
+    float4 _MainColor;
+    float4 _BaseColor;
+    float4 _HighlightColor;
+    float4 _ShadowColor;
+    float4 _PatternColor;
+    
+    float4 _BaseTex_ST;
+    float4 _Highlight_ST;
+    float4 _ShadowTex_ST;
+    float4 _PatternTex_ST;
+    
+    float4 _ReferenceResolution;
+    
+    v2f vert(appdata v)
+    {
+    v2f o;
+    o.vertex = UnityObjectToClipPos(v.vertex);
+    o.uv = v.uv;
+    o.color = v.color;
+    return o;
+    }
+    
+    fixed4 frag(v2f i) : SV_Target
+    {  
+        float2 RefSize = _ReferenceResolution.xy;
+        float2 BaseUV;
+        fixed4 col = float4(0, 0, 0, 0);
+    
+        //col = tex2D(_MainTex, i.uv) * _MainColor;
+    
+        float alphaMask = tex2D(_MainTex, i.uv).a;
+    
+    
+        fixed4 BaseCol;
+        // Base (preserves its own proportion relative to reference resolution)
+        if (_BaseTex_TexelSize.z > 1)
+        {
+            float2 BaseSize = float2(1.0 / _BaseTex_TexelSize.x, 1.0 / _BaseTex_TexelSize.y);
+            float2 scale = RefSize / BaseSize;
+            BaseUV = (i.uv - 0.5) * scale + 0.5 + _BaseTex_ST.zw;
+            BaseUV *= _BaseTex_ST.xy;
+    
+            BaseCol = tex2D(_BaseTex, BaseUV) * _BaseColor;
+            BaseCol.rgb *= BaseCol.a; // Premultiply before lerp
+            col = lerp(col, BaseCol, BaseCol.a);
+        }
+    
+        // Pattern (preserves its own proportion relative to reference resolution)
+        if (_PatternTex_TexelSize.z > 1)
+        {
+            float2 PatternSize = float2(1.0 / _PatternTex_TexelSize.x, 1.0 / _PatternTex_TexelSize.y);
+            float2 scale = RefSize / PatternSize;
+            float2 PatternUV = (i.uv - 0.5) * scale + 0.5 + _PatternTex_ST.zw;
+            PatternUV *= _PatternTex_ST.xy;
+    
+            fixed4 PatternCol = tex2D(_PatternTex, PatternUV) * _PatternColor;
+            float baseAlphaMask = tex2D(_BaseTex, BaseUV).a;
+            PatternCol.a *= alphaMask * baseAlphaMask;
+            col = lerp(col, float4(PatternCol.rgb, 1), PatternCol.a);
+        }
+    
+        // Shadow
+        if (_ShadowTex_TexelSize.z > 1)
+        {
+            float2 shadowSize = float2(1.0 / _ShadowTex_TexelSize.x, 1.0 / _ShadowTex_TexelSize.y);
+            float2 scale = RefSize / shadowSize;
+            float2 shadowUV = (i.uv - 0.5) * scale + 0.5 + _ShadowTex_ST.zw;
+            shadowUV *= _ShadowTex_ST.xy;
+    
+            fixed4 shadowCol = tex2D(_ShadowTex, shadowUV) * _ShadowColor;
+            shadowCol.a *= alphaMask;
+            col = lerp(col, float4(shadowCol.rgb, 1), shadowCol.a);
+        }
+    
+        // Highlight
+        if (_Highlight_TexelSize.z > 1)
+        {
+            float2 highlightSize = float2(1.0 / _Highlight_TexelSize.x, 1.0 / _Highlight_TexelSize.y);
+            float2 scale = RefSize / highlightSize;
+            float2 highlightUV = (i.uv - 0.5) * scale + 0.5 + _Highlight_ST.zw;
+            highlightUV *= _Highlight_ST.xy;
+    
+            fixed4 highlightCol = tex2D(_Highlight, highlightUV) * _HighlightColor;
+            highlightCol.a *= alphaMask;
+            col = lerp(col, float4(highlightCol.rgb, 1), highlightCol.a);
+        }
+    
+        // Final alpha should be alphaMask
+        //col.a = alphaMask;
+    
+        return col;
+    }
+    
+    ENDCG
+    }
+    }
+    }
