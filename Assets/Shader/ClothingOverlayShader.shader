@@ -1,11 +1,11 @@
-Shader "PB/SimplePatternOverlay"
+Shader "PB/ClothingOverlayShader"
 {
-
 Properties
 {
 [NoScaleOffset] _MainTex("Base Sprite (PSB)", 2D) = "white" {}
 [NoScaleOffset] _OverlayTex("Overlay Texture", 2D) = "white" {}
 _OverlayOffset("Overlay Offset (X, Y)", Vector) = (0, 0, 0, 0)
+_OverlayColor("Overlay Color", Color) = (1, 1, 1, 1)
 _BaseOpacity("Base Opacity", Range(0, 1)) = 1
 }
 
@@ -30,6 +30,7 @@ sampler2D _OverlayTex;
 float4 _MainTex_TexelSize;
 float4 _OverlayTex_TexelSize;
 float4 _OverlayOffset;
+float4 _OverlayColor;
 float _BaseOpacity;
 
 struct appdata
@@ -59,56 +60,38 @@ fixed4 frag(v2f i) : SV_Target
 {
 // Sample base color
 fixed4 baseCol = tex2D(_MainTex, i.uv) * i.color;
-float baseAlpha = baseCol.a; // Save unmodified alpha for masking
+float baseAlpha = baseCol.a;
 
-
-// When base opacity is 0, only show overlay (masked by base shape)
+// When base opacity is 0, show overlay only (masked)
 if (_BaseOpacity <= 0.001)
 {
-// Calculate overlay UV scaling
 float2 baseSize = float2(1.0 / _MainTex_TexelSize.x, 1.0 / _MainTex_TexelSize.y);
 float2 overlaySize = float2(1.0 / _OverlayTex_TexelSize.x, 1.0 / _OverlayTex_TexelSize.y);
 float2 scale = baseSize / overlaySize;
 
 float2 overlayUV = (i.uv - 0.5) * scale + 0.5 + _OverlayOffset.xy;
-fixed4 overlayCol = tex2D(_OverlayTex, overlayUV);
-
-// Mask overlay with base alpha but don't blend with base color
+fixed4 overlayCol = tex2D(_OverlayTex, overlayUV) * _OverlayColor;
 overlayCol.a *= baseAlpha;
 return overlayCol;
 }
 
-// Apply base opacity to base color
 fixed4 finalBaseCol = fixed4(baseCol.rgb, baseCol.a * _BaseOpacity);
 
-// Check if we have valid overlay texture dimensions (not a default white texture)
 bool hasOverlay = _OverlayTex_TexelSize.x > 0 && _OverlayTex_TexelSize.y > 0;
+if (!hasOverlay) return finalBaseCol;
 
-// If no overlay or overlay texel size is invalid, just return the base
-if (!hasOverlay || _OverlayTex_TexelSize.x == 0 || _OverlayTex_TexelSize.y == 0)
-{
-return finalBaseCol;
-}
-
-// Calculate overlay UV scaling
 float2 baseSize = float2(1.0 / _MainTex_TexelSize.x, 1.0 / _MainTex_TexelSize.y);
 float2 overlaySize = float2(1.0 / _OverlayTex_TexelSize.x, 1.0 / _OverlayTex_TexelSize.y);
 float2 scale = baseSize / overlaySize;
 
 float2 overlayUV = (i.uv - 0.5) * scale + 0.5 + _OverlayOffset.xy;
-fixed4 overlayCol = tex2D(_OverlayTex, overlayUV);
+fixed4 overlayCol = tex2D(_OverlayTex, overlayUV) * _OverlayColor;
 
-// Check if overlay has meaningful content (not just white/default)
-// If overlay alpha is very low or if it's pure white, treat as no overlay
 if (overlayCol.a < 0.001 || (overlayCol.r > 0.99 && overlayCol.g > 0.99 && overlayCol.b > 0.99))
-{
 return finalBaseCol;
-}
 
-// Mask overlay using original base alpha
 overlayCol.a *= baseAlpha;
 
-// Blend overlay on top of the opacity-adjusted base
 fixed3 finalRGB = lerp(finalBaseCol.rgb, overlayCol.rgb, overlayCol.a);
 float finalAlpha = max(finalBaseCol.a, overlayCol.a);
 

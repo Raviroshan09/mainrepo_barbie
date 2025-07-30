@@ -55,7 +55,8 @@ Shader "PB/FashionDesigner"
             float4 _PatternColor;
             float4 _MainTex_ST;
             float _PatternScrollSpeedX;
-float _PatternScrollSpeedY;
+            float _PatternScrollSpeedY;
+
             v2f vert(appdata v)
             {
                 v2f o;
@@ -79,7 +80,7 @@ float _PatternScrollSpeedY;
                 {
                     static const float2 uvScale = float2(_MainTex_TexelSize.z / _PatternReferenceSize, _MainTex_TexelSize.w / _PatternReferenceSize);
                     float2 patternScroll = float2(_PatternScrollSpeedX, _PatternScrollSpeedY) * _Time.y;
-float2 patternUV = i.uv * uvScale * _PatternTex_ST.xy + _PatternTex_ST.zw + patternScroll;
+                    float2 patternUV = i.uv * uvScale * _PatternTex_ST.xy + _PatternTex_ST.zw + patternScroll;
 
                     fixed4 patternCol = tex2D(_PatternTex, patternUV);
                     patternCol *= _PatternColor;
