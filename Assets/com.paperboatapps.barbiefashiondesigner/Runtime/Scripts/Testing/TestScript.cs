@@ -7,166 +7,167 @@ namespace BarbieFashionDesinger
 {
     public class TestScript : MonoBehaviour
     {
+        [Header("Sprite Settings")]
+        public Sprite sprite;
+        public Material targetMaterial;
+        public string texturePropertyName = "_MainTex";
+        public bool fitMode = true; // true = fit, false = fill
 
-        public Animator animator;
+        [Header("Visible Area Controls")]
+        [Space(10)]
+        [Range(0f, 1f)] public float visibleWidth = 1f;
+        [Range(0f, 1f)] public float visibleHeight = 1f;
+        public Vector2 visibleOffset = Vector2.zero;
+        [Range(0f, 0.1f)] public float maskFeather = 0.02f;
 
-        private List<string> animationNames = new List<string>();
-        private int currentIndex = 0;
+        [Header("Quick Presets")]
+        [Space(5)]
+        public bool applyCircularMask = false;
+        [Range(0.1f, 1f)] public float circularRadius = 0.5f;
 
-        void Start()
-        {
-            animator = GetComponent<Animator>();
-            if (animator == null || animator.runtimeAnimatorController == null)
-            {
-                Debug.LogError("Animator or AnimatorController is missing.");
-                return;
-            }
-
-            // Get all animation clip names
-            foreach (var clip in animator.runtimeAnimatorController.animationClips)
-            {
-                animationNames.Add(clip.name);
-            }
-        }
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (sprite != null && targetMaterial != null)
             {
-                PlayNextAnimation();
+                UpdateSpriteTexture();
+                UpdateVisibilityMask();
             }
         }
 
-        void PlayNextAnimation()
+        void UpdateSpriteTexture()
         {
-            if (animationNames.Count == 0) return;
+            // Set texture
+            targetMaterial.SetTexture(texturePropertyName, sprite.texture);
 
-            string nextAnim = animationNames[currentIndex];
-            animator.CrossFadeInFixedTime(nextAnim, 0);
-            Debug.Log("Playing animation: " + nextAnim);
+            // Calculate sprite UV rect
+            Rect uvRect = sprite.rect;
+            Vector2 textureSize = new Vector2(sprite.texture.width, sprite.texture.height);
 
-            currentIndex = (currentIndex + 1) % animationNames.Count;
+            Vector4 spriteUVRect = new Vector4(
+                uvRect.x / textureSize.x,
+                uvRect.y / textureSize.y,
+                uvRect.width / textureSize.x,
+                uvRect.height / textureSize.y
+            );
+
+            targetMaterial.SetVector("_SpriteUVRect", spriteUVRect);
+
+            // Calculate and set aspect ratio
+            float spriteAspect = uvRect.width / uvRect.height;
+            targetMaterial.SetFloat("_SpriteAspect", spriteAspect);
+            targetMaterial.SetFloat("_FitMode", fitMode ? 0f : 1f);
         }
 
+        void UpdateVisibilityMask()
+        {
+            // Apply circular preset if enabled
+            if (applyCircularMask)
+            {
+                visibleWidth = circularRadius;
+                visibleHeight = circularRadius;
+            }
 
-        //Cloth work start
+            // Update shader properties
+            targetMaterial.SetFloat("_VisibleWidth", visibleWidth);
+            targetMaterial.SetFloat("_VisibleHeight", visibleHeight);
+            targetMaterial.SetVector("_VisibleOffset", new Vector4(visibleOffset.x, visibleOffset.y, 0, 0));
+            targetMaterial.SetFloat("_MaskFeather", maskFeather);
+        }
 
-        // [SerializeField] private Transform clothsHolder;
-        // [SerializeField] private GameObject[] clothPrefab;
-        // [SerializeField] private Transform rootBone;
-        // int clothIndex = 0;
-        // GameObject oldCloth;
+        // Utility methods for runtime control
+        public void SetVisibleArea(float width, float height)
+        {
+            visibleWidth = Mathf.Clamp01(width);
+            visibleHeight = Mathf.Clamp01(height);
+        }
 
-        // void Update()
-        // {
-        //     if (Input.GetKeyDown(KeyCode.Space))
-        //     {
-        //         spawnCloths();
-        //     }
-        // }
+        public void SetVisibleAreaWithOffset(float width, float height, Vector2 offset)
+        {
+            SetVisibleArea(width, height);
+            visibleOffset = offset;
+        }
 
-        // public void spawnCloths()
-        // {
-        //     if (oldCloth != null)
-        //     {
-        //         Destroy(oldCloth);
-        //     }
-        //     GameObject cloth = Instantiate(clothPrefab[clothIndex], clothsHolder);
-        //     oldCloth = cloth;
-        //     clothIndex++;
-        //     if (clothIndex >= clothPrefab.Length)
-        //     {
-        //         clothIndex = 0;
-        //     }
+        public void AnimateVisibleArea(float targetWidth, float targetHeight, float duration)
+        {
+            StartCoroutine(AnimateVisibleAreaCoroutine(targetWidth, targetHeight, duration));
+        }
 
-        //     cloth.transform.localPosition = Vector3.zero;
-        //     cloth.transform.localRotation = Quaternion.identity;
-        //     cloth.transform.localScale = Vector3.one;
+        public void AnimateOffset(Vector2 targetOffset, float duration)
+        {
+            StartCoroutine(AnimateOffsetCoroutine(targetOffset, duration));
+        }
 
-        //     cloth.gameObject.GetComponent<BFDCloth>().SetCloth(rootBone);
-        // }
+        // Animation coroutines
+        private System.Collections.IEnumerator AnimateVisibleAreaCoroutine(float targetWidth, float targetHeight, float duration)
+        {
+            float startWidth = visibleWidth;
+            float startHeight = visibleHeight;
+            float elapsed = 0f;
 
-        //Cloth work end
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = elapsed / duration;
 
-        // SpriteRenderer sr;
-        // public Camera targetCamera;
-        // void Start()
-        // {
-        //     sr = GetComponent<SpriteRenderer>();
-        //     FitToScreen(sr);
-        // }
-        // void Update()
-        // {
-        //     if (Input.GetKeyDown(KeyCode.Space))
-        //     {
-        //         FitToScreen(sr);
-        //         StartCoroutine(CaptureScreenshot());
-        //     }
-        // }
+                visibleWidth = Mathf.Lerp(startWidth, targetWidth, t);
+                visibleHeight = Mathf.Lerp(startHeight, targetHeight, t);
 
-        // void FitToScreen(SpriteRenderer sr)
-        // {
-        //     transform.localScale = Vector3.one; // Reset scale to 1:1
+                yield return null;
+            }
 
-        //     Camera cam = Camera.main;
-        //     float screenRatio = (float)Screen.width / (float)Screen.height;
-        //     float targetRatio = sr.sprite.bounds.size.x / sr.sprite.bounds.size.y;
+            visibleWidth = targetWidth;
+            visibleHeight = targetHeight;
+        }
 
-        //     print($"Screen Ratio: {screenRatio}, Target Ratio: {targetRatio}");
+        private System.Collections.IEnumerator AnimateOffsetCoroutine(Vector2 targetOffset, float duration)
+        {
+            Vector2 startOffset = visibleOffset;
+            float elapsed = 0f;
 
-        //     Vector3 scale;
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = elapsed / duration;
 
-        //     if (screenRatio >= targetRatio)
-        //     {
-        //         float width = 2f * cam.orthographicSize * screenRatio;
-        //         float scaleFactor = width / sr.bounds.size.x;
-        //         scale = Vector3.one * scaleFactor;
-        //     }
-        //     else
-        //     {
-        //         float height = 2f * cam.orthographicSize;
-        //         float scaleFactor = height / sr.bounds.size.y;
-        //         scale = Vector3.one * scaleFactor;
-        //     }
+                visibleOffset = Vector2.Lerp(startOffset, targetOffset, t);
 
-        //     transform.localScale = scale;
-        // }
+                yield return null;
+            }
 
+            visibleOffset = targetOffset;
+        }
 
-        // private IEnumerator CaptureScreenshot()
-        // {
-        //     int width = Screen.width; // Desired width of the screenshot
-        //     int height = Screen.height; // Desired height of the screenshot
+        // Quick preset methods
+        public void SetSquareMask(float size)
+        {
+            SetVisibleArea(size, size);
+        }
 
-        //     // Calculate the position of the region to capture (centered on the screen)
-        //     int x = (Screen.width - width) / 2; // Start X position
-        //     int y = (Screen.height - height) / 2; // Start Y position
+        public void SetRectangularMask(float width, float height)
+        {
+            SetVisibleArea(width, height);
+        }
 
-        //     // Create a temporary RenderTexture with the size of the screen
-        //     RenderTexture renderTex = new RenderTexture(Screen.width, Screen.height, 0);
-        //     targetCamera.targetTexture = renderTex;
+        public void CenterVisibleArea()
+        {
+            visibleOffset = Vector2.zero;
+        }
 
-        //     // Render the camera to the RenderTexture
-        //     targetCamera.Render();
-
-        //     // Activate the RenderTexture and read the pixels
-        //     RenderTexture.active = renderTex;
-        //     Texture2D screenshot = new Texture2D(width, height, TextureFormat.RGB24, false);
-        //     screenshot.ReadPixels(new Rect(x, y, width, height), 0, 0); // Read only the desired region
-        //     screenshot.Apply();
-
-        //     // Cleanup
-        //     targetCamera.targetTexture = null;
-        //     RenderTexture.active = null;
-        //     Destroy(renderTex);
-
-        //     // Convert to PNG and save
-        //     byte[] bytes = screenshot.EncodeToPNG();
-        //     string filePath = Path.Combine(Application.persistentDataPath, "screenshot_cropped.png");
-        //     File.WriteAllBytes(filePath, bytes);
-
-        //     Debug.Log($"Cropped screenshot saved to: {filePath}");
-
-        //     yield return null;
-        // }
+        public void CreateWipeEffect(float progress, bool horizontal = true)
+        {
+            if (horizontal)
+            {
+                visibleWidth = progress;
+                visibleHeight = 1f;
+                visibleOffset = new Vector2((progress - 1f) * 0.5f, 0f);
+            }
+            else
+            {
+                visibleWidth = 1f;
+                visibleHeight = progress;
+                visibleOffset = new Vector2(0f, (progress - 1f) * 0.5f);
+            }
+        }
     }
 }
+

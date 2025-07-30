@@ -67,6 +67,7 @@ namespace BarbieFashionDesinger
             if (sortingOrderEnum == BFDConstants.SortingOrderEnum.None)
             {
                 string m_name = gameObject.name;
+                m_name = RemoveEndSuffix(m_name); // Remove any suffix like _L or _R
 
                 if (Enum.TryParse(m_name, true, out BFDConstants.SortingOrderEnum enum_Value))
                 {
@@ -129,6 +130,14 @@ namespace BarbieFashionDesinger
                     }
                 }
             }
+        }
+        string RemoveEndSuffix(string name)
+        {
+            if (name.EndsWith("_L") || name.EndsWith("_R") || name.EndsWith("_l") || name.EndsWith("_r"))
+            {
+                return name.Substring(0, name.Length - 2); // Removes last 2 characters
+            }
+            return name;
         }
     }
 }

@@ -19,7 +19,8 @@ namespace BarbieFashionDesinger
         private static FieldInfo boneFieldInfo;
         private static PropertyInfo rootBoneProperty;
 
-        [SerializeField] private Transform rootBoneTest;
+        [Header("Runtime Variable")]
+        [SerializeField] private Transform rootBone;
 
         private void Awake()
         {
@@ -31,9 +32,9 @@ namespace BarbieFashionDesinger
 
         void Start()
         {
-            if (rootBoneTest != null)
+            if (rootBone != null)
             {
-                SetCloth(rootBoneTest);
+                SetCloth(rootBone);
             }
         }
 
@@ -143,20 +144,16 @@ namespace BarbieFashionDesinger
 
             for (int i = 0; i < allSprites.Length; i++)
             {
-                Transform parentTrans = allSprites[i].transform.parent != null ? allSprites[i].transform.parent : null;
-                //Make sure the parent transform is not null
-                if (parentTrans == null)
-                {
-                    Debug.LogError("Parent transform is null for sprite: " + allSprites[i].name);
-                    continue;
-                }
-
-                //Make sure parent transform has BFDSortingLayer component
-                BFDSortingLayer sortingLayer = parentTrans.GetComponent<BFDSortingLayer>();
+                //Checking parent for having BFDSortingLayer component
+                Transform sortinLayerTransform = allSprites[i].transform.parent;
+                BFDSortingLayer sortingLayer = sortinLayerTransform.GetComponent<BFDSortingLayer>();
                 if (sortingLayer == null)
                 {
-                    Debug.LogError("BFDSortingLayer component is missing on parent transform: " + parentTrans.name);
-                    continue;
+                    //Checking self for having BFDSortingLayer component
+                    sortinLayerTransform = allSprites[i].transform;
+                    sortingLayer = sortinLayerTransform.GetComponent<BFDSortingLayer>();
+
+                    if (sortingLayer == null) continue;
                 }
 
                 BFDConstants.SortingOrderEnum sortingOrderValue = sortingLayer.sortingOrderEnum;
