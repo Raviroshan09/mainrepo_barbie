@@ -1,0 +1,136 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace BarbieFashionDesinger
+{
+    public class SO_Filler : MonoBehaviour
+    {
+        public BFDTop_SO topSO;
+        public BFDBottom_SO bottomSO;
+        public BFDJacket_SO jacketSO;
+
+
+        [ContextMenu("Setup SO")]
+        public void SetupSO()
+        {
+            int childCount = transform.childCount;
+
+            ClearSO();
+
+            for (int i = 0; i < childCount; i++)
+            {
+                GameObject child = transform.GetChild(i).gameObject;
+                Material childMaterial = child.GetComponent<SpriteRenderer>().sharedMaterial;
+
+                string childName = child.name;
+                int sortingLayerValue = child.GetComponent<SpriteRenderer>().sortingOrder;
+
+                //Highlight
+                Texture highlightTex = childMaterial.GetTexture("_Highlight");
+                Color highlightColor = childMaterial.GetColor("_HighlightColor");
+                Vector4 highlightST = childMaterial.GetVector("_Highlight_ST");
+                Vector2 highlightTiling = new Vector2(highlightST.x, highlightST.y);
+                Vector2 highlightOffset = new Vector2(highlightST.z, highlightST.w);
+
+                //Shadow
+                Texture shadowTex = childMaterial.GetTexture("_ShadowTex");
+                Color shadowColor = childMaterial.GetColor("_ShadowColor");
+                Vector4 shadowST = childMaterial.GetVector("_ShadowTex_ST");
+                Vector2 shadowTiling = new Vector2(shadowST.x, shadowST.y);
+                Vector2 shadowOffset = new Vector2(shadowST.z, shadowST.w);
+
+                //Base Pattern
+                Texture basePatternTex = childMaterial.GetTexture("_BasePattern");
+                Color basePatternColor = childMaterial.GetColor("_BasePatternColor");
+                Vector4 basePatternST = childMaterial.GetVector("_BasePatternTex_ST");
+                Vector2 basePatternTiling = new Vector2(basePatternST.x, basePatternST.y);
+                Vector2 basePatternOffset = new Vector2(basePatternST.z, basePatternST.w);
+
+                //Base Shape
+                Texture baseShapeTex = childMaterial.GetTexture("_BaseTex");
+                Color baseShapeColor = childMaterial.GetColor("_BaseColor");
+                Vector4 baseShapeST = childMaterial.GetVector("_BaseTex_ST");
+                Vector2 baseShapeTiling = new Vector2(baseShapeST.x, baseShapeST.y);
+                Vector2 baseShapeOffset = new Vector2(baseShapeST.z, baseShapeST.w);
+
+
+                //Add it in the topData. <<-----------
+                ClothLayerData layerData = new ClothLayerData();
+                layerData.layerName = childName;
+
+
+                //Highlight
+                if (highlightTex != null)
+                {
+                    layerData.highlightTexture = highlightTex;
+                    layerData.highlightColor = highlightColor;
+                    layerData.highlightTiling = highlightTiling;
+                    layerData.highlightOffset = highlightOffset;
+                }
+
+                //Shadow
+                if (shadowTex != null)
+                {
+                    layerData.shadowTexture = shadowTex;
+                    layerData.shadowColor = shadowColor;
+                    layerData.shadowTiling = shadowTiling;
+                    layerData.shadowOffset = shadowOffset;
+                }
+
+                //Base Pattern
+                if (basePatternTex != null)
+                {
+                    layerData.basePatternTexture = basePatternTex;
+                    layerData.basePatternColor = basePatternColor;
+                    layerData.basePatternTiling = basePatternTiling;
+                    layerData.basePatternOffset = basePatternOffset;
+                }
+
+                //Base Shape
+                if (baseShapeTex != null)
+                {
+                    layerData.baseShapeTexture = baseShapeTex;
+                    layerData.baseShapeColor = baseShapeColor;
+                    layerData.baseShapeTiling = baseShapeTiling;
+                    layerData.baseShapeOffset = baseShapeOffset;
+                }
+
+
+
+                //Add the layerData to the respective SO
+                if (topSO != null)
+                {
+                    topSO.clothData.Add(layerData);
+                }
+                else if (bottomSO != null)
+                {
+                    bottomSO.clothData.Add(layerData);
+                }
+                else if (jacketSO != null)
+                {
+                    jacketSO.clothData.Add(layerData);
+                }
+
+            }
+        }
+
+        void ClearSO()
+        {
+            if (topSO != null)
+            {
+                topSO.clothData.Clear();
+            }
+            else if (bottomSO != null)
+            {
+                bottomSO.clothData.Clear();
+            }
+            else if (jacketSO != null)
+            {
+                jacketSO.clothData.Clear();
+            }
+        }
+
+    }
+}
+
