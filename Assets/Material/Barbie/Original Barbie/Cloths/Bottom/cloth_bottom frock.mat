@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: cloth_bottom
-  m_Shader: {fileID: 4800000, guid: 5deebef63e412453c96e5a9c068c4252, type: 3}
+  m_Name: cloth_bottom frock
+  m_Shader: {fileID: 4800000, guid: b348d04e30d9d437abdae523607b8966, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -24,9 +24,9 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseTex:
-        m_Texture: {fileID: 2800000, guid: 4df2f829f80294fa696575f9ec647802, type: 3}
+        m_Texture: {fileID: 2800000, guid: 502894b0e0dd84b2fa20a5f8c5e865e7, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.41, y: -0.47}
+        m_Offset: {x: 0.41, y: -0.55}
     - _BumpMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -48,9 +48,9 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Highlight:
-        m_Texture: {fileID: 2800000, guid: 03e808d26b1e04a7fb398f794df9bf4c, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3c5d6607f0a364b56bcdf440be449175, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.41, y: -0.78}
+        m_Offset: {x: 0.41, y: -0.55}
     - _MainTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -68,13 +68,13 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _PatternTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: c52d332a702fd4f7781a4d098e6642f2, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+        m_Offset: {x: 0.41, y: 0.45}
     - _ShadowTex:
-        m_Texture: {fileID: 2800000, guid: 21195896156934881840513831db33b5, type: 3}
+        m_Texture: {fileID: 2800000, guid: b879e162fa3104980856220f8f422ac1, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.41, y: -0.47}
+        m_Offset: {x: 0.41, y: -0.55}
     m_Ints: []
     m_Floats:
     - _BumpScale: 1
@@ -94,12 +94,12 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.41509432, g: 0.41509432, b: 0.41509432, a: 1}
+    - _BaseColor: {r: 1, g: 0.68888617, b: 0.0141509175, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _HighlightColor: {r: 1, g: 1, b: 1, a: 0.59607846}
+    - _HighlightColor: {r: 1, g: 1, b: 1, a: 1}
     - _MainColor: {r: 1, g: 1, b: 1, a: 1}
     - _PatternColor: {r: 1, g: 1, b: 1, a: 1}
     - _ReferenceResolution: {r: 2062.782, g: 4095.855, b: 0, a: 0}
-    - _ShadowColor: {r: 0, g: 0, b: 0, a: 0.1764706}
+    - _ShadowColor: {r: 0, g: 0, b: 0, a: 0.5882353}
   m_BuildTextureStacks: []

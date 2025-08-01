@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: cloth_torso
-  m_Shader: {fileID: 4800000, guid: 5deebef63e412453c96e5a9c068c4252, type: 3}
+  m_Name: cloth_top_torso
+  m_Shader: {fileID: 4800000, guid: b348d04e30d9d437abdae523607b8966, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -25,18 +25,22 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _BaseTex:
-        m_Texture: {fileID: 2800000, guid: 8d5f362b50d9d4147a6a9ce49426b7ff, type: 3}
+    - _BasePattern:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.67, y: -0.467}
+        m_Offset: {x: 0, y: 0}
+    - _BaseTex:
+        m_Texture: {fileID: 2800000, guid: 56d2b22d8b2d248f4bfd22ce06579b80, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0.67, y: -0.498}
     - _ClothTex:
         m_Texture: {fileID: 2800000, guid: 54d3db9d6660b462f816343c5114cd90, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Highlight:
-        m_Texture: {fileID: 2800000, guid: 6aed0daf4192d465d9b6028e628a5efa, type: 3}
+        m_Texture: {fileID: 2800000, guid: d4cacdd3c0d984701b7ad86ed7736427, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.67, y: -0.6925}
+        m_Offset: {x: 0.67, y: -0.6946}
     - _HighlightTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -66,9 +70,9 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ShadowTex:
-        m_Texture: {fileID: 2800000, guid: 819fa10254696477b92910d2056e9eb5, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7aa764d2059e9448ea25962bb4ef84cb, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.671, y: -0.465}
+        m_Offset: {x: 0.67, y: -0.495}
     m_Ints: []
     m_Floats:
     - _Alpha: 1
@@ -100,6 +104,8 @@ Material:
     - _VisibleWidth: 0.939
     m_Colors:
     - _BaseColor: {r: 0.92941177, g: 0.42745098, b: 0.7176471, a: 1}
+    - _BasePatternColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BasePatternTex_ST: {r: 1, g: 1, b: 0, a: 0}
     - _BottomMask: {r: 0, g: 0.2, b: 0, a: 1}
     - _ClothColor: {r: 1, g: 0.33490568, b: 0.8701876, a: 1}
     - _ClothOffset: {r: 0, g: 0, b: 0, a: 0}

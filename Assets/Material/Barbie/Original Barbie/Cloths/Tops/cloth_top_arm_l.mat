@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: cloth_arm_l
-  m_Shader: {fileID: 4800000, guid: 5deebef63e412453c96e5a9c068c4252, type: 3}
+  m_Name: cloth_top_arm_l
+  m_Shader: {fileID: 4800000, guid: b348d04e30d9d437abdae523607b8966, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -25,10 +25,14 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BasePattern:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BaseTex:
         m_Texture: {fileID: 2800000, guid: 11805720a8f464fe68473870487a87a2, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: -0.372, y: 1.429}
+        m_Offset: {x: -0.372, y: 1.427}
     - _ClothTex:
         m_Texture: {fileID: 2800000, guid: 54d3db9d6660b462f816343c5114cd90, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -100,6 +104,8 @@ Material:
     - _VisibleWidth: 0.939
     m_Colors:
     - _BaseColor: {r: 0.92941177, g: 0.42745098, b: 0.7176471, a: 1}
+    - _BasePatternColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BasePatternTex_ST: {r: 1, g: 1, b: 0, a: 0}
     - _BottomMask: {r: 0, g: 0.2, b: 0, a: 1}
     - _ClothColor: {r: 1, g: 0.33490568, b: 0.8701876, a: 1}
     - _ClothOffset: {r: 0, g: 0, b: 0, a: 0}

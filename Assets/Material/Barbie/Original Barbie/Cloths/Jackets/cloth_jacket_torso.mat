@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: cloth_forearm_r
-  m_Shader: {fileID: 4800000, guid: 5deebef63e412453c96e5a9c068c4252, type: 3}
+  m_Name: cloth_jacket_torso
+  m_Shader: {fileID: 4800000, guid: b348d04e30d9d437abdae523607b8966, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -26,17 +26,17 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseTex:
-        m_Texture: {fileID: 2800000, guid: 1e62f6e67737248429264cde0cd61b35, type: 3}
+        m_Texture: {fileID: 2800000, guid: 6a3166e22a74b4de5b79e995fbe8a22b, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: -0.03, y: -0.16}
+        m_Offset: {x: 0.67, y: -0.476}
     - _ClothTex:
         m_Texture: {fileID: 2800000, guid: 54d3db9d6660b462f816343c5114cd90, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Highlight:
-        m_Texture: {fileID: 2800000, guid: b394f465473eb4798943952011dfd02c, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: -1.084, y: 0.857}
+        m_Offset: {x: 0.67, y: -0.6925}
     - _HighlightTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -66,9 +66,9 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ShadowTex:
-        m_Texture: {fileID: 2800000, guid: 94aeba9d2ac3543809a49cca850b9c58, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: -0.033, y: -0.135}
+        m_Offset: {x: 0.671, y: -0.465}
     m_Ints: []
     m_Floats:
     - _Alpha: 1
@@ -99,7 +99,7 @@ Material:
     - _VisibleHeight: 1
     - _VisibleWidth: 0.939
     m_Colors:
-    - _BaseColor: {r: 0.92941177, g: 0.42745098, b: 0.7176471, a: 1}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _BottomMask: {r: 0, g: 0.2, b: 0, a: 1}
     - _ClothColor: {r: 1, g: 0.33490568, b: 0.8701876, a: 1}
     - _ClothOffset: {r: 0, g: 0, b: 0, a: 0}
@@ -107,7 +107,7 @@ Material:
     - _HighlightColor: {r: 1, g: 1, b: 1, a: 1}
     - _HighlightOffset: {r: 0, g: 0, b: 0, a: 0}
     - _LeftMask: {r: 0, g: 0.2, b: 0.0419, a: 1}
-    - _MainColor: {r: 1, g: 1, b: 1, a: 0}
+    - _MainColor: {r: 1, g: 1, b: 1, a: 0.30588236}
     - _OriginalSpriteResolution: {r: 1024, g: 1024, b: 0, a: 0}
     - _OverlayAboveColor: {r: 0.8113208, g: 0.5444984, b: 0.2028302, a: 1}
     - _OverlayBelowColor: {r: 0.8679245, g: 0.74950796, b: 0.09416164, a: 1}
@@ -116,11 +116,11 @@ Material:
     - _OverlayOriginalSize: {r: 500.2, g: 1094.5, b: 0, a: 0}
     - _OverlayScale: {r: 1, g: 1, b: 0, a: 0}
     - _OverlayTint: {r: 1, g: 1, b: 1, a: 1}
-    - _PatternColor: {r: 1, g: 1, b: 1, a: 1}
+    - _PatternColor: {r: 0.6650944, g: 0.84309995, b: 1, a: 1}
     - _PatternOffset: {r: 0, g: 0, b: 0, a: 0}
     - _PatternScale: {r: 1.64, g: 1.47, b: 0, a: 0}
     - _PatternSpriteSize: {r: 499, g: 1082, b: 0, a: 0}
-    - _ReferenceResolution: {r: 2062.782, g: 4095.855, b: 0, a: 0}
+    - _ReferenceResolution: {r: 2062.7817, g: 4095.855, b: 0, a: 0}
     - _ReferenceSize: {r: 1024, g: 2048, b: 0, a: 0}
     - _RightMask: {r: 0.8, g: 1, b: 0, a: 1}
     - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
