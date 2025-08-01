@@ -3,7 +3,6 @@ Shader "PB/ClothingOverlayShader"
     Properties
     {
     [NoScaleOffset] _MainTex ("Main Texture", 2D) = "white" {}
-    _MainColor("Main color", Color) = (1,1,1,1)
     
     //This is psb file resolution, checked in finder
     _ReferenceResolution("Reference Resolution", Vector) = (1612, 3486, 0, 0)
@@ -19,7 +18,11 @@ Shader "PB/ClothingOverlayShader"
     [NoScaleOffset] _PatternTex("Pattern", 2D) = "white" {}
     _PatternColor("Pattern Color", Color) = (1,1,1,1)
     _PatternTex_ST("Pattern Tiling & Offset", Vector) = (1,1,0,0)
-    
+
+    [NoScaleOffset]_BasePattern("Base Texture", 2D) = "white" {}
+    _BasePatternColor("Base Color", Color) = (1,1,1,1)
+    _BasePatternTex_ST("Base Tiling & Offset", Vector) = (1,1,0,0)
+
     [NoScaleOffset]_BaseTex("Base Texture", 2D) = "white" {}
     _BaseColor("Base Color", Color) = (1,1,1,1)
     _BaseTex_ST("Base Tiling & Offset", Vector) = (1,1,0,0)
@@ -60,6 +63,7 @@ Shader "PB/ClothingOverlayShader"
     sampler2D _Highlight;
     sampler2D _ShadowTex;
     sampler2D _PatternTex;
+    sampler2D _BasePattern;
     
     float4 _MainTex_ST;
     float4 _MainTex_TexelSize;
@@ -67,17 +71,19 @@ Shader "PB/ClothingOverlayShader"
     float4 _ShadowTex_TexelSize;
     float4 _Highlight_TexelSize;
     float4 _PatternTex_TexelSize;
+    float4 _BasePattern_TexelSize;
     
-    float4 _MainColor;
     float4 _BaseColor;
     float4 _HighlightColor;
     float4 _ShadowColor;
     float4 _PatternColor;
+    float4 _BasePatternColor;
     
     float4 _BaseTex_ST;
     float4 _Highlight_ST;
     float4 _ShadowTex_ST;
     float4 _PatternTex_ST;
+    float4 _BasePatternTex_ST;
     
     float4 _ReferenceResolution;
     
@@ -96,7 +102,6 @@ Shader "PB/ClothingOverlayShader"
         float2 BaseUV;
         fixed4 col = float4(0, 0, 0, 0);
     
-        //col = tex2D(_MainTex, i.uv) * _MainColor;
     
         float alphaMask = tex2D(_MainTex, i.uv).a;
     
@@ -113,6 +118,19 @@ Shader "PB/ClothingOverlayShader"
             BaseCol = tex2D(_BaseTex, BaseUV) * _BaseColor;
             BaseCol.rgb *= BaseCol.a; // Premultiply before lerp
             col = lerp(col, BaseCol, BaseCol.a);
+        }
+
+        //Base Pattern (preserves its own proportion relative to reference resolution)
+        if (_BasePattern_TexelSize.z > 1)
+        {
+            float2 BasePatternSize = float2(1.0 / _BasePattern_TexelSize.x, 1.0 / _BasePattern_TexelSize.y);
+            float2 scale = RefSize / BasePatternSize;
+            float2 BasePatternUV = (i.uv - 0.5) * scale + 0.5 + _BasePatternTex_ST.zw;
+            BasePatternUV *= _BasePatternTex_ST.xy; 
+
+            fixed4 BasePatternCol = tex2D(_BasePattern, BasePatternUV) * _BasePatternColor;
+            BasePatternCol.a *= alphaMask ; 
+            col = lerp(col, float4(BasePatternCol.rgb, 1), BasePatternCol.a);
         }
     
         // Pattern (preserves its own proportion relative to reference resolution)
