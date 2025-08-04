@@ -1083,6 +1083,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 272982508}
   m_CullTransparentMesh: 1
+--- !u!1 &277310216
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 277310218}
+  - component: {fileID: 277310217}
+  m_Layer: 0
+  m_Name: BFD_ImageProvider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &277310217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277310216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 669aee1551f264307b00051cc18ba896, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialPictureCount: 10
+  initialPictureCount_Actual: 0
+  totalPicturesCount: 0
+  m_sprites_path: []
+  m_sprites: []
+--- !u!4 &277310218
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277310216}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &283185564
 GameObject:
   m_ObjectHideFlags: 0
@@ -2190,11 +2239,15 @@ MonoBehaviour:
   jacketsHolder: {fileID: 0}
   crrTop_SO: {fileID: 0}
   crrBottom_SO: {fileID: 0}
+  crrTopHolder: {fileID: 0}
+  crrBottomHolder: {fileID: 0}
+  crrJacketHolder: {fileID: 0}
   topsPattern_Dict:
     _serializedList: []
   bottomPattern_Dict:
     _serializedList: []
-  originalOnlyTestingPurpose: 0
+  testEthnicity: 0
+  testBodyType: 0
 --- !u!210 &639908906
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -5210,7 +5263,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2407e128ee9394d73af4309a1859da86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animator: {fileID: 0}
+  sprite: {fileID: 0}
+  targetMaterial: {fileID: 0}
+  texturePropertyName: _MainTex
+  fitMode: 1
+  visibleWidth: 1
+  visibleHeight: 1
+  visibleOffset: {x: 0, y: 0}
+  maskFeather: 0.02
+  applyCircularMask: 0
+  circularRadius: 0.5
 --- !u!1 &1593678646
 GameObject:
   m_ObjectHideFlags: 0
@@ -6823,3 +6885,4 @@ SceneRoots:
   - {fileID: 1294091967}
   - {fileID: 1138696386}
   - {fileID: 1513852223}
+  - {fileID: 277310218}
