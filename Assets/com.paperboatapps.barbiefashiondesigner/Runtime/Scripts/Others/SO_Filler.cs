@@ -120,6 +120,31 @@ namespace BarbieFashionDesinger
 
             }
         }
+        public GameObject testCloth;
+        [ContextMenu("Spawn Dress")]
+        public void SpawnDress()
+        {
+            BFDCharacter bFDCharacter = transform.parent.parent.GetComponent<BFDCharacter>();
+
+            if (topSO != null)
+            {
+                // Spawn dress using topSO
+                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, topSO.clothData);
+            }
+            else if (bottomSO != null)
+            {
+                // Spawn dress using bottomSO
+                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, bottomSO.clothData);
+            }
+            else if (jacketSO != null)
+            {
+                // Spawn dress using jacketSO
+                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, jacketSO.clothData);
+            }
+        }
+
+
+
         public void SaveScriptableObject(ScriptableObject so)
         {
 #if UNITY_EDITOR

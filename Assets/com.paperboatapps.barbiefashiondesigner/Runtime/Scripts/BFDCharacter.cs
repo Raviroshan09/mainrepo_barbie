@@ -74,7 +74,6 @@ namespace BarbieFashionDesinger
                 if (characterBody != null) Destroy(characterBody.gameObject);
                 characterBody = Instantiate(gameDataSO.barbie_Curvy, transform).GetComponent<BFDCharacterBody>();
             }
-
             characterBody.GetComponent<BFDBarbieAppearance>().SwitchEthnicity(BFDConstants.CURRENT_ETHNICITY);
 
         }
@@ -560,7 +559,7 @@ namespace BarbieFashionDesinger
             return null;
         }
 
-        void Setup_Cloth(ref GameObject crrClothHolder, Transform clothHolder, List<ClothLayerData> clothData)
+        public void Setup_Cloth(ref GameObject crrClothHolder, Transform clothHolder, List<ClothLayerData> clothData)
         {
             if (crrClothHolder != null)
             {
