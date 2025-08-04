@@ -47,5 +47,17 @@ namespace BarbieFashionDesinger
         {
             return shoe_right_Pivot;
         }
+
+        public void PauseAnimator(bool pause)
+        {
+            if (pause)
+            {
+                animator.speed = 0;
+            }
+            else
+            {
+                animator.speed = 1;
+            }
+        }
     }
 }

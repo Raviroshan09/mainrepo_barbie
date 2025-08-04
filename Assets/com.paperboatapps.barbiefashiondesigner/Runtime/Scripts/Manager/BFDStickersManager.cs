@@ -19,7 +19,9 @@ namespace BarbieFashionDesinger
         [SerializeField] private Transform StickerHolder_BottomPanel;
 
         [Header("Frame")]
-        [SerializeField] private RectTransform polaroid_Rect;
+        [SerializeField] private RectTransform pictureContainer;
+        [SerializeField] private GameObject polaroidFrame;
+
 
 
         [Header("Sticker UI")]
@@ -101,11 +103,12 @@ namespace BarbieFashionDesinger
         public void PictureClickSetup()
         {
             stickerHandle.DisableEditingInstant();
+            polaroidFrame.SetActive(false);
         }
 
-        public RectTransform GetPolaroidRect()
+        public RectTransform GetPictureContainer()
         {
-            return polaroid_Rect;
+            return pictureContainer;
         }
 
         #region stickers

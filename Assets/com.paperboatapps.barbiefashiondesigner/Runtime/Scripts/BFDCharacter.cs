@@ -80,7 +80,6 @@ namespace BarbieFashionDesinger
 
         void Start()
         {
-
             RemoveHat();
             RemoveGlasses();
             RemoveShoes();
@@ -410,10 +409,11 @@ namespace BarbieFashionDesinger
 
         public void RemoveJacket()
         {
-            foreach (Transform child in jacketsHolder)
-            {
-                Destroy(child.gameObject);
-            }
+            Destroy(crrJacketHolder);
+            // foreach (Transform child in jacketsHolder)
+            // {
+            //     Destroy(child.gameObject);
+            // }
         }
 
         #endregion
@@ -547,6 +547,7 @@ namespace BarbieFashionDesinger
             }
             return null;
         }
+
         GameObject GetChildContainingName(Transform parent, string childName)
         {
             foreach (Transform child in parent)
@@ -643,6 +644,12 @@ namespace BarbieFashionDesinger
             }
 
         }
+
+        public void PauseCharacterAnimation(bool isStatus)
+        {
+            characterBody.PauseAnimator(isStatus);
+        }
+
         #endregion
     }
 }

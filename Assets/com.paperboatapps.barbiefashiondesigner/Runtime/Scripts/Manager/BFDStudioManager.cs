@@ -54,6 +54,7 @@ namespace BarbieFashionDesinger
 
         IEnumerator ClickPictureCoroutine()
         {
+            BFDCharacter.Instance.PauseCharacterAnimation(true);
             flashAnim.Play();
             yield return new WaitForSeconds(.1f);
 
@@ -63,6 +64,8 @@ namespace BarbieFashionDesinger
 
         public void ClickPictureAgain()
         {
+            BFDCharacter.Instance.PauseCharacterAnimation(false);
+
             clickPicturePanel.SetActive(true);
             addStickerPanel.SetActive(false);
         }

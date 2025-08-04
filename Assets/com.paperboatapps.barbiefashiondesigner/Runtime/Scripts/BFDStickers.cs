@@ -56,7 +56,7 @@ namespace BarbieFashionDesinger
 
         public bool IsInFrame()
         {
-            RectTransform polaroidRect = BFDStickersManager.Instance.GetPolaroidRect();
+            RectTransform polaroidRect = BFDStickersManager.Instance.GetPictureContainer();
             if (BFDStickersManager.Instance.IsCenterPointInside(mRect, polaroidRect))
             {
                 return true;
