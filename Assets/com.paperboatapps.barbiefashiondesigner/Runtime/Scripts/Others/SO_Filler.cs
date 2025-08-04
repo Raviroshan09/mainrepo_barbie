@@ -1,6 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace BarbieFashionDesinger
 {
@@ -10,6 +13,7 @@ namespace BarbieFashionDesinger
         public BFDBottom_SO bottomSO;
         public BFDJacket_SO jacketSO;
 
+#if UNITY_EDITOR
 
         [ContextMenu("Setup SO")]
         public void SetupSO()
@@ -101,18 +105,28 @@ namespace BarbieFashionDesinger
                 //Add the layerData to the respective SO
                 if (topSO != null)
                 {
-                    topSO.clothData.Add(layerData);
+                    topSO.clothData.Add(layerData); SaveScriptableObject(topSO);
+
                 }
                 else if (bottomSO != null)
                 {
-                    bottomSO.clothData.Add(layerData);
+                    bottomSO.clothData.Add(layerData); SaveScriptableObject(bottomSO);
                 }
                 else if (jacketSO != null)
                 {
-                    jacketSO.clothData.Add(layerData);
+                    jacketSO.clothData.Add(layerData); SaveScriptableObject(jacketSO);
                 }
 
+
             }
+        }
+        public void SaveScriptableObject(ScriptableObject so)
+        {
+#if UNITY_EDITOR
+            EditorUtility.SetDirty(so); // Mark as changed
+            AssetDatabase.SaveAssets(); // Write to disk
+            AssetDatabase.Refresh();    // Refresh project
+#endif
         }
 
         void ClearSO()
@@ -130,6 +144,9 @@ namespace BarbieFashionDesinger
                 jacketSO.clothData.Clear();
             }
         }
+#endif
+
+
 
     }
 }
