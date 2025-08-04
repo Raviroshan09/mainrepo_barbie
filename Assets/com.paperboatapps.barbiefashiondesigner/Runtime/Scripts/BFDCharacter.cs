@@ -37,6 +37,10 @@ namespace BarbieFashionDesinger
         public ScriptableObject crrTop_SO;
         public ScriptableObject crrBottom_SO;
 
+        public GameObject crrTopHolder;
+        public GameObject crrBottomHolder;
+        public GameObject crrJacketHolder;
+
         [Space]
         [SerializedDictionary("Tops SO", "Pattern SO")]
         public SerializedDictionary<ScriptableObject, ScriptableObject> topsPattern_Dict;
@@ -333,27 +337,12 @@ namespace BarbieFashionDesinger
 
         public void WearTop(ScriptableObject itemSO)
         {
+            characterBody.GetComponent<BFDBarbieAppearance>().defaultTop.SetActive(false); // Ensure African hair bun is hidden when wearing a top
+
             crrTop_SO = itemSO;
             BFDTop_SO topSO = itemSO as BFDTop_SO;
 
-            GameObject topPrefab = topSO.Get_TopPrefab();
-
-            if (topPrefab != null)
-            {
-                RemoveTop();
-
-                GameObject topInstance = Instantiate(topPrefab, topsHolder);
-
-                topInstance.transform.localPosition = Vector3.zero;
-                topInstance.transform.localRotation = Quaternion.identity;
-                topInstance.transform.localScale = Vector3.one;
-
-                topInstance.GetComponent<BFDCloth>().SetCloth(characterBody.Get_RootBone());
-            }
-            else
-            {
-                Debug.LogWarning("Top prefab is null");
-            }
+            Setup_Cloth(ref crrTopHolder, topsHolder, topSO.clothData);
 
             // Check if there's a pattern for the top
             if (topsPattern_Dict.TryGetValue(itemSO, out ScriptableObject patternSO))
@@ -380,27 +369,12 @@ namespace BarbieFashionDesinger
 
         public void WearBottom(ScriptableObject itemSO)
         {
+            characterBody.GetComponent<BFDBarbieAppearance>().defaultBottom.SetActive(false); // Ensure African hair bun is hidden when wearing a top
+
             crrBottom_SO = itemSO;
             BFDBottom_SO bottomSO = itemSO as BFDBottom_SO;
 
-            GameObject bottomPrefab = bottomSO.Get_BottomPrefab();
-
-            if (bottomPrefab != null)
-            {
-                RemoveBottom();
-
-                GameObject bottomInstance = Instantiate(bottomPrefab, bottomsHolder);
-
-                bottomInstance.transform.localPosition = Vector3.zero;
-                bottomInstance.transform.localRotation = Quaternion.identity;
-                bottomInstance.transform.localScale = Vector3.one;
-
-                bottomInstance.GetComponent<BFDCloth>().SetCloth(characterBody.Get_RootBone());
-            }
-            else
-            {
-                Debug.LogWarning("Bottom prefab is null");
-            }
+            Setup_Cloth(ref crrBottomHolder, bottomsHolder, bottomSO.clothData);
 
             // Check if there's a pattern for the bottom
             if (bottomPattern_Dict.TryGetValue(itemSO, out ScriptableObject patternSO))
@@ -430,24 +404,9 @@ namespace BarbieFashionDesinger
         {
             BFDJacket_SO jacketSO = itemSO as BFDJacket_SO;
 
-            GameObject jacketPrefab = jacketSO.Get_JacketPrefab();
+            Setup_Cloth(ref crrJacketHolder, jacketsHolder, jacketSO.clothData);
 
-            if (jacketPrefab != null)
-            {
-                RemoveJacket();
 
-                GameObject jacketInstance = Instantiate(jacketPrefab, jacketsHolder);
-
-                jacketInstance.transform.localPosition = Vector3.zero;
-                jacketInstance.transform.localRotation = Quaternion.identity;
-                jacketInstance.transform.localScale = Vector3.one;
-
-                jacketInstance.GetComponent<BFDCloth>().SetCloth(characterBody.Get_RootBone());
-            }
-            else
-            {
-                Debug.LogWarning("Jacket prefab is null");
-            }
         }
 
         public void RemoveJacket()
@@ -576,6 +535,114 @@ namespace BarbieFashionDesinger
         void Alter_AfricanHairBun(bool isActive)
         {
             characterBody.GetComponent<BFDBarbieAppearance>().Alter_AfricanHairBun(isActive);
+        }
+
+        GameObject GetChildByName(Transform parent, string childName)
+        {
+            foreach (Transform child in parent)
+            {
+                if (child.name == childName)
+                {
+                    return child.gameObject;
+                }
+            }
+            return null;
+        }
+        GameObject GetChildContainingName(Transform parent, string childName)
+        {
+            foreach (Transform child in parent)
+            {
+                if (childName.Contains(child.name))
+                {
+                    return child.gameObject;
+                }
+            }
+            return null;
+        }
+
+        void Setup_Cloth(ref GameObject crrClothHolder, Transform clothHolder, List<ClothLayerData> clothData)
+        {
+            if (crrClothHolder != null)
+            {
+                Destroy(crrClothHolder);
+            }
+            crrClothHolder = Instantiate(clothHolder.gameObject, clothHolder.parent);
+            crrClothHolder.SetActive(true);
+
+            for (int i = 0; i < clothData.Count; i++)
+            {
+                ClothLayerData layerData = clothData[i];
+
+                string layerName = layerData.layerName;
+
+                GameObject childObj = GetChildByName(crrClothHolder.transform, layerName);
+
+                if (childObj == null)
+                {
+                    GameObject targetChild = GetChildContainingName(crrClothHolder.transform, layerName);
+                    SpriteRenderer targetSpriteRenderer = targetChild.GetComponent<SpriteRenderer>();
+
+                    childObj = Instantiate(targetChild, crrClothHolder.transform);//Create a new instance of the child object
+                    childObj.name = layerName;
+
+                    childObj.GetComponent<SpriteRenderer>().sortingOrder += i;
+
+                    Material newMaterial = new Material(targetSpriteRenderer.sharedMaterial); // Create a new instance of the material
+                    childObj.GetComponent<SpriteRenderer>().material = newMaterial;
+
+                }
+
+                Material childMaterial = childObj.GetComponent<SpriteRenderer>().sharedMaterial;
+
+                //Highlight
+                if (layerData.highlightTexture != null)
+                {
+                    childMaterial.SetTexture("_Highlight", layerData.highlightTexture);
+                    childMaterial.SetColor("_HighlightColor", layerData.highlightColor);
+                    childMaterial.SetVector("_Highlight_ST", new Vector4(layerData.highlightTiling.x, layerData.highlightTiling.y, layerData.highlightOffset.x, layerData.highlightOffset.y));
+                }
+                else
+                {
+                    childMaterial.SetTexture("_Highlight", null);
+                }
+
+                //Shadow
+                if (layerData.shadowTexture != null)
+                {
+                    childMaterial.SetTexture("_ShadowTex", layerData.shadowTexture);
+                    childMaterial.SetColor("_ShadowColor", layerData.shadowColor);
+                    childMaterial.SetVector("_ShadowTex_ST", new Vector4(layerData.shadowTiling.x, layerData.shadowTiling.y, layerData.shadowOffset.x, layerData.shadowOffset.y));
+                }
+                else
+                {
+                    childMaterial.SetTexture("_ShadowTex", null);
+                }
+
+                //Base Pattern
+                if (layerData.basePatternTexture != null)
+                {
+                    childMaterial.SetTexture("_BasePattern", layerData.basePatternTexture);
+                    childMaterial.SetColor("_BasePatternColor", layerData.basePatternColor);
+                    childMaterial.SetVector("_BasePatternTex_ST", new Vector4(layerData.basePatternTiling.x, layerData.basePatternTiling.y, layerData.basePatternOffset.x, layerData.basePatternOffset.y));
+                }
+                else
+                {
+                    childMaterial.SetTexture("_BasePattern", null);
+                }
+
+                //Base Shape
+                if (layerData.baseShapeTexture != null)
+                {
+                    childMaterial.SetTexture("_BaseTex", layerData.baseShapeTexture);
+                    childMaterial.SetColor("_BaseColor", layerData.baseShapeColor);
+                    childMaterial.SetVector("_BaseTex_ST", new Vector4(layerData.baseShapeTiling.x, layerData.baseShapeTiling.y, layerData.baseShapeOffset.x, layerData.baseShapeOffset.y));
+                }
+                else
+                {
+                    childMaterial.SetTexture("_BaseTex", null);
+                }
+            }
+
         }
         #endregion
     }
