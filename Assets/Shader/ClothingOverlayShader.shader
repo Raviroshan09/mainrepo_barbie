@@ -5,7 +5,7 @@ Shader "PB/ClothingOverlayShader"
     [NoScaleOffset] _MainTex ("Main Texture", 2D) = "white" {}
     
     //This is psb file resolution, checked in finder
-    _ReferenceResolution("Reference Resolution", Vector) = (1612, 3486, 0, 0)
+    _ReferenceResolution("Reference Resolution", Vector) = (2062.782, 4095.855, 0, 0)
     
     [NoScaleOffset] _Highlight("Highlight", 2D) = "white" {}
     _HighlightColor("Highlight Color", Color) = (1,1,1,1)
