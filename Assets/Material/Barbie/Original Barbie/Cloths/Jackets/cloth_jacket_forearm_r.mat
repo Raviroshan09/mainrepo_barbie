@@ -25,6 +25,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BasePattern:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BaseTex:
         m_Texture: {fileID: 2800000, guid: 426e0eafb276f481f8d2075131036c7b, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -100,6 +104,8 @@ Material:
     - _VisibleWidth: 0.939
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BasePatternColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BasePatternTex_ST: {r: 1, g: 1, b: 0, a: 0}
     - _BottomMask: {r: 0, g: 0.2, b: 0, a: 1}
     - _ClothColor: {r: 1, g: 0.33490568, b: 0.8701876, a: 1}
     - _ClothOffset: {r: 0, g: 0, b: 0, a: 0}
