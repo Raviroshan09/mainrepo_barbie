@@ -91,6 +91,18 @@ namespace BarbieFashionDesinger
             Hat_BG
         }
 
+
+        // public enum BodyParts
+        // {
+        //     None,
+        //     arm_r,
+        //     forearm_r,
+        //     arm_l,
+        //     forearm_l,
+        //     torso,
+        //     bottom
+        // }
+
         #endregion
 
     }
