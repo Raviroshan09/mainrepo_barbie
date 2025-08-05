@@ -2671,7 +2671,7 @@ MonoBehaviour:
   transitionTime: 0.25
   barbieAnimIndex: 
   selection_Animation: FinalSelection
-  testEthnicity: 2
+  testEthnicity: 0
 --- !u!1 &1601462100
 GameObject:
   m_ObjectHideFlags: 0
@@ -3700,6 +3700,10 @@ PrefabInstance:
       propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1561068754}
+    - target: {fileID: 6274493879535937098, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 5ef42730904ee46c2b7edd9799f01116, type: 2}
     - target: {fileID: 8859243551783830742, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
       propertyPath: m_Enabled
       value: 1
