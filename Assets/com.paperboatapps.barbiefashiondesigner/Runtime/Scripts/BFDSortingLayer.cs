@@ -22,9 +22,10 @@ namespace BarbieFashionDesinger
 
         Dictionary<BFDConstants.SortingOrderEnum, int> GetSortingOrderDictionary()
         {
-#if UNITY_EDITOR
+
             if (!Application.isPlaying)
             {
+#if UNITY_EDITOR
                 // Load from asset path in Editor
                 var config = AssetDatabase.LoadAssetAtPath<BFDSortingOrderConfig>("Assets/SO/BFD_SortingOrderConfig.asset");
                 if (config != null)
@@ -36,9 +37,11 @@ namespace BarbieFashionDesinger
                     Debug.LogError("SortingOrderConfig asset not found at specified path.");
                     return null;
                 }
+#else
+                    return null;
+#endif
             }
             else
-#endif
             {
                 // Use GameManager at runtime
                 if (BFDGameManager.Instance != null && BFDGameManager.Instance.sortingOrderConfig != null)
@@ -47,7 +50,6 @@ namespace BarbieFashionDesinger
                 }
                 else
                 {
-                    Debug.LogError("BFDGameManager or sortingOrderConfig is null at runtime.");
                     return null;
                 }
             }
@@ -59,7 +61,6 @@ namespace BarbieFashionDesinger
             Dictionary<BFDConstants.SortingOrderEnum, int> sortingDict = GetSortingOrderDictionary();
             if (sortingDict == null)
             {
-                Debug.LogError("Sorting order dictionary is null. Please check the configuration.");
                 return;
             }
 
