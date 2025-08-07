@@ -150,9 +150,8 @@ namespace BarbieFashionDesinger
             }
             else
             {
-
-
                 GameObject newFace = Instantiate(facePrefab, mFace.transform.parent);
+                newFace.transform.localRotation = Quaternion.Euler(0, 0, -90);
                 newFace.name = "FaceHolder";
 
 
