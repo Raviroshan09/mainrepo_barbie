@@ -7512,7 +7512,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7524,7 +7524,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7536,7 +7536,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7548,7 +7548,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_l
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3/bone_4
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7560,7 +7560,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_l
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3/bone_4
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7572,7 +7572,43 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_l
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3/bone_4
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.z
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7620,6 +7656,78 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.z
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_r
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_r
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_r
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.z
     path: bn_hips/bn_spine1/bn_spine2
     classID: 4
     script: {fileID: 0}
@@ -7656,7 +7764,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7668,7 +7776,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7680,7 +7788,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7728,7 +7836,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_l
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7740,7 +7848,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_l
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7752,43 +7860,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_l
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7825,42 +7897,6 @@ AnimationClip:
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
     path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_l/bn_upper_arm_l
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_r
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_r
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/bn_eyebrow_r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7944,7 +7980,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7956,7 +7992,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7968,43 +8004,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r/palm_r_holder
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r/palm_r_holder
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r/palm_r_holder
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -8088,42 +8088,6 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.z
     path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2
     classID: 4
     script: {fileID: 0}
@@ -8195,8 +8159,8 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3/bone_4
+    attribute: m_LocalEulerAngles.z
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -8208,7 +8172,43 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3/bone_4
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r/palm_r_holder
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r/palm_r_holder
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -8220,7 +8220,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: bn_hips/bn_spine1/bn_spine2/bn_neck/bn_head/FaceHolder/Char_BackHair/hair_staight/bone_1/bone_2/bone_3/bone_4
+    path: bn_hips/bn_spine1/bn_spine2/bn_shoulder_r/bn_upper_arm_r/bn_forearm_r/palm_r_holder
     classID: 4
     script: {fileID: 0}
     flags: 0
