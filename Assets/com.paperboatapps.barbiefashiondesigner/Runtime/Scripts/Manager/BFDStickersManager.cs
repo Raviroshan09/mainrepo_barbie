@@ -103,7 +103,7 @@ namespace BarbieFashionDesinger
         public void PictureClickSetup()
         {
             stickerHandle.DisableEditingInstant();
-            polaroidFrame.SetActive(false);
+            //polaroidFrame.SetActive(false);
         }
 
         public RectTransform GetPictureContainer()
