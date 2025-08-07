@@ -59,3 +59,51 @@ MonoBehaviour:
         Value: {fileID: 11400000, guid: fc6003d705ce948cb851a7ec7fe47fc6, type: 2}
   barbie_Original: {fileID: 1630631838903723227, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
   barbie_Curvy: {fileID: 7273443979337305756, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
+  pointerDownCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  pointerUpCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 9.999713
+      outSlope: 9.999713
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.024736315
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
