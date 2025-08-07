@@ -4,56 +4,29 @@ using AYellowpaper.SerializedCollections;
 using UnityEngine;
 using System;
 
+
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
 
 namespace BarbieFashionDesinger
 {
+    [ExecuteAlways]
     public class BFDSortingLayer : MonoBehaviour
     {
         public BFDConstants.SortingOrderEnum sortingOrderEnum;
-        public int sortingOrder_Offset;
+        public int sortingOrder_Offset;// Offset to apply to the sorting order , if in case of having multiple items of same category (like 2 tops)
 
+        int currentSortingOrder;//this is the standard sorting order, without animation offset
+
+        public int animationOffset = 0; // Additional offset to apply to the sorting order, While animation
+        SpriteRenderer mySprite;
         void Start()
         {
             Setup_SortingOrder();
+            mySprite = GetComponent<SpriteRenderer>();
         }
 
-        Dictionary<BFDConstants.SortingOrderEnum, int> GetSortingOrderDictionary()
-        {
-
-            if (!Application.isPlaying)
-            {
-#if UNITY_EDITOR
-                // Load from asset path in Editor
-                var config = AssetDatabase.LoadAssetAtPath<BFDSortingOrderConfig>("Assets/SO/BFD_SortingOrderConfig.asset");
-                if (config != null)
-                {
-                    return config.sortingOrder_Dict;
-                }
-                else
-                {
-                    Debug.LogError("SortingOrderConfig asset not found at specified path.");
-                    return null;
-                }
-#else
-                    return null;
-#endif
-            }
-            else
-            {
-                // Use GameManager at runtime
-                if (BFDGameManager.Instance != null && BFDGameManager.Instance.sortingOrderConfig != null)
-                {
-                    return BFDGameManager.Instance.sortingOrderConfig.sortingOrder_Dict;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-        }
 
         public void Setup_SortingOrder()
         {
@@ -130,8 +103,45 @@ namespace BarbieFashionDesinger
                         }
                     }
                 }
+                currentSortingOrder = layerValue; // Store the last assigned sorting order
             }
         }
+
+        Dictionary<BFDConstants.SortingOrderEnum, int> GetSortingOrderDictionary()
+        {
+
+            if (!Application.isPlaying)
+            {
+#if UNITY_EDITOR
+                // Load from asset path in Editor
+                var config = AssetDatabase.LoadAssetAtPath<BFDSortingOrderConfig>("Assets/SO/BFD_SortingOrderConfig.asset");
+                if (config != null)
+                {
+                    return config.sortingOrder_Dict;
+                }
+                else
+                {
+                    Debug.LogError("SortingOrderConfig asset not found at specified path.");
+                    return null;
+                }
+#else
+                    return null;
+#endif
+            }
+            else
+            {
+                // Use GameManager at runtime
+                if (BFDGameManager.Instance != null && BFDGameManager.Instance.sortingOrderConfig != null)
+                {
+                    return BFDGameManager.Instance.sortingOrderConfig.sortingOrder_Dict;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+        }
+
         string RemoveEndSuffix(string name)
         {
             if (name.EndsWith("_L") || name.EndsWith("_R") || name.EndsWith("_l") || name.EndsWith("_r"))
@@ -139,6 +149,19 @@ namespace BarbieFashionDesinger
                 return name.Substring(0, name.Length - 2); // Removes last 2 characters
             }
             return name;
+        }
+
+
+        void Update()
+        {
+            if (animationOffset != 0)
+            {
+                if (mySprite != null)
+                {
+                    int newSortingOrder = currentSortingOrder + animationOffset;
+                    mySprite.sortingOrder = newSortingOrder;
+                }
+            }
         }
     }
 }
