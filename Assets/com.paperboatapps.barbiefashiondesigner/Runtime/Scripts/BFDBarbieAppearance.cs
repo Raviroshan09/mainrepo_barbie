@@ -49,6 +49,7 @@ namespace BarbieFashionDesinger
             }
         }
 
+
         void Update()
         {
             if (Input.GetKeyDown(KeyCode.Q))
@@ -152,11 +153,20 @@ namespace BarbieFashionDesinger
 
 
                 GameObject newFace = Instantiate(facePrefab, mFace.transform.parent);
+                newFace.name = "FaceHolder";
+
 
                 Destroy(mFace);
                 mFace = newFace;
+                Invoke(nameof(RebindAnimator), 0.001f);
 
             }
+        }
+        void RebindAnimator()
+        {
+            Animator anim = transform.GetChild(0).GetComponent<Animator>();
+            anim.Rebind();       // Forces re-evaluation of binding
+            //anim.Update(0f);
         }
 
         public void Alter_AfricanHairBun(bool isActive)
