@@ -20,6 +20,7 @@ namespace BarbieFashionDesinger
 
         [Space]
         [SerializeField] private GameObject BarbiePopupPanel;
+        [SerializeField] private Animation ClothingButtonAnim;
 
 
         [Header("Pattern Pool")]
@@ -98,6 +99,8 @@ namespace BarbieFashionDesinger
         public void ShowCategoryPanel()
         {
             BarbiePopupPanel.SetActive(true);
+            ShowClothingButtonAnim(true);
+
 
             categoryPanel.SetActive(true);
             customizePanel.SetActive(false);
@@ -106,6 +109,7 @@ namespace BarbieFashionDesinger
         public void ShowCustomizePanel(ScriptableObject[] cloths_SO, ScriptableObject[] patterns_SO, BFDConstants.CustomizableItemsEnum itemsEnum)
         {
             BarbiePopupPanel.SetActive(false);
+            ShowClothingButtonAnim(false);
 
             categoryPanel.SetActive(false);
             customizePanel.SetActive(true);
@@ -276,6 +280,18 @@ namespace BarbieFashionDesinger
         {
             yield return new WaitForSeconds(delay);
             SceneManager.LoadScene(sceneName);
+        }
+
+        void ShowClothingButtonAnim(bool show)
+        {
+            if (show)
+            {
+                ClothingButtonAnim.Play("Show_ClothingButton");
+            }
+            else
+            {
+                ClothingButtonAnim.Play("Hide_ClothingButton");
+            }
         }
 
         #endregion

@@ -6167,6 +6167,7 @@ MonoBehaviour:
   customizePanel: {fileID: 1532610168}
   patternScrollView: {fileID: 1759461886}
   BarbiePopupPanel: {fileID: 936558912}
+  ClothingButtonAnim: {fileID: 1194156136}
   patternBtn_Prefab: {fileID: 1297714226}
   patternRemoveBtn_Prefab: {fileID: 147563524}
   patternBtn_Parent: {fileID: 548202021}
@@ -7957,6 +7958,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1194156135}
+  - component: {fileID: 1194156136}
   m_Layer: 0
   m_Name: Buttons Holder
   m_TagString: Untagged
@@ -7985,6 +7987,23 @@ Transform:
   - {fileID: 1825977695}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!111 &1194156136
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194156134}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Animation: {fileID: 0}
+  m_Animations:
+  - {fileID: 7400000, guid: def4fea548f19445c91d3e5f2a908726, type: 2}
+  - {fileID: 7400000, guid: 6b4ab38b3c8a9427891dc530491f9f8d, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 0
+  m_AnimatePhysics: 0
+  m_CullingType: 0
 --- !u!4 &1199492245 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 203129327182921192, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
@@ -8430,7 +8449,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1281695999
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12738,6 +12757,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6274493879535937098, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4ca07992e59d6440a821524916a99da5, type: 2}
     - target: {fileID: 6582716336126817699, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.991486
