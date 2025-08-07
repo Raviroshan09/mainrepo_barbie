@@ -640,6 +640,7 @@ GameObject:
   - component: {fileID: 261498430}
   - component: {fileID: 261498429}
   - component: {fileID: 261498428}
+  - component: {fileID: 261498431}
   m_Layer: 5
   m_Name: Back
   m_TagString: Untagged
@@ -760,6 +761,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 261498426}
   m_CullTransparentMesh: 1
+--- !u!114 &261498431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261498426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7ddb089b36b844fc9eab8b427ff5c85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
 --- !u!1 &426554340
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,6 +878,94 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1361041096053096741, guid: 4ce89c959548b424ca51ffd2839c086a, type: 3}
   m_PrefabInstance: {fileID: 852124300}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &490001565
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 490001566}
+  - component: {fileID: 490001568}
+  - component: {fileID: 490001567}
+  - component: {fileID: 490001569}
+  m_Layer: 5
+  m_Name: ScreenBlocker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &490001566
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 490001565}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 689985735}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &490001567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 490001565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &490001568
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 490001565}
+  m_CullTransparentMesh: 1
+--- !u!114 &490001569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 490001565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3fdc9ccfe7d442d0adb6d3697297533, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &541382449
 GameObject:
   m_ObjectHideFlags: 0
@@ -1341,6 +1443,7 @@ RectTransform:
   m_Children:
   - {fileID: 2029236938}
   - {fileID: 1723902106}
+  - {fileID: 490001566}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1757,10 +1860,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5124969353354999299, guid: 4ce89c959548b424ca51ffd2839c086a, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 14c11958277d24801b42ff9d5897f4ea, type: 2}
     - target: {fileID: 5159303985255033811, guid: 4ce89c959548b424ca51ffd2839c086a, type: 3}
       propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1768,6 +1867,10 @@ PrefabInstance:
     - target: {fileID: 7273443979337305756, guid: 4ce89c959548b424ca51ffd2839c086a, type: 3}
       propertyPath: m_Name
       value: Barbie_Curvy_Menu
+      objectReference: {fileID: 0}
+    - target: {fileID: 7273443979337305756, guid: 4ce89c959548b424ca51ffd2839c086a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8140172241902175608, guid: 4ce89c959548b424ca51ffd2839c086a, type: 3}
       propertyPath: m_IsActive
@@ -2216,13 +2319,14 @@ GameObject:
   - component: {fileID: 1208238895}
   - component: {fileID: 1208238894}
   - component: {fileID: 1208238893}
+  - component: {fileID: 1208238896}
   m_Layer: 5
   m_Name: Book
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1208238892
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2336,6 +2440,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1208238891}
   m_CullTransparentMesh: 1
+--- !u!114 &1208238896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1208238891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7ddb089b36b844fc9eab8b427ff5c85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
 --- !u!1001 &1349550507
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2348,10 +2465,6 @@ PrefabInstance:
       propertyPath: m_LocalRotation.w
       value: 0.004188631
       objectReference: {fileID: 0}
-    - target: {fileID: 2405604843828376343, guid: 908f830fee7d947bfb3037e21d36280e, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 33d19e921de044338b77f230c000d730, type: 2}
     - target: {fileID: 4741531734204567929, guid: 908f830fee7d947bfb3037e21d36280e, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -2359,6 +2472,10 @@ PrefabInstance:
     - target: {fileID: 5904215513691181405, guid: 908f830fee7d947bfb3037e21d36280e, type: 3}
       propertyPath: m_Name
       value: Barbie_Tall_Menu
+      objectReference: {fileID: 0}
+    - target: {fileID: 5904215513691181405, guid: 908f830fee7d947bfb3037e21d36280e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5982008405214413148, guid: 908f830fee7d947bfb3037e21d36280e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2674,16 +2791,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   barbieAnimators:
-  - {fileID: 8101028066198028795}
   - {fileID: 852124302}
+  - {fileID: 8101028066198028795}
   - {fileID: 1349550509}
   - {fileID: 2104538829}
-  minTime: 5
-  maxTime: 5.2
+  animChangeTime:
+  - 3.5
+  - 3
+  - 3.2
+  - 3.7
   transitionTime: 0.25
   barbieAnimIndex: 
   selection_Animation: FinalSelection
   testEthnicity: 0
+  isStatic: 1
 --- !u!1 &1601462100
 GameObject:
   m_ObjectHideFlags: 0
@@ -3022,6 +3143,18 @@ PrefabInstance:
     - target: {fileID: 2434418831708825657, guid: b604d5e07e50d4a669b0d6c821d33474, type: 3}
       propertyPath: m_Name
       value: Barbie Popup Holder
+      objectReference: {fileID: 0}
+    - target: {fileID: 3992118136640768914, guid: b604d5e07e50d4a669b0d6c821d33474, type: 3}
+      propertyPath: startingAnimation
+      value: HomeScreen/Hi
+      objectReference: {fileID: 0}
+    - target: {fileID: 6710777138546287398, guid: b604d5e07e50d4a669b0d6c821d33474, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 182
+      objectReference: {fileID: 0}
+    - target: {fileID: 6710777138546287398, guid: b604d5e07e50d4a669b0d6c821d33474, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 43
       objectReference: {fileID: 0}
     - target: {fileID: 6803515828384773810, guid: b604d5e07e50d4a669b0d6c821d33474, type: 3}
       propertyPath: m_SizeDelta.y
@@ -3612,13 +3745,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 748799401880602361, guid: b85986c54f2e6478e8af225c8a62631d, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: bf3cd3260a96b4a1db65d5611e6e5850, type: 2}
     - target: {fileID: 942000467676365963, guid: b85986c54f2e6478e8af225c8a62631d, type: 3}
       propertyPath: m_Name
       value: Barbie_Petite_Menu
+      objectReference: {fileID: 0}
+    - target: {fileID: 942000467676365963, guid: b85986c54f2e6478e8af225c8a62631d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1408375130154865599, guid: b85986c54f2e6478e8af225c8a62631d, type: 3}
       propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -3692,6 +3825,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 290533506342085736, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9999834
+      objectReference: {fileID: 0}
+    - target: {fileID: 290533506342085736, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0057746456
+      objectReference: {fileID: 0}
     - target: {fileID: 862066795929896142, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.023
@@ -3716,10 +3857,6 @@ PrefabInstance:
       propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1561068754}
-    - target: {fileID: 6274493879535937098, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 5ef42730904ee46c2b7edd9799f01116, type: 2}
     - target: {fileID: 8859243551783830742, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
       propertyPath: m_Enabled
       value: 1

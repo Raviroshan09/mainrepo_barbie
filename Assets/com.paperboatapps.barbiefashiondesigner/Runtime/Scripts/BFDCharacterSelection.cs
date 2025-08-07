@@ -11,10 +11,11 @@ namespace BarbieFashionDesinger
         public static BFDCharacterSelection Instance { get; private set; }
 
         [SerializeField] private Animator[] barbieAnimators;
+        [SerializeField] private float[] animChangeTime;
 
-        [Space]
-        [SerializeField] private float minTime = 0.5f;//To chnage the animation
-        [SerializeField] private float maxTime = 1.5f;
+        //[Space]
+        // [SerializeField] private float minTime = 0.5f;//To chnage the animation
+        // [SerializeField] private float maxTime = 1.5f;
 
         [Space]
         [SerializeField] private float transitionTime = 0.2f;
@@ -28,6 +29,7 @@ namespace BarbieFashionDesinger
 
         [Header("Testing Variables")]
         public BFDConstants.Ethnicity testEthnicity;
+        public bool isStatic = false;
 
 
 
@@ -57,13 +59,17 @@ namespace BarbieFashionDesinger
                 BFDCharacter.Instance = null;
             }
 
-            //play random animation on barbie
-            for (int i = 0; i < barbieAnimators.Length; i++)
-                StartCoroutine(PlayBarbieAnimation(i));
+            if (!isStatic)
+            {
+                for (int i = 0; i < barbieAnimators.Length; i++)
+                    StartCoroutine(PlayBarbieAnimation(i));
+            }
+
         }
 
         public void SelectEthnicity(int index)
         {
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
             BFDConstants.CURRENT_ETHNICITY = (BFDConstants.Ethnicity)index;
 
             BFDPopupBarbie.Instance.EthnicitySelected();
@@ -74,6 +80,8 @@ namespace BarbieFashionDesinger
 
         public void SelectBodyType(int index)
         {
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+
             BFDConstants.CURRENT_BODY_TYPE = (BFDConstants.BodyType)index;
             StartCoroutine(BarbieClicked(index));
         }
@@ -83,12 +91,12 @@ namespace BarbieFashionDesinger
             canPlayAnimation = false;
             barbieAnimators[barbieIndex].CrossFadeInFixedTime(selection_Animation, 0.2f);
 
-            yield return null;
+            yield return new WaitForSeconds(1.5f);
 
             //Get animation length
-            float animLength = GetAnimLength(selection_Animation, barbieIndex);
-            print("Animation Length: " + animLength);
-            yield return new WaitForSeconds(animLength);
+            // float animLength = GetAnimLength(selection_Animation, barbieIndex);
+            // print("Animation Length: " + barbieIndex + " || " + animLength);
+            // yield return new WaitForSeconds(animLength);
 
             LoadScene_GamePlay();
         }
@@ -107,22 +115,29 @@ namespace BarbieFashionDesinger
 
         public void LoadScene_Ethnicity()
         {
-            SceneManager.LoadScene(BFDConstants.Scene_Ethnicity);
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, .5f));
         }
         void LoadScene_BodyType()
         {
-            SceneManager.LoadScene(BFDConstants.Scene_BodyType);
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            StartCoroutine(LoadScene(BFDConstants.Scene_BodyType, .5f));
         }
         void LoadScene_GamePlay()
         {
-            SceneManager.LoadScene(BFDConstants.Scene_GamePlayMain);
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            StartCoroutine(LoadScene(BFDConstants.Scene_GamePlayMain, .5f));
         }
+
         public void LoadScene_Scrapbook()
         {
-            SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            StartCoroutine(LoadScene(BFDConstants.Scene_ScrapBook, .5f));
         }
+
         public void LoadScene_BackToHome()
         {
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
             SceneManager.LoadScene(BFDConstants.Scene_Home);
         }
 
@@ -165,8 +180,22 @@ namespace BarbieFashionDesinger
 
             IncreaseCounter(ref barbieAnimIndex[index], totalAnimations - 2);
 
-            yield return new WaitForSeconds(Random.Range(minTime, maxTime));
+            //yield return new WaitForSeconds(Random.Range(minTime, maxTime));
+            yield return new WaitForSeconds(animChangeTime[index]);
             StartCoroutine(PlayBarbieAnimation(index));
+        }
+
+        IEnumerator LoadScene(string sceneName, float delay = 0)
+        {
+            yield return new WaitForSeconds(delay);
+            SceneManager.LoadScene(sceneName);
+        }
+
+        public void ChangeAnimSequenceScene()
+        {
+            // This function is called when the user clicks on the "Change Animation Sequence" button
+            // It loads the CharacterAnimatorSequence scene
+            UnityEngine.SceneManagement.SceneManager.LoadScene("AnimationShowcase");
         }
 
     }

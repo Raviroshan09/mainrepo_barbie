@@ -138,7 +138,6 @@ namespace BarbieFashionDesinger
             Dictionary<BFDConstants.SortingOrderEnum, BFDConstants.CustomizableItemsEnum> sortingOrderToBodyPartDict = Get_SortingOrder_toBodyPart_Dictionary();
             if (sortingOrderToBodyPartDict == null)
             {
-                Debug.LogError("Body part dictionary is null. Please check the configuration.");
                 return;
             }
 
@@ -228,7 +227,6 @@ namespace BarbieFashionDesinger
                 }
                 else
                 {
-                    Debug.LogError("BFDGameManager or sortingOrderConfig is null at runtime.");
                     return null;
                 }
             }

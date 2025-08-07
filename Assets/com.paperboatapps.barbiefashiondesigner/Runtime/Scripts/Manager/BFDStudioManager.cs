@@ -12,6 +12,29 @@ namespace BarbieFashionDesinger
     public class BFDStudioManager : MonoBehaviour
     {
         public SpriteRenderer background;
+        public Sprite[] backgroundSprites;
+
+        public SpriteRenderer background2;
+        public Sprite[] backgroundSprites2;
+        public TextMeshProUGUI backgroundText;
+        bool showingPng = true;
+
+        public void TogglePng()
+        {
+
+            showingPng = !showingPng;
+            backgroundText.text = showingPng ? "PNG" : "JPG";
+            if (showingPng)
+            {
+                background.gameObject.SetActive(true);
+                background2.gameObject.SetActive(false);
+            }
+            else
+            {
+                background.gameObject.SetActive(false);
+                background2.gameObject.SetActive(true);
+            }
+        }
 
         [Header("Panels")]
         [SerializeField] private GameObject clickPicturePanel;
@@ -42,9 +65,14 @@ namespace BarbieFashionDesinger
             SceneManager.LoadScene(BFDConstants.Scene_GamePlayMain);
         }
 
+        int backgroundIndex = 0;
         public void ChangeBackground()
         {
-            background.color = new Color(UnityEngine.Random.value, UnityEngine.Random.value, UnityEngine.Random.value);
+            backgroundIndex = (backgroundIndex + 1) % backgroundSprites.Length;
+            background.sprite = backgroundSprites[backgroundIndex];
+
+            background2.sprite = backgroundSprites2[backgroundIndex];
+            //background.color = new Color(UnityEngine.Random.value, UnityEngine.Random.value, UnityEngine.Random.value);
         }
 
         public void ClickPicture()

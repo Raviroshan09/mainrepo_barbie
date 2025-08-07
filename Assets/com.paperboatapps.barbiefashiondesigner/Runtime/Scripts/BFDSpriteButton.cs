@@ -13,6 +13,11 @@ namespace BarbieFashionDesinger
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (BFDScreenBlocker.instance.IsScreenBlockerActive())
+            {
+                Debug.Log("Screen Blocker is active, ignoring click.");
+                return;
+            }
             print("Firing click event" + gameObject.name);
             onClick?.Invoke();
         }

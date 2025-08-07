@@ -212,5 +212,7 @@ namespace BarbieFashionDesinger
             totalPicturesCount += 1;
             if (initialPictureCount < initialPictureCount_Actual) initialPictureCount += 1;
         }
+
+
     }
 }

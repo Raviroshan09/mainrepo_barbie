@@ -229,12 +229,14 @@ namespace BarbieFashionDesinger
         public void Open_StudioMode()
         {
             //Show the studio mode panel...
-            SceneManager.LoadScene(BFDConstants.Scene_Studio);
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            StartCoroutine(LoadScene(BFDConstants.Scene_Studio, .5f));
 
         }
         public void BackToHome()
         {
-            SceneManager.LoadScene(BFDConstants.Scene_Ethnicity);
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, .5f));
         }
 
 
@@ -269,6 +271,13 @@ namespace BarbieFashionDesinger
             patternRemoveBtn_Prefab.gameObject.SetActive(status);
             clothRemoveBtn_Prefab.gameObject.SetActive(status);
         }
+
+        IEnumerator LoadScene(string sceneName, float delay = 0)
+        {
+            yield return new WaitForSeconds(delay);
+            SceneManager.LoadScene(sceneName);
+        }
+
         #endregion
     }
 }
