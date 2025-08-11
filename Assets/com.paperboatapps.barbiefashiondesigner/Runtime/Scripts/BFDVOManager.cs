@@ -1,0 +1,187 @@
+using System.Collections;
+using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
+using pblib;
+using UnityEngine;
+
+namespace BarbieFashionDesinger
+{
+    public class BFDVOManager : MonoBehaviour
+    {
+        public static BFDVOManager instance;
+
+        public enum VO_Enum
+        {
+            tut_swipe_up,
+            tut_swipe_down,
+            tut_swipe_left,
+            tut_swipe_right,
+        }
+
+        [SerializedDictionary("VO Language", "Bundle Name")]
+        [SerializeField] SerializedDictionary<BFDConstants.CustomLocale, string> voiceBundleDictionary;
+
+        [Header("Runtime")]
+        [SerializeField] SerializedDictionary<VO_Enum, AudioClip[]> voiceClips;
+
+        AudioSource audioSource;
+
+        void Awake()
+        {
+            if (instance == null)
+            {
+                instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
+            else
+            {
+                Destroy(gameObject);
+                return;
+            }
+            audioSource = GetComponent<AudioSource>();
+            if (audioSource == null)
+            {
+                Debug.LogError("AudioSource component is missing on Runner3d_VOManager.");
+            }
+
+            // Initialize the voiceClips dictionary
+            voiceClips = new SerializedDictionary<VO_Enum, AudioClip[]>();
+        }
+
+
+
+        void Start()
+        {
+            //LoadAll_AudioClips();  //Will load by splash script after bundle is loaded
+        }
+        int lastPriority = 0;
+        public void Play_VoiceOver(VO_Enum voType, int priority = 0)
+        {
+            //check if audiosource is still playing 
+            if (audioSource.isPlaying && lastPriority > priority)
+            {
+                print("AudioSource is already playing a voiceover with equal or higher priority. Skipping: " + voType);
+                return;
+            }
+            else if (audioSource.isPlaying && lastPriority < priority)
+            {
+                print("Stopping current voiceover to play: " + voType);
+                audioSource.Stop(); // Stop the current voiceover if it's playing
+            }
+            // if (voType == VO_Enum.dress_btn_callout || voType == VO_Enum.bag_btn_callout) return;//Temp
+
+            if (voiceClips.ContainsKey(voType) && voiceClips[voType].Length > 0)
+            {
+                print("Playing VO: " + voType);
+
+
+                AudioClip[] clips = voiceClips[voType];
+                AudioClip clipToPlay = clips[Random.Range(0, clips.Length)];
+                audioSource.clip = clipToPlay;
+                audioSource.Play();
+            }
+            else
+            {
+                print("No VO clips found for: " + voType);
+            }
+            lastPriority = priority;
+        }
+
+
+
+        #region Loading and Initialization
+
+        public AssetBundle audioBundle; // Must be loaded before use
+
+
+        public void LoadAll_AudioClips()
+        {
+            //1. Get current locale
+            BFDConstants.CustomLocale currentLocale = BFDConstants.currentLocale;
+
+            //2. Load the appropriate asset bundle based on the locale
+            if (voiceBundleDictionary.ContainsKey(currentLocale))
+            {
+                if (PBAssetBundleManager._Instance == null)
+                {
+                    Debug.LogError("PBAssetBundleManager instance is null.");
+                    return;
+                }
+
+
+                if (PBAssetBundleManager._Instance.IsAssetBundleLoaded(BFDConstants.gameName, voiceBundleDictionary[currentLocale]))//CityDash
+                {
+                    audioBundle = PBAssetBundleManager._Instance.GetBundleFromLoadedList(BFDConstants.gameName, voiceBundleDictionary[currentLocale]);
+                }
+                else
+                {
+                    if (PBAssetBundleManager._Instance.IsAssetBundleLoaded(BFDConstants.gameName, voiceBundleDictionary[BFDConstants.CustomLocale.English]))
+                    {
+                        audioBundle = PBAssetBundleManager._Instance.GetBundleFromLoadedList(BFDConstants.gameName, voiceBundleDictionary[BFDConstants.CustomLocale.English]);
+                    }
+                    else
+                    {
+                        return;
+                    }
+                }
+            }
+            else
+            {
+                Debug.LogError("No voice bundle found for locale: " + currentLocale);
+                return;
+            }
+
+            //3. Load all audio clips from the bundle
+            int totalClips = VO_Enum.GetValues(typeof(VO_Enum)).Length;
+
+            for (int i = 0; i < totalClips; i++)
+            {
+                VO_Enum voType = (VO_Enum)i;
+                string baseName = voType.ToString().ToLower(); // Convert to lowercase for matching
+
+                // Load all variants of the voice over
+                List<AudioClip> clips = LoadVoiceOverVariants(baseName);
+
+                if (clips.Count > 0)
+                {
+                    if (!voiceClips.ContainsKey(voType))
+                    {
+                        voiceClips.Add(voType, clips.ToArray());
+                    }
+                    else
+                    {
+                        voiceClips[voType] = clips.ToArray(); // Update if already exists
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning("No audio clips found for: " + baseName);
+                }
+            }
+        }
+
+
+        public List<AudioClip> LoadVoiceOverVariants(string baseName)
+        {
+            List<AudioClip> matchingClips = new();
+
+            // Get all asset names from the bundle
+            string[] allAssetNames = audioBundle.GetAllAssetNames();
+
+            foreach (var assetName in allAssetNames)
+            {
+                // Check if asset name contains the base name
+                if (assetName.Contains(baseName.ToLower())) // AssetBundle names are lowercase
+                {
+                    AudioClip clip = audioBundle.LoadAsset<AudioClip>(assetName);
+                    if (clip != null)
+                    {
+                        matchingClips.Add(clip);
+                    }
+                }
+            }
+            return matchingClips;
+        }
+        #endregion
+    }
+}
