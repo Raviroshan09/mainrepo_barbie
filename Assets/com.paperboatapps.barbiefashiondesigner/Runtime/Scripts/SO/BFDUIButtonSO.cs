@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BarbieFashionDesinger
 {
-    [CreateAssetMenu(fileName = "BFDGameData", menuName = "Barbie Fashion Desinger/ButtonUI")]
+    [CreateAssetMenu(fileName = "BFDUIButton", menuName = "Barbie Fashion Desinger/ButtonUI")]
     public class BFDUIButtonSO : ScriptableObject
     {
         [Header("Pointer Down")]

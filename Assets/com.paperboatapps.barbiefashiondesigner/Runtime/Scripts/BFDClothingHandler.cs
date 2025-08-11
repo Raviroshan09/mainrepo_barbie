@@ -112,9 +112,9 @@ namespace BarbieFashionDesinger
 
 
             //Checking theme content
-            if (BFDGameManager.CurrentTheme != BFDConstants.ThemesEnum.Default)
+            if (BFDConstants.currentTheme != BFDConstants.ThemesEnum.Default)
             {
-                AddThemeContent(itemsEnum, BFDGameManager.CurrentTheme);
+                AddThemeContent(itemsEnum, BFDConstants.currentTheme);
             }
             //Adding default items
             AddThemeContent(itemsEnum, BFDConstants.ThemesEnum.Default);
@@ -229,7 +229,7 @@ namespace BarbieFashionDesinger
                 }
             }
             else
-                Debug.Log($"No items found for {itemsEnum} in theme {BFDGameManager.CurrentTheme}");
+                Debug.Log($"No items found for {itemsEnum} in theme {BFDConstants.currentLocale}");
 
 
             //Patterns
@@ -242,7 +242,7 @@ namespace BarbieFashionDesinger
                 }
             }
             else
-                Debug.Log($"No patterns found for {itemsEnum} in theme {BFDGameManager.CurrentTheme}");
+                Debug.Log($"No patterns found for {itemsEnum} in theme {BFDConstants.currentLocale}");
         }
 
         ScriptableObject GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum itemEnum)

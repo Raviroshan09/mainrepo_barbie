@@ -15,11 +15,17 @@ namespace BarbieFashionDesinger
         public static Ethnicity CURRENT_ETHNICITY;
         public static BodyType CURRENT_BODY_TYPE;
 
+
+        public static CustomLocale currentLocale = CustomLocale.English; // Default locale
+        public static ThemesEnum currentTheme = ThemesEnum.Default; // Default theme
+
+        public static string gameName = "BarbieFashionDesigner";
+
         /// <summary>
         /// Scene names constants
         /// </summary>
         public const string Scene_Home = "Home";
-        public const string Scene_Ethnicity = "Ethnicity";
+        public const string Scene_Ethnicity = "BarbieFashionDesigner";
         public const string Scene_BodyType = "BodyType";
         public const string Scene_GamePlayMain = "GamePlayMain";
         public const string Scene_Studio = "Studio";
@@ -55,17 +61,6 @@ namespace BarbieFashionDesinger
             Shoes
         }
 
-        public enum ThemesEnum
-        {
-            Default,
-            Halloween,
-            Christmas,
-            Easter,
-            Candy,
-            Summer,
-            USIndependance,
-            BackToSchool
-        }
 
         public enum SortingOrderEnum
         {
@@ -89,6 +84,26 @@ namespace BarbieFashionDesinger
             Jacket_ForeArm,
             Palm,
             Hat_BG
+        }
+        public enum ThemesEnum
+        {
+            Default,
+            Halloween,
+            Christmas,
+            Easter,
+            Candy,
+            Summer,
+            USIndependance,
+            BackToSchool
+        }
+        public enum CustomLocale
+        {
+            English,
+            Chinese,
+            German,
+            French,
+            Japanese,
+            Spanish
         }
 
 

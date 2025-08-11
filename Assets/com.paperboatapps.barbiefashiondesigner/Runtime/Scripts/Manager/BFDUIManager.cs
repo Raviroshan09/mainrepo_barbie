@@ -101,13 +101,14 @@ namespace BarbieFashionDesinger
             BarbiePopupPanel.SetActive(true);
             ShowClothingButtonAnim(true);
 
-
             categoryPanel.SetActive(true);
             customizePanel.SetActive(false);
         }
 
+        BFDConstants.CustomizableItemsEnum currentCustomizationItem;
         public void ShowCustomizePanel(ScriptableObject[] cloths_SO, ScriptableObject[] patterns_SO, BFDConstants.CustomizableItemsEnum itemsEnum)
         {
+            currentCustomizationItem = itemsEnum;
             BarbiePopupPanel.SetActive(false);
             ShowClothingButtonAnim(false);
 
@@ -188,6 +189,7 @@ namespace BarbieFashionDesinger
                     }
                 }
             }
+            BFDBarbieAnimation.Instance.CustomizationScreenOpened();//Will play the idle animation
         }
 
         public void SelectPattern(int id)
@@ -215,6 +217,8 @@ namespace BarbieFashionDesinger
             ShowCategoryPanel();
 
             BFDClothingHandler.Instance.BackToCategory();
+
+            BFDBarbieAnimation.Instance.CustomizationScreenClosed(currentCustomizationItem);
         }
         public void ResetCustomization()
         {
@@ -233,14 +237,14 @@ namespace BarbieFashionDesinger
         public void Open_StudioMode()
         {
             //Show the studio mode panel...
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            StartCoroutine(LoadScene(BFDConstants.Scene_Studio, .5f));
+            StartCoroutine(BlockScreenAndCloseCurtains());
+            StartCoroutine(LoadScene(BFDConstants.Scene_Studio, .7f));
 
         }
         public void BackToHome()
         {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, .5f));
+            StartCoroutine(BlockScreenAndCloseCurtains());
+            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, .7f));
         }
 
 
@@ -276,11 +280,6 @@ namespace BarbieFashionDesinger
             clothRemoveBtn_Prefab.gameObject.SetActive(status);
         }
 
-        IEnumerator LoadScene(string sceneName, float delay = 0)
-        {
-            yield return new WaitForSeconds(delay);
-            SceneManager.LoadScene(sceneName);
-        }
 
         void ShowClothingButtonAnim(bool show)
         {
@@ -293,6 +292,19 @@ namespace BarbieFashionDesinger
                 ClothingButtonAnim.Play("Hide_ClothingButton");
             }
         }
+        IEnumerator BlockScreenAndCloseCurtains()
+        {
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            yield return new WaitForSeconds(0.2f);//Button animation
+            BFDCurtains.Instance.CloseCurtains();
+        }
+
+        IEnumerator LoadScene(string sceneName, float delay = 0)
+        {
+            yield return new WaitForSeconds(delay);
+            SceneManager.LoadScene(sceneName);
+        }
+
 
         #endregion
     }

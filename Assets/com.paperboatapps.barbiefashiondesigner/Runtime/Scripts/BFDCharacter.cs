@@ -75,7 +75,21 @@ namespace BarbieFashionDesinger
                 characterBody = Instantiate(gameDataSO.barbie_Curvy, transform).GetComponent<BFDCharacterBody>();
             }
             characterBody.GetComponent<BFDBarbieAppearance>().SwitchEthnicity(BFDConstants.CURRENT_ETHNICITY);
+            characterBody.GetComponent<BFDBarbieAnimation>().StartGameplayAnimation();
 
+            // Initialize the sprite renderers
+            hat_sr.enabled = false;
+            hat_sr_back.enabled = false;
+            glasses_sr.enabled = false;
+            shoes_sr_left.enabled = false;
+            shoes_sr_right.enabled = false;
+
+            crrTopHolder = null;
+            crrBottomHolder = null;
+            crrJacketHolder = null;
+
+            topsPattern_Dict.Clear();
+            bottomPattern_Dict.Clear();
         }
 
         void Start()
