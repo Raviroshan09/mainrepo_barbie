@@ -51,6 +51,17 @@ namespace BarbieFashionDesinger
             //StartGameplayAnimation();
         }
 
+        void Update()
+        {
+#if UNITY_EDITOR
+            if (Input.GetKeyDown(KeyCode.B))
+            {
+                GetComponent<CharacterAnimatorSequence>().PlayNextAnimation();
+
+            }
+#endif
+        }
+
         public void StartGameplayAnimation()
         {
             if (StartAnimationSequence != null)
@@ -224,6 +235,8 @@ namespace BarbieFashionDesinger
             Debug.LogWarning($"Clip '{clipName}' not found in Animator '{animator.name}'.");
             return -1f;
         }
+
+
 
 
     }

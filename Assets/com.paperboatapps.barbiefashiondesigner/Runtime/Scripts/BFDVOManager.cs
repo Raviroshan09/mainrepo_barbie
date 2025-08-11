@@ -48,8 +48,6 @@ namespace BarbieFashionDesinger
             voiceClips = new SerializedDictionary<VO_Enum, AudioClip[]>();
         }
 
-
-
         void Start()
         {
             //LoadAll_AudioClips();  //Will load by splash script after bundle is loaded
