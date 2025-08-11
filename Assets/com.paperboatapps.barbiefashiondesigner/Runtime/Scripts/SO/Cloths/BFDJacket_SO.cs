@@ -10,12 +10,20 @@ namespace BarbieFashionDesinger
 
         public List<ClothLayerData> clothData = new List<ClothLayerData>();
 
+        [Space]
+        public bool haveArm_R;
+        public bool haveForearm_R;
+        public bool haveArm_L;
+        public bool haveForearm_L;
+        public bool haveTorso;
 
-        [SerializeField] private GameObject jacketsPrefab;
 
-        public GameObject Get_JacketPrefab()
-        {
-            return jacketsPrefab;
-        }
+
+        //[SerializeField] private GameObject jacketsPrefab;
+
+        // public GameObject Get_JacketPrefab()
+        // {
+        //     return jacketsPrefab;
+        // }
     }
 }
