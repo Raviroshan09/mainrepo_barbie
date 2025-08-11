@@ -119,6 +119,40 @@ namespace BarbieFashionDesinger
 
 
             }
+
+            if (jacketSO != null)//Additional setup for jacketSO
+            {
+                //Arm R
+                if (jacketSO.clothData[0].baseShapeTexture != null)
+                    jacketSO.haveArm_R = true;
+                else
+                    jacketSO.haveArm_R = false;
+
+                //Forearm R
+                if (jacketSO.clothData[1].baseShapeTexture != null)
+                    jacketSO.haveForearm_R = true;
+                else
+                    jacketSO.haveForearm_R = false;
+
+                //Arm L
+                if (jacketSO.clothData[2].baseShapeTexture != null)
+                    jacketSO.haveArm_L = true;
+                else
+                    jacketSO.haveArm_L = false;
+
+                //Forearm L
+                if (jacketSO.clothData[3].baseShapeTexture != null)
+                    jacketSO.haveForearm_L = true;
+                else
+                    jacketSO.haveForearm_L = false;
+
+                //Torso
+                if (jacketSO.clothData[4].baseShapeTexture != null)
+                    jacketSO.haveTorso = true;
+                else
+                    jacketSO.haveTorso = false;
+
+            }
         }
         public GameObject testCloth;
         [ContextMenu("Spawn Dress")]
