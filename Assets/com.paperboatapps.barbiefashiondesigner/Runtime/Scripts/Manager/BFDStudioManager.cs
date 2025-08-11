@@ -51,6 +51,8 @@ namespace BarbieFashionDesinger
         {
             clickPicturePanel.SetActive(true);
             addStickerPanel.SetActive(false);
+
+            if (BFDBarbieAnimation.Instance != null) BFDBarbieAnimation.Instance.StartPhotoStudioPoseAnimation();
         }
         void Update()
         {
@@ -62,7 +64,8 @@ namespace BarbieFashionDesinger
 
         public void BackToEditing()
         {
-            SceneManager.LoadScene(BFDConstants.Scene_GamePlayMain);
+            StartCoroutine(BlockScreenAndCloseCurtains());
+            StartCoroutine(LoadScene(BFDConstants.Scene_GamePlayMain, 0.7f));
         }
 
         int backgroundIndex = 0;
@@ -112,10 +115,9 @@ namespace BarbieFashionDesinger
 
             // yield return new WaitForSeconds(.1f);
 
-            SceneManager.LoadScene(BFDConstants.Scene_ScrapBook);
+            StartCoroutine(BlockScreenAndCloseCurtains());
+            StartCoroutine(LoadScene(BFDConstants.Scene_ScrapBook, 0.7f));
         }
-
-
 
         //Saving 
         IEnumerator CaptureUI()
@@ -151,6 +153,19 @@ namespace BarbieFashionDesinger
 
             // Add image to BFDImageProvider
             BFDImageProvider.Instance.AddImage(imageName + ".png", path, tex);
+        }
+
+
+        IEnumerator BlockScreenAndCloseCurtains()
+        {
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            yield return new WaitForSeconds(0.2f);//Button animation
+            BFDCurtains.Instance.CloseCurtains();
+        }
+        IEnumerator LoadScene(string sceneName, float delay = 0)
+        {
+            yield return new WaitForSeconds(delay);
+            SceneManager.LoadScene(sceneName);
         }
 
     }

@@ -17,7 +17,9 @@ namespace BarbieFashionDesinger
             {
                 instance = this;
             }
+
             blockerImage = GetComponent<Image>();
+            blockerImage.color = new Color(0, 0, 0, 0);
             blockerImage.enabled = false;
         }
 

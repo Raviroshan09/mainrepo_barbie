@@ -12,6 +12,8 @@ namespace BarbieFashionDesinger
 
         [SerializeField] private Animator[] barbieAnimators;
         [SerializeField] private float[] animChangeTime;
+        [SerializeField] private int[] totalAnimations;
+        public int[] barbieAnimIndex;
 
         //[Space]
         // [SerializeField] private float minTime = 0.5f;//To chnage the animation
@@ -21,7 +23,6 @@ namespace BarbieFashionDesinger
         [SerializeField] private float transitionTime = 0.2f;
 
 
-        public int[] barbieAnimIndex;
 
         [Space]
         [SerializeField] private string selection_Animation = "FinalSelection";
@@ -32,8 +33,6 @@ namespace BarbieFashionDesinger
         public bool isStatic = false;
 
 
-
-        //[SerializeField] private CharacterSO[] characterSO;
 
         private void Awake()
         {
@@ -64,25 +63,54 @@ namespace BarbieFashionDesinger
                 for (int i = 0; i < barbieAnimators.Length; i++)
                     StartCoroutine(PlayBarbieAnimation(i));
             }
-
         }
 
+        #region Scene 1 : Select Ethnicity
+
+        //Ethnicity 
         public void SelectEthnicity(int index)
         {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
             BFDConstants.CURRENT_ETHNICITY = (BFDConstants.Ethnicity)index;
-
-            BFDPopupBarbie.Instance.EthnicitySelected();
-
-            Invoke(nameof(LoadScene_BodyType), 1f);
+            StartCoroutine(BlockScreenAndCloseCurtains());
+            BFDPopupBarbie.Instance.EthnicitySelected();//Popup barbie animation
+            StartCoroutine(LoadScene(BFDConstants.Scene_BodyType, .7f));
         }
 
+        //Scrapbook 
+        public void LoadScene_Scrapbook()
+        {
+            StartCoroutine(LoadScene_ScrapbookCoroutine());
+        }
+        IEnumerator LoadScene_ScrapbookCoroutine()
+        {
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            yield return new WaitForSeconds(0.2f);//Button animation
+            BFDCurtains.Instance.CloseCurtains();
+            StartCoroutine(LoadScene(BFDConstants.Scene_ScrapBook, .5f));//.5sec for curtains to close
+        }
+
+
+        public void LoadScene_BackToHome()
+        {
+            //StartCoroutine(LoadScene(BFDConstants.Scene_Home, .25f));
+        }
+
+        #endregion
+
+
+        #region Scene 2 : Select Body Type
+
+        public void LoadScene_Ethnicity()//Back to Ethnicity selection scene from body type selection
+        {
+            StartCoroutine(BlockScreenAndCloseCurtains());
+            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, .7f));
+        }
 
         public void SelectBodyType(int index)
         {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-
             BFDConstants.CURRENT_BODY_TYPE = (BFDConstants.BodyType)index;
+
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
             StartCoroutine(BarbieClicked(index));
         }
 
@@ -91,66 +119,36 @@ namespace BarbieFashionDesinger
             canPlayAnimation = false;
             barbieAnimators[barbieIndex].CrossFadeInFixedTime(selection_Animation, 0.2f);
 
-            yield return new WaitForSeconds(1.5f);
+            yield return new WaitForSeconds(1.5f);//waiting for barbie animation to finish
 
             //Get animation length
             // float animLength = GetAnimLength(selection_Animation, barbieIndex);
             // print("Animation Length: " + barbieIndex + " || " + animLength);
             // yield return new WaitForSeconds(animLength);
-
-            LoadScene_GamePlay();
+            BFDCurtains.Instance.CloseCurtains();
+            StartCoroutine(LoadScene(BFDConstants.Scene_GamePlayMain, .7f));
         }
 
-
-
-
-
-        bool canPlayAnimation = true;
-        public void PlayAnimation(Animator anim, string animName)
+        IEnumerator PlayBarbieAnimation(int index)
         {
-            if (!canPlayAnimation)
-                return;
-            anim.CrossFadeInFixedTime(animName, transitionTime);
+            PlayAnimation(barbieAnimators[index], "Pose" + barbieAnimIndex[index]);
+
+            //Get total number of animation in this animator
+            //int totalAnimations = barbieAnimators[index].runtimeAnimatorController.animationClips.Length;
+
+            print("Animation :" + barbieAnimIndex[index] + " || " + totalAnimations);
+
+            IncreaseCounter(ref barbieAnimIndex[index], totalAnimations[index]);
+
+            //yield return new WaitForSeconds(Random.Range(minTime, maxTime));
+            yield return new WaitForSeconds(animChangeTime[index]);
+            StartCoroutine(PlayBarbieAnimation(index));
         }
 
-        public void LoadScene_Ethnicity()
-        {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, .5f));
-        }
-        void LoadScene_BodyType()
-        {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            StartCoroutine(LoadScene(BFDConstants.Scene_BodyType, .5f));
-        }
-        void LoadScene_GamePlay()
-        {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            StartCoroutine(LoadScene(BFDConstants.Scene_GamePlayMain, .5f));
-        }
-
-        public void LoadScene_Scrapbook()
-        {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            StartCoroutine(LoadScene(BFDConstants.Scene_ScrapBook, .5f));
-        }
-
-        public void LoadScene_BackToHome()
-        {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            SceneManager.LoadScene(BFDConstants.Scene_Home);
-        }
+        #endregion
 
 
-        //Generic function to increase counter 
-        void IncreaseCounter(ref int counter, int maxValue)
-        {
-            counter++;
-            if (counter > maxValue)
-            {
-                counter = 0;
-            }
-        }
+        #region Helper Functions
 
         float GetAnimLength(string clipName, int barbieIndex)
         {
@@ -169,20 +167,19 @@ namespace BarbieFashionDesinger
             return 0f;
         }
 
-        IEnumerator PlayBarbieAnimation(int index)
+        bool canPlayAnimation = true;
+        public void PlayAnimation(Animator anim, string animName)
         {
-            PlayAnimation(barbieAnimators[index], "Pose" + barbieAnimIndex[index]);
+            if (!canPlayAnimation)
+                return;
+            anim.CrossFadeInFixedTime(animName, transitionTime);
+        }
 
-            //Get total number of animation in this animator
-            int totalAnimations = barbieAnimators[index].runtimeAnimatorController.animationClips.Length;
-
-            print("Animation :" + barbieAnimIndex[index] + " || " + totalAnimations);
-
-            IncreaseCounter(ref barbieAnimIndex[index], totalAnimations - 2);
-
-            //yield return new WaitForSeconds(Random.Range(minTime, maxTime));
-            yield return new WaitForSeconds(animChangeTime[index]);
-            StartCoroutine(PlayBarbieAnimation(index));
+        IEnumerator BlockScreenAndCloseCurtains()
+        {
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            yield return new WaitForSeconds(0.2f);//Button animation
+            BFDCurtains.Instance.CloseCurtains();
         }
 
         IEnumerator LoadScene(string sceneName, float delay = 0)
@@ -195,8 +192,19 @@ namespace BarbieFashionDesinger
         {
             // This function is called when the user clicks on the "Change Animation Sequence" button
             // It loads the CharacterAnimatorSequence scene
-            UnityEngine.SceneManagement.SceneManager.LoadScene("AnimationShowcase");
+            SceneManager.LoadScene("AnimationShowcase");
         }
+
+        void IncreaseCounter(ref int counter, int maxValue)
+        {
+            counter++;
+            if (counter >= maxValue)
+            {
+                counter = 0;
+            }
+        }
+
+        #endregion
 
     }
 }

@@ -171,7 +171,8 @@ namespace BarbieFashionDesinger
 
         public void BackToHome()
         {
-            SceneManager.LoadScene(BFDConstants.Scene_Ethnicity);
+            StartCoroutine(BlockScreenAndCloseCurtains());
+            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, 0.7f));
         }
 
         void LoadImage_Inc_OnDel()
@@ -183,7 +184,20 @@ namespace BarbieFashionDesinger
                 LoadPictures_Incremental();
             }
         }
+
+        IEnumerator BlockScreenAndCloseCurtains()
+        {
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            yield return new WaitForSeconds(0.2f);//Button animation
+            BFDCurtains.Instance.CloseCurtains();
+        }
+        IEnumerator LoadScene(string sceneName, float delay = 0)
+        {
+            yield return new WaitForSeconds(delay);
+            SceneManager.LoadScene(sceneName);
+        }
         #endregion
+
 
     }
 }

@@ -9,8 +9,6 @@ namespace BarbieFashionDesinger
     {
         public static BFDGameManager Instance { get; private set; }
 
-        public static BFDConstants.ThemesEnum CurrentTheme;
-
         public BFDSortingOrderConfig sortingOrderConfig;
 
         void Awake()
