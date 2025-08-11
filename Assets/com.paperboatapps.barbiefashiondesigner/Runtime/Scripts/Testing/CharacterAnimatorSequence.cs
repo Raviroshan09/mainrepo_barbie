@@ -96,7 +96,7 @@ namespace BarbieFashionDesinger
         private void UpdateAnimationText()
         {
             string name = currentAnimations[currentAnimationIndex];
-            animationNameText.text = $"{name} ({currentAnimationIndex + 1}/{currentAnimations.Count})";
+            if (animationNameText) animationNameText.text = $"{name} ({currentAnimationIndex + 1}/{currentAnimations.Count})";
         }
 
     }
