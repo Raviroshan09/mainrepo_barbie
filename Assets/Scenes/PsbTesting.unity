@@ -219,7 +219,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   allSprites: []
   clothingItems: 
-  rootBoneTest: {fileID: 1317264813}
+  rootBone: {fileID: 0}
 --- !u!1001 &519380654
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -301,44 +301,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63900e6805dff4785b6ab4f237a9b35d, type: 3}
---- !u!1 &647232775 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3511824314457091030, guid: c61af864f5392471f9957696bb958d16, type: 3}
-  m_PrefabInstance: {fileID: 785465682}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &647232777
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 647232775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sortingOrderEnum: 9
-  sortingOrder_Offset: 0
---- !u!1 &688787565 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7205611613394288427, guid: c61af864f5392471f9957696bb958d16, type: 3}
-  m_PrefabInstance: {fileID: 785465682}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &688787567
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 688787565}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sortingOrderEnum: 6
-  sortingOrder_Offset: 0
 --- !u!1 &693394001 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1630631838903723227, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
@@ -361,7 +323,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2407e128ee9394d73af4309a1859da86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animator: {fileID: 0}
+  sprite: {fileID: 0}
+  targetMaterial: {fileID: 0}
+  texturePropertyName: _MainTex
+  fitMode: 1
+  visibleWidth: 1
+  visibleHeight: 1
+  visibleOffset: {x: 0, y: 0}
+  maskFeather: 0.02
+  applyCircularMask: 0
+  circularRadius: 0.5
 --- !u!1 &764088812
 GameObject:
   m_ObjectHideFlags: 0
@@ -521,12 +492,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: c61af864f5392471f9957696bb958d16, type: 3}
       insertIndex: -1
       addedObject: {fileID: 165300878}
-    - targetCorrespondingSourceObject: {fileID: 3511824314457091030, guid: c61af864f5392471f9957696bb958d16, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 647232777}
-    - targetCorrespondingSourceObject: {fileID: 7205611613394288427, guid: c61af864f5392471f9957696bb958d16, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 688787567}
   m_SourcePrefab: {fileID: 4843985084834002234, guid: c61af864f5392471f9957696bb958d16, type: 3}
 --- !u!1001 &972498047
 PrefabInstance:
@@ -601,11 +566,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f78f76885842f4d14a1629e06445b82d, type: 3}
---- !u!4 &1317264813 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6270020446858644356, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
-  m_PrefabInstance: {fileID: 1560143417}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1560143417
 PrefabInstance:
   m_ObjectHideFlags: 0
