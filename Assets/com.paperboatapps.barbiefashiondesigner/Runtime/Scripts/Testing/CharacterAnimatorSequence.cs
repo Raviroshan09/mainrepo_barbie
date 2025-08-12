@@ -19,14 +19,19 @@ namespace BarbieFashionDesinger
 
         public TextMeshProUGUI animationNameText;
         public TextMeshProUGUI characterNameText;
+        public TextMeshProUGUI ethnicityText;
 
         private int currentCharacterIndex = 0;
         private int currentAnimationIndex = 0;
         private List<string> currentAnimations = new List<string>();
+        public int ethnicityIndex = 0;
+
+        public BFDConstants.Ethnicity[] ethnicities;
 
         void Start()
         {
             UpdateCharacter(0);
+            Invoke(nameof(PlayCurrentAnimation), .1f);
         }
 
         public void PlayCurrentAnimation()
@@ -55,7 +60,9 @@ namespace BarbieFashionDesinger
 
         public void SwitchCharacter()
         {
-            characters[currentCharacterIndex].character.SetActive(false);
+            Vector3 pos = characters[currentCharacterIndex].character.transform.position;
+            pos.x = 40;
+            characters[currentCharacterIndex].character.transform.position = pos;
 
             currentCharacterIndex = (currentCharacterIndex + 1) % characters.Count;
 
@@ -64,7 +71,9 @@ namespace BarbieFashionDesinger
 
         private void UpdateCharacter(int index)
         {
-            characters[index].character.SetActive(true);
+            Vector3 pos = characters[index].character.transform.position;
+            pos.x = 0;
+            characters[index].character.transform.position = pos;
 
             // Get list of animation clips from the Animator Controller
             Animator animator = characters[index].animator;
@@ -82,7 +91,7 @@ namespace BarbieFashionDesinger
             // Update character name text
             if (characterNameText != null)
             {
-                characterNameText.text = characters[index].characterName;
+                characterNameText.text = "Body:" + characters[index].characterName;
             }
 
             PlayCurrentAnimation();
@@ -99,5 +108,18 @@ namespace BarbieFashionDesinger
             if (animationNameText) animationNameText.text = $"{name} ({currentAnimationIndex + 1}/{currentAnimations.Count})";
         }
 
+        public void ChangeEthnicity()
+        {
+            ethnicityIndex++;
+            if (ethnicityIndex >= ethnicities.Length)
+                ethnicityIndex = 0;
+
+            ethnicityText.text = "Ethnicity: " + ethnicities[ethnicityIndex].ToString();
+
+            for (int i = 0; i < characters.Count; i++)
+            {
+                characters[i].character.GetComponent<BFDBarbieAppearance>().SwitchEthnicity(ethnicities[ethnicityIndex]);
+            }
+        }
     }
 }
