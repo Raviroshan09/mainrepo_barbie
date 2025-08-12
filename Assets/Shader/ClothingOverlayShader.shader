@@ -19,7 +19,7 @@ Shader "PB/ClothingOverlayShader"
     _PatternColor("Pattern Color", Color) = (1,1,1,1)
     _PatternTex_ST("Pattern Tiling & Offset", Vector) = (1,1,0,0)
 
-    [NoScaleOffset]_BasePattern("Base Texture", 2D) = "white" {}
+    [NoScaleOffset]_BasePattern("Base Pattern", 2D) = "white" {}
     _BasePatternColor("Base Color", Color) = (1,1,1,1)
     _BasePatternTex_ST("Base Tiling & Offset", Vector) = (1,1,0,0)
 
