@@ -10,12 +10,12 @@ namespace BarbieFashionDesinger
 
         public List<ClothLayerData> clothData = new List<ClothLayerData>();
 
-        [Space]
-        public bool haveArm_R;
-        public bool haveForearm_R;
-        public bool haveArm_L;
-        public bool haveForearm_L;
-        public bool haveTorso;
+        // [Space]
+        // public bool haveArm_R;
+        // public bool haveForearm_R;
+        // public bool haveArm_L;
+        // public bool haveForearm_L;
+        // public bool haveTorso;
 
 
 

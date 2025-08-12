@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using AYellowpaper.SerializedCollections;
+
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -12,6 +14,11 @@ namespace BarbieFashionDesinger
         public BFDTop_SO topSO;
         public BFDBottom_SO bottomSO;
         public BFDJacket_SO jacketSO;
+
+        [Space]
+        [SerializedDictionary("BodyLayerEnum", "Gameobject")]
+        public SerializedDictionary<BFDConstants.BodyLayerType, GameObject> bodyLayerGameObjects;
+
 
 #if UNITY_EDITOR
 
@@ -29,6 +36,9 @@ namespace BarbieFashionDesinger
 
                 string childName = child.name;
                 int sortingLayerValue = child.GetComponent<SpriteRenderer>().sortingOrder;
+
+                BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
+                BFDConstants.BodyLayerType layerType = bodyPartInfo.bodyLayerType;
 
                 //Highlight
                 Texture highlightTex = childMaterial.GetTexture("_Highlight");
@@ -62,6 +72,7 @@ namespace BarbieFashionDesinger
                 //Add it in the topData. <<-----------
                 ClothLayerData layerData = new ClothLayerData();
                 layerData.layerName = childName;
+                layerData.layerType = layerType;
 
 
                 //Highlight
@@ -105,60 +116,65 @@ namespace BarbieFashionDesinger
                 //Add the layerData to the respective SO
                 if (topSO != null)
                 {
-                    topSO.clothData.Add(layerData); SaveScriptableObject(topSO);
-
+                    topSO.clothData.Add(layerData);
                 }
                 else if (bottomSO != null)
                 {
-                    bottomSO.clothData.Add(layerData); SaveScriptableObject(bottomSO);
+                    bottomSO.clothData.Add(layerData);
                 }
                 else if (jacketSO != null)
                 {
-                    jacketSO.clothData.Add(layerData); SaveScriptableObject(jacketSO);
+                    jacketSO.clothData.Add(layerData);
                 }
-
-
             }
 
-            if (jacketSO != null)//Additional setup for jacketSO
-            {
-                //Arm R
-                if (jacketSO.clothData[0].baseShapeTexture != null)
-                    jacketSO.haveArm_R = true;
-                else
-                    jacketSO.haveArm_R = false;
+            // if (jacketSO != null)//Additional setup for jacketSO
+            // {
+            //     //Arm R
+            //     if (jacketSO.clothData[0].baseShapeTexture != null)
+            //         jacketSO.haveArm_R = true;
+            //     else
+            //         jacketSO.haveArm_R = false;
 
-                //Forearm R
-                if (jacketSO.clothData[1].baseShapeTexture != null)
-                    jacketSO.haveForearm_R = true;
-                else
-                    jacketSO.haveForearm_R = false;
+            //     //Forearm R
+            //     if (jacketSO.clothData[1].baseShapeTexture != null)
+            //         jacketSO.haveForearm_R = true;
+            //     else
+            //         jacketSO.haveForearm_R = false;
 
-                //Arm L
-                if (jacketSO.clothData[2].baseShapeTexture != null)
-                    jacketSO.haveArm_L = true;
-                else
-                    jacketSO.haveArm_L = false;
+            //     //Arm L
+            //     if (jacketSO.clothData[2].baseShapeTexture != null)
+            //         jacketSO.haveArm_L = true;
+            //     else
+            //         jacketSO.haveArm_L = false;
 
-                //Forearm L
-                if (jacketSO.clothData[3].baseShapeTexture != null)
-                    jacketSO.haveForearm_L = true;
-                else
-                    jacketSO.haveForearm_L = false;
+            //     //Forearm L
+            //     if (jacketSO.clothData[3].baseShapeTexture != null)
+            //         jacketSO.haveForearm_L = true;
+            //     else
+            //         jacketSO.haveForearm_L = false;
 
-                //Torso
-                if (jacketSO.clothData[4].baseShapeTexture != null)
-                    jacketSO.haveTorso = true;
-                else
-                    jacketSO.haveTorso = false;
+            //     //Torso
+            //     if (jacketSO.clothData[4].baseShapeTexture != null)
+            //         jacketSO.haveTorso = true;
+            //     else
+            //         jacketSO.haveTorso = false;
 
-            }
+            // }
+
+
+            //Final saving
+            if (topSO != null) SaveScriptableObject(topSO);
+            else if (bottomSO != null) SaveScriptableObject(bottomSO);
+            else if (jacketSO != null) SaveScriptableObject(jacketSO);
+
         }
-        public GameObject testCloth;
+
+        [HideInInspector] public GameObject testCloth;
         [ContextMenu("Spawn Dress")]
         public void SpawnDress()
         {
-            BFDCharacter bFDCharacter = transform.parent.parent.GetComponent<BFDCharacter>();
+            BFDCharacter bFDCharacter = transform.parent.GetComponent<BFDCharacter>();
 
             if (topSO != null)
             {
