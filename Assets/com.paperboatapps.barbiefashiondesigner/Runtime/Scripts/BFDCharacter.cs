@@ -36,6 +36,7 @@ namespace BarbieFashionDesinger
         [Header("Runtime Variables")]
         public ScriptableObject crrTop_SO;
         public ScriptableObject crrBottom_SO;
+        public ScriptableObject crrJacket_SO;
 
         public GameObject crrTopHolder;
         public GameObject crrBottomHolder;
@@ -356,6 +357,8 @@ namespace BarbieFashionDesinger
 
             Setup_Cloth(ref crrTopHolder, topsHolder, topSO.clothData);
 
+            HideTopArmsIfJacketOnTop(crrJacket_SO as BFDJacket_SO);
+
             // Check if there's a pattern for the top
             if (topsPattern_Dict.TryGetValue(itemSO, out ScriptableObject patternSO))
             {
@@ -375,6 +378,42 @@ namespace BarbieFashionDesinger
             }
         }
 
+        public void HideTopArmsIfJacketOnTop(BFDJacket_SO jacketSO)
+        {
+            print("Hiding top arms if jacket is on top");
+            if (crrTopHolder == null) return;
+
+            if (jacketSO == null)//Jacket is removed, Show full top
+            {
+                for (int i = 0; i < crrTopHolder.transform.childCount; i++)
+                {
+                    Transform child = crrTopHolder.transform.GetChild(i);
+                    child.gameObject.SetActive(true);
+                }
+            }
+            else
+            {
+                for (int i = 0; i < jacketSO.clothData.Count; i++)
+                {
+                    if (jacketSO.clothData[i].layerType == BFDConstants.BodyLayerType.torso) continue;
+
+                    //Check base shape texture
+                    BFDConstants.BodyLayerType layerType = jacketSO.clothData[i].layerType;
+                    GameObject topLayerObj = crrTopHolder.GetComponent<SO_Filler>().bodyLayerGameObjects[layerType];
+
+
+                    if (jacketSO.clothData[i].baseShapeTexture != null)
+                    {
+                        topLayerObj.SetActive(false);
+                    }
+                    else
+                    {
+                        topLayerObj.SetActive(true);
+                    }
+                }
+            }
+
+        }
         #endregion
 
         #region Bottoms
@@ -414,16 +453,18 @@ namespace BarbieFashionDesinger
 
         public void WearJacket(ScriptableObject itemSO)
         {
-            BFDJacket_SO jacketSO = itemSO as BFDJacket_SO;
+            crrJacket_SO = itemSO;
 
+            BFDJacket_SO jacketSO = itemSO as BFDJacket_SO;
             Setup_Cloth(ref crrJacketHolder, jacketsHolder, jacketSO.clothData);
 
-
+            HideTopArmsIfJacketOnTop(jacketSO);
         }
 
         public void RemoveJacket()
         {
             Destroy(crrJacketHolder);
+            HideTopArmsIfJacketOnTop(null);
             // foreach (Transform child in jacketsHolder)
             // {
             //     Destroy(child.gameObject);
@@ -542,7 +583,6 @@ namespace BarbieFashionDesinger
 
         #endregion
 
-
         #region Helper Methods
 
         void Alter_AfricanHairBun(bool isActive)
@@ -581,6 +621,7 @@ namespace BarbieFashionDesinger
                 Destroy(crrClothHolder);
             }
             crrClothHolder = Instantiate(clothHolder.gameObject, clothHolder.parent);
+            crrClothHolder.name = clothHolder.name + "_Instance";
             crrClothHolder.SetActive(true);
 
             for (int i = 0; i < clothData.Count; i++)
@@ -603,7 +644,6 @@ namespace BarbieFashionDesinger
 
                     Material newMaterial = new Material(targetSpriteRenderer.sharedMaterial); // Create a new instance of the material
                     childObj.GetComponent<SpriteRenderer>().material = newMaterial;
-
                 }
 
                 Material childMaterial = childObj.GetComponent<SpriteRenderer>().sharedMaterial;

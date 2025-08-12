@@ -8,6 +8,7 @@ namespace BarbieFashionDesinger
     public class ClothLayerData
     {
         public string layerName;
+        public BFDConstants.BodyLayerType layerType;
         [Space]
 
         //Highlight
