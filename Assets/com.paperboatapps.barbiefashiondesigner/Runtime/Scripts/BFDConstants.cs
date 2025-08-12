@@ -107,16 +107,17 @@ namespace BarbieFashionDesinger
         }
 
 
-        // public enum BodyParts
-        // {
-        //     None,
-        //     arm_r,
-        //     forearm_r,
-        //     arm_l,
-        //     forearm_l,
-        //     torso,
-        //     bottom
-        // }
+        public enum BodyLayerType
+        {
+            None,
+            arm_r,
+            forearm_r,
+            arm_l,
+            forearm_l,
+            torso,
+            pants,
+            frock
+        }
 
         #endregion
 
