@@ -27,9 +27,11 @@ namespace BarbieFashionDesinger
         public int ethnicityIndex = 0;
 
         public BFDConstants.Ethnicity[] ethnicities;
+        public string[] characterEthnicity;
 
         void Start()
         {
+            Application.targetFrameRate = 60;
             UpdateCharacter(0);
             Invoke(nameof(PlayCurrentAnimation), .1f);
         }
@@ -114,7 +116,7 @@ namespace BarbieFashionDesinger
             if (ethnicityIndex >= ethnicities.Length)
                 ethnicityIndex = 0;
 
-            ethnicityText.text = "Ethnicity: " + ethnicities[ethnicityIndex].ToString();
+            ethnicityText.text = characterEthnicity[ethnicityIndex];
 
             for (int i = 0; i < characters.Count; i++)
             {

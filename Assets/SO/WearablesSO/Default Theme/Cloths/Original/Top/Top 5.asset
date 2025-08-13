@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0482e3c0239b43038cff32e8974cd05, type: 3}
+  m_Name: Top 5
+  m_EditorClassIdentifier: 
+  id: 0
+  thumbnail: {fileID: 21300000, guid: cf2fc448c172746dcb711fd2bd416586, type: 3}
+  theme: 0
+  isLocked: 0
+  clothData:
+  - layerName: arm l
+    layerType: 3
+    highlightTexture: {fileID: 2800000, guid: 862ea2440405c4a2eb7fff65d819dfd3, type: 3}
+    highlightColor: {r: 1, g: 1, b: 1, a: 1}
+    highlightTiling: {x: 1, y: 1}
+    highlightOffset: {x: -0.81, y: 0.064}
+    shadowTexture: {fileID: 2800000, guid: 47f593a256ecb450b996add130441468, type: 3}
+    shadowColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowTiling: {x: 1, y: 1}
+    shadowOffset: {x: -0.81, y: 0.064}
+    basePatternTexture: {fileID: 0}
+    basePatternColor: {r: 0, g: 0, b: 0, a: 0}
+    basePatternTiling: {x: 0, y: 0}
+    basePatternOffset: {x: 0, y: 0}
+    baseShapeTexture: {fileID: 2800000, guid: ab9c446d280a74ff99aaec34fe2a57c9, type: 3}
+    baseShapeColor: {r: 0.11764706, g: 0.18039216, b: 0.20784314, a: 1}
+    baseShapeTiling: {x: 1, y: 1}
+    baseShapeOffset: {x: -0.81, y: 0.064}
+  - layerName: arm r
+    layerType: 1
+    highlightTexture: {fileID: 2800000, guid: 7899ade8525db4c75bcb85630ee9ce96, type: 3}
+    highlightColor: {r: 1, g: 1, b: 1, a: 1}
+    highlightTiling: {x: 1, y: 1}
+    highlightOffset: {x: 0.18, y: 0.045}
+    shadowTexture: {fileID: 2800000, guid: 409d2a2c179e646c58285385f64d9b6d, type: 3}
+    shadowColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowTiling: {x: 1, y: 1}
+    shadowOffset: {x: 0.18, y: 0.045}
+    basePatternTexture: {fileID: 0}
+    basePatternColor: {r: 0, g: 0, b: 0, a: 0}
+    basePatternTiling: {x: 0, y: 0}
+    basePatternOffset: {x: 0, y: 0}
+    baseShapeTexture: {fileID: 2800000, guid: 91a08a1fd83e04ac5898c358b296c88f, type: 3}
+    baseShapeColor: {r: 0.11764706, g: 0.18039216, b: 0.20784314, a: 1}
+    baseShapeTiling: {x: 1, y: 1}
+    baseShapeOffset: {x: 0.18, y: 0.045}
+  - layerName: forearm r
+    layerType: 2
+    highlightTexture: {fileID: 0}
+    highlightColor: {r: 0, g: 0, b: 0, a: 0}
+    highlightTiling: {x: 0, y: 0}
+    highlightOffset: {x: 0, y: 0}
+    shadowTexture: {fileID: 0}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowTiling: {x: 0, y: 0}
+    shadowOffset: {x: 0, y: 0}
+    basePatternTexture: {fileID: 0}
+    basePatternColor: {r: 0, g: 0, b: 0, a: 0}
+    basePatternTiling: {x: 0, y: 0}
+    basePatternOffset: {x: 0, y: 0}
+    baseShapeTexture: {fileID: 0}
+    baseShapeColor: {r: 0, g: 0, b: 0, a: 0}
+    baseShapeTiling: {x: 0, y: 0}
+    baseShapeOffset: {x: 0, y: 0}
+  - layerName: forearm l
+    layerType: 4
+    highlightTexture: {fileID: 0}
+    highlightColor: {r: 0, g: 0, b: 0, a: 0}
+    highlightTiling: {x: 0, y: 0}
+    highlightOffset: {x: 0, y: 0}
+    shadowTexture: {fileID: 0}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowTiling: {x: 0, y: 0}
+    shadowOffset: {x: 0, y: 0}
+    basePatternTexture: {fileID: 0}
+    basePatternColor: {r: 0, g: 0, b: 0, a: 0}
+    basePatternTiling: {x: 0, y: 0}
+    basePatternOffset: {x: 0, y: 0}
+    baseShapeTexture: {fileID: 0}
+    baseShapeColor: {r: 0, g: 0, b: 0, a: 0}
+    baseShapeTiling: {x: 0, y: 0}
+    baseShapeOffset: {x: 0, y: 0}
+  - layerName: torso
+    layerType: 5
+    highlightTexture: {fileID: 2800000, guid: 8be54476c09e643339ce35e13698be7d, type: 3}
+    highlightColor: {r: 1, g: 1, b: 1, a: 1}
+    highlightTiling: {x: 1, y: 1}
+    highlightOffset: {x: 0.667, y: 0.6}
+    shadowTexture: {fileID: 2800000, guid: f6c53d45e1c8344cda2d6e36a9d95915, type: 3}
+    shadowColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowTiling: {x: 1, y: 1}
+    shadowOffset: {x: 0.667, y: 0.6}
+    basePatternTexture: {fileID: 0}
+    basePatternColor: {r: 0, g: 0, b: 0, a: 0}
+    basePatternTiling: {x: 0, y: 0}
+    basePatternOffset: {x: 0, y: 0}
+    baseShapeTexture: {fileID: 2800000, guid: 5eec4fda8c5434872b5b0e56730ed2f4, type: 3}
+    baseShapeColor: {r: 0.11764706, g: 0.18039216, b: 0.20784314, a: 1}
+    baseShapeTiling: {x: 1, y: 1}
+    baseShapeOffset: {x: 0.667, y: 0.6}
+  - layerName: torso (1)
+    layerType: 5
+    highlightTexture: {fileID: 0}
+    highlightColor: {r: 0, g: 0, b: 0, a: 0}
+    highlightTiling: {x: 0, y: 0}
+    highlightOffset: {x: 0, y: 0}
+    shadowTexture: {fileID: 0}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowTiling: {x: 0, y: 0}
+    shadowOffset: {x: 0, y: 0}
+    basePatternTexture: {fileID: 0}
+    basePatternColor: {r: 0, g: 0, b: 0, a: 0}
+    basePatternTiling: {x: 0, y: 0}
+    basePatternOffset: {x: 0, y: 0}
+    baseShapeTexture: {fileID: 2800000, guid: 4a31f6f72c0a0485592ef52359c198e2, type: 3}
+    baseShapeColor: {r: 0.96862745, g: 0.972549, b: 0.89411765, a: 1}
+    baseShapeTiling: {x: 1, y: 1}
+    baseShapeOffset: {x: 0.667, y: 0.6}
