@@ -30,17 +30,17 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseTex:
-        m_Texture: {fileID: 2800000, guid: 56d2b22d8b2d248f4bfd22ce06579b80, type: 3}
+        m_Texture: {fileID: 2800000, guid: 5eec4fda8c5434872b5b0e56730ed2f4, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.67, y: -0.498}
+        m_Offset: {x: 0.667, y: 0.6}
     - _ClothTex:
         m_Texture: {fileID: 2800000, guid: 54d3db9d6660b462f816343c5114cd90, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Highlight:
-        m_Texture: {fileID: 2800000, guid: d4cacdd3c0d984701b7ad86ed7736427, type: 3}
+        m_Texture: {fileID: 2800000, guid: 8be54476c09e643339ce35e13698be7d, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.67, y: -0.6946}
+        m_Offset: {x: 0.667, y: 0.6}
     - _HighlightTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -68,11 +68,11 @@ Material:
     - _PatternTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+        m_Offset: {x: -0.17, y: -0.27}
     - _ShadowTex:
-        m_Texture: {fileID: 2800000, guid: 7aa764d2059e9448ea25962bb4ef84cb, type: 3}
+        m_Texture: {fileID: 2800000, guid: f6c53d45e1c8344cda2d6e36a9d95915, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.67, y: -0.495}
+        m_Offset: {x: 0.667, y: 0.6}
     m_Ints: []
     m_Floats:
     - _Alpha: 1
@@ -103,9 +103,9 @@ Material:
     - _VisibleHeight: 1
     - _VisibleWidth: 0.939
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _BasePatternColor: {r: 1, g: 1, b: 1, a: 1}
-    - _BasePatternTex_ST: {r: 1, g: 1, b: 0, a: 0}
+    - _BaseColor: {r: 0.11764706, g: 0.18039216, b: 0.20784314, a: 1}
+    - _BasePatternColor: {r: 0.9339623, g: 0.9339623, b: 0.9339623, a: 1}
+    - _BasePatternTex_ST: {r: 1, g: 1, b: 0.667, a: 0.6}
     - _BottomMask: {r: 0, g: 0.2, b: 0, a: 1}
     - _ClothColor: {r: 1, g: 0.33490568, b: 0.8701876, a: 1}
     - _ClothOffset: {r: 0, g: 0, b: 0, a: 0}

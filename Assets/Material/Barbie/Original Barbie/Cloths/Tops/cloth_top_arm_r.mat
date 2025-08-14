@@ -30,17 +30,17 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseTex:
-        m_Texture: {fileID: 2800000, guid: dd7b935146cbe4fbf9f0514cc213ec75, type: 3}
+        m_Texture: {fileID: 2800000, guid: 91a08a1fd83e04ac5898c358b296c88f, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: -0.303, y: 0.874}
+        m_Offset: {x: 0.18, y: 0.045}
     - _ClothTex:
         m_Texture: {fileID: 2800000, guid: 54d3db9d6660b462f816343c5114cd90, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Highlight:
-        m_Texture: {fileID: 2800000, guid: 3809e142186254a3e84140254e5e9d74, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7899ade8525db4c75bcb85630ee9ce96, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: -0.33, y: 0.868}
+        m_Offset: {x: 0.18, y: 0.045}
     - _HighlightTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -68,11 +68,11 @@ Material:
     - _PatternTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+        m_Offset: {x: 0.18, y: 0.045}
     - _ShadowTex:
-        m_Texture: {fileID: 2800000, guid: a3709aac14dd84225827eda7e74748c9, type: 3}
+        m_Texture: {fileID: 2800000, guid: 409d2a2c179e646c58285385f64d9b6d, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: -0.303, y: 0.8778}
+        m_Offset: {x: 0.18, y: 0.045}
     m_Ints: []
     m_Floats:
     - _Alpha: 1
@@ -103,7 +103,7 @@ Material:
     - _VisibleHeight: 1
     - _VisibleWidth: 0.939
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.11764706, g: 0.18039216, b: 0.20784314, a: 1}
     - _BasePatternColor: {r: 1, g: 1, b: 1, a: 1}
     - _BasePatternTex_ST: {r: 1, g: 1, b: 0, a: 0}
     - _BottomMask: {r: 0, g: 0.2, b: 0, a: 1}
