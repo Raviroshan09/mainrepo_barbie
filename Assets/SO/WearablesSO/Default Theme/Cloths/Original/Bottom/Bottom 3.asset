@@ -13,7 +13,27 @@ MonoBehaviour:
   m_Name: Bottom 3
   m_EditorClassIdentifier: 
   id: 0
-  thumbnail: {fileID: 21300000, guid: b9c6394adb00149f098c18d387429531, type: 3}
+  thumbnail: {fileID: 21300000, guid: 306f6d02f454546b388569cec695c69d, type: 3}
   theme: 0
   isLocked: 0
-  bottomPrefab: {fileID: 1548044730290315065, guid: 91508f5a2095046e6914e14f065a73e0, type: 3}
+  clothData:
+  - layerName: Frock
+    layerType: 7
+    highlightTexture: {fileID: 2800000, guid: 482ee7c8a027b495fbeb1ea847aa2ed9, type: 3}
+    highlightColor: {r: 1, g: 1, b: 1, a: 1}
+    highlightTiling: {x: 1, y: 1}
+    highlightOffset: {x: 0, y: -0.008}
+    shadowTexture: {fileID: 2800000, guid: e698ac9a706bc46d1b020d5cfbcefadc, type: 3}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0.3529412}
+    shadowTiling: {x: 1, y: 1}
+    shadowOffset: {x: 0, y: -0.008}
+    basePatternTexture: {fileID: 0}
+    basePatternColor: {r: 0, g: 0, b: 0, a: 0}
+    basePatternTiling: {x: 0, y: 0}
+    basePatternOffset: {x: 0, y: 0}
+    baseShapeTexture: {fileID: 2800000, guid: c9798777bbb1c4b16ab81ec24be415d7, type: 3}
+    baseShapeColor: {r: 1, g: 0.5613208, b: 0.5613208, a: 1}
+    baseShapeTiling: {x: 1, y: 1}
+    baseShapeOffset: {x: 0, y: -0.008}
+  isPants: 0
+  isFrock: 1
