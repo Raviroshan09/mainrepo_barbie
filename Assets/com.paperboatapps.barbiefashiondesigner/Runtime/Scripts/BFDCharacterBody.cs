@@ -19,6 +19,7 @@ namespace BarbieFashionDesinger
         [SerializeField] private Transform shoe_right_Pivot;
 
         BFDBarbieFace barbieFace;
+        [SerializeField] private Transform hipBone;
 
 
         public Transform Get_RootBone()
@@ -46,6 +47,10 @@ namespace BarbieFashionDesinger
         public Transform Get_ShoeRightPivot()
         {
             return shoe_right_Pivot;
+        }
+        public Transform Get_HipBone()
+        {
+            return hipBone;
         }
 
         public void PauseAnimator(bool pause)

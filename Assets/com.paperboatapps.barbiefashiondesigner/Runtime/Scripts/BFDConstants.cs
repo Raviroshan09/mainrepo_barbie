@@ -57,7 +57,7 @@ namespace BarbieFashionDesinger
             Glasses,
             Top,
             Jacket,
-            Pants,
+            Bottom,
             Shoes
         }
 

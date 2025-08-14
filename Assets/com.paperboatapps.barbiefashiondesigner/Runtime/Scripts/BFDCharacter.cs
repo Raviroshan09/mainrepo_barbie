@@ -187,7 +187,7 @@ namespace BarbieFashionDesinger
                 case BFDConstants.CustomizableItemsEnum.Jacket:
                     WearJacket(itemSO);
                     break;
-                case BFDConstants.CustomizableItemsEnum.Pants:
+                case BFDConstants.CustomizableItemsEnum.Bottom:
                     WearBottom(itemSO);
                     break;
                 case BFDConstants.CustomizableItemsEnum.Shoes:
@@ -215,7 +215,7 @@ namespace BarbieFashionDesinger
                 case BFDConstants.CustomizableItemsEnum.Jacket:
                     RemoveJacket();
                     break;
-                case BFDConstants.CustomizableItemsEnum.Pants:
+                case BFDConstants.CustomizableItemsEnum.Bottom:
                     RemoveBottom();
                     break;
                 case BFDConstants.CustomizableItemsEnum.Shoes:
@@ -427,6 +427,15 @@ namespace BarbieFashionDesinger
 
             Setup_Cloth(ref crrBottomHolder, bottomsHolder, bottomSO.clothData);
 
+            if (bottomSO.isFrock)
+            {
+                Transform hipBone = characterBody.Get_HipBone();
+                crrBottomHolder.transform.SetParent(hipBone);
+
+                crrBottomHolder.transform.localPosition = Vector3.zero;
+                crrBottomHolder.transform.localRotation = Quaternion.identity;
+            }
+
             // Check if there's a pattern for the bottom
             if (bottomPattern_Dict.TryGetValue(itemSO, out ScriptableObject patternSO))
             {
@@ -485,7 +494,7 @@ namespace BarbieFashionDesinger
                 case BFDConstants.CustomizableItemsEnum.Top:
                     WearPattern_Top(itemSO);
                     break;
-                case BFDConstants.CustomizableItemsEnum.Pants:
+                case BFDConstants.CustomizableItemsEnum.Bottom:
                     WearPattern_Bottom(itemSO);
                     break;
                 default:
@@ -502,7 +511,7 @@ namespace BarbieFashionDesinger
                 case BFDConstants.CustomizableItemsEnum.Top:
                     RemovePattern_Top();
                     break;
-                case BFDConstants.CustomizableItemsEnum.Pants:
+                case BFDConstants.CustomizableItemsEnum.Bottom:
                     RemovePattern_Bottom();
                     break;
                 default:
@@ -596,6 +605,8 @@ namespace BarbieFashionDesinger
             {
                 if (child.name == childName)
                 {
+                    print("child found with name: " + childName);
+
                     return child.gameObject;
                 }
             }
@@ -621,8 +632,10 @@ namespace BarbieFashionDesinger
                 Destroy(crrClothHolder);
             }
             crrClothHolder = Instantiate(clothHolder.gameObject, clothHolder.parent);
+
             crrClothHolder.name = clothHolder.name + "_Instance";
             crrClothHolder.SetActive(true);
+            TurnOffClothChild(crrClothHolder);
 
             for (int i = 0; i < clothData.Count; i++)
             {
@@ -640,11 +653,12 @@ namespace BarbieFashionDesinger
                     childObj = Instantiate(targetChild, crrClothHolder.transform);//Create a new instance of the child object
                     childObj.name = layerName;
 
-                    childObj.GetComponent<SpriteRenderer>().sortingOrder += i;
+                    childObj.GetComponent<BFDSortingLayer>().sortingOrder_Offset += i;
 
                     Material newMaterial = new Material(targetSpriteRenderer.sharedMaterial); // Create a new instance of the material
                     childObj.GetComponent<SpriteRenderer>().material = newMaterial;
                 }
+                childObj.gameObject.SetActive(true);
 
                 Material childMaterial = childObj.GetComponent<SpriteRenderer>().sharedMaterial;
 
@@ -704,6 +718,18 @@ namespace BarbieFashionDesinger
             characterBody.PauseAnimator(isStatus);
         }
 
+        void TurnOffClothChild(GameObject cloths)
+        {
+            foreach (Transform child in cloths.transform)
+            {
+                child.gameObject.SetActive(false);
+            }
+        }
+
+        public BFDCharacterBody GetCharacterBody()
+        {
+            return characterBody;
+        }
         #endregion
     }
 }

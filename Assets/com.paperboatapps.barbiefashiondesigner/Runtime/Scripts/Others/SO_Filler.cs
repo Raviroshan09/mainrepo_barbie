@@ -32,6 +32,8 @@ namespace BarbieFashionDesinger
             for (int i = 0; i < childCount; i++)
             {
                 GameObject child = transform.GetChild(i).gameObject;
+                if (!child.activeInHierarchy) continue;
+
                 Material childMaterial = child.GetComponent<SpriteRenderer>().sharedMaterial;
 
                 string childName = child.name;
@@ -67,6 +69,8 @@ namespace BarbieFashionDesinger
                 Vector4 baseShapeST = childMaterial.GetVector("_BaseTex_ST");
                 Vector2 baseShapeTiling = new Vector2(baseShapeST.x, baseShapeST.y);
                 Vector2 baseShapeOffset = new Vector2(baseShapeST.z, baseShapeST.w);
+
+
 
 
                 //Add it in the topData. <<-----------
@@ -111,7 +115,18 @@ namespace BarbieFashionDesinger
                     layerData.baseShapeOffset = baseShapeOffset;
                 }
 
+                //Additional check: if bottom then check for Bottom
+                if (layerType == BFDConstants.BodyLayerType.pants && bottomSO != null)
+                {
+                    bottomSO.isPants = true;
+                    bottomSO.isFrock = false;
 
+                }
+                else if (layerType == BFDConstants.BodyLayerType.frock && bottomSO != null)
+                {
+                    bottomSO.isFrock = true;
+                    bottomSO.isPants = false;
+                }
 
                 //Add the layerData to the respective SO
                 if (topSO != null)

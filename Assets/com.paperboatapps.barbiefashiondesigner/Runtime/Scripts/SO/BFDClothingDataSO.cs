@@ -35,6 +35,7 @@ namespace BarbieFashionDesinger
         [Space]
         public ClothingOffsetData topOffset;
         public ClothingOffsetData jacketOffset;
-        public Vector2 bottomOffset;
+        public Vector2 pantOffset;
+        public Vector2 frockOffset;
     }
 }

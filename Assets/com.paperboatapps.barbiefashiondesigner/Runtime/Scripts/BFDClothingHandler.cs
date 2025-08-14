@@ -182,8 +182,8 @@ namespace BarbieFashionDesinger
             BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Jacket, jacket_SO);
 
             //Bottom
-            ScriptableObject bottom_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Pants);
-            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Pants, bottom_SO);
+            ScriptableObject bottom_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Bottom);
+            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Bottom, bottom_SO);
 
             //Shoes
             ScriptableObject shoes_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Shoes);
@@ -194,8 +194,8 @@ namespace BarbieFashionDesinger
             BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Top, topPatternSo);
 
             //Patterns Bottom
-            ScriptableObject bottomPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Pants);
-            BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Pants, bottomPatternSo);
+            ScriptableObject bottomPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Bottom);
+            BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Bottom, bottomPatternSo);
 
         }
 

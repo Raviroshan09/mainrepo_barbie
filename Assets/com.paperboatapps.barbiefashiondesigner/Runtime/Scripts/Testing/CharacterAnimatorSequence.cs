@@ -33,6 +33,7 @@ namespace BarbieFashionDesinger
         {
             Application.targetFrameRate = 60;
             UpdateCharacter(0);
+
             Invoke(nameof(PlayCurrentAnimation), .1f);
         }
 

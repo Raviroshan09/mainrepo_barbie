@@ -75,7 +75,7 @@ namespace BarbieFashionDesinger
         }
         public void Customize_Pants()
         {
-            Customize_Item(BFDConstants.CustomizableItemsEnum.Pants);
+            Customize_Item(BFDConstants.CustomizableItemsEnum.Bottom);
         }
         public void Customize_Shoes()
         {
@@ -119,7 +119,7 @@ namespace BarbieFashionDesinger
             patternScrollView.SetActive(havePattern);
 
             //Setup Cloth Buttons
-            if (itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Pants)
+            if (itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Bottom)
                 AlterRemoveButtons(false);
             else
                 AlterRemoveButtons(true);
