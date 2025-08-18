@@ -37,9 +37,6 @@ namespace BarbieFashionDesinger
         [Header("Clothing Database")]
         public BFDClothingDataSO clothingDataSO;
 
-        [Space]
-        public Material topMat;
-        public Material bottomMat;
 
 
         [Header("Runtime Variables")]

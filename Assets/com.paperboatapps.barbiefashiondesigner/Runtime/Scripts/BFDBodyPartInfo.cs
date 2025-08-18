@@ -7,5 +7,6 @@ namespace BarbieFashionDesinger
     public class BFDBodyPartInfo : MonoBehaviour
     {
         public BFDConstants.BodyLayerType bodyLayerType;
+        public bool canHavePattern;
     }
 }
