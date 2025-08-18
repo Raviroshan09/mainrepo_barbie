@@ -157,7 +157,8 @@ Shader "PB/ClothingOverlayShader"
     
             fixed4 shadowCol = tex2D(_ShadowTex, shadowUV) * _ShadowColor;
             shadowCol.a *= alphaMask;
-            col = lerp(col, float4(shadowCol.rgb, 1), shadowCol.a);
+            //col = lerp(col, float4(shadowCol.rgb, 1), shadowCol.a);
+            col.rgb = lerp(col.rgb, col.rgb * shadowCol.rgb, shadowCol.a);
         }
     
         // Highlight
