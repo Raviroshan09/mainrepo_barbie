@@ -46,28 +46,24 @@ namespace BarbieFashionDesinger
                 Texture highlightTex = childMaterial.GetTexture("_Highlight");
                 Color highlightColor = childMaterial.GetColor("_HighlightColor");
                 Vector4 highlightST = childMaterial.GetVector("_Highlight_ST");
-                Vector2 highlightTiling = new Vector2(highlightST.x, highlightST.y);
                 Vector2 highlightOffset = new Vector2(highlightST.z, highlightST.w);
 
                 //Shadow
                 Texture shadowTex = childMaterial.GetTexture("_ShadowTex");
                 Color shadowColor = childMaterial.GetColor("_ShadowColor");
                 Vector4 shadowST = childMaterial.GetVector("_ShadowTex_ST");
-                Vector2 shadowTiling = new Vector2(shadowST.x, shadowST.y);
                 Vector2 shadowOffset = new Vector2(shadowST.z, shadowST.w);
 
                 //Base Pattern
                 Texture basePatternTex = childMaterial.GetTexture("_BasePattern");
                 Color basePatternColor = childMaterial.GetColor("_BasePatternColor");
                 Vector4 basePatternST = childMaterial.GetVector("_BasePatternTex_ST");
-                Vector2 basePatternTiling = new Vector2(basePatternST.x, basePatternST.y);
                 Vector2 basePatternOffset = new Vector2(basePatternST.z, basePatternST.w);
 
                 //Base Shape
                 Texture baseShapeTex = childMaterial.GetTexture("_BaseTex");
                 Color baseShapeColor = childMaterial.GetColor("_BaseColor");
                 Vector4 baseShapeST = childMaterial.GetVector("_BaseTex_ST");
-                Vector2 baseShapeTiling = new Vector2(baseShapeST.x, baseShapeST.y);
                 Vector2 baseShapeOffset = new Vector2(baseShapeST.z, baseShapeST.w);
 
 
@@ -84,8 +80,6 @@ namespace BarbieFashionDesinger
                 {
                     layerData.highlightTexture = highlightTex;
                     layerData.highlightColor = highlightColor;
-                    layerData.highlightTiling = highlightTiling;
-                    layerData.highlightOffset = highlightOffset;
                 }
 
                 //Shadow
@@ -93,8 +87,6 @@ namespace BarbieFashionDesinger
                 {
                     layerData.shadowTexture = shadowTex;
                     layerData.shadowColor = shadowColor;
-                    layerData.shadowTiling = shadowTiling;
-                    layerData.shadowOffset = shadowOffset;
                 }
 
                 //Base Pattern
@@ -102,8 +94,6 @@ namespace BarbieFashionDesinger
                 {
                     layerData.basePatternTexture = basePatternTex;
                     layerData.basePatternColor = basePatternColor;
-                    layerData.basePatternTiling = basePatternTiling;
-                    layerData.basePatternOffset = basePatternOffset;
                 }
 
                 //Base Shape
@@ -111,8 +101,6 @@ namespace BarbieFashionDesinger
                 {
                     layerData.baseShapeTexture = baseShapeTex;
                     layerData.baseShapeColor = baseShapeColor;
-                    layerData.baseShapeTiling = baseShapeTiling;
-                    layerData.baseShapeOffset = baseShapeOffset;
                 }
 
                 //Additional check: if bottom then check for Bottom
@@ -194,17 +182,17 @@ namespace BarbieFashionDesinger
             if (topSO != null)
             {
                 // Spawn dress using topSO
-                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, topSO.clothData);
+                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, topSO.clothData, BFDConstants.CustomizableItemsEnum.Top);
             }
             else if (bottomSO != null)
             {
                 // Spawn dress using bottomSO
-                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, bottomSO.clothData);
+                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, bottomSO.clothData, BFDConstants.CustomizableItemsEnum.Bottom);
             }
             else if (jacketSO != null)
             {
                 // Spawn dress using jacketSO
-                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, jacketSO.clothData);
+                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, jacketSO.clothData, BFDConstants.CustomizableItemsEnum.Jacket);
             }
         }
 

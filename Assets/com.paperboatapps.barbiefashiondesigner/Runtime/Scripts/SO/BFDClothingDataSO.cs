@@ -18,24 +18,19 @@ namespace BarbieFashionDesinger
         public SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> itemsPattern;
     }
 
-    [Serializable]
-    public struct ClothingOffsetData
-    {
-        public Vector2 arm_l_offset;
-        public Vector2 arm_r_offset;
-        public Vector2 forearm_l_offset;
-        public Vector2 forearm_r_offset;
-        public Vector2 torso_offset;
-    }
-
     [CreateAssetMenu(fileName = "BFDClothingData", menuName = "Barbie Fashion Desinger/Clothing Data")]
     public class BFDClothingDataSO : ScriptableObject
     {
         public ClothingData[] clothingData;
         [Space]
-        public ClothingOffsetData topOffset;
-        public ClothingOffsetData jacketOffset;
-        public Vector2 pantOffset;
-        public Vector2 frockOffset;
+        [SerializedDictionary("layer", "offset")]
+        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> topOffset_Dict;
+
+        [SerializedDictionary("layer", "offset")]
+        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> jacketOffset_Dict;
+
+        [SerializedDictionary("layer", "offset")]
+        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> bottomOffset_Dict;
+
     }
 }

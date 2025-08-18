@@ -9,34 +9,31 @@ namespace BarbieFashionDesinger
     {
         public string layerName;
         public BFDConstants.BodyLayerType layerType;
+        public bool canHavePattern = true;
         [Space]
 
         //Highlight
         public Texture highlightTexture;
         public Color highlightColor;
-        public Vector2 highlightTiling;
-        public Vector2 highlightOffset;
+        //public Vector2 highlightOffset;
         [Space]
 
         //Shadow
         public Texture shadowTexture;
         public Color shadowColor;
-        public Vector2 shadowTiling;
-        public Vector2 shadowOffset;
+        //public Vector2 shadowOffset;
         [Space]
 
         //Base Pattern
         public Texture basePatternTexture;
         public Color basePatternColor;
-        public Vector2 basePatternTiling;
-        public Vector2 basePatternOffset;
+        //public Vector2 basePatternOffset;
         [Space]
 
         //Base shape
         public Texture baseShapeTexture;
         public Color baseShapeColor;
-        public Vector2 baseShapeTiling;
-        public Vector2 baseShapeOffset;
+        //public Vector2 baseShapeOffset;
     }
 
 
