@@ -341,6 +341,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 7
+  canHavePattern: 0
 --- !u!114 &19099790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -741,6 +742,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 7
+  canHavePattern: 0
 --- !u!114 &72616119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1731,6 +1733,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 5
+  canHavePattern: 0
 --- !u!1 &171836936
 GameObject:
   m_ObjectHideFlags: 0
@@ -2251,6 +2254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 3
+  canHavePattern: 0
 --- !u!1 &258420353
 GameObject:
   m_ObjectHideFlags: 0
@@ -2595,6 +2599,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 2
+  canHavePattern: 0
 --- !u!1 &284588224
 GameObject:
   m_ObjectHideFlags: 0
@@ -4160,6 +4165,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 6
+  canHavePattern: 0
 --- !u!1 &491353571 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5173386602536850407, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
@@ -5038,6 +5044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 4
+  canHavePattern: 0
 --- !u!1 &672067864
 GameObject:
   m_ObjectHideFlags: 0
@@ -6041,6 +6048,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 1
+  canHavePattern: 0
 --- !u!1 &740782264
 GameObject:
   m_ObjectHideFlags: 0
@@ -9163,6 +9171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 4
+  canHavePattern: 0
 --- !u!1 &1306204989
 GameObject:
   m_ObjectHideFlags: 0
@@ -9456,6 +9465,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 1
+  canHavePattern: 0
 --- !u!1 &1351050079
 GameObject:
   m_ObjectHideFlags: 0
@@ -9692,6 +9702,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 5
+  canHavePattern: 0
 --- !u!1 &1387265909
 GameObject:
   m_ObjectHideFlags: 0
@@ -10769,8 +10780,8 @@ MonoBehaviour:
         zoomOffsetY: -0.5
     - Key: 4
       Value:
-        zoomValue: 2.5
-        zoomOffsetY: -0.5
+        zoomValue: 3.75
+        zoomOffsetY: -1
     - Key: 5
       Value:
         zoomValue: 1.5
@@ -10802,8 +10813,6 @@ MonoBehaviour:
         zoomValue: 1.5
         zoomOffsetY: 0
   clothingDataSO: {fileID: 11400000, guid: 6fba70a001f2f49b58e83263be389ec7, type: 2}
-  topMat: {fileID: 2100000, guid: b131503a20232485bbe502e3d212426f, type: 2}
-  bottomMat: {fileID: 2100000, guid: 9e2adbac1777b4222936f0c2c08f7e78, type: 2}
   isCustomizing: 0
   crrItemEnum: 0
   crrItemList_Cloth: []
@@ -11660,6 +11669,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 2
+  canHavePattern: 0
 --- !u!1 &1822838677
 GameObject:
   m_ObjectHideFlags: 0
@@ -12598,6 +12608,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 3
+  canHavePattern: 0
 --- !u!1 &2066327677
 GameObject:
   m_ObjectHideFlags: 0
