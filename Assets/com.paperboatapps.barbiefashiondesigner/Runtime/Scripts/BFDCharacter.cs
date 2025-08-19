@@ -523,6 +523,7 @@ namespace BarbieFashionDesinger
 
         void WearPattern_Top(ScriptableObject itemSO)
         {
+            if (crrTopHolder == null) return;
             BFDTopPattern_SO topPattern_SO = itemSO as BFDTopPattern_SO;
 
             Texture topPatternTexture = topPattern_SO.Get_PatternTexture();
@@ -555,8 +556,11 @@ namespace BarbieFashionDesinger
                 topsPattern_Dict[crrTop_SO] = itemSO;
             }
         }
+
         void RemovePattern_Top()
         {
+            if (crrTopHolder == null) return;
+
             //Remove Texture
             for (int i = 0; i < crrTopHolder.transform.childCount; i++)
             {
@@ -579,7 +583,11 @@ namespace BarbieFashionDesinger
 
         void WearPattern_Bottom(ScriptableObject itemSO)
         {
-            BFDPantsPattern_SO pantsPattern_SO = itemSO as BFDPantsPattern_SO;
+            if (crrBottomHolder == null) return;
+
+            //BFDPantsPattern_SO pantsPattern_SO = itemSO as BFDPantsPattern_SO;
+            BFDTopPattern_SO pantsPattern_SO = itemSO as BFDTopPattern_SO;
+
 
             Texture pantsPatternTexture = pantsPattern_SO.Get_PatternTexture();
             Color pantsPatternColor = pantsPattern_SO.Get_PatternColor();
@@ -588,9 +596,14 @@ namespace BarbieFashionDesinger
             for (int i = 0; i < crrBottomHolder.transform.childCount; i++)
             {
                 Transform child = crrBottomHolder.transform.GetChild(i);
-                Material mat = child.GetComponent<SpriteRenderer>().material;
-                mat.SetTexture("_PatternTex", pantsPatternTexture);
-                mat.SetColor("_PatternColor", pantsPatternColor);
+                BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
+
+                if (bodyPartInfo.canHavePattern)
+                {
+                    Material mat = child.GetComponent<SpriteRenderer>().material;
+                    mat.SetTexture("_PatternTex", pantsPatternTexture);
+                    mat.SetColor("_PatternColor", pantsPatternColor);
+                }
             }
 
             // Update the pattern dictionary
@@ -603,8 +616,11 @@ namespace BarbieFashionDesinger
                 bottomPattern_Dict[crrBottom_SO] = itemSO;
             }
         }
+
         void RemovePattern_Bottom()
         {
+            if (crrBottomHolder == null) return;
+
             //Remove Texture
             for (int i = 0; i < crrBottomHolder.transform.childCount; i++)
             {
@@ -620,6 +636,7 @@ namespace BarbieFashionDesinger
                 bottomPattern_Dict.Remove(crrBottom_SO);
             }
         }
+
         #endregion
 
         #endregion
