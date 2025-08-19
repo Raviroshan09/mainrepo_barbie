@@ -19,21 +19,14 @@ MonoBehaviour:
   clothData:
   - layerName: Frock
     layerType: 7
+    canHavePattern: 1
     highlightTexture: {fileID: 2800000, guid: b00adacd5d275423f930f240715164ca, type: 3}
     highlightColor: {r: 1, g: 1, b: 1, a: 1}
-    highlightTiling: {x: 1, y: 1}
-    highlightOffset: {x: 0, y: -0.008}
     shadowTexture: {fileID: 2800000, guid: 1d3f87f9bccf0487a9e6f41767bd30f6, type: 3}
-    shadowColor: {r: 0, g: 0, b: 0, a: 0.3529412}
-    shadowTiling: {x: 1, y: 1}
-    shadowOffset: {x: 0, y: -0.008}
+    shadowColor: {r: 0.8666667, g: 0.20392157, b: 0.5568628, a: 1}
     basePatternTexture: {fileID: 0}
     basePatternColor: {r: 0, g: 0, b: 0, a: 0}
-    basePatternTiling: {x: 0, y: 0}
-    basePatternOffset: {x: 0, y: 0}
     baseShapeTexture: {fileID: 2800000, guid: 1668a1c346a7c4d719fdddce783ff4ee, type: 3}
-    baseShapeColor: {r: 0.23137255, g: 0.31404695, b: 0.7372549, a: 1}
-    baseShapeTiling: {x: 1, y: 1}
-    baseShapeOffset: {x: 0, y: -0.008}
+    baseShapeColor: {r: 0.43137255, g: 0.54509807, b: 0.62352943, a: 1}
   isPants: 0
   isFrock: 1
