@@ -25,8 +25,23 @@ MonoBehaviour:
     shadowTexture: {fileID: 2800000, guid: aa047a5f759e1427e8f55c22d62064e4, type: 3}
     shadowColor: {r: 0.043137256, g: 0.09019608, b: 0.3137255, a: 1}
     basePatternTexture: {fileID: 2800000, guid: 8284b33dcfe6a4323b2f311c8ab700b7, type: 3}
-    basePatternColor: {r: 0, g: 0, b: 0, a: 1}
+    basePatternColor: {r: 0.49803922, g: 0.8, b: 0.9098039, a: 1}
     baseShapeTexture: {fileID: 2800000, guid: 3736f83e120c54c56b146c8253ac693f, type: 3}
     baseShapeColor: {r: 0.043137256, g: 0.1254902, b: 0.35686275, a: 1}
+  clothData_Dict:
+    _serializedList:
+    - Key: 1
+      Value:
+      - layerName: Pant
+        layerType: 6
+        canHavePattern: 1
+        highlightTexture: {fileID: 2800000, guid: 89281b9c29df343558c51b2618c29276, type: 3}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 2800000, guid: aa047a5f759e1427e8f55c22d62064e4, type: 3}
+        shadowColor: {r: 0.043137256, g: 0.09019608, b: 0.3137255, a: 1}
+        basePatternTexture: {fileID: 2800000, guid: 8284b33dcfe6a4323b2f311c8ab700b7, type: 3}
+        basePatternColor: {r: 0.49803922, g: 0.8, b: 0.9098039, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: 3736f83e120c54c56b146c8253ac693f, type: 3}
+        baseShapeColor: {r: 0.043137256, g: 0.1254902, b: 0.35686275, a: 1}
   isPants: 1
   isFrock: 0
