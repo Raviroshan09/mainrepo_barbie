@@ -189,7 +189,7 @@ namespace BarbieFashionDesinger
                     }
                 }
             }
-            BFDBarbieAnimation.Instance.CustomizationScreenOpened();//Will play the idle animation
+            BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenOpened();//Will play the idle animation
         }
 
         public void SelectPattern(int id)
@@ -218,7 +218,7 @@ namespace BarbieFashionDesinger
 
             BFDClothingHandler.Instance.BackToCategory();
 
-            BFDBarbieAnimation.Instance.CustomizationScreenClosed(currentCustomizationItem);
+            BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenClosed(currentCustomizationItem);
         }
         public void ResetCustomization()
         {

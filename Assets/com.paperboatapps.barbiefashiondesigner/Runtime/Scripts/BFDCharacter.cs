@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
+using UnityEngine.U2D.Animation;
 
 namespace BarbieFashionDesinger
 {
@@ -13,6 +15,8 @@ namespace BarbieFashionDesinger
 
         [Header("Main Character Reference")]
         [SerializeField] private BFDCharacterBody characterBody;
+        BFDBarbieAppearance bFDBarbieAppearance;
+        BFDBarbieAnimation bfdBarbieAnimation;
 
         [Header("Sprite Renderer Reference / Dress Holders")]
         [Space]
@@ -48,6 +52,7 @@ namespace BarbieFashionDesinger
         public SerializedDictionary<ScriptableObject, ScriptableObject> bottomPattern_Dict;
 
         [Header("Testing Variables")]
+        public bool isTestingOn = false;
         public BFDConstants.Ethnicity testEthnicity;
         public BFDConstants.BodyType testBodyType; // For testing purposes
 
@@ -55,8 +60,12 @@ namespace BarbieFashionDesinger
         {
 #if UNITY_EDITOR
 
-            BFDConstants.CURRENT_ETHNICITY = testEthnicity;
-            BFDConstants.CURRENT_BODY_TYPE = testBodyType;
+            if (isTestingOn)
+            {
+                BFDConstants.CURRENT_ETHNICITY = testEthnicity;
+                BFDConstants.CURRENT_BODY_TYPE = testBodyType;
+            }
+
 #endif
             if (Instance == null)
             {
@@ -70,13 +79,23 @@ namespace BarbieFashionDesinger
 
             print("body type: " + BFDConstants.CURRENT_BODY_TYPE);
 
-            if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Curvy)
+            if (characterBody != null) Destroy(characterBody.gameObject);
+            if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Original)
             {
-                if (characterBody != null) Destroy(characterBody.gameObject);
+                characterBody = Instantiate(gameDataSO.barbie_Original, transform).GetComponent<BFDCharacterBody>();
+            }
+            else if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Curvy)
+            {
                 characterBody = Instantiate(gameDataSO.barbie_Curvy, transform).GetComponent<BFDCharacterBody>();
             }
-            characterBody.GetComponent<BFDBarbieAppearance>().SwitchEthnicity(BFDConstants.CURRENT_ETHNICITY);
-            characterBody.GetComponent<BFDBarbieAnimation>().StartGameplayAnimation();
+            CacheReflectionInfo();
+            BindCloth_ToCharacter(characterBody.Get_RootBone());
+
+            bFDBarbieAppearance = characterBody.GetComponent<BFDBarbieAppearance>();
+            bFDBarbieAppearance.SwitchEthnicity(BFDConstants.CURRENT_ETHNICITY);
+
+            bfdBarbieAnimation = characterBody.GetComponent<BFDBarbieAnimation>();
+            bfdBarbieAnimation.StartGameplayAnimation();
 
             // Initialize the sprite renderers
             hat_sr.enabled = false;
@@ -354,9 +373,9 @@ namespace BarbieFashionDesinger
             crrTop_SO = (BFDTop_SO)itemSO;
             BFDTop_SO topSO = itemSO as BFDTop_SO;
 
-            Setup_Cloth(ref crrTopHolder, topsHolder, topSO.clothData, BFDConstants.CustomizableItemsEnum.Top);
+            Setup_Cloth(ref crrTopHolder, topsHolder, topSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Top);
 
-            HideTopArmsIfJacketOnTop(crrJacket_SO as BFDJacket_SO);
+            //HideTopArmsIfJacketOnTop(crrJacket_SO as BFDJacket_SO);
 
             // Check if there's a pattern for the top
             if (topsPattern_Dict.TryGetValue(itemSO, out ScriptableObject patternSO))
@@ -377,42 +396,42 @@ namespace BarbieFashionDesinger
             }
         }
 
-        public void HideTopArmsIfJacketOnTop(BFDJacket_SO jacketSO)
-        {
-            print("Hiding top arms if jacket is on top");
-            if (crrTopHolder == null) return;
+        // public void HideTopArmsIfJacketOnTop(BFDJacket_SO jacketSO)
+        // {
+        //     print("Hiding top arms if jacket is on top");
+        //     if (crrTopHolder == null) return;
 
-            if (jacketSO == null)//Jacket is removed, Show full top
-            {
-                for (int i = 0; i < crrTopHolder.transform.childCount; i++)
-                {
-                    Transform child = crrTopHolder.transform.GetChild(i);
-                    child.gameObject.SetActive(true);
-                }
-            }
-            else
-            {
-                for (int i = 0; i < jacketSO.clothData.Count; i++)
-                {
-                    if (jacketSO.clothData[i].layerType == BFDConstants.BodyLayerType.torso) continue;
+        //     if (jacketSO == null)//Jacket is removed, Show full top
+        //     {
+        //         for (int i = 0; i < crrTopHolder.transform.childCount; i++)
+        //         {
+        //             Transform child = crrTopHolder.transform.GetChild(i);
+        //             child.gameObject.SetActive(true);
+        //         }
+        //     }
+        //     else
+        //     {
+        //         for (int i = 0; i < jacketSO.clothData.Count; i++)
+        //         {
+        //             if (jacketSO.clothData[i].layerType == BFDConstants.BodyLayerType.torso) continue;
 
-                    //Check base shape texture
-                    BFDConstants.BodyLayerType layerType = jacketSO.clothData[i].layerType;
-                    GameObject topLayerObj = crrTopHolder.GetComponent<SO_Filler>().bodyLayerGameObjects[layerType];
+        //             //Check base shape texture
+        //             BFDConstants.BodyLayerType layerType = jacketSO.clothData[i].layerType;
+        //             GameObject topLayerObj = crrTopHolder.GetComponent<SO_Filler>().bodyLayerGameObjects[layerType];
 
 
-                    if (jacketSO.clothData[i].baseShapeTexture != null)
-                    {
-                        topLayerObj.SetActive(false);
-                    }
-                    else
-                    {
-                        topLayerObj.SetActive(true);
-                    }
-                }
-            }
+        //             if (jacketSO.clothData[i].baseShapeTexture != null)
+        //             {
+        //                 topLayerObj.SetActive(false);
+        //             }
+        //             else
+        //             {
+        //                 topLayerObj.SetActive(true);
+        //             }
+        //         }
+        //     }
 
-        }
+        // }
         #endregion
 
         #region Bottoms
@@ -424,7 +443,7 @@ namespace BarbieFashionDesinger
             crrBottom_SO = (BFDBottom_SO)itemSO;
             BFDBottom_SO bottomSO = itemSO as BFDBottom_SO;
 
-            Setup_Cloth(ref crrBottomHolder, bottomsHolder, bottomSO.clothData, BFDConstants.CustomizableItemsEnum.Bottom);
+            Setup_Cloth(ref crrBottomHolder, bottomsHolder, bottomSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Bottom);
 
             if (bottomSO.isFrock)
             {
@@ -464,15 +483,15 @@ namespace BarbieFashionDesinger
             crrJacket_SO = (BFDJacket_SO)itemSO;
 
             BFDJacket_SO jacketSO = itemSO as BFDJacket_SO;
-            Setup_Cloth(ref crrJacketHolder, jacketsHolder, jacketSO.clothData, BFDConstants.CustomizableItemsEnum.Jacket);
+            Setup_Cloth(ref crrJacketHolder, jacketsHolder, jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Jacket);
 
-            HideTopArmsIfJacketOnTop(jacketSO);
+            // HideTopArmsIfJacketOnTop(jacketSO);
         }
 
         public void RemoveJacket()
         {
             Destroy(crrJacketHolder);
-            HideTopArmsIfJacketOnTop(null);
+            //HideTopArmsIfJacketOnTop(null);
             // foreach (Transform child in jacketsHolder)
             // {
             //     Destroy(child.gameObject);
@@ -641,6 +660,121 @@ namespace BarbieFashionDesinger
 
         #endregion
 
+        #region Bind Cloths 
+
+        //Need to call it first before Binding cloths...
+        private void CacheReflectionInfo()
+        {
+            if (boneFieldInfo == null)
+                boneFieldInfo = typeof(SpriteSkin).GetField("m_BoneTransforms", BindingFlags.NonPublic | BindingFlags.Instance);
+
+            if (rootBoneProperty == null)
+                rootBoneProperty = typeof(SpriteSkin).GetProperty("rootBone", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+        }
+
+        public void BindCloth_ToCharacter(Transform characterRootBone)
+        {
+            if (characterRootBone == null) return;
+
+            // Cache character bones once
+            Transform[] characterBones = GetAllBonesCached(characterRootBone);
+
+            foreach (Transform child in topsHolder)
+            {
+                SpriteSkin skin = child.GetComponent<SpriteSkin>();
+                if (skin != null)
+                {
+                    RebindClothToCharacter(skin, characterRootBone, characterBones);
+                }
+            }
+
+            foreach (Transform child in bottomsHolder)
+            {
+                SpriteSkin skin = child.GetComponent<SpriteSkin>();
+                if (skin != null)
+                {
+                    RebindClothToCharacter(skin, characterRootBone, characterBones);
+                }
+            }
+
+            foreach (Transform child in jacketsHolder)
+            {
+                SpriteSkin skin = child.GetComponent<SpriteSkin>();
+                if (skin != null)
+                {
+                    RebindClothToCharacter(skin, characterRootBone, characterBones);
+                }
+            }
+
+
+        }
+
+        //Getting all character bones here...
+        private Dictionary<string, Transform> boneCache;
+        private Transform[] GetAllBonesCached(Transform root)
+        {
+            if (boneCache == null)
+            {
+                boneCache = new Dictionary<string, Transform>();
+                List<Transform> bonesList = new List<Transform>();
+                CollectBonesRecursive(root, bonesList);
+                foreach (var bone in bonesList)
+                {
+                    if (!boneCache.ContainsKey(bone.name))
+                        boneCache[bone.name] = bone;
+                }
+            }
+
+            // Return just the values (not used in matching, but for structure)
+            Transform[] bonesArray = new Transform[boneCache.Count];
+            boneCache.Values.CopyTo(bonesArray, 0);
+            return bonesArray;
+        }
+        private void CollectBonesRecursive(Transform current, List<Transform> list)
+        {
+            list.Add(current);
+            for (int i = 0; i < current.childCount; i++)
+                CollectBonesRecursive(current.GetChild(i), list);
+        }
+
+        //Actuall Rebinding of cloths
+        private static FieldInfo boneFieldInfo;
+        private static PropertyInfo rootBoneProperty;
+        private void RebindClothToCharacter(SpriteSkin clothSkin, Transform characterRootBone, Transform[] characterBones)
+        {
+            if (clothSkin == null || characterBones == null || characterBones.Length == 0)
+                return;
+
+            // Get current cloth bones
+            Transform[] clothBones = boneFieldInfo?.GetValue(clothSkin) as Transform[];
+            if (clothBones == null || clothBones.Length == 0) return;
+
+            // Map cloth bone names to character bones
+            Transform[] mappedBones = new Transform[clothBones.Length];
+            for (int i = 0; i < clothBones.Length; i++)
+            {
+                string boneName = clothBones[i].name;
+                mappedBones[i] = System.Array.Find(characterBones, bone => bone.name == boneName);
+
+                if (mappedBones[i] == null)
+                {
+                    Debug.LogWarning($"[BFDCloth] Bone '{boneName}' not found in character rig.");
+                    mappedBones[i] = clothBones[i]; // fallback to old bone
+                }
+            }
+
+            // Apply new root and bones
+            clothSkin.autoRebind = true;
+            rootBoneProperty?.SetValue(clothSkin, characterRootBone);
+            boneFieldInfo?.SetValue(clothSkin, mappedBones);
+
+            // Refresh SpriteSkin
+            clothSkin.enabled = false;
+            clothSkin.enabled = true;
+        }
+
+        #endregion
+
         #region Helper Methods
 
         void Alter_AfricanHairBun(bool isActive)
@@ -800,6 +934,11 @@ namespace BarbieFashionDesinger
                 return BFDClothingHandler.Instance.clothingDataSO.jacketOffset_Dict[layerType];
             }
             return Vector2.zero;
+        }
+
+        public BFDBarbieAnimation GetBFDBarbieAnimation()
+        {
+            return bfdBarbieAnimation;
         }
         #endregion
     }

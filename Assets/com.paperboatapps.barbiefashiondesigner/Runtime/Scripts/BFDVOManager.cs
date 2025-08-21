@@ -41,7 +41,7 @@ namespace BarbieFashionDesinger
             audioSource = GetComponent<AudioSource>();
             if (audioSource == null)
             {
-                Debug.LogError("AudioSource component is missing on Runner3d_VOManager.");
+                Debug.LogError("AudioSource component is missing on BFDVOManager.");
             }
 
             // Initialize the voiceClips dictionary

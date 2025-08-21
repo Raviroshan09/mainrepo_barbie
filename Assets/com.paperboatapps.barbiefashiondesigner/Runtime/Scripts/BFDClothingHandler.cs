@@ -111,10 +111,10 @@ namespace BarbieFashionDesinger
             //Checking theme content
             if (BFDConstants.currentTheme != BFDConstants.ThemesEnum.Default)
             {
-                AddThemeContent(itemsEnum, BFDConstants.currentTheme);
+                AddThemeContent(itemsEnum, BFDConstants.currentTheme, BFDConstants.CURRENT_BODY_TYPE);//some items are specific to Original/Curvy
             }
             //Adding default items
-            AddThemeContent(itemsEnum, BFDConstants.ThemesEnum.Default);
+            AddThemeContent(itemsEnum, BFDConstants.ThemesEnum.Default, BFDConstants.CURRENT_BODY_TYPE);
 
             //UI Setup
             BFDUIManager.Instance.ShowCustomizePanel(crrItemList_Cloth.ToArray(), crrItemList_Pattern.ToArray(), itemsEnum);
@@ -212,11 +212,11 @@ namespace BarbieFashionDesinger
 
         #region Helpers
 
-        void AddThemeContent(BFDConstants.CustomizableItemsEnum itemsEnum, BFDConstants.ThemesEnum targetTheme)
+        void AddThemeContent(BFDConstants.CustomizableItemsEnum itemsEnum, BFDConstants.ThemesEnum targetTheme, BFDConstants.BodyType bodyType)
         {
             ClothingData themeClothingData = clothingDataSO.clothingData.FirstOrDefault(data => data.theme == targetTheme);
 
-            //Cloths
+            //Common Dictonary
             if (themeClothingData.items.TryGetValue(itemsEnum, out BFDWearableBaseSO[] themeItems))
             {
                 int themeItemCount = themeClothingData.items[itemsEnum].Length;
@@ -226,7 +226,9 @@ namespace BarbieFashionDesinger
                 }
             }
             else
-                Debug.Log($"No items found for {itemsEnum} in theme {BFDConstants.currentLocale}");
+            {
+                Debug.LogError($"No items found for {itemsEnum} in theme {targetTheme}");
+            }
 
 
             //Patterns

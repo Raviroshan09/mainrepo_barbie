@@ -119,15 +119,15 @@ namespace BarbieFashionDesinger
                 //Add the layerData to the respective SO
                 if (topSO != null)
                 {
-                    topSO.clothData.Add(layerData);
+                    topSO.AddClothsData(layerData, BFDConstants.CURRENT_BODY_TYPE);
                 }
                 else if (bottomSO != null)
                 {
-                    bottomSO.clothData.Add(layerData);
+                    bottomSO.AddClothsData(layerData, BFDConstants.CURRENT_BODY_TYPE);
                 }
                 else if (jacketSO != null)
                 {
-                    jacketSO.clothData.Add(layerData);
+                    jacketSO.AddClothsData(layerData, BFDConstants.CURRENT_BODY_TYPE);
                 }
             }
 
@@ -182,17 +182,17 @@ namespace BarbieFashionDesinger
             if (topSO != null)
             {
                 // Spawn dress using topSO
-                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, topSO.clothData, BFDConstants.CustomizableItemsEnum.Top);
+                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, topSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Top);
             }
             else if (bottomSO != null)
             {
                 // Spawn dress using bottomSO
-                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, bottomSO.clothData, BFDConstants.CustomizableItemsEnum.Bottom);
+                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, bottomSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Bottom);
             }
             else if (jacketSO != null)
             {
                 // Spawn dress using jacketSO
-                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, jacketSO.clothData, BFDConstants.CustomizableItemsEnum.Jacket);
+                bFDCharacter.Setup_Cloth(ref testCloth, this.gameObject.transform, jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Jacket);
             }
         }
 
@@ -211,15 +211,15 @@ namespace BarbieFashionDesinger
         {
             if (topSO != null)
             {
-                topSO.clothData.Clear();
+                topSO.ClearClothsData(BFDConstants.CURRENT_BODY_TYPE);
             }
             else if (bottomSO != null)
             {
-                bottomSO.clothData.Clear();
+                bottomSO.ClearClothsData(BFDConstants.CURRENT_BODY_TYPE);
             }
             else if (jacketSO != null)
             {
-                jacketSO.clothData.Clear();
+                jacketSO.ClearClothsData(BFDConstants.CURRENT_BODY_TYPE);
             }
         }
 #endif

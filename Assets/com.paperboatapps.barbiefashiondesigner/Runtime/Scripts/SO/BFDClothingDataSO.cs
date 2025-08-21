@@ -14,6 +14,7 @@ namespace BarbieFashionDesinger
         [SerializedDictionary("Item", "SO")]
         public SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> items;
 
+
         [SerializedDictionary("Patterns", "SO")]
         public SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> itemsPattern;
     }

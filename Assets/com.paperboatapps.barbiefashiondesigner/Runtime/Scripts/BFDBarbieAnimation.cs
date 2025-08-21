@@ -9,7 +9,6 @@ namespace BarbieFashionDesinger
 {
     public class BFDBarbieAnimation : MonoBehaviour
     {
-        public static BFDBarbieAnimation Instance { get; private set; }
 
         [Serializable]
         public class AnimationClipData
@@ -39,10 +38,6 @@ namespace BarbieFashionDesinger
 
         void Awake()
         {
-            if (Instance == null)
-            {
-                Instance = this;
-            }
             anim = GetComponentInChildren<Animator>();
         }
 

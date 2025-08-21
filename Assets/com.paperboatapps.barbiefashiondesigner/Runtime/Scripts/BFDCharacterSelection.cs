@@ -29,6 +29,7 @@ namespace BarbieFashionDesinger
 
 
         [Header("Testing Variables")]
+        public bool isTestingOn = false;
         public BFDConstants.Ethnicity testEthnicity;
         public bool isStatic = false;
 
@@ -37,7 +38,10 @@ namespace BarbieFashionDesinger
         private void Awake()
         {
 #if UNITY_EDITOR
-            BFDConstants.CURRENT_ETHNICITY = testEthnicity;
+            if (isTestingOn)
+            {
+                BFDConstants.CURRENT_ETHNICITY = testEthnicity;
+            }
 #endif
 
             Application.targetFrameRate = 60;
