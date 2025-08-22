@@ -24,7 +24,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BasePattern:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 571257b2d958149008cbf9ef1ffd8fa2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseTex:
@@ -98,8 +98,8 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.41509432, g: 0.41509432, b: 0.41509432, a: 1}
-    - _BasePatternColor: {r: 0.3537736, g: 0.9651725, b: 1, a: 1}
+    - _BaseColor: {r: 0.5176471, g: 0.5372549, b: 0.57254905, a: 1}
+    - _BasePatternColor: {r: 1, g: 1, b: 1, a: 0.14901961}
     - _BasePatternTex_ST: {r: 1, g: 1, b: 0.408, a: -0.434}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
@@ -107,5 +107,5 @@ Material:
     - _MainColor: {r: 1, g: 1, b: 1, a: 1}
     - _PatternColor: {r: 1, g: 1, b: 1, a: 1}
     - _ReferenceResolution: {r: 2062.782, g: 4095.855, b: 0, a: 0}
-    - _ShadowColor: {r: 0, g: 0, b: 0, a: 0.3529412}
+    - _ShadowColor: {r: 0.41960785, g: 0.4392157, b: 0.4745098, a: 1}
   m_BuildTextureStacks: []
