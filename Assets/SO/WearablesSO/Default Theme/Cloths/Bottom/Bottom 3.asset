@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 279fbacb19fc84d25a1cfc240dd27291, type: 3}
+  m_Name: Bottom 3
+  m_EditorClassIdentifier: 
+  id: 0
+  thumbnail: {fileID: 21300000, guid: 306f6d02f454546b388569cec695c69d, type: 3}
+  theme: 0
+  isLocked: 0
+  clothData_Dict:
+    _serializedList:
+    - Key: 1
+      Value:
+      - layerName: Frock
+        layerType: 7
+        canHavePattern: 1
+        highlightTexture: {fileID: 2800000, guid: 482ee7c8a027b495fbeb1ea847aa2ed9, type: 3}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 2800000, guid: e698ac9a706bc46d1b020d5cfbcefadc, type: 3}
+        shadowColor: {r: 0.94509804, g: 0.6392157, b: 0.7490196, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 0, g: 0, b: 0, a: 0}
+        baseShapeTexture: {fileID: 2800000, guid: c9798777bbb1c4b16ab81ec24be415d7, type: 3}
+        baseShapeColor: {r: 0.95686275, g: 0.85490197, b: 0.89411765, a: 1}
+    - Key: 0
+      Value:
+      - layerName: Frock
+        layerType: 7
+        canHavePattern: 1
+        highlightTexture: {fileID: 2800000, guid: edeb1e45dc0a44004b001b49b5d28836, type: 3}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 2800000, guid: b86f95f6998174720b84b0d444f4fb05, type: 3}
+        shadowColor: {r: 0.94509804, g: 0.6392157, b: 0.7490196, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 0, g: 0, b: 0, a: 0}
+        baseShapeTexture: {fileID: 2800000, guid: 581f3777e88184e3e9f7eea4e8ab32eb, type: 3}
+        baseShapeColor: {r: 0.95686275, g: 0.85490197, b: 0.89411765, a: 1}
+  isPants: 0
+  isFrock: 1

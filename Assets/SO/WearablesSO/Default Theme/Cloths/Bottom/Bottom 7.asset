@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 279fbacb19fc84d25a1cfc240dd27291, type: 3}
+  m_Name: Bottom 7
+  m_EditorClassIdentifier: 
+  id: 0
+  thumbnail: {fileID: 21300000, guid: 306f6d02f454546b388569cec695c69d, type: 3}
+  theme: 0
+  isLocked: 0
+  clothData_Dict:
+    _serializedList:
+    - Key: 1
+      Value:
+      - layerName: Pant
+        layerType: 6
+        canHavePattern: 1
+        highlightTexture: {fileID: 2800000, guid: e25a1003feb7147af97bf4697c2b0de3, type: 3}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 2800000, guid: 71f5ae0a42c6b47e482d041b0d640a6d, type: 3}
+        shadowColor: {r: 0.39215687, g: 0.49803922, b: 0.58431375, a: 1}
+        basePatternTexture: {fileID: 2800000, guid: 8bbecb186f9934bd484442cf60f714c7, type: 3}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 0.14901961}
+        baseShapeTexture: {fileID: 2800000, guid: a68fbcf8ca2184c98a9122b187503ee8, type: 3}
+        baseShapeColor: {r: 0.43137255, g: 0.54509807, b: 0.62352943, a: 1}
+    - Key: 0
+      Value:
+      - layerName: Pant
+        layerType: 6
+        canHavePattern: 1
+        highlightTexture: {fileID: 2800000, guid: e4a701c96213b40c69455782984450f0, type: 3}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 2800000, guid: 028705e0f3c0a49b68f99c739a74e07a, type: 3}
+        shadowColor: {r: 0.39215687, g: 0.49803922, b: 0.58431375, a: 1}
+        basePatternTexture: {fileID: 2800000, guid: 2b31b3a6cb3544a239ebc0f2b5dee2df, type: 3}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 0.14901961}
+        baseShapeTexture: {fileID: 2800000, guid: 4ad9c18647e7543d6808efd9cb5b4c00, type: 3}
+        baseShapeColor: {r: 0.43137255, g: 0.54509807, b: 0.62352943, a: 1}
+  isPants: 1
+  isFrock: 0

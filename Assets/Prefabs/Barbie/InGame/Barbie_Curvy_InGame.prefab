@@ -222,6 +222,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8400140331282252854, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 709299953674060796}
+    - targetCorrespondingSourceObject: {fileID: 8400140331282252854, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5045997567509990694}
+    - targetCorrespondingSourceObject: {fileID: 8400140331282252854, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7691204078676200294}
+    - targetCorrespondingSourceObject: {fileID: 8400140331282252854, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1017079331118552983}
   m_SourcePrefab: {fileID: 100100000, guid: 05757ce899b88480d9418853c6911aae, type: 3}
 --- !u!4 &1361041096053096741 stripped
 Transform:
@@ -279,6 +288,121 @@ MonoBehaviour:
   shoe_left_Pivot: {fileID: 1361041096053096741}
   shoe_right_Pivot: {fileID: 4852297372961534414}
   hipBone: {fileID: 7522871657735327736}
+--- !u!114 &5045997567509990694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7273443979337305756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ada8f05fe99484e46b534066b6fc63b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idleAnimation: original_idle
+  lookingHatAnimation: original_looking_up
+  introAnimSequence_loop: 1
+  introAnimSequenceData:
+  - name: original_idle
+    duration: 3
+  - name: original_looking_here_there
+    duration: 1
+  - name: original_idle
+    duration: 1
+  - name: original_looking_here_there_2
+    duration: 1
+  - name: original_idle
+    duration: 1
+  - name: original_outfit_change_idle
+    duration: 5
+  barbirTapAnimation:
+  - original_hi
+  - original_laugh
+  lastIndex_barbirTapAnimation: -1
+  barbirFeedbackAnimation:
+  - original_clapping
+  - original_outfit_change
+  - original_outfit_change2
+  lastIndex_barbieFeedbackAnimation: -1
+  barbiePhotoStudioPoseAnimation:
+  - original_both_hand_on_hip_loop
+  - original_outfit_change2
+  - original_outfit_change
+  - original_pose0
+  lastIndex_barbiePhotoStudioPoseAnimation: -1
+--- !u!114 &7691204078676200294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7273443979337305756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 302711192f3374b3f8f70eacf4f281e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  onClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5045997567509990694}
+        m_TargetAssemblyTypeName: BarbieFashionDesinger.BFDBarbieAnimation, BarbieFashionDesinger
+        m_MethodName: BarbieClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!61 &1017079331118552983
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7273443979337305756}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.21679139, y: 16.557453}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 7.612142, y: 29.237099}
+  m_EdgeRadius: 0
 --- !u!4 &7522871657735327736 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8648501218726069586, guid: 05757ce899b88480d9418853c6911aae, type: 3}
