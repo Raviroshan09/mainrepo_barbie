@@ -1,173 +1,119 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.IO;
-using UnityEngine;
 
-namespace BarbieFashionDesinger
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace BarbieFashionDesigner
 {
     public class TestScript : MonoBehaviour
     {
-        [Header("Sprite Settings")]
-        public Sprite sprite;
-        public Material targetMaterial;
-        public string texturePropertyName = "_MainTex";
-        public bool fitMode = true; // true = fit, false = fill
+        public SpriteRenderer[] allRenderer;
+        public Texture[] allTextures;
 
-        [Header("Visible Area Controls")]
-        [Space(10)]
-        [Range(0f, 1f)] public float visibleWidth = 1f;
-        [Range(0f, 1f)] public float visibleHeight = 1f;
-        public Vector2 visibleOffset = Vector2.zero;
-        [Range(0f, 0.1f)] public float maskFeather = 0.02f;
+        public int texturePointer = 0;
+        public Camera cam;
+        public Slider slider;
+        float zoom1 = 5f, zoom2 = 1.5f;
+        float ypos1 = 0, ypos2 = 1.5f;
 
-        [Header("Quick Presets")]
-        [Space(5)]
-        public bool applyCircularMask = false;
-        [Range(0.1f, 1f)] public float circularRadius = 0.5f;
+        public Animator anim;
+        private List<string> currentAnimations = new List<string>();
+
+
+        void Start()
+        {
+            Application.targetFrameRate = 60;
+            Time.timeScale = 1f;
+            foreach (var renderer in allRenderer)
+            {
+                renderer.material.SetTexture("_PatternTex", allTextures[0]);
+            }
+
+            currentAnimations.Clear();
+            foreach (var clip in anim.runtimeAnimatorController.animationClips)
+            {
+                if (!currentAnimations.Contains(clip.name)) // Avoid duplicates
+                    currentAnimations.Add(clip.name);
+            }
+
+            currentAnimationIndex = 0;
+        }
 
         void Update()
         {
-            if (sprite != null && targetMaterial != null)
+            if (Input.GetKeyDown(KeyCode.Space))
             {
-                UpdateSpriteTexture();
-                UpdateVisibilityMask();
+                ChangeTexture_Next();
+            }
+
+            if (Input.GetKeyDown(KeyCode.LeftArrow))
+            {
+                PlayPreviousAnimation();
+            }
+            if (Input.GetKeyDown(KeyCode.RightArrow))
+            {
+                PlayNextAnimation();
+            }
+
+            if (cam != null)
+            {
+                cam.orthographicSize = Mathf.Lerp(zoom1, zoom2, slider.value);
+                cam.transform.position = new Vector3(cam.transform.position.x, Mathf.Lerp(ypos1, ypos2, slider.value), cam.transform.position.z);
             }
         }
 
-        void UpdateSpriteTexture()
+        public void ChangeTexture_Next()
         {
-            // Set texture
-            targetMaterial.SetTexture(texturePropertyName, sprite.texture);
-
-            // Calculate sprite UV rect
-            Rect uvRect = sprite.rect;
-            Vector2 textureSize = new Vector2(sprite.texture.width, sprite.texture.height);
-
-            Vector4 spriteUVRect = new Vector4(
-                uvRect.x / textureSize.x,
-                uvRect.y / textureSize.y,
-                uvRect.width / textureSize.x,
-                uvRect.height / textureSize.y
-            );
-
-            targetMaterial.SetVector("_SpriteUVRect", spriteUVRect);
-
-            // Calculate and set aspect ratio
-            float spriteAspect = uvRect.width / uvRect.height;
-            targetMaterial.SetFloat("_SpriteAspect", spriteAspect);
-            targetMaterial.SetFloat("_FitMode", fitMode ? 0f : 1f);
-        }
-
-        void UpdateVisibilityMask()
-        {
-            // Apply circular preset if enabled
-            if (applyCircularMask)
+            texturePointer++;
+            if (texturePointer >= allTextures.Length)
             {
-                visibleWidth = circularRadius;
-                visibleHeight = circularRadius;
+                texturePointer = 0;
             }
 
-            // Update shader properties
-            targetMaterial.SetFloat("_VisibleWidth", visibleWidth);
-            targetMaterial.SetFloat("_VisibleHeight", visibleHeight);
-            targetMaterial.SetVector("_VisibleOffset", new Vector4(visibleOffset.x, visibleOffset.y, 0, 0));
-            targetMaterial.SetFloat("_MaskFeather", maskFeather);
-        }
-
-        // Utility methods for runtime control
-        public void SetVisibleArea(float width, float height)
-        {
-            visibleWidth = Mathf.Clamp01(width);
-            visibleHeight = Mathf.Clamp01(height);
-        }
-
-        public void SetVisibleAreaWithOffset(float width, float height, Vector2 offset)
-        {
-            SetVisibleArea(width, height);
-            visibleOffset = offset;
-        }
-
-        public void AnimateVisibleArea(float targetWidth, float targetHeight, float duration)
-        {
-            StartCoroutine(AnimateVisibleAreaCoroutine(targetWidth, targetHeight, duration));
-        }
-
-        public void AnimateOffset(Vector2 targetOffset, float duration)
-        {
-            StartCoroutine(AnimateOffsetCoroutine(targetOffset, duration));
-        }
-
-        // Animation coroutines
-        private System.Collections.IEnumerator AnimateVisibleAreaCoroutine(float targetWidth, float targetHeight, float duration)
-        {
-            float startWidth = visibleWidth;
-            float startHeight = visibleHeight;
-            float elapsed = 0f;
-
-            while (elapsed < duration)
+            foreach (var renderer in allRenderer)
             {
-                elapsed += Time.deltaTime;
-                float t = elapsed / duration;
-
-                visibleWidth = Mathf.Lerp(startWidth, targetWidth, t);
-                visibleHeight = Mathf.Lerp(startHeight, targetHeight, t);
-
-                yield return null;
+                renderer.material.SetTexture("_PatternTex", allTextures[texturePointer]);
+            }
+        }
+        public void ChangeTexture_Previous()
+        {
+            texturePointer--;
+            if (texturePointer < 0)
+            {
+                texturePointer = allTextures.Length - 1;
             }
 
-            visibleWidth = targetWidth;
-            visibleHeight = targetHeight;
-        }
-
-        private System.Collections.IEnumerator AnimateOffsetCoroutine(Vector2 targetOffset, float duration)
-        {
-            Vector2 startOffset = visibleOffset;
-            float elapsed = 0f;
-
-            while (elapsed < duration)
+            foreach (var renderer in allRenderer)
             {
-                elapsed += Time.deltaTime;
-                float t = elapsed / duration;
-
-                visibleOffset = Vector2.Lerp(startOffset, targetOffset, t);
-
-                yield return null;
+                renderer.material.SetTexture("_PatternTex", allTextures[texturePointer]);
             }
-
-            visibleOffset = targetOffset;
         }
 
-        // Quick preset methods
-        public void SetSquareMask(float size)
+
+        int currentAnimationIndex;
+        public void PlayCurrentAnimation()
         {
-            SetVisibleArea(size, size);
+            var animator = anim;
+            string stateName = currentAnimations[currentAnimationIndex];
+
+            // Play the animation from the beginning (force restart)
+            animator.Play(stateName, 0, 0f);
+            animator.Update(0f); // Ensure the animation updates immediately
+
         }
 
-        public void SetRectangularMask(float width, float height)
+        public void PlayNextAnimation()
         {
-            SetVisibleArea(width, height);
+            currentAnimationIndex = (currentAnimationIndex + 1) % currentAnimations.Count;
+            PlayCurrentAnimation();
         }
 
-        public void CenterVisibleArea()
+        public void PlayPreviousAnimation()
         {
-            visibleOffset = Vector2.zero;
-        }
-
-        public void CreateWipeEffect(float progress, bool horizontal = true)
-        {
-            if (horizontal)
-            {
-                visibleWidth = progress;
-                visibleHeight = 1f;
-                visibleOffset = new Vector2((progress - 1f) * 0.5f, 0f);
-            }
-            else
-            {
-                visibleWidth = 1f;
-                visibleHeight = progress;
-                visibleOffset = new Vector2(0f, (progress - 1f) * 0.5f);
-            }
+            currentAnimationIndex = (currentAnimationIndex - 1 + currentAnimations.Count) % currentAnimations.Count;
+            PlayCurrentAnimation();
         }
     }
 }
+
 

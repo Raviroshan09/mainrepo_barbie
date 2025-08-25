@@ -5,7 +5,7 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.U2D.Animation;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDClothingItem : MonoBehaviour
     {

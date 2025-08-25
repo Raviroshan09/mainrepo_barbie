@@ -4,7 +4,7 @@ using Spine.Unity;
 using UnityEngine;
 
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDCurtains : MonoBehaviour
     {

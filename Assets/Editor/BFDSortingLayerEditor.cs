@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     [CanEditMultipleObjects]  // ✅ Enables multi-object editing
     [CustomEditor(typeof(BFDSortingLayer))]

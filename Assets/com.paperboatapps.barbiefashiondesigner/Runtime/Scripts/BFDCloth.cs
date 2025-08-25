@@ -9,7 +9,7 @@ using System;
 using UnityEditor;
 #endif
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDCloth : MonoBehaviour
     {

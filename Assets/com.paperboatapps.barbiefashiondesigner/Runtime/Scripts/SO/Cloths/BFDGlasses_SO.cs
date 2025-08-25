@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     [CreateAssetMenu(fileName = "Glasses", menuName = "Barbie Fashion Desinger/Clothing/Glasses")]
     public class BFDGlasses_SO : BFDWearableBaseSO

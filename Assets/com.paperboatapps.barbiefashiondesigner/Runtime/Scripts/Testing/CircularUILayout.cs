@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine.SceneManagement;
-using BarbieFashionDesinger;
+using BarbieFashionDesigner;
 
 public class CircularUILayout : MonoBehaviour
 {

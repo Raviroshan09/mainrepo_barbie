@@ -4,7 +4,7 @@ using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     [CreateAssetMenu(fileName = "Pants", menuName = "Barbie Fashion Desinger/Clothing/Pants")]
     public class BFDBottom_SO : BFDWearableBaseSO

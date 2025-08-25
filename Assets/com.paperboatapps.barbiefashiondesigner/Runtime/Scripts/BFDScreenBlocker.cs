@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDScreenBlocker : MonoBehaviour
     {

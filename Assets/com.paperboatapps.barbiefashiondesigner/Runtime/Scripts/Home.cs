@@ -9,7 +9,7 @@ using UnityEngine.UI;
 // using UnityEngine.Localization.Settings;
 using ContentDelivery;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class Home : MonoBehaviour
     {

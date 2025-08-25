@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     [CreateAssetMenu(fileName = "BFD_SortingOrderConfig", menuName = "Barbie Fashion Desinger/Sorting Order Config", order = 1)]
     public class BFDSortingOrderConfig : ScriptableObject

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.U2D.Animation;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     [CreateAssetMenu(fileName = "BFDCharacterProfile", menuName = "Barbie Fashion Desinger/Character Profile")]
     public class BFDBarbieProfileSO : ScriptableObject

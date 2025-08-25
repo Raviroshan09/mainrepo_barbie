@@ -8,7 +8,7 @@ using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Video;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDImageProvider : MonoBehaviour
     {

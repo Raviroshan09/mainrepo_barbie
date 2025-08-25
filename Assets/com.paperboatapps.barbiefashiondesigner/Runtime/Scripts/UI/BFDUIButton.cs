@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDUIButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {

@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using DG.Tweening;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDStickersHandle : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {

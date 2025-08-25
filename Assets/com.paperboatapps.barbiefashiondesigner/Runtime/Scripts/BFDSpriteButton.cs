@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
 
     public class BFDSpriteButton : MonoBehaviour, IPointerDownHandler

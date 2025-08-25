@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDCharacterSelection : MonoBehaviour
     {

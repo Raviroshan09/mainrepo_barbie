@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     [CreateAssetMenu(fileName = "BFDGameData", menuName = "Barbie Fashion Desinger/Game Data")]
     public class BFDGameDataSO : ScriptableObject

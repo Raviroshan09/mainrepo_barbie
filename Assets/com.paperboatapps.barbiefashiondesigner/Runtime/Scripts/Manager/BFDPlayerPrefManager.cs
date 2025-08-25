@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using pblib;
 using UnityEngine;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public static class BFDPlayerPrefManager
     {

@@ -9,7 +9,7 @@ using System;
 using UnityEditor;
 #endif
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     [ExecuteAlways]
     public class BFDSortingLayer : MonoBehaviour

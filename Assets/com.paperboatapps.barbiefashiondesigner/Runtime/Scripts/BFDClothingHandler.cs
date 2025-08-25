@@ -8,7 +8,7 @@ using System.Linq;
 using pblib;
 
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDClothingHandler : MonoBehaviour
     {

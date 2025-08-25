@@ -7,7 +7,7 @@ using DG.Tweening;
 using System.ComponentModel;
 using System;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDUILongPressController : MonoBehaviour
     {

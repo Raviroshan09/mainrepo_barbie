@@ -4,7 +4,7 @@ using UnityEngine;
 using pblib;
 using UnityEngine.UI;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDCustomScreenLayout : MonoBehaviour
     {

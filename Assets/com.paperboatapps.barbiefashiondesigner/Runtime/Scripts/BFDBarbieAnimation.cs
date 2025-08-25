@@ -5,7 +5,7 @@ using System.Linq;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDBarbieAnimation : MonoBehaviour
     {

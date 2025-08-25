@@ -7,7 +7,7 @@ using DG.Tweening;
 
 
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDUILongPressItem : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {

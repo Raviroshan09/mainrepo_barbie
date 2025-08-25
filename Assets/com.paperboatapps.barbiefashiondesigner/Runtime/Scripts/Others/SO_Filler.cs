@@ -7,7 +7,7 @@ using AYellowpaper.SerializedCollections;
 using UnityEditor;
 #endif
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class SO_Filler : MonoBehaviour
     {

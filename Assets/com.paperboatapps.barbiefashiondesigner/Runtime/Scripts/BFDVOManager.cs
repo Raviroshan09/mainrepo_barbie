@@ -4,19 +4,25 @@ using AYellowpaper.SerializedCollections;
 using pblib;
 using UnityEngine;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
+    public enum VO_Enum
+    {
+        Amazing,
+        AndClickClickClick,
+        AndShesCameraReadyLetsgoToThePhotoBooth,
+        BarbieFashionDesigner,
+        tut_swipe_up,
+        tut_swipe_down,
+        tut_swipe_left,
+        tut_swipe_right,
+    }
+
     public class BFDVOManager : MonoBehaviour
     {
         public static BFDVOManager instance;
 
-        public enum VO_Enum
-        {
-            tut_swipe_up,
-            tut_swipe_down,
-            tut_swipe_left,
-            tut_swipe_right,
-        }
+
 
         [SerializedDictionary("VO Language", "Bundle Name")]
         [SerializeField] SerializedDictionary<BFDConstants.CustomLocale, string> voiceBundleDictionary;

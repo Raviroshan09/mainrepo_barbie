@@ -2,13 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDConstants
     {
         #region Variables
 
-        public const string prefPrefix = "BarbieFashionDesinger_";//Prefix for all the player prefs, to avoid conflicts with other games
+        public const string prefPrefix = "BarbieFashionDesigner_";//Prefix for all the player prefs, to avoid conflicts with other games
         public static string ScrapbookFolder = "BarbieFashionDesigner_Scrapbook";//Prefix for all the scrapbook images, to avoid conflicts with other games
         internal static readonly string BaseAppName = "BarbieFashionDesigner";
 

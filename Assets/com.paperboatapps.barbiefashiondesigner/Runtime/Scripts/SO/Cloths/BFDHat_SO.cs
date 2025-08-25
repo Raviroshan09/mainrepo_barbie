@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     [CreateAssetMenu(fileName = "Hat", menuName = "Barbie Fashion Desinger/Clothing/Hat")]
     public class BFDHat_SO : BFDWearableBaseSO

@@ -2,7 +2,7 @@ using System.Collections;
 using pblib;
 using UnityEngine;
 
-namespace BarbieFashionDesinger
+namespace BarbieFashionDesigner
 {
     public class BFDAssetBundleLoader : MonoBehaviour
     {
