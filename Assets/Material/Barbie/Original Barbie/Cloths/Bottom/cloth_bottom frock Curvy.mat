@@ -24,11 +24,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BasePattern:
-        m_Texture: {fileID: 2800000, guid: f508ef11bae3a4bbb83835feb5c0f3e8, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseTex:
-        m_Texture: {fileID: 2800000, guid: 10b08e34f4bdb4744b4eef371441d0ec, type: 3}
+        m_Texture: {fileID: 2800000, guid: 581f3777e88184e3e9f7eea4e8ab32eb, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0.1}
     - _BumpMap:
@@ -52,7 +52,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Highlight:
-        m_Texture: {fileID: 2800000, guid: 3ae58f9aa90a54c6c912b1718d91a4e5, type: 3}
+        m_Texture: {fileID: 2800000, guid: edeb1e45dc0a44004b001b49b5d28836, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0.1}
     - _MainTex:
@@ -76,7 +76,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ShadowTex:
-        m_Texture: {fileID: 2800000, guid: 09ac8fb0103914f22a7177b4c2f0549d, type: 3}
+        m_Texture: {fileID: 2800000, guid: b86f95f6998174720b84b0d444f4fb05, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0.1}
     m_Ints: []
@@ -98,7 +98,7 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.33333334, g: 0.53333336, b: 0.70980394, a: 1}
+    - _BaseColor: {r: 0.95686275, g: 0.85490197, b: 0.89411765, a: 1}
     - _BasePatternColor: {r: 0.34509805, g: 0.5411765, b: 0.70980394, a: 1}
     - _BasePatternTex_ST: {r: 1, g: 1, b: 0, a: 0.1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
@@ -107,5 +107,5 @@ Material:
     - _MainColor: {r: 1, g: 1, b: 1, a: 1}
     - _PatternColor: {r: 1, g: 1, b: 1, a: 1}
     - _ReferenceResolution: {r: 1125.4, g: 1903, b: 0, a: 0}
-    - _ShadowColor: {r: 0.17254902, g: 0.36078432, b: 0.5294118, a: 1}
+    - _ShadowColor: {r: 0.94509804, g: 0.6392157, b: 0.7490196, a: 1}
   m_BuildTextureStacks: []

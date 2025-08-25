@@ -52,17 +52,18 @@ namespace BarbieFashionDesigner
             }
             yield return null;
 
-            if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Original)
-            {
-                print("Spawning Original Barbie");
-                GameObject player = Instantiate(gameDataSO.barbie_Original, playerHolder);
-                player.transform.localPosition = Vector3.zero;
-                player.transform.localScale = Vector3.one;
-            }
-            else if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Curvy)
+
+            if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Curvy)
             {
                 print("Spawning Curvy Barbie");
                 GameObject player = Instantiate(gameDataSO.barbie_Curvy, playerHolder);
+                player.transform.localPosition = Vector3.zero;
+                player.transform.localScale = Vector3.one;
+            }
+            else
+            {
+                print("Spawning Original Barbie");
+                GameObject player = Instantiate(gameDataSO.barbie_Original, playerHolder);
                 player.transform.localPosition = Vector3.zero;
                 player.transform.localScale = Vector3.one;
             }

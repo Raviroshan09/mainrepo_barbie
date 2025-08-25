@@ -65,9 +65,6 @@ namespace BarbieFashionDesigner
         {
             backgroundIndex = (backgroundIndex + 1) % backgroundSprites.Length;
             background.sprite = backgroundSprites[backgroundIndex];
-
-            //background2.sprite = backgroundSprites2[backgroundIndex];
-            //background.color = new Color(UnityEngine.Random.value, UnityEngine.Random.value, UnityEngine.Random.value);
         }
 
         public void ClickPicture()

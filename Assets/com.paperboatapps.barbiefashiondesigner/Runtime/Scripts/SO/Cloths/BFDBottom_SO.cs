@@ -21,7 +21,8 @@ namespace BarbieFashionDesigner
             {
                 return specificClothData;
             }
-            return null;
+            return clothData_Dict[BFDConstants.BodyType.Original]; // Return default data if specific body type not found
+
         }
 
         public void AddClothsData(ClothLayerData layerData, BFDConstants.BodyType bodyType)

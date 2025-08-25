@@ -30,17 +30,17 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseTex:
-        m_Texture: {fileID: 2800000, guid: 16cd7ca4a2f9e42c1842ca4705830676, type: 3}
+        m_Texture: {fileID: 2800000, guid: 0c33918549cce454d88a8fa96c9267a0, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.667, y: 0.6}
+        m_Offset: {x: 0.667, y: 0.581}
     - _ClothTex:
         m_Texture: {fileID: 2800000, guid: 54d3db9d6660b462f816343c5114cd90, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Highlight:
-        m_Texture: {fileID: 2800000, guid: 329621c54eddf40a89c48547e7defbd1, type: 3}
+        m_Texture: {fileID: 2800000, guid: da2797146d9b147a4bdf64e0db975aaf, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.667, y: 0.6}
+        m_Offset: {x: 0.667, y: 0.581}
     - _HighlightTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -70,9 +70,9 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: -0.17, y: -0.27}
     - _ShadowTex:
-        m_Texture: {fileID: 2800000, guid: acaf5932fb2224ef78db1e6af70bd4ee, type: 3}
+        m_Texture: {fileID: 2800000, guid: 385cb07731f0e4bc2aade37992d688c4, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.667, y: 0.6}
+        m_Offset: {x: 0.667, y: 0.581}
     m_Ints: []
     m_Floats:
     - _Alpha: 1
@@ -103,7 +103,7 @@ Material:
     - _VisibleHeight: 1
     - _VisibleWidth: 0.939
     m_Colors:
-    - _BaseColor: {r: 0.92941177, g: 0.43137255, b: 0.72156864, a: 1}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _BasePatternColor: {r: 0.7294118, g: 0.1764706, b: 0.50980395, a: 1}
     - _BasePatternTex_ST: {r: 1, g: 1, b: 0.667, a: 0.581}
     - _BottomMask: {r: 0, g: 0.2, b: 0, a: 1}
@@ -129,7 +129,7 @@ Material:
     - _ReferenceResolution: {r: 2062.782, g: 4095.855, b: 0, a: 0}
     - _ReferenceSize: {r: 1024, g: 2048, b: 0, a: 0}
     - _RightMask: {r: 0.8, g: 1, b: 0, a: 1}
-    - _ShadowColor: {r: 0.90588236, g: 0.3529412, b: 0.6509804, a: 1}
+    - _ShadowColor: {r: 0.80784315, g: 0.92156863, b: 1, a: 1}
     - _ShadowOffset: {r: 0, g: 0, b: 0, a: 0}
     - _SpriteUVRect: {r: 0.47460938, g: 0.001953125, b: 0.48632812, a: 0.5288086}
     - _TopMask: {r: 0.8, g: 1, b: 0.004, a: 1}
