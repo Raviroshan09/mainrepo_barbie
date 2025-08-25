@@ -51,22 +51,11 @@ namespace BarbieFashionDesinger
         public SerializedDictionary<ScriptableObject, ScriptableObject> topsPattern_Dict;
         public SerializedDictionary<ScriptableObject, ScriptableObject> bottomPattern_Dict;
 
-        [Header("Testing Variables")]
-        public bool isTestingOn = false;
-        public BFDConstants.Ethnicity testEthnicity;
-        public BFDConstants.BodyType testBodyType; // For testing purposes
+
 
         void Awake()
         {
-#if UNITY_EDITOR
 
-            if (isTestingOn)
-            {
-                BFDConstants.CURRENT_ETHNICITY = testEthnicity;
-                BFDConstants.CURRENT_BODY_TYPE = testBodyType;
-            }
-
-#endif
             if (Instance == null)
             {
                 Instance = this;
@@ -76,20 +65,19 @@ namespace BarbieFashionDesinger
             {
                 Destroy(gameObject);
             }
-
             print("body type: " + BFDConstants.CURRENT_BODY_TYPE);
 
-            if (characterBody != null) Destroy(characterBody.gameObject);
-            if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Original)
-            {
-                characterBody = Instantiate(gameDataSO.barbie_Original, transform).GetComponent<BFDCharacterBody>();
-            }
-            else if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Curvy)
-            {
-                characterBody = Instantiate(gameDataSO.barbie_Curvy, transform).GetComponent<BFDCharacterBody>();
-            }
-            CacheReflectionInfo();
-            BindCloth_ToCharacter(characterBody.Get_RootBone());
+            // if (characterBody != null) Destroy(characterBody.gameObject);
+            // if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Original)
+            // {
+            //     characterBody = Instantiate(gameDataSO.barbie_Original, transform).GetComponent<BFDCharacterBody>();
+            // }
+            // else if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Curvy)
+            // {
+            //     characterBody = Instantiate(gameDataSO.barbie_Curvy, transform).GetComponent<BFDCharacterBody>();
+            // }
+            // CacheReflectionInfo();
+            // BindCloth_ToCharacter(characterBody.Get_RootBone());
 
             bFDBarbieAppearance = characterBody.GetComponent<BFDBarbieAppearance>();
             bFDBarbieAppearance.SwitchEthnicity(BFDConstants.CURRENT_ETHNICITY);
@@ -820,11 +808,13 @@ namespace BarbieFashionDesinger
             crrClothHolder.SetActive(true);
             TurnOffClothChild(crrClothHolder);
 
+            Vector2 referenceDimension = GetCloth_ReferenceDimension(BFDConstants.CURRENT_BODY_TYPE);
+
             for (int i = 0; i < clothData.Count; i++)
             {
                 ClothLayerData layerData = clothData[i];
 
-                Vector2 layerOffset = GetLayerOffset(layerData, itemType);
+                Vector2 layerOffset = GetLayerOffset(layerData, itemType, BFDConstants.CURRENT_BODY_TYPE);
 
                 string layerName = layerData.layerName;
 
@@ -847,6 +837,7 @@ namespace BarbieFashionDesinger
                 childObj.GetComponent<BFDBodyPartInfo>().canHavePattern = layerData.canHavePattern;
 
                 Material childMaterial = childObj.GetComponent<SpriteRenderer>().sharedMaterial;
+                //childMaterial.SetVector("_ReferenceResolution", referenceDimension);
 
                 //Highlight
                 if (layerData.highlightTexture != null)
@@ -917,24 +908,56 @@ namespace BarbieFashionDesinger
             return characterBody;
         }
 
-        Vector2 GetLayerOffset(ClothLayerData layerData, BFDConstants.CustomizableItemsEnum itemType)
+        Vector2 GetLayerOffset(ClothLayerData layerData, BFDConstants.CustomizableItemsEnum itemType, BFDConstants.BodyType bodyType)
         {
             BFDConstants.BodyLayerType layerType = layerData.layerType;
 
-            if (itemType == BFDConstants.CustomizableItemsEnum.Top)
+            if (bodyType == BFDConstants.BodyType.Curvy)
             {
-                return BFDClothingHandler.Instance.clothingDataSO.topOffset_Dict[layerType];
+                if (itemType == BFDConstants.CustomizableItemsEnum.Top)
+                {
+                    return BFDClothingHandler.Instance.clothingDataSO.topOffset_Dict_Curvy[layerType];
+                }
+                else if (itemType == BFDConstants.CustomizableItemsEnum.Bottom)
+                {
+                    return BFDClothingHandler.Instance.clothingDataSO.bottomOffset_Dict_Curvy[layerType];
+                }
+                else if (itemType == BFDConstants.CustomizableItemsEnum.Jacket)
+                {
+                    return BFDClothingHandler.Instance.clothingDataSO.jacketOffset_Dict_Curvy[layerType];
+                }
             }
-            else if (itemType == BFDConstants.CustomizableItemsEnum.Bottom)
+            else//Original is default
             {
-                return BFDClothingHandler.Instance.clothingDataSO.bottomOffset_Dict[layerType];
+                if (itemType == BFDConstants.CustomizableItemsEnum.Top)
+                {
+                    return BFDClothingHandler.Instance.clothingDataSO.topOffset_Dict_Original[layerType];
+                }
+                else if (itemType == BFDConstants.CustomizableItemsEnum.Bottom)
+                {
+                    return BFDClothingHandler.Instance.clothingDataSO.bottomOffset_Dict_Original[layerType];
+                }
+                else if (itemType == BFDConstants.CustomizableItemsEnum.Jacket)
+                {
+                    return BFDClothingHandler.Instance.clothingDataSO.jacketOffset_Dict_Original[layerType];
+                }
             }
-            else if (itemType == BFDConstants.CustomizableItemsEnum.Jacket)
-            {
-                return BFDClothingHandler.Instance.clothingDataSO.jacketOffset_Dict[layerType];
-            }
+
+
             return Vector2.zero;
         }
+        Vector2 GetCloth_ReferenceDimension(BFDConstants.BodyType bodyType)
+        {
+            if (bodyType == BFDConstants.BodyType.Curvy)
+            {
+                return BFDClothingHandler.Instance.clothingDataSO.referenceDimension_Curvy;
+            }
+            else
+            {
+                return BFDClothingHandler.Instance.clothingDataSO.referenceDimension_Original;
+            }
+        }
+
 
         public BFDBarbieAnimation GetBFDBarbieAnimation()
         {

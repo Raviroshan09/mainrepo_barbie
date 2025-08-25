@@ -23,15 +23,29 @@ namespace BarbieFashionDesinger
     public class BFDClothingDataSO : ScriptableObject
     {
         public ClothingData[] clothingData;
+
+        [Space]
+        public Vector2 referenceDimension_Original;
         [Space]
         [SerializedDictionary("layer", "offset")]
-        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> topOffset_Dict;
+        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> topOffset_Dict_Original;
 
         [SerializedDictionary("layer", "offset")]
-        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> jacketOffset_Dict;
+        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> jacketOffset_Dict_Original;
 
         [SerializedDictionary("layer", "offset")]
-        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> bottomOffset_Dict;
+        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> bottomOffset_Dict_Original;
 
+        [Space]
+        public Vector2 referenceDimension_Curvy;
+        [Space]
+        [SerializedDictionary("layer", "offset")]
+        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> topOffset_Dict_Curvy;
+
+        [SerializedDictionary("layer", "offset")]
+        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> jacketOffset_Dict_Curvy;
+
+        [SerializedDictionary("layer", "offset")]
+        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> bottomOffset_Dict_Curvy;
     }
 }

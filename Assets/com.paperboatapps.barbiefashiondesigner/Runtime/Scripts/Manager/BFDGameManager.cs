@@ -10,9 +10,25 @@ namespace BarbieFashionDesinger
         public static BFDGameManager Instance { get; private set; }
 
         public BFDSortingOrderConfig sortingOrderConfig;
+        public BFDGameDataSO gameDataSO;
+
+        public Transform playerHolder;
+        [Header("Testing Variables")]
+        public bool isTestingOn = false;
+        public BFDConstants.Ethnicity testEthnicity;
+        public BFDConstants.BodyType testBodyType; // For testing purposes
 
         void Awake()
         {
+#if UNITY_EDITOR
+
+            if (isTestingOn)
+            {
+                BFDConstants.CURRENT_ETHNICITY = testEthnicity;
+                BFDConstants.CURRENT_BODY_TYPE = testBodyType;
+            }
+
+#endif
             if (Instance == null)
             {
                 Instance = this;
@@ -24,8 +40,30 @@ namespace BarbieFashionDesinger
             Application.targetFrameRate = 60;
         }
 
-        void Start()
+        IEnumerator Start()
         {
+            //delete all child of player holder
+            print("Deleting all child objects of player holder");
+            foreach (Transform child in playerHolder)
+            {
+                Destroy(child.gameObject);
+            }
+            yield return null;
+
+            if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Original)
+            {
+                print("Spawning Original Barbie");
+                GameObject player = Instantiate(gameDataSO.barbie_Original, playerHolder);
+                player.transform.localPosition = Vector3.zero;
+                player.transform.localScale = Vector3.one;
+            }
+            else if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Curvy)
+            {
+                print("Spawning Curvy Barbie");
+                GameObject player = Instantiate(gameDataSO.barbie_Curvy, playerHolder);
+                player.transform.localPosition = Vector3.zero;
+                player.transform.localScale = Vector3.one;
+            }
 
         }
     }

@@ -143,7 +143,8 @@ MonoBehaviour:
         - {fileID: 11400000, guid: 9723f6672c7e54552a10a1b615a8bc69, type: 2}
         - {fileID: 11400000, guid: 67af5d87eb3ba4ed091396a872ea9535, type: 2}
         - {fileID: 11400000, guid: a31ea1ca4910a420a8b4214c237e90a9, type: 2}
-  topOffset_Dict:
+  referenceDimension_Original: {x: 2062.782, y: 4095.855}
+  topOffset_Dict_Original:
     _serializedList:
     - Key: 1
       Value: {x: 0.19, y: 0.045}
@@ -155,7 +156,7 @@ MonoBehaviour:
       Value: {x: 0.103, y: -0.38}
     - Key: 5
       Value: {x: 0.667, y: 0.6}
-  jacketOffset_Dict:
+  jacketOffset_Dict_Original:
     _serializedList:
     - Key: 1
       Value: {x: 0.1733, y: 0.06}
@@ -167,9 +168,40 @@ MonoBehaviour:
       Value: {x: 0.1, y: -0.38}
     - Key: 5
       Value: {x: 0.668, y: -0.397}
-  bottomOffset_Dict:
+  bottomOffset_Dict_Original:
     _serializedList:
     - Key: 6
       Value: {x: 0.408, y: -0.434}
     - Key: 7
-      Value: {x: 0, y: 0.055}
+      Value: {x: 0, y: 0}
+  referenceDimension_Curvy: {x: 2062.782, y: 4095.855}
+  topOffset_Dict_Curvy:
+    _serializedList:
+    - Key: 1
+      Value: {x: 0.18, y: 0.01}
+    - Key: 2
+      Value: {x: 0.125, y: -0.43}
+    - Key: 3
+      Value: {x: -0.814, y: 0.023}
+    - Key: 4
+      Value: {x: 0.1, y: -0.42}
+    - Key: 5
+      Value: {x: 0.667, y: 0.581}
+  jacketOffset_Dict_Curvy:
+    _serializedList:
+    - Key: 1
+      Value: {x: 0.1733, y: 0.06}
+    - Key: 2
+      Value: {x: 0.13, y: -0.38}
+    - Key: 3
+      Value: {x: 0.18, y: 0.07}
+    - Key: 4
+      Value: {x: 0.1, y: -0.38}
+    - Key: 5
+      Value: {x: 0.668, y: -0.397}
+  bottomOffset_Dict_Curvy:
+    _serializedList:
+    - Key: 6
+      Value: {x: 0.408, y: -0.449}
+    - Key: 7
+      Value: {x: 0, y: 0.1}

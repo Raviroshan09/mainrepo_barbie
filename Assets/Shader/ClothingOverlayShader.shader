@@ -5,6 +5,7 @@ Shader "PB/ClothingOverlayShader"
     [NoScaleOffset] _MainTex ("Main Texture", 2D) = "white" {}
     
     //This is psb file resolution, checked in finder
+    //Curvy frock 1125.4.   1903
     _ReferenceResolution("Reference Resolution", Vector) = (2062.782, 4095.855, 0, 0)
     
     [NoScaleOffset] _Highlight("Highlight", 2D) = "white" {}
