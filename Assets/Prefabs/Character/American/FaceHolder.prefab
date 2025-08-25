@@ -1,5 +1,37 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &156471610880622874
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1138330731689651882}
+  m_Layer: 0
+  m_Name: eyeball_r_holder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1138330731689651882
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 156471610880622874}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.639, y: 1.594, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8791003487058948526}
+  m_Father: {fileID: 4068918055797897637}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &332400268100026856
 GameObject:
   m_ObjectHideFlags: 0
@@ -364,6 +396,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sortingOrderEnum: 1
   sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &1485005744492666349
 GameObject:
   m_ObjectHideFlags: 0
@@ -390,11 +423,11 @@ Transform:
   m_GameObject: {fileID: 1485005744492666349}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.639, y: 1.594, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4068918055797897637}
+  m_Father: {fileID: 1138330731689651882}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &858375853246229999
 SpriteRenderer:
@@ -657,6 +690,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sortingOrderEnum: 12
   sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &3382969659211676492
 GameObject:
   m_ObjectHideFlags: 0
@@ -924,8 +958,8 @@ Transform:
   - {fileID: 8389276627942365959}
   - {fileID: 2876764391400065950}
   - {fileID: 345677564136086407}
-  - {fileID: 8791003487058948526}
-  - {fileID: 2012901936259824098}
+  - {fileID: 1138330731689651882}
+  - {fileID: 8904743820508119951}
   - {fileID: 1184754474014191022}
   m_Father: {fileID: 3900095697771951097}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -943,6 +977,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sortingOrderEnum: 11
   sortingOrder_Offset: 0
+  animationOffset: 0
+--- !u!1 &4832645972847038747
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8904743820508119951}
+  m_Layer: 0
+  m_Name: eyeball_l_holder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8904743820508119951
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4832645972847038747}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.59, y: 1.597, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2012901936259824098}
+  m_Father: {fileID: 4068918055797897637}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5184976410616956518
 GameObject:
   m_ObjectHideFlags: 0
@@ -1399,11 +1466,11 @@ Transform:
   m_GameObject: {fileID: 7971983546640491447}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.59, y: 1.597, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4068918055797897637}
+  m_Father: {fileID: 8904743820508119951}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1246930491052944233
 SpriteRenderer:

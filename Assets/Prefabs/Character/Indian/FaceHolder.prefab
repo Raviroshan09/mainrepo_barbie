@@ -57,12 +57,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 970014405277229460}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.000000059604616, w: 1}
-  m_LocalPosition: {x: 0.617, y: 1.514, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5126017600351689729}
+  m_Father: {fileID: 6225366761494235545}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2576846166505905410
 SpriteRenderer:
@@ -310,6 +310,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sortingOrderEnum: 1
   sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &2636692536252090163
 GameObject:
   m_ObjectHideFlags: 0
@@ -357,6 +358,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sortingOrderEnum: 12
   sortingOrder_Offset: 0
+  animationOffset: 0
+--- !u!1 &3928026638574489498
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6225366761494235545}
+  m_Layer: 0
+  m_Name: eyeball_r_holder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6225366761494235545
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3928026638574489498}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.000000059604616, w: 1}
+  m_LocalPosition: {x: 0.617, y: 1.514, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7134504395797907320}
+  m_Father: {fileID: 5126017600351689729}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4498674602394694651
 GameObject:
   m_ObjectHideFlags: 0
@@ -550,6 +584,38 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &5595587450639697226
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8512711728907057776}
+  m_Layer: 0
+  m_Name: eyeball_l_holder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8512711728907057776
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5595587450639697226}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.000000059604616, w: 1}
+  m_LocalPosition: {x: -0.586, y: 1.501, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3339605782690291783}
+  m_Father: {fileID: 5126017600351689729}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5892815761476749288
 GameObject:
   m_ObjectHideFlags: 0
@@ -585,8 +651,8 @@ Transform:
   - {fileID: 2036162260192926905}
   - {fileID: 1878478698130517045}
   - {fileID: 1312279407214864243}
-  - {fileID: 7134504395797907320}
-  - {fileID: 3339605782690291783}
+  - {fileID: 6225366761494235545}
+  - {fileID: 8512711728907057776}
   - {fileID: 2625607091601927731}
   m_Father: {fileID: 7219775698198293712}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -604,6 +670,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sortingOrderEnum: 11
   sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &5989751152538579371
 GameObject:
   m_ObjectHideFlags: 0
@@ -1175,12 +1242,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9138305934377915633}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.000000059604616, w: 1}
-  m_LocalPosition: {x: -0.586, y: 1.501, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5126017600351689729}
+  m_Father: {fileID: 8512711728907057776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2305704575978920458
 SpriteRenderer:

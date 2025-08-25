@@ -300,12 +300,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1589262246434581734}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.000000059604616, w: 1}
-  m_LocalPosition: {x: -0.5613, y: 1.4678, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2967796433993364787}
+  m_Father: {fileID: 933178526635896837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &179176372551501891
 SpriteRenderer:
@@ -523,6 +523,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sortingOrderEnum: 12
   sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &2669216309756895698
 GameObject:
   m_ObjectHideFlags: 0
@@ -600,12 +601,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2974033235457163936}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.000000059604616, w: 1}
-  m_LocalPosition: {x: 0.5543, y: 1.4817, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2967796433993364787}
+  m_Father: {fileID: 2692533146692560495}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7593067275613373884
 SpriteRenderer:
@@ -1009,8 +1010,8 @@ Transform:
   - {fileID: 5451940169422790328}
   - {fileID: 738995740975262844}
   - {fileID: 7784797552797903720}
-  - {fileID: 4663482181279522526}
-  - {fileID: 6023228535938324571}
+  - {fileID: 2692533146692560495}
+  - {fileID: 933178526635896837}
   - {fileID: 866033920736089552}
   m_Father: {fileID: 5869531790438127831}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1028,6 +1029,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sortingOrderEnum: 11
   sortingOrder_Offset: 0
+  animationOffset: 0
+--- !u!1 &5081828241227213145
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 933178526635896837}
+  m_Layer: 0
+  m_Name: eyeball_l_holder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &933178526635896837
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5081828241227213145}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.000000059604616, w: 1}
+  m_LocalPosition: {x: -0.5613, y: 1.4678, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6023228535938324571}
+  m_Father: {fileID: 2967796433993364787}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5554724550254107319
 GameObject:
   m_ObjectHideFlags: 0
@@ -1059,6 +1093,38 @@ Transform:
   m_Children:
   - {fileID: 6032471753580645881}
   m_Father: {fileID: 3332486730059395296}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6316905734744150594
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2692533146692560495}
+  m_Layer: 0
+  m_Name: eyeball_r_holder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2692533146692560495
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6316905734744150594}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.000000059604616, w: 1}
+  m_LocalPosition: {x: 0.5543, y: 1.4817, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4663482181279522526}
+  m_Father: {fileID: 2967796433993364787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6441824603796803809
 GameObject:
@@ -1169,6 +1235,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sortingOrderEnum: 1
   sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &8311100338435352333
 GameObject:
   m_ObjectHideFlags: 0
