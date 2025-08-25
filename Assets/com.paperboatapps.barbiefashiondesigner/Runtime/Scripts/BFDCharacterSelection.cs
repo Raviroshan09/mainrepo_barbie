@@ -15,25 +15,16 @@ namespace BarbieFashionDesigner
         [SerializeField] private int[] totalAnimations;
         public int[] barbieAnimIndex;
 
-        //[Space]
-        // [SerializeField] private float minTime = 0.5f;//To chnage the animation
-        // [SerializeField] private float maxTime = 1.5f;
-
         [Space]
         [SerializeField] private float transitionTime = 0.2f;
 
-
-
         [Space]
         [SerializeField] private string selection_Animation = "FinalSelection";
-
 
         [Header("Testing Variables")]
         public bool isTestingOn = false;
         public BFDConstants.Ethnicity testEthnicity;
         public bool isStatic = false;
-
-
 
         private void Awake()
         {
@@ -43,7 +34,6 @@ namespace BarbieFashionDesigner
                 BFDConstants.CURRENT_ETHNICITY = testEthnicity;
             }
 #endif
-
             Application.targetFrameRate = 60;
             if (Instance == null)
             {
@@ -51,58 +41,24 @@ namespace BarbieFashionDesigner
             }
 
             barbieAnimIndex = new int[barbieAnimators.Length];
-
         }
 
         void Start()
         {
-            if (BFDCharacter.Instance != null)
-            {
-                Destroy(BFDCharacter.Instance.gameObject);
-                BFDCharacter.Instance = null;
-            }
-
             if (!isStatic)
             {
                 for (int i = 0; i < barbieAnimators.Length; i++)
                     StartCoroutine(PlayBarbieAnimation(i));
             }
+
+            Invoke(nameof(PopupBarbie_IntroDialogue), 0.5f);
         }
 
-        #region Scene 1 : Select Ethnicity
-
-        //Ethnicity 
-        public void SelectEthnicity(int index)
+        void PopupBarbie_IntroDialogue()
         {
-            BFDConstants.CURRENT_ETHNICITY = (BFDConstants.Ethnicity)index;
-            StartCoroutine(BlockScreenAndCloseCurtains());
-            BFDPopupBarbie.Instance.EthnicitySelected();//Popup barbie animation
-            StartCoroutine(LoadScene(BFDConstants.Scene_BodyType, .7f));
+            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.WhomeDoYouWantToStyleChooseOne, false);
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.WhomeDoYouWantToStyleChooseOne);
         }
-
-        //Scrapbook 
-        public void LoadScene_Scrapbook()
-        {
-            StartCoroutine(LoadScene_ScrapbookCoroutine());
-        }
-        IEnumerator LoadScene_ScrapbookCoroutine()
-        {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            yield return new WaitForSeconds(0.2f);//Button animation
-            BFDCurtains.Instance.CloseCurtains();
-            StartCoroutine(LoadScene(BFDConstants.Scene_ScrapBook, .5f));//.5sec for curtains to close
-        }
-
-
-        public void LoadScene_BackToHome()
-        {
-            //StartCoroutine(LoadScene(BFDConstants.Scene_Home, .25f));
-        }
-
-        #endregion
-
-
-        #region Scene 2 : Select Body Type
 
         public void LoadScene_Ethnicity()//Back to Ethnicity selection scene from body type selection
         {
@@ -110,8 +66,14 @@ namespace BarbieFashionDesigner
             StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, .7f));
         }
 
+        //<---------------------------------------
+        // Body Type Selection
+        //<---------------------------------------
         public void SelectBodyType(int index)
         {
+            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.GoodJob, false);
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.GoodJob);
+
             BFDConstants.CURRENT_BODY_TYPE = (BFDConstants.BodyType)index;
 
             BFDScreenBlocker.instance.ActivateScreenBlocker(true);
@@ -149,7 +111,6 @@ namespace BarbieFashionDesigner
             StartCoroutine(PlayBarbieAnimation(index));
         }
 
-        #endregion
 
 
         #region Helper Functions

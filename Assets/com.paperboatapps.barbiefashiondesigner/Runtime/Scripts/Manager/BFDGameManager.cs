@@ -42,6 +42,8 @@ namespace BarbieFashionDesigner
 
         IEnumerator Start()
         {
+            Invoke(nameof(PopupBarbie_IntroDialogue), 0.5f);
+
             //delete all child of player holder
             print("Deleting all child objects of player holder");
             foreach (Transform child in playerHolder)
@@ -64,7 +66,13 @@ namespace BarbieFashionDesigner
                 player.transform.localPosition = Vector3.zero;
                 player.transform.localScale = Vector3.one;
             }
-
         }
+
+        void PopupBarbie_IntroDialogue()
+        {
+            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.WowSoManyCuteOptionsTakeYourPick, false);
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.WowSoManyCuteOptionsTakeYourPick);
+        }
+
     }
 }

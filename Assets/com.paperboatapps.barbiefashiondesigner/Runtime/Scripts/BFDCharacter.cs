@@ -52,20 +52,21 @@ namespace BarbieFashionDesigner
         public SerializedDictionary<ScriptableObject, ScriptableObject> bottomPattern_Dict;
 
 
-
+        GameObject parentHolder;
         void Awake()
         {
-
             if (Instance == null)
             {
+                print("BFDCharacter instance created");
                 Instance = this;
-                DontDestroyOnLoad(gameObject);
+                parentHolder = transform.parent.gameObject;
+                DontDestroyOnLoad(parentHolder);
             }
             else
             {
+                print("Duplicate BFDCharacter instance destroyed");
                 Destroy(gameObject);
             }
-            print("body type: " + BFDConstants.CURRENT_BODY_TYPE);
 
             // if (characterBody != null) Destroy(characterBody.gameObject);
             // if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Original)
@@ -963,6 +964,11 @@ namespace BarbieFashionDesigner
         {
             return bfdBarbieAnimation;
         }
+        public void DestroyCharacter()
+        {
+            Destroy(parentHolder);
+        }
+
         #endregion
     }
 }

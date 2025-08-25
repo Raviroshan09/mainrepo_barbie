@@ -24,13 +24,13 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BasePattern:
-        m_Texture: {fileID: 2800000, guid: 571257b2d958149008cbf9ef1ffd8fa2, type: 3}
+        m_Texture: {fileID: 2800000, guid: 5a38087a3b1b74d0eba147ddf0b08bf8, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseTex:
-        m_Texture: {fileID: 2800000, guid: a659d1483a5da4bd3a1a6581b17d6d66, type: 3}
+        m_Texture: {fileID: 2800000, guid: 992f416502a4d4fc4a330800915ceaf9, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.408, y: -0.434}
+        m_Offset: {x: 0.408, y: -0.449}
     - _BumpMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -52,9 +52,9 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Highlight:
-        m_Texture: {fileID: 2800000, guid: 4e3bb1df089cc481ea2b8f9064fed41c, type: 3}
+        m_Texture: {fileID: 2800000, guid: cc8540e439c834c50b71357abffa27c9, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.408, y: -0.434}
+        m_Offset: {x: 0.408, y: -0.449}
     - _MainTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -76,9 +76,9 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ShadowTex:
-        m_Texture: {fileID: 2800000, guid: ba07e3edd4ede403ab6b5e407d2125d4, type: 3}
+        m_Texture: {fileID: 2800000, guid: b42caacbacd8348fe8b69eb71e78f63f, type: 3}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.408, y: -0.434}
+        m_Offset: {x: 0.408, y: -0.449}
     m_Ints: []
     m_Floats:
     - _BumpScale: 1
@@ -98,14 +98,14 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.5176471, g: 0.5372549, b: 0.57254905, a: 1}
-    - _BasePatternColor: {r: 1, g: 1, b: 1, a: 0.14901961}
-    - _BasePatternTex_ST: {r: 1, g: 1, b: 0.408, a: -0.434}
+    - _BaseColor: {r: 0.043137256, g: 0.1254902, b: 0.35686275, a: 1}
+    - _BasePatternColor: {r: 0.49803922, g: 0.8, b: 0.9098039, a: 1}
+    - _BasePatternTex_ST: {r: 1, g: 1, b: 0.408, a: -0.449}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _HighlightColor: {r: 1, g: 1, b: 1, a: 1}
     - _MainColor: {r: 1, g: 1, b: 1, a: 1}
     - _PatternColor: {r: 1, g: 1, b: 1, a: 1}
     - _ReferenceResolution: {r: 2062.782, g: 4095.855, b: 0, a: 0}
-    - _ShadowColor: {r: 0.41960785, g: 0.4392157, b: 0.4745098, a: 1}
+    - _ShadowColor: {r: 0.043137256, g: 0.09019608, b: 0.3137255, a: 1}
   m_BuildTextureStacks: []

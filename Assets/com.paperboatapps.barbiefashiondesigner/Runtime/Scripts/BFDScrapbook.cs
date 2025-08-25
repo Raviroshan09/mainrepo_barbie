@@ -44,7 +44,7 @@ namespace BarbieFashionDesigner
         {
             if (BFDCharacter.Instance != null)
             {
-                Destroy(BFDCharacter.Instance.gameObject);
+                BFDCharacter.Instance.DestroyCharacter();
                 BFDCharacter.Instance = null;
             }
 

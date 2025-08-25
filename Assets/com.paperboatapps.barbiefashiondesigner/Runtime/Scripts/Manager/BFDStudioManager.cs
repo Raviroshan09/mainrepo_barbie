@@ -14,28 +14,6 @@ namespace BarbieFashionDesigner
         public SpriteRenderer background;
         public Sprite[] backgroundSprites;
 
-        public SpriteRenderer background2;
-        public Sprite[] backgroundSprites2;
-        public TextMeshProUGUI backgroundText;
-        bool showingPng = true;
-
-        public void TogglePng()
-        {
-
-            showingPng = !showingPng;
-            backgroundText.text = showingPng ? "PNG" : "JPG";
-            if (showingPng)
-            {
-                background.gameObject.SetActive(true);
-                background2.gameObject.SetActive(false);
-            }
-            else
-            {
-                background.gameObject.SetActive(false);
-                background2.gameObject.SetActive(true);
-            }
-        }
-
         [Header("Panels")]
         [SerializeField] private GameObject clickPicturePanel;
         [SerializeField] private GameObject addStickerPanel;
@@ -47,13 +25,19 @@ namespace BarbieFashionDesigner
         [SerializeField] private RectTransform uiTarget;
         [SerializeField] private Canvas canvas;
 
+
+
         void Start()
         {
             clickPicturePanel.SetActive(true);
             addStickerPanel.SetActive(false);
 
             if (BFDCharacter.Instance != null) BFDCharacter.Instance.GetBFDBarbieAnimation().StartPhotoStudioPoseAnimation();
+
+            Invoke(nameof(PopupBarbie_IntroDialogue), 0.5f);
+
         }
+
         void Update()
         {
             if (Input.GetKeyDown(KeyCode.Space))
@@ -61,6 +45,14 @@ namespace BarbieFashionDesigner
                 CaptureUI();
             }
         }
+
+        void PopupBarbie_IntroDialogue()
+        {
+            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.AndClickClickClick, false);
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.AndClickClickClick);
+        }
+
+
 
         public void BackToEditing()
         {

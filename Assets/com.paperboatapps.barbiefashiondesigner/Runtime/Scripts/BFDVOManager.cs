@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
+using ContentDelivery;
 using pblib;
 using UnityEngine;
 
@@ -12,17 +13,40 @@ namespace BarbieFashionDesigner
         AndClickClickClick,
         AndShesCameraReadyLetsgoToThePhotoBooth,
         BarbieFashionDesigner,
-        tut_swipe_up,
-        tut_swipe_down,
-        tut_swipe_left,
-        tut_swipe_right,
+        Bottoms,
+        DontForgetToSaveYourNewLook,
+        Eyewear,
+        FashionDesigner,
+        FashionDesignerBarbie,
+        Footwear,
+        GetSetStyle,
+        GoodJob,
+        GreatChoice,
+        Headwear,
+        HmmLetsChangeTheBGPickNewOne,
+        Jackets,
+        KeepStylingToCreateYourVeryOwnLookBook,
+        LookingGood,
+        Nice,
+        NowPickTheColorYouLikeMost,
+        OooLetsTrySomethingFunTapTap,
+        Perfect,
+        PlayWithPatternsPickTheCutest,
+        SoPretty,
+        ThatLooksGreat,
+        ThatLooksLovely,
+        TimeToAddStickers,
+        Tops,
+        WelcomeToBFDPickYourFavorite,
+        WhomeDoYouWantToStyleChooseOne,
+        WowSoManyCuteOptionsTakeYourPick
     }
+
 
     public class BFDVOManager : MonoBehaviour
     {
+
         public static BFDVOManager instance;
-
-
 
         [SerializedDictionary("VO Language", "Bundle Name")]
         [SerializeField] SerializedDictionary<BFDConstants.CustomLocale, string> voiceBundleDictionary;
@@ -56,8 +80,9 @@ namespace BarbieFashionDesigner
 
         void Start()
         {
-            //LoadAll_AudioClips();  //Will load by splash script after bundle is loaded
+            StartCoroutine(LoadBundlesForTesting());
         }
+
         int lastPriority = 0;
         public void Play_VoiceOver(VO_Enum voType, int priority = 0)
         {
@@ -91,7 +116,29 @@ namespace BarbieFashionDesigner
             lastPriority = priority;
         }
 
+        #region loading bundle testing
 
+        IEnumerator LoadBundlesForTesting()
+        {
+            //yield return ContentManager.Instance.LoadBundle("citydash", "citydash_" + ThemeManager.GetCurrentTheme(), null);
+            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_english_audio", BundleLoaded);
+            // LoadAll_AudioClips();  //Will load by splash script after bundle is loaded
+        }
+
+        private void BundleLoaded(bool obj)
+        {
+            if (obj)
+            {
+                print("Bundle loaded successfully in VO Manager.");
+                LoadAll_AudioClips();
+                //Play_VoiceOver(VO_Enum.Amazing);
+            }
+            else
+            {
+                print("Failed to load bundle in VO Manager.");
+            }
+        }
+        #endregion
 
         #region Loading and Initialization
 
@@ -100,8 +147,10 @@ namespace BarbieFashionDesigner
 
         public void LoadAll_AudioClips()
         {
+            //print("Loading all audio clips for VO...");
             //1. Get current locale
             BFDConstants.CustomLocale currentLocale = BFDConstants.currentLocale;
+            currentLocale = BFDConstants.CustomLocale.English;
 
             //2. Load the appropriate asset bundle based on the locale
             if (voiceBundleDictionary.ContainsKey(currentLocale))
@@ -112,8 +161,7 @@ namespace BarbieFashionDesigner
                     return;
                 }
 
-
-                if (PBAssetBundleManager._Instance.IsAssetBundleLoaded(BFDConstants.gameName, voiceBundleDictionary[currentLocale]))//CityDash
+                if (PBAssetBundleManager._Instance.IsAssetBundleLoaded(BFDConstants.gameName, voiceBundleDictionary[currentLocale]))
                 {
                     audioBundle = PBAssetBundleManager._Instance.GetBundleFromLoadedList(BFDConstants.gameName, voiceBundleDictionary[currentLocale]);
                 }
@@ -165,7 +213,7 @@ namespace BarbieFashionDesigner
         }
 
 
-        public List<AudioClip> LoadVoiceOverVariants(string baseName)
+        List<AudioClip> LoadVoiceOverVariants(string baseName)
         {
             List<AudioClip> matchingClips = new();
 

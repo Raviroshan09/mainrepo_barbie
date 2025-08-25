@@ -1,0 +1,90 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace BarbieFashionDesigner
+{
+    public class BFDEthnicitySelection : MonoBehaviour
+    {
+        public static BFDEthnicitySelection Instance { get; private set; }
+
+        void Awake()
+        {
+            Application.targetFrameRate = 60;
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+        }
+
+        void Start()
+        {
+            if (BFDCharacter.Instance != null)
+            {
+                BFDCharacter.Instance.DestroyCharacter();
+                BFDCharacter.Instance = null;
+            }
+            Invoke(nameof(PopupBarbieWelcome), 0.5f);
+        }
+        void PopupBarbieWelcome()
+        {
+            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.WelcomeToBFDPickYourFavorite, false);
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.WelcomeToBFDPickYourFavorite);
+        }
+
+        //<---------------------------------------
+        // Ethnicity Selection
+        //<---------------------------------------
+        public void SelectEthnicity(int index)
+        {
+            StartCoroutine(SelectEthnicity_IEnum(index));
+        }
+
+        IEnumerator SelectEthnicity_IEnum(int index)
+        {
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+
+            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.GreatChoice, false);
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.GreatChoice);
+
+            BFDConstants.CURRENT_ETHNICITY = (BFDConstants.Ethnicity)index;
+
+            yield return new WaitForSeconds(1f);//Button animation
+            BFDCurtains.Instance.CloseCurtains();
+
+            StartCoroutine(LoadScene(BFDConstants.Scene_BodyType, .7f));
+
+        }
+
+
+        //Scrapbook 
+        public void LoadScene_Scrapbook()
+        {
+            StartCoroutine(LoadScene_ScrapbookCoroutine());
+        }
+        IEnumerator LoadScene_ScrapbookCoroutine()
+        {
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            yield return new WaitForSeconds(0.2f);//Button animation
+            BFDCurtains.Instance.CloseCurtains();
+            StartCoroutine(LoadScene(BFDConstants.Scene_ScrapBook, .5f));//.5sec for curtains to close
+        }
+
+
+
+        public void LoadScene_BackToHome()
+        {
+            //StartCoroutine(LoadScene(BFDConstants.Scene_Home, .25f));
+        }
+
+
+
+        IEnumerator LoadScene(string sceneName, float delay = 0)
+        {
+            yield return new WaitForSeconds(delay);
+            SceneManager.LoadScene(sceneName);
+        }
+
+    }
+}

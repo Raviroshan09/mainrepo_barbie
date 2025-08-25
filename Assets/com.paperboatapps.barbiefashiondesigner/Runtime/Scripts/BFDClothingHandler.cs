@@ -64,7 +64,6 @@ namespace BarbieFashionDesigner
         void Start()
         {
             UpdateZoomInfo_Dict();
-
             CustomizationBegin();
         }
 
@@ -291,5 +290,15 @@ namespace BarbieFashionDesigner
             }
         }
         #endregion
+
+        public void CustomizationScreenOpened()
+        {
+            BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenOpened();
+        }
+        public void CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum itemsEnum)
+        {
+            BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
+            BFDPopupBarbie.Instance.PopupBarbie_CustomizationScreenClosed(itemsEnum);
+        }
     }
 }

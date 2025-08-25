@@ -46,7 +46,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   voiceBundleDictionary:
-    _serializedList: []
+    _serializedList:
+    - Key: 0
+      Value: bfd_english_audio
+    - Key: 1
+      Value: bfd_chinese_audio
+    - Key: 2
+      Value: bfd_german_audio
+    - Key: 3
+      Value: bfd_french_audio
+    - Key: 4
+      Value: bfd_japanese_audio
+    - Key: 5
+      Value: bfd_spanish_audio
   voiceClips:
     _serializedList: []
   audioBundle: {fileID: 0}
