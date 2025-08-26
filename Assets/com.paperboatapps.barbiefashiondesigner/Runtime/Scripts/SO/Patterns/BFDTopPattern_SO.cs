@@ -8,7 +8,9 @@ namespace BarbieFashionDesigner
     public class BFDTopPattern_SO : BFDWearableBaseSO
     {
         [SerializeField] private Texture patternTexture;
-        [SerializeField] private Color patternColor = Color.red;
+
+        [SerializeField] private Color baseColor;
+        [SerializeField] private Color patternColor;
 
         public Texture Get_PatternTexture()
         {
