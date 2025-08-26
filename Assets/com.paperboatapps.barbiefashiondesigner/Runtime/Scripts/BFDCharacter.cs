@@ -51,6 +51,8 @@ namespace BarbieFashionDesigner
         public SerializedDictionary<ScriptableObject, ScriptableObject> topsPattern_Dict;
         public SerializedDictionary<ScriptableObject, ScriptableObject> bottomPattern_Dict;
 
+        [SerializeField] private GameObject bodyMask;
+        [SerializeField] private GameObject topMask;
 
         GameObject parentHolder;
         void Awake()
@@ -357,14 +359,15 @@ namespace BarbieFashionDesigner
 
         public void WearTop(ScriptableObject itemSO)
         {
-            characterBody.GetComponent<BFDBarbieAppearance>().defaultTop.SetActive(false); // Ensure African hair bun is hidden when wearing a top
+            characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultTop(false); // Ensure African hair bun is hidden when wearing a top
 
             crrTop_SO = (BFDTop_SO)itemSO;
             BFDTop_SO topSO = itemSO as BFDTop_SO;
 
             Setup_Cloth(ref crrTopHolder, topsHolder, topSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Top);
 
-            //HideTopArmsIfJacketOnTop(crrJacket_SO as BFDJacket_SO);
+            bodyMask.SetActive(crrTop_SO.IsBodyMaskRequired());
+            HideTopArmsIfJacketOnTop(crrJacket_SO);
 
             // Check if there's a pattern for the top
             if (topsPattern_Dict.TryGetValue(itemSO, out ScriptableObject patternSO))
@@ -379,55 +382,59 @@ namespace BarbieFashionDesigner
 
         public void RemoveTop()
         {
-            foreach (Transform child in topsHolder)
-            {
-                Destroy(child.gameObject);
-            }
+            Destroy(crrTopHolder);
+            characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultTop(true); // Ensure African hair bun is hidden when wearing a top
+            bodyMask.SetActive(false);
+
+            // foreach (Transform child in topsHolder)
+            // {
+            //     Destroy(child.gameObject);
+            // }
         }
 
-        // public void HideTopArmsIfJacketOnTop(BFDJacket_SO jacketSO)
-        // {
-        //     print("Hiding top arms if jacket is on top");
-        //     if (crrTopHolder == null) return;
+        public void HideTopArmsIfJacketOnTop(BFDJacket_SO jacketSO)
+        {
+            print("Hiding top arms if jacket is on top");
+            if (crrTopHolder == null) return;
 
-        //     if (jacketSO == null)//Jacket is removed, Show full top
-        //     {
-        //         for (int i = 0; i < crrTopHolder.transform.childCount; i++)
-        //         {
-        //             Transform child = crrTopHolder.transform.GetChild(i);
-        //             child.gameObject.SetActive(true);
-        //         }
-        //     }
-        //     else
-        //     {
-        //         for (int i = 0; i < jacketSO.clothData.Count; i++)
-        //         {
-        //             if (jacketSO.clothData[i].layerType == BFDConstants.BodyLayerType.torso) continue;
+            if (jacketSO == null)//Jacket is removed, Show full top
+            {
+                for (int i = 0; i < crrTopHolder.transform.childCount; i++)
+                {
+                    Transform child = crrTopHolder.transform.GetChild(i);
+                    child.gameObject.SetActive(true);
+                }
+            }
+            else
+            {
+                for (int i = 0; i < jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE).Count; i++)
+                {
+                    if (jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE)[i].layerType == BFDConstants.BodyLayerType.torso) continue;
 
-        //             //Check base shape texture
-        //             BFDConstants.BodyLayerType layerType = jacketSO.clothData[i].layerType;
-        //             GameObject topLayerObj = crrTopHolder.GetComponent<SO_Filler>().bodyLayerGameObjects[layerType];
+                    //Check base shape texture
+                    BFDConstants.BodyLayerType layerType = jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE)[i].layerType;
+                    GameObject topLayerObj = crrTopHolder.GetComponent<SO_Filler>().bodyLayerGameObjects[layerType];
 
 
-        //             if (jacketSO.clothData[i].baseShapeTexture != null)
-        //             {
-        //                 topLayerObj.SetActive(false);
-        //             }
-        //             else
-        //             {
-        //                 topLayerObj.SetActive(true);
-        //             }
-        //         }
-        //     }
+                    if (jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE)[i].baseShapeTexture != null)
+                    {
+                        topLayerObj.SetActive(false);
+                    }
+                    else
+                    {
+                        topLayerObj.SetActive(true);
+                    }
+                }
+            }
 
-        // }
+        }
         #endregion
 
         #region Bottoms
 
         public void WearBottom(ScriptableObject itemSO)
         {
-            characterBody.GetComponent<BFDBarbieAppearance>().defaultBottom.SetActive(false); // Ensure African hair bun is hidden when wearing a top
+            characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultBottom(false); // Ensure African hair bun is hidden when wearing a top
 
             crrBottom_SO = (BFDBottom_SO)itemSO;
             BFDBottom_SO bottomSO = itemSO as BFDBottom_SO;
@@ -457,10 +464,13 @@ namespace BarbieFashionDesigner
 
         public void RemoveBottom()
         {
-            foreach (Transform child in bottomsHolder)
-            {
-                Destroy(child.gameObject);
-            }
+            Destroy(crrBottomHolder);
+            characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultBottom(true); // Ensure African hair bun is hidden when wearing a top
+
+            // foreach (Transform child in bottomsHolder)
+            // {
+            //     Destroy(child.gameObject);
+            // }
         }
 
         #endregion
@@ -474,13 +484,17 @@ namespace BarbieFashionDesigner
             BFDJacket_SO jacketSO = itemSO as BFDJacket_SO;
             Setup_Cloth(ref crrJacketHolder, jacketsHolder, jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Jacket);
 
-            // HideTopArmsIfJacketOnTop(jacketSO);
+            topMask.SetActive(jacketSO.IsTopMaskRequired());
+            HideTopArmsIfJacketOnTop(jacketSO);
         }
 
         public void RemoveJacket()
         {
+            topMask.SetActive(false);
             Destroy(crrJacketHolder);
-            //HideTopArmsIfJacketOnTop(null);
+            crrJacket_SO = null;
+            HideTopArmsIfJacketOnTop(null);
+
             // foreach (Transform child in jacketsHolder)
             // {
             //     Destroy(child.gameObject);

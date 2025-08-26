@@ -18,6 +18,8 @@ namespace BarbieFashionDesigner
         public BFDConstants.Ethnicity testEthnicity;
         public BFDConstants.BodyType testBodyType; // For testing purposes
 
+
+
         void Awake()
         {
 #if UNITY_EDITOR
@@ -74,6 +76,8 @@ namespace BarbieFashionDesigner
             BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.WowSoManyCuteOptionsTakeYourPick, false);
             BFDVOManager.instance.Play_VoiceOver(VO_Enum.WowSoManyCuteOptionsTakeYourPick);
         }
+
+
 
     }
 }

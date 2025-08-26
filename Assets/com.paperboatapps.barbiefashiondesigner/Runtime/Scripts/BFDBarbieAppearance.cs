@@ -37,8 +37,8 @@ namespace BarbieFashionDesigner
 
 
         [Header("Default Dress")]
-        public GameObject defaultTop;
-        public GameObject defaultBottom;
+        [SerializeField] private GameObject defaultTop;
+        [SerializeField] private GameObject defaultBottom;
 
         void Awake()
         {
@@ -178,6 +178,15 @@ namespace BarbieFashionDesigner
         {
             feet_l_sr.gameObject.SetActive(isActive);
             feet_r_sr.gameObject.SetActive(isActive);
+        }
+
+        public void AlterDefaultTop(bool status)
+        {
+            defaultTop.SetActive(status);
+        }
+        public void AlterDefaultBottom(bool status)
+        {
+            defaultBottom.SetActive(status);
         }
     }
 
