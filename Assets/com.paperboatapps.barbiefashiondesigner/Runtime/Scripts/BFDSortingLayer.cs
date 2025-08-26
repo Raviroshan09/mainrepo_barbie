@@ -99,8 +99,8 @@ namespace BarbieFashionDesigner
                             //Assign sorting layer and order
                             sr.sortingLayerID = 0;
                             sr.sortingOrder = layerValue;
-                            layerValue++;
                         }
+                        layerValue++;
                     }
                 }
                 currentSortingOrder = layerValue; // Store the last assigned sorting order
