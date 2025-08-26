@@ -10,6 +10,9 @@ namespace BarbieFashionDesigner
     {
         public SerializedDictionary<BFDConstants.BodyType, List<ClothLayerData>> clothData_Dict = new SerializedDictionary<BFDConstants.BodyType, List<ClothLayerData>>();
 
+        [SerializeField] private bool isTopMaskRequired = true;
+
+
         public List<ClothLayerData> GetClothData(BFDConstants.BodyType bodyType)
         {
             if (clothData_Dict.TryGetValue(bodyType, out List<ClothLayerData> specificClothData))
@@ -35,6 +38,11 @@ namespace BarbieFashionDesigner
             {
                 clothData_Dict[bodyType].Clear();
             }
+        }
+
+        public bool IsTopMaskRequired()
+        {
+            return isTopMaskRequired;
         }
 
     }

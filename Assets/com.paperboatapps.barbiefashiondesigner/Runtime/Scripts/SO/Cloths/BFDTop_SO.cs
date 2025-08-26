@@ -10,6 +10,12 @@ namespace BarbieFashionDesigner
     {
         public SerializedDictionary<BFDConstants.BodyType, List<ClothLayerData>> clothData_Dict = new SerializedDictionary<BFDConstants.BodyType, List<ClothLayerData>>();
 
+        [Space]
+        /// <summary>
+        /// Does this top require a mask for the Arm Pits to hide the skin beneath during animation
+        /// Only open dress will not need it, like top 13
+        /// </summary>
+        [SerializeField] private bool isBodyMaskRequired = true;
 
         public List<ClothLayerData> GetClothData(BFDConstants.BodyType bodyType)
         {
@@ -36,6 +42,11 @@ namespace BarbieFashionDesigner
             {
                 clothData_Dict[bodyType].Clear();
             }
+        }
+
+        public bool IsBodyMaskRequired()
+        {
+            return isBodyMaskRequired;
         }
     }
 }
