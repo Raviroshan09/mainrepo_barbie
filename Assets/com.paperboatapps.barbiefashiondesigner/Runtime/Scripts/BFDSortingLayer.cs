@@ -75,6 +75,11 @@ namespace BarbieFashionDesigner
                     {
                         Transform item = transform.GetChild(j);
                         SpriteRenderer sr = item.GetComponent<SpriteRenderer>();
+                        if (sr == null)
+                        {
+                            print("NO sprite renderer in :" + item.name);
+                            sr = item.GetComponentInChildren<SpriteRenderer>();//for eye holder
+                        }
                         if (sr != null)
                         {
                             //check if include sorting layer excluder
