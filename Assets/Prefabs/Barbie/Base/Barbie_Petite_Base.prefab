@@ -63,8 +63,6 @@ MonoBehaviour:
   spriteLibraries:
   - {fileID: 3077001920945291642}
   - {fileID: 2564262416418445360}
-  defaultTop: {fileID: 243622663744099826}
-  defaultBottom: {fileID: 1017050879672045590}
 --- !u!1 &1515365876423665147
 GameObject:
   m_ObjectHideFlags: 0
@@ -1067,7 +1065,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -4814051719981748709, guid: de194ec16a0214837bdf19f5e98b4c52, type: 3}
       propertyPath: m_SortingOrder
-      value: 7000
+      value: 5050
       objectReference: {fileID: 0}
     - target: {fileID: 5213159492245634741, guid: de194ec16a0214837bdf19f5e98b4c52, type: 3}
       propertyPath: m_Name
@@ -1075,7 +1073,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5593469485154196972, guid: de194ec16a0214837bdf19f5e98b4c52, type: 3}
       propertyPath: m_SortingOrder
-      value: 10000
+      value: 5100
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1108,8 +1106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sortingOrderEnum: 9
-  sortingOrder_Offset: 0
+  sortingOrderEnum: 4
+  sortingOrder_Offset: 100
   animationOffset: 0
 --- !u!1 &1017050879672045590 stripped
 GameObject:
@@ -1128,8 +1126,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sortingOrderEnum: 6
-  sortingOrder_Offset: 0
+  sortingOrderEnum: 4
+  sortingOrder_Offset: 50
   animationOffset: 0
 --- !u!1 &4729440746862989086 stripped
 GameObject:
