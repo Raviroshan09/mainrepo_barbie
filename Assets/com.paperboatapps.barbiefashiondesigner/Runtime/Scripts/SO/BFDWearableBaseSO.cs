@@ -9,7 +9,8 @@ namespace BarbieFashionDesigner
     {
         public string layerName;
         public BFDConstants.BodyLayerType layerType;
-        public bool canHavePattern = true;
+        public bool isPrimaryLayer = true;
+        public bool isSecondaryLayer = false;
         [Space]
 
         //Highlight
@@ -44,5 +45,10 @@ namespace BarbieFashionDesigner
         public Sprite thumbnail;
         public BFDConstants.ThemesEnum theme;
         public bool isLocked;
+
+
+        //For Tops, Bottoms and jacket only
+        [HideInInspector] public bool createMissingEntries = false; // toggle in inspector
+
     }
 }

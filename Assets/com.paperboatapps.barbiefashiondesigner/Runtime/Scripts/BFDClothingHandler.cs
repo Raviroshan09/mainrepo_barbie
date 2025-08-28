@@ -145,18 +145,20 @@ namespace BarbieFashionDesigner
 
         public void SelectPattern(int index)
         {
-            if (index == -1)
-                BFDCharacter.Instance.RemovePattern(crrItemEnum);
-            else
-                BFDCharacter.Instance.WearPattern(crrItemEnum, crrItemList_Pattern[index]);
+            BFDCharacter.Instance.WearPattern(crrItemEnum, crrItemList_Pattern[index]);
+        }
+        public void RemovePattern()
+        {
+            BFDCharacter.Instance.RemovePattern(crrItemEnum);
         }
 
         public void SelectCloth(int index)
         {
-            if (index == -1)
-                BFDCharacter.Instance.RemoveCloths(crrItemEnum);
-            else
-                BFDCharacter.Instance.WearCloths(crrItemEnum, crrItemList_Cloth[index]);
+            BFDCharacter.Instance.WearCloths(crrItemEnum, crrItemList_Cloth[index]);
+        }
+        public void RemoveCloth()
+        {
+            BFDCharacter.Instance.RemoveCloths(crrItemEnum);
         }
 
         public void WearRandomCloths()
@@ -299,6 +301,15 @@ namespace BarbieFashionDesigner
         {
             BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
             BFDPopupBarbie.Instance.PopupBarbie_CustomizationScreenClosed(itemsEnum);
+        }
+
+        public Color GetShadowColor(Color baseColor)
+        {
+            return clothingDataSO.colorShadowSO.colorShadowDict.TryGetValue(baseColor, out Color shadowColor) ? shadowColor : Color.black;
+        }
+        public Color GetComboColor(Color baseColor)
+        {
+            return clothingDataSO.colorComboSO.colorComboDict.TryGetValue(baseColor, out Color comboColor) ? comboColor : Color.white;
         }
     }
 }

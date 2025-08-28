@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace BarbieFashionDesigner
 {
-    [CreateAssetMenu(fileName = "BFD_SortingOrderConfig", menuName = "Barbie Fashion Desinger/Sorting Order Config", order = 1)]
+    [CreateAssetMenu(fileName = "BFD_SortingOrderConfig", menuName = "Barbie Fashion Designer/Sorting Order Config", order = 1)]
     public class BFDSortingOrderConfig : ScriptableObject
     {
         /// <summary>

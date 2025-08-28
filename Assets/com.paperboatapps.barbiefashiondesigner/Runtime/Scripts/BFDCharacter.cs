@@ -550,23 +550,10 @@ namespace BarbieFashionDesigner
 
             Texture topPatternTexture = topPattern_SO.Get_PatternTexture();
             Color topPatternColor = topPattern_SO.Get_PatternColor();
+            Color baseColor = topPattern_SO.Get_BaseColor();
 
             //Add Texture
-            for (int i = 0; i < crrTopHolder.transform.childCount; i++)
-            {
-                Transform child = crrTopHolder.transform.GetChild(i);
-                BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
-
-                if (bodyPartInfo.canHavePattern)
-                {
-                    Material mat = child.GetComponent<SpriteRenderer>().material;
-                    if (mat.GetTexture("_BaseTex") != null)
-                    {
-                        mat.SetTexture("_PatternTex", topPatternTexture);
-                        mat.SetColor("_PatternColor", topPatternColor);
-                    }
-                }
-            }
+            ApplyPattern(crrTopHolder, baseColor, topPatternTexture, topPatternColor, crrTop_SO.CanApplyComboClr());
 
             // Update the pattern dictionary
             if (!topsPattern_Dict.ContainsKey(crrTop_SO))
@@ -613,20 +600,10 @@ namespace BarbieFashionDesigner
 
             Texture pantsPatternTexture = pantsPattern_SO.Get_PatternTexture();
             Color pantsPatternColor = pantsPattern_SO.Get_PatternColor();
+            Color baseColor = pantsPattern_SO.Get_BaseColor();
 
             //Add Texture
-            for (int i = 0; i < crrBottomHolder.transform.childCount; i++)
-            {
-                Transform child = crrBottomHolder.transform.GetChild(i);
-                BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
-
-                if (bodyPartInfo.canHavePattern)
-                {
-                    Material mat = child.GetComponent<SpriteRenderer>().material;
-                    mat.SetTexture("_PatternTex", pantsPatternTexture);
-                    mat.SetColor("_PatternColor", pantsPatternColor);
-                }
-            }
+            ApplyPattern(crrBottomHolder, baseColor, pantsPatternTexture, pantsPatternColor, crrBottom_SO.CanApplyComboClr());
 
             // Update the pattern dictionary
             if (!bottomPattern_Dict.ContainsKey(crrBottom_SO))
@@ -660,6 +637,40 @@ namespace BarbieFashionDesigner
         }
 
         #endregion
+
+        void ApplyPattern(GameObject itemHolder, Color baseColor, Texture topPatternTexture, Color topPatternColor, bool canApplyComboClr)
+        {
+            for (int i = 0; i < itemHolder.transform.childCount; i++)
+            {
+                Transform child = itemHolder.transform.GetChild(i);
+                BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
+
+                Material mat = child.GetComponent<SpriteRenderer>().material;
+                if (bodyPartInfo.isPrimaryLayer)
+                {
+                    if (mat.GetTexture("_BaseTex") != null)
+                    {
+                        Color shadowClr = BFDClothingHandler.Instance.GetShadowColor(baseColor);
+
+                        mat.SetColor("_BaseColor", baseColor);
+                        mat.SetTexture("_PatternTex", topPatternTexture);
+                        mat.SetColor("_PatternColor", topPatternColor);
+                        mat.SetColor("_ShadowColor", shadowClr);
+                    }
+                }
+                else
+                {
+                    if (mat.GetTexture("_BaseTex") != null && canApplyComboClr)
+                    {
+                        Color comboClr = BFDClothingHandler.Instance.GetComboColor(baseColor);
+                        Color shadowClr = BFDClothingHandler.Instance.GetShadowColor(comboClr);
+
+                        mat.SetColor("_BaseColor", comboClr);
+                        mat.SetColor("_ShadowColor", shadowClr);
+                    }
+                }
+            }
+        }
 
         #endregion
 
@@ -824,7 +835,7 @@ namespace BarbieFashionDesigner
             TurnOffClothChild(crrClothHolder);
 
             Vector2 referenceDimension = GetCloth_ReferenceDimension(BFDConstants.CURRENT_BODY_TYPE);
-
+            int sortingOrderOffset = 1;
             for (int i = 0; i < clothData.Count; i++)
             {
                 ClothLayerData layerData = clothData[i];
@@ -843,13 +854,14 @@ namespace BarbieFashionDesigner
                     childObj = Instantiate(targetChild, crrClothHolder.transform);//Create a new instance of the child object
                     childObj.name = layerName;
 
-                    childObj.GetComponent<BFDSortingLayer>().sortingOrder_Offset += i;
+                    childObj.GetComponent<BFDSortingLayer>().sortingOrder_Offset += sortingOrderOffset;//For additional layers
+                    sortingOrderOffset++;
 
                     Material newMaterial = new Material(targetSpriteRenderer.sharedMaterial); // Create a new instance of the material
                     childObj.GetComponent<SpriteRenderer>().material = newMaterial;
                 }
                 childObj.gameObject.SetActive(true);
-                childObj.GetComponent<BFDBodyPartInfo>().canHavePattern = layerData.canHavePattern;
+                childObj.GetComponent<BFDBodyPartInfo>().isPrimaryLayer = layerData.isPrimaryLayer;
 
                 Material childMaterial = childObj.GetComponent<SpriteRenderer>().sharedMaterial;
                 //childMaterial.SetVector("_ReferenceResolution", referenceDimension);

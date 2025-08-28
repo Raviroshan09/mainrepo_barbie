@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace BarbieFashionDesigner
 {
-    [CreateAssetMenu(fileName = "BFDGameData", menuName = "Barbie Fashion Desinger/Game Data")]
+    [CreateAssetMenu(fileName = "BFDGameData", menuName = "Barbie Fashion Designer/Game Data")]
     public class BFDGameDataSO : ScriptableObject
     {
 

@@ -5,7 +5,7 @@ using UnityEngine.U2D.Animation;
 
 namespace BarbieFashionDesigner
 {
-    [CreateAssetMenu(fileName = "BFDCharacterProfile", menuName = "Barbie Fashion Desinger/Character Profile")]
+    [CreateAssetMenu(fileName = "BFDCharacterProfile", menuName = "Barbie Fashion Designer/Character Profile")]
     public class BFDBarbieProfileSO : ScriptableObject
     {
         public BFDConstants.Ethnicity ethnicity;

@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
@@ -19,10 +17,14 @@ namespace BarbieFashionDesigner
         public SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> itemsPattern;
     }
 
-    [CreateAssetMenu(fileName = "BFDClothingData", menuName = "Barbie Fashion Desinger/Clothing Data")]
+    [CreateAssetMenu(fileName = "BFDClothingData", menuName = "Barbie Fashion Designer/Clothing Data")]
     public class BFDClothingDataSO : ScriptableObject
     {
         public ClothingData[] clothingData;
+
+        [Space]
+        public BFDColorComboSO colorComboSO;
+        public BFDColorShadowSO colorShadowSO;
 
         [Space]
         public Vector2 referenceDimension_Original;
