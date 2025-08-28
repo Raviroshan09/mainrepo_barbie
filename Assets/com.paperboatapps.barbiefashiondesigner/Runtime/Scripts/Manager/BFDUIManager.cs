@@ -198,7 +198,7 @@ namespace BarbieFashionDesigner
         }
         public void RemovePattern()
         {
-            BFDClothingHandler.Instance.SelectPattern(-1);
+            BFDClothingHandler.Instance.RemovePattern();
         }
 
 
@@ -208,7 +208,7 @@ namespace BarbieFashionDesigner
         }
         public void RemoveCloth()
         {
-            BFDClothingHandler.Instance.SelectCloth(-1);
+            BFDClothingHandler.Instance.RemoveCloth();
         }
 
 

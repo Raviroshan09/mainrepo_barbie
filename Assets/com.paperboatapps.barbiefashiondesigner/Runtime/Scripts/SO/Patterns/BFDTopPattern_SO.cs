@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BarbieFashionDesigner
 {
-    [CreateAssetMenu(fileName = "TopPattern", menuName = "Barbie Fashion Desinger/Patterns/TopPattern")]
+    [CreateAssetMenu(fileName = "TopPattern", menuName = "Barbie Fashion Designer/Patterns/TopPattern")]
     public class BFDTopPattern_SO : BFDWearableBaseSO
     {
         [SerializeField] private Texture patternTexture;
@@ -19,6 +19,10 @@ namespace BarbieFashionDesigner
         public Color Get_PatternColor()
         {
             return patternColor;
+        }
+        public Color Get_BaseColor()
+        {
+            return baseColor;
         }
     }
 }

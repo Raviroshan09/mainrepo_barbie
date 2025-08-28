@@ -6,14 +6,18 @@ using UnityEngine;
 
 namespace BarbieFashionDesigner
 {
-    [CreateAssetMenu(fileName = "Pants", menuName = "Barbie Fashion Desinger/Clothing/Pants")]
+    [CreateAssetMenu(fileName = "Pants", menuName = "Barbie Fashion Designer/Clothing/Pants")]
     public class BFDBottom_SO : BFDWearableBaseSO
     {
         public SerializedDictionary<BFDConstants.BodyType, List<ClothLayerData>> clothData_Dict = new SerializedDictionary<BFDConstants.BodyType, List<ClothLayerData>>();
 
-
         public bool isPants = true;
         public bool isFrock = false;
+        /// <summary>
+        /// If this dress have multiple layer of same body part 'torso', 'arm_l' etc..
+        /// Then should we have to apply the combo color on secondary layer, as in some cases we don't need that.
+        /// </summary>
+        [SerializeField] private bool canApplyComboClr = true;
 
         public List<ClothLayerData> GetClothData(BFDConstants.BodyType bodyType)
         {
@@ -22,7 +26,6 @@ namespace BarbieFashionDesigner
                 return specificClothData;
             }
             return clothData_Dict[BFDConstants.BodyType.Original]; // Return default data if specific body type not found
-
         }
 
         public void AddClothsData(ClothLayerData layerData, BFDConstants.BodyType bodyType)
@@ -41,6 +44,84 @@ namespace BarbieFashionDesigner
                 clothData_Dict[bodyType].Clear();
             }
         }
+        public bool CanApplyComboClr()
+        {
+            return canApplyComboClr;
+        }
 
+
+        void OnValidate()
+        {
+#if UNITY_EDITOR
+            CopyOriginalDataToAll();
+#endif
+        }
+        public void CopyOriginalDataToAll()
+        {
+            if (!clothData_Dict.ContainsKey(BFDConstants.BodyType.Original))
+            {
+                Debug.LogWarning("No 'Original' body type found in dictionary!");
+                return;
+            }
+
+            // Get the source list (Original)
+            var originalList = clothData_Dict[BFDConstants.BodyType.Original];
+
+            foreach (var bodyType in System.Enum.GetValues(typeof(BFDConstants.BodyType)))
+            {
+                BFDConstants.BodyType bt = (BFDConstants.BodyType)bodyType;
+
+                // Skip "Original" itself
+                if (bt == BFDConstants.BodyType.Original)
+                    continue;
+
+                // If target bodyType doesn't exist
+                if (!clothData_Dict.ContainsKey(bt))
+                {
+                    if (createMissingEntries)
+                    {
+                        clothData_Dict[bt] = new List<ClothLayerData>();
+                    }
+                    else
+                    {
+                        // Skip this bodyType
+                        continue;
+                    }
+                }
+
+                var targetList = clothData_Dict[bt];
+
+                // Ensure target list has enough entries (only if flag enabled)
+                if (createMissingEntries)
+                {
+                    while (targetList.Count < originalList.Count)
+                        targetList.Add(new ClothLayerData());
+                }
+
+                // Copy values for as many entries as both lists have
+                int count = Mathf.Min(originalList.Count, targetList.Count);
+                for (int i = 0; i < count; i++)
+                {
+                    ClothLayerData src = originalList[i];
+                    ClothLayerData dst = targetList[i];
+
+                    // Copy all non-texture fields
+                    dst.layerName = src.layerName;
+                    dst.layerType = src.layerType;
+                    dst.isPrimaryLayer = src.isPrimaryLayer;
+                    dst.isSecondaryLayer = src.isSecondaryLayer;
+
+                    dst.highlightColor = src.highlightColor;
+                    dst.shadowColor = src.shadowColor;
+                    dst.basePatternColor = src.basePatternColor;
+                    dst.baseShapeColor = src.baseShapeColor;
+
+                    // Skip copying textures
+                }
+            }
+
+            Debug.Log("✅ Copied 'Original' data to all body types (except textures). " +
+                      (createMissingEntries ? "Created missing entries." : "Skipped missing entries."));
+        }
     }
 }
