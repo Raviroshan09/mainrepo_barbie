@@ -4,40 +4,46 @@ using System.IO;
 
 public class TopKeywordRenamer : EditorWindow
 {
-    private string folderPath = "";
+    private string keyword = "Top";               // Default keyword
+    private DefaultAsset targetFolder = null;     // Drag & drop folder here
 
-    [MenuItem("Tools/Rename Files Containing 'Top'")]
+    [MenuItem("Tools/Rename Files By Keyword")]
     private static void ShowWindow()
     {
-        GetWindow<TopKeywordRenamer>("Rename 'Top' Files");
+        GetWindow<TopKeywordRenamer>("Keyword Renamer");
     }
 
     private void OnGUI()
     {
-        GUILayout.Label("Folder Path", EditorStyles.boldLabel);
+        GUILayout.Label("Rename Files Containing Keyword", EditorStyles.boldLabel);
 
-        EditorGUILayout.BeginHorizontal();
-        folderPath = EditorGUILayout.TextField(folderPath);
-        if (GUILayout.Button("Browse", GUILayout.Width(70)))
-        {
-            string selected = EditorUtility.OpenFolderPanel("Select Folder", "", "");
-            if (!string.IsNullOrEmpty(selected))
-                folderPath = selected;
-        }
-        EditorGUILayout.EndHorizontal();
+        // Keyword input
+        keyword = EditorGUILayout.TextField("Keyword", keyword);
+
+        // Folder drag & drop
+        targetFolder = (DefaultAsset)EditorGUILayout.ObjectField("Target Folder", targetFolder, typeof(DefaultAsset), false);
+
+        GUILayout.Space(10);
 
         if (GUILayout.Button("Rename Files"))
         {
-            if (Directory.Exists(folderPath))
+            if (targetFolder == null)
             {
-                int renamedCount = 0;
-                RenameFilesRecursively(folderPath, ref renamedCount);
-                EditorUtility.DisplayDialog("Done", $"Renamed {renamedCount} file(s).", "OK");
+                EditorUtility.DisplayDialog("Error", "Please drag and drop a folder!", "OK");
+                return;
             }
-            else
+
+            string folderPath = AssetDatabase.GetAssetPath(targetFolder);
+
+            if (!AssetDatabase.IsValidFolder(folderPath))
             {
-                EditorUtility.DisplayDialog("Error", "Invalid folder path!", "OK");
+                EditorUtility.DisplayDialog("Error", "The selected object is not a valid folder!", "OK");
+                return;
             }
+
+            int renamedCount = 0;
+            RenameFilesRecursively(folderPath, ref renamedCount);
+            EditorUtility.DisplayDialog("Done", $"Renamed {renamedCount} file(s).", "OK");
         }
     }
 
@@ -47,14 +53,13 @@ public class TopKeywordRenamer : EditorWindow
         foreach (string filePath in Directory.GetFiles(directory))
         {
             string fileName = Path.GetFileName(filePath);
-            int index = fileName.IndexOf("Top");
+            int index = fileName.IndexOf(keyword);
 
-            if (index > 0) // Found "Top" but not at the start
+            if (index > 0) // Found keyword but not at the start
             {
                 string newFileName = fileName.Substring(index);
                 string newPath = Path.Combine(Path.GetDirectoryName(filePath), newFileName);
 
-                // Only rename if the new name is different
                 if (!File.Exists(newPath))
                 {
                     File.Move(filePath, newPath);
@@ -62,7 +67,7 @@ public class TopKeywordRenamer : EditorWindow
                 }
                 else
                 {
-                    Debug.LogWarning($"Skipped: {newFileName} already exists.");
+                    Debug.LogWarning($"Skipped: {newFileName} already exists in {directory}");
                 }
             }
         }
