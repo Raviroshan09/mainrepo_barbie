@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BarbieFashionDesigner
 {
-    [CreateAssetMenu(fileName = "Glasses", menuName = "Barbie Fashion Desinger/Clothing/Glasses")]
+    [CreateAssetMenu(fileName = "Glasses", menuName = "Barbie Fashion Designer/Clothing/Glasses")]
     public class BFDGlasses_SO : BFDWearableBaseSO
     {
         [SerializeField] private Sprite glassSprite;

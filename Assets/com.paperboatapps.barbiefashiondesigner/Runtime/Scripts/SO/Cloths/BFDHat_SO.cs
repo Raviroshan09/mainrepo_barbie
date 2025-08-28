@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace BarbieFashionDesigner
 {
-    [CreateAssetMenu(fileName = "Hat", menuName = "Barbie Fashion Desinger/Clothing/Hat")]
+    [CreateAssetMenu(fileName = "Hat", menuName = "Barbie Fashion Designer/Clothing/Hat")]
     public class BFDHat_SO : BFDWearableBaseSO
     {
         [SerializeField] private Sprite hatSprite;
