@@ -135,7 +135,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 2
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!1 &278324691796660898
 GameObject:
   m_ObjectHideFlags: 0
@@ -439,7 +439,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 4
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!1 &1347450051633425914
 GameObject:
   m_ObjectHideFlags: 0
@@ -608,7 +608,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 1
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!1 &1783764320079610348
 GameObject:
   m_ObjectHideFlags: 0
@@ -744,7 +744,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 4
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!1 &2523045659393485598
 GameObject:
   m_ObjectHideFlags: 0
@@ -885,7 +885,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 5
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!1 &2545365917808018365
 GameObject:
   m_ObjectHideFlags: 0
@@ -1121,7 +1121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 2
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!1 &3397151693026225280
 GameObject:
   m_ObjectHideFlags: 0
@@ -1389,7 +1389,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 1
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!1 &5567364245765049037
 GameObject:
   m_ObjectHideFlags: 0
@@ -1581,7 +1581,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 3
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!1 &6315456465702948113
 GameObject:
   m_ObjectHideFlags: 0
@@ -1817,7 +1817,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 3
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!1 &6499034908931682870
 GameObject:
   m_ObjectHideFlags: 0
@@ -2155,7 +2155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 5
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!1 &7820030602946140109
 GameObject:
   m_ObjectHideFlags: 0
@@ -2271,7 +2271,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 7
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!114 &5178324444963415942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2425,7 +2425,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bodyLayerType: 6
-  canHavePattern: 0
+  isPrimaryLayer: 0
 --- !u!1001 &961116907874565272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2872,10 +2872,6 @@ MonoBehaviour:
     duration: 1
   - name: original_looking_here_there_2
     duration: 1
-  - name: original_idle
-    duration: 1
-  - name: original_outfit_change_idle
-    duration: 5
   barbirTapAnimation:
   - original_hi
   - original_laugh
