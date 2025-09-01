@@ -338,8 +338,11 @@ namespace BarbieFashionDesigner
             }
 
             //Custom check to hide foot
-            bool showLegs = shoesSO.showLegs;
+            bool showLegs = shoesSO.CanShowLegs();
             characterBody.GetComponent<BFDBarbieAppearance>().Set_FeetsVisibility(showLegs);
+
+            float yOffset = shoesSO.Get_YOffset();
+            transform.localPosition = new Vector3(transform.localPosition.x, yOffset, 0);
         }
 
         public void RemoveShoes()

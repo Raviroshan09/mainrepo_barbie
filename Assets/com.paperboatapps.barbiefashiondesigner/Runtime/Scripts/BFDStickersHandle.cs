@@ -29,7 +29,12 @@ namespace BarbieFashionDesigner
         void Start()
         {
             mRect = GetComponent<RectTransform>();
+
+            mRect.localScale = new Vector3(minScale, minScale, 1f);
+            if (sticker) sticker.transform.localScale = mRect.localScale;
+
             AlterVisiblity(false);
+
         }
 
         public void OnPointerDown(PointerEventData eventData)
@@ -107,11 +112,11 @@ namespace BarbieFashionDesigner
             print(">> " + eventData.pointerId + " || " + stickerEventData.pointerId);
             if (eventData.pointerId == stickerEventData.pointerId)
             {
-                if (MovementEnum != null)
-                {
-                    print("stopping movement2");
-                    StopCoroutine(MovementEnum);
-                }
+                // if (MovementEnum != null)
+                // {
+                //     print("stopping movement2");
+                //     StopCoroutine(MovementEnum);
+                // }
                 if (RotateEnum != null)
                 {
                     StopCoroutine(RotateEnum);
@@ -136,25 +141,26 @@ namespace BarbieFashionDesigner
 
         #region  Movement
 
-        IEnumerator MovementEnum;
-        IEnumerator MoveEnum(int pointerDownID)
-        {
-            while (isEditing)
-            {
-                print("Movement Enum" + stickerEventData.pointerId);
+        // IEnumerator MovementEnum;
+        // IEnumerator MoveEnum(int pointerDownID)
+        // {
+        //     while (isEditing)
+        //     {
+        //         print("Movement Enum" + stickerEventData.pointerId);
 
-                foreach (Touch touch in Input.touches)
-                {
-                    if (touch.fingerId == stickerEventData.pointerId)
-                    {
-                        Vector2 pos = touch.position + offset;
-                        mRect.position = pos;
-                    }
-                }
+        //         foreach (Touch touch in Input.touches)
+        //         {
+        //             if (touch.fingerId == stickerEventData.pointerId)
+        //             {
+        //                 Vector2 pos = touch.position + offset;
+        //                 mRect.position = pos;
+        //                 print("Moving");
+        //             }
+        //         }
 
-                yield return null;
-            }
-        }
+        //         yield return null;
+        //     }
+        // }
         #endregion
 
         #region Rotation
@@ -435,6 +441,10 @@ namespace BarbieFashionDesigner
                 handlesUI[i].GetComponent<Image>().DOKill();
                 handlesUI[i].GetComponent<Image>().DOFade(0, 0f);
             }
+        }
+        public float GetMinScale()
+        {
+            return minScale;
         }
 
         #endregion

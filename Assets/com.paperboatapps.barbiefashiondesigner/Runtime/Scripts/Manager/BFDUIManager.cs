@@ -16,6 +16,7 @@ namespace BarbieFashionDesigner
         [SerializeField] private GameObject categoryPanel;
         [SerializeField] private GameObject customizePanel;
         [SerializeField] private GameObject patternScrollView;
+        [SerializeField] private GameObject clothScrollView;
 
 
         [Space]
@@ -30,7 +31,10 @@ namespace BarbieFashionDesigner
         [SerializeField] private Transform patternBtn_Parent;
         [SerializeField] private int patternPoolSize = 10;
         [SerializeField] private List<Button> patterBtn_List = new List<Button>();
-
+        [Space]//Scrollbar Animation
+        [SerializeField] private AnimationCurve animCurve_PatternScrollbar;
+        [SerializeField] private float animDuration_PatternScrollbar = 0.5f;
+        [SerializeField] private float normalizedPosition_PatternScrollbar = 0.5f;
 
         [Header("Cloths Pool")]
         [SerializeField] private Button clothBtn_Prefab;
@@ -38,6 +42,10 @@ namespace BarbieFashionDesigner
         [SerializeField] private Transform clothBtn_Parent;
         [SerializeField] private int clothPoolSize = 10;
         [SerializeField] private List<Button> clothBtn_List = new List<Button>();
+        [Space]//Scrollbar Animation
+        [SerializeField] private AnimationCurve animCurve_ClothScrollbar;
+        [SerializeField] private float animDuration_ClothScrollbar = 0.5f;
+        [SerializeField] private float normalizedPosition_ClothScrollbar = 0.5f;
 
 
 
@@ -54,6 +62,23 @@ namespace BarbieFashionDesigner
 
             SetupPool();
         }
+
+
+#if UNITY_EDITOR
+
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.G))
+            {
+                StartCoroutine(ScrollBackAnim_PatternIEnum());
+            }
+            else if (Input.GetKeyDown(KeyCode.H))
+            {
+                StartCoroutine(ScrollBackAnim_ClothIEnum());
+            }
+
+        }
+#endif
 
         #region Input Methods
 
@@ -119,7 +144,7 @@ namespace BarbieFashionDesigner
             patternScrollView.SetActive(havePattern);
 
             //Setup Cloth Buttons
-            if (itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Bottom)
+            if (itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Bottom || itemsEnum == BFDConstants.CustomizableItemsEnum.Shoes)
                 AlterRemoveButtons(false);
             else
                 AlterRemoveButtons(true);
@@ -190,6 +215,9 @@ namespace BarbieFashionDesigner
                 }
             }
             BFDClothingHandler.Instance.CustomizationScreenOpened();//Will play the idle animation
+
+            AnimateClothAndPatternScrollBarFn();
+
         }
 
         public void SelectPattern(int id)
@@ -232,6 +260,10 @@ namespace BarbieFashionDesigner
         public void RandomCostume()
         {
             BFDClothingHandler.Instance.WearRandomCloths();
+        }
+        public void RandomCostume_Individual()
+        {
+            BFDClothingHandler.Instance.WearRandomCloth_Individual();
         }
 
         public void Open_StudioMode()
@@ -305,6 +337,64 @@ namespace BarbieFashionDesigner
             SceneManager.LoadScene(sceneName);
         }
 
+
+        #region Scrollbar Animation
+
+        public void AnimateClothAndPatternScrollBarFn()
+        {
+            if (animateClothAndPatternScrollBar != null)
+                StopCoroutine(animateClothAndPatternScrollBar);
+
+            animateClothAndPatternScrollBar = AnimateClothAndPatternScrollBar();
+            StartCoroutine(animateClothAndPatternScrollBar);
+        }
+
+        IEnumerator animateClothAndPatternScrollBar;
+        IEnumerator AnimateClothAndPatternScrollBar()
+        {
+            StartCoroutine(ScrollBackAnim_ClothIEnum());
+            yield return new WaitForSeconds(0.05f);
+            StartCoroutine(ScrollBackAnim_PatternIEnum());
+        }
+
+
+        //Animating Pattern scroll bar 
+        IEnumerator ScrollBackAnim_PatternIEnum()//<-------------------------------------------
+        {
+            float ct = 0;
+            float nt;
+            float tot = animDuration_PatternScrollbar;
+            ScrollRect scrollRect = patternScrollView.GetComponent<ScrollRect>();
+            float startNormalizedPos = normalizedPosition_PatternScrollbar;
+            while (ct < tot)
+            {
+                ct += Time.deltaTime;
+                nt = animCurve_PatternScrollbar.Evaluate(ct / tot);
+                scrollRect.horizontalNormalizedPosition = Mathf.LerpUnclamped(startNormalizedPos, 0, nt);
+                yield return null;
+            }
+            scrollRect.horizontalNormalizedPosition = 0;
+        }
+
+        //Animating Cloth scroll bar
+        IEnumerator ScrollBackAnim_ClothIEnum()//<-------------------------------------------
+        {
+            float ct = 0;
+            float nt;
+            float tot = animDuration_ClothScrollbar;
+            ScrollRect scrollRect = clothScrollView.GetComponent<ScrollRect>();
+
+            float startNormalizedPos = normalizedPosition_ClothScrollbar;
+            while (ct < tot)
+            {
+                ct += Time.deltaTime;
+                nt = animCurve_ClothScrollbar.Evaluate(ct / tot);
+                scrollRect.horizontalNormalizedPosition = Mathf.LerpUnclamped(startNormalizedPos, 0, nt);
+                yield return null;
+            }
+            scrollRect.horizontalNormalizedPosition = 0;
+        }
+        #endregion
 
         #endregion
     }

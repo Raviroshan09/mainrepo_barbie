@@ -89,7 +89,7 @@ namespace BarbieFashionDesigner
 
             string directoryPath = Application.persistentDataPath + "/" + BFDConstants.ScrapbookFolder;
             if (!Directory.Exists(directoryPath)) Directory.CreateDirectory(directoryPath);
-
+            print("path:" + directoryPath);
             string[] allPath = Directory.GetFiles(directoryPath, "*.png");
             m_sprites_path = allPath.ToList();
 
@@ -178,7 +178,8 @@ namespace BarbieFashionDesigner
                         m_sprites.RemoveAt(i);
 
                         //adding the new sprite to the list
-                        if (m_sprites.Count < initialPictureCount)
+
+                        if (m_sprites.Count < initialPictureCount && initialPictureCount - 1 < m_sprites_path.Count)
                         {
                             m_sprites.Add(GetSprite_FromPath(m_sprites_path[initialPictureCount - 1]));
                         }

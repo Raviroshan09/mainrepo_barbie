@@ -32,6 +32,7 @@ namespace BarbieFashionDesigner
         [SerializeField] SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict_iPad;
         [SerializeField] SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict_iPhone;
 
+        //[SerializeField]
         SerializedDictionary<BFDConstants.CustomizableItemsEnum, zoomOffset> itemZoom_Dict;
 
         [Header("Clothing Database")]
@@ -56,10 +57,7 @@ namespace BarbieFashionDesigner
             SetupCameraZoom_Initial();
 
         }
-        void OnValidate()
-        {
-            UpdateZoomInfo_Dict();
-        }
+
 
         void Start()
         {
@@ -164,20 +162,44 @@ namespace BarbieFashionDesigner
         public void WearRandomCloths()
         {
             //Hat
-            ScriptableObject hat_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Hat);
-            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Hat, hat_SO);
+            if (UnityEngine.Random.value < .8f)
+            {
+                ScriptableObject hat_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Hat);
+                BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Hat, hat_SO);
+            }
+            else
+            {
+                BFDCharacter.Instance.RemoveCloths(BFDConstants.CustomizableItemsEnum.Hat);
+            }
+
 
             //Glasses
-            ScriptableObject glasses_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Glasses);
-            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Glasses, glasses_SO);
+            if (UnityEngine.Random.value < .8f)
+            {
+                ScriptableObject glasses_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Glasses);
+                BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Glasses, glasses_SO);
+            }
+            else
+            {
+                BFDCharacter.Instance.RemoveCloths(BFDConstants.CustomizableItemsEnum.Glasses);
+            }
+
 
             //Top
             ScriptableObject top_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Top);
             BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Top, top_SO);
 
             //Jacket
-            ScriptableObject jacket_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Jacket);
-            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Jacket, jacket_SO);
+            if (UnityEngine.Random.value < .6f)
+            {
+                ScriptableObject jacket_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Jacket);
+                BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Jacket, jacket_SO);
+            }
+            else
+            {
+                BFDCharacter.Instance.RemoveCloths(BFDConstants.CustomizableItemsEnum.Jacket);
+            }
+
 
             //Bottom
             ScriptableObject bottom_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Bottom);
@@ -197,6 +219,49 @@ namespace BarbieFashionDesigner
 
         }
 
+        public void WearRandomCloth_Individual()
+        {
+            switch (crrItemEnum)
+            {
+                case BFDConstants.CustomizableItemsEnum.Hat:
+                    ScriptableObject hat_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Hat);
+                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Hat, hat_SO);
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Glasses:
+                    ScriptableObject glasses_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Glasses);
+                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Glasses, glasses_SO);
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Top:
+
+                    ScriptableObject top_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Top);
+                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Top, top_SO);
+
+                    ScriptableObject topPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Top);
+                    BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Top, topPatternSo);
+
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Jacket:
+                    ScriptableObject jacket_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Jacket);
+                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Jacket, jacket_SO);
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Bottom:
+
+                    ScriptableObject bottom_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Bottom);
+                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Bottom, bottom_SO);
+
+                    ScriptableObject bottomPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Bottom);
+                    BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Bottom, bottomPatternSo);
+
+                    break;
+                case BFDConstants.CustomizableItemsEnum.Shoes:
+                    ScriptableObject shoes_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Shoes);
+                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Shoes, shoes_SO);
+                    break;
+                default:
+                    break;
+            }
+
+        }
 
         public GameObject H1, H2;
 
@@ -284,10 +349,12 @@ namespace BarbieFashionDesigner
         {
             if (DeviceInfo.IsPhone)
             {
+                print("Using iPhone zoom dictionary");
                 itemZoom_Dict = itemZoom_Dict_iPhone;
             }
             else
             {
+                print("Using iPad zoom dictionary");
                 itemZoom_Dict = itemZoom_Dict_iPad;
             }
         }

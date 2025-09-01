@@ -8,7 +8,8 @@ namespace BarbieFashionDesigner
 {
     public class BFDBarbieAppearance : MonoBehaviour
     {
-        public bool autoSwitchEthnicity = true;
+        public bool switchEthnicity_Global = true;
+        public bool switchEthnicity_Local = false;
 
         public BFDGameDataSO gameDataSO;
 
@@ -42,10 +43,13 @@ namespace BarbieFashionDesigner
 
         void Awake()
         {
-            if (autoSwitchEthnicity)
+            if (switchEthnicity_Global)
             {
-                print("CURRENT_ETHNICITY: " + BFDConstants.CURRENT_ETHNICITY);
                 SwitchEthnicity(BFDConstants.CURRENT_ETHNICITY);//Need to do in awake or else glasses and hats will not work, as they will move inside of it and then it will be deleted
+            }
+            else if (switchEthnicity_Local)
+            {
+                SwitchEthnicity(ethnicity);
             }
         }
 
@@ -69,6 +73,8 @@ namespace BarbieFashionDesigner
                 SwitchEthnicity(BFDConstants.Ethnicity.Indian);
             }
         }
+
+
 
         public void SwitchEthnicity(BFDConstants.Ethnicity ethnicity)
         {

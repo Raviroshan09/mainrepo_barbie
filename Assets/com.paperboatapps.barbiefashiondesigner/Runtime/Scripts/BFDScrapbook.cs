@@ -18,10 +18,12 @@ namespace BarbieFashionDesigner
         [Space]
         [SerializeField] private GameObject pictureUI;
         [SerializeField] private GameObject noImageUI;
+        [SerializeField] private GameObject dottedBoxUI;
 
         [Space]
         [SerializeField] private int pictureCount_Loaded;
         [SerializeField] private int pictureCount_NeedsToLoad;
+        [SerializeField] private int dottedBoxCount = 10;
 
         void Awake()
         {
@@ -48,14 +50,14 @@ namespace BarbieFashionDesigner
                 BFDCharacter.Instance = null;
             }
 
+            SpawnDottedBox(dottedBoxCount);
+
             //Whenever the scrapbook is opened, we need to update the images path, as the images can be added or deleted
             //BFDImageProvider.Instance.LoadImagePaths();
 
 
-
             pictureCount_Loaded = BFDImageProvider.Instance.initialPictureCount;
             pictureCount_NeedsToLoad = pictureCount_Loaded;
-
 
 
             //ClearContentUI();
@@ -64,19 +66,21 @@ namespace BarbieFashionDesigner
 
         void LoadPictures_Initial()
         {
-            if (BFDImageProvider.Instance.totalPicturesCount == 0)
-            {
-                noImageUI.SetActive(true);
-                return;
-            }
-            else
-                noImageUI.SetActive(false);
+            // if (BFDImageProvider.Instance.totalPicturesCount == 0)
+            // {
+            //     noImageUI.SetActive(true);
+            //     return;
+            // }
+            // else
+            //     noImageUI.SetActive(false);
 
             for (int i = 0; i < BFDImageProvider.Instance.totalPicturesCount; i++)
             {
                 // Create a new UI object for each image
                 GameObject uiObject = Instantiate(pictureUI, content);
                 uiObject.SetActive(true);
+                uiObject.transform.SetSiblingIndex(i);
+                //DeleteDottedBox(1);
 
                 if (i < BFDImageProvider.Instance.initialPictureCount)
                 {
@@ -90,6 +94,78 @@ namespace BarbieFashionDesigner
             }
             longPressController.SetupUIElementsFn();
         }
+
+        #region DottedBox
+        GameObject[] dottedBoxArray;
+        void SpawnDottedBox(int count)
+        {
+            dottedBoxArray = new GameObject[count];
+            for (int i = 0; i < count; i++)
+            {
+                GameObject dottedBox = Instantiate(dottedBoxUI, content);
+                dottedBox.name = "DottedBox_" + i;
+                dottedBoxArray[i] = dottedBox;
+                //dottedBox.SetActive(true);
+                //dottedBoxList.Enqueue(dottedBox);
+            }
+            ShowRequiredDottedBox();
+
+            return;
+            // int totalPictureNotDotted = 0;
+            // for (int i = 0; i < content.childCount; i++)
+            // {
+            //     if (content.GetChild(i).gameObject.name.Contains("DottedBox")) continue;
+            //     totalPictureNotDotted++;
+            // }
+
+
+            // int requireBoxCount = dottedBoxCount - totalPictureNotDotted;
+            // int currentDottedBoxCount = dottedBoxList.Count;
+
+            // int boxesToCreate = requireBoxCount - currentDottedBoxCount;
+
+            // for (int i = 0; i < boxesToCreate; i++)
+            // {
+            //     GameObject dottedBox = Instantiate(dottedBoxUI, content);
+            //     dottedBox.SetActive(true);
+            //     dottedBox.name = "DottedBox_" + (i + 1);
+            //     dottedBoxList.Add(dottedBox);
+            // }
+        }
+        void ShowRequiredDottedBox()
+        {
+            int imageToActivate = dottedBoxCount - BFDImageProvider.Instance.totalPicturesCount;
+            if (imageToActivate <= 0) return;
+
+            for (int i = 0; i < dottedBoxCount; i++)
+            {
+                if (i < imageToActivate)
+                {
+                    dottedBoxArray[i].SetActive(true);
+                }
+                else
+                {
+                    dottedBoxArray[i].SetActive(false);
+                }
+            }
+
+        }
+
+        // void DeleteDottedBox(int count)
+        // {
+        //     for (int i = 0; i < count; i++)
+        //     {
+        //         if (dottedBoxList.Count > 0)
+        //         {
+        //             GameObject dottedBox = dottedBoxList.Dequeue();
+        //             Destroy(dottedBox);
+        //         }
+        //     }
+
+        // }
+
+
+        #endregion
 
         public void DeleteFile(string fileName)
         {
@@ -106,6 +182,8 @@ namespace BarbieFashionDesigner
             }
 
             //As a image is deleted, we need to load the next image
+            //SpawnDottedBox(1);
+            ShowRequiredDottedBox();
             LoadImage_Inc_OnDel();
         }
 

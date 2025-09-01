@@ -76,7 +76,7 @@ namespace BarbieFashionDesigner
             RectTransform rectTransform = sticker.GetComponent<RectTransform>();
             rectTransform.localPosition = Vector2.zero;
             rectTransform.localRotation = Quaternion.identity;
-            rectTransform.localScale = Vector3.one;
+            rectTransform.localScale = Vector3.one * stickerHandle.GetMinScale();
 
             sticker.SetActive(true);
             //stickerHandle.OnEditingStart(sticker.GetComponent<RectTransform>());//Adding sticker for the first time
@@ -157,6 +157,7 @@ namespace BarbieFashionDesigner
                         _rect.position = pos;
 
                         stickerRectTransform.position = pos;
+                        print("Moving");
                     }
                 }
                 yield return null;

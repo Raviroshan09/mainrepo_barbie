@@ -75,8 +75,8 @@ namespace BarbieFashionDesigner
         private LayoutGroup layoutGroup;
         private RectTransform content;
 
-        private BFDUILongPressItem[] uiElements;
-        private Vector2[] uiElementsPosition;
+        public BFDUILongPressItem[] uiElements;
+        public Vector2[] uiElementsPosition;
 
 
         void Awake()
@@ -89,7 +89,7 @@ namespace BarbieFashionDesigner
             content = scrollRect.content;
 
             //set up the ui elements, also call this function when any element is deleted/changed externally, by any other script
-            SetupUIElementsFn();
+            //SetupUIElementsFn();
         }
 
 
@@ -98,6 +98,11 @@ namespace BarbieFashionDesigner
         /// </summary>
         public void SetupUIElementsFn()
         {
+            StartCoroutine(SetupUiElementsIenum());
+        }
+        IEnumerator SetupUiElementsIenum()
+        {
+            yield return null;
             uiElements = new BFDUILongPressItem[content.childCount];
             print("SetupUIElementsFn: " + content.childCount);
             for (int i = 0; i < content.childCount; i++)

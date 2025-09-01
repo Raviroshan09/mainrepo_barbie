@@ -9,6 +9,8 @@ namespace BarbieFashionDesigner
     {
         public static BFDEthnicitySelection Instance { get; private set; }
 
+        [SerializeField] private Animator[] barbiesAnim;
+
         void Awake()
         {
             Application.targetFrameRate = 60;
@@ -25,12 +27,21 @@ namespace BarbieFashionDesigner
                 BFDCharacter.Instance.DestroyCharacter();
                 BFDCharacter.Instance = null;
             }
+            Invoke(nameof(PlayIdleAnimationWithOffset), 0.1f);
             Invoke(nameof(PopupBarbieWelcome), 0.5f);
         }
         void PopupBarbieWelcome()
         {
             BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.WelcomeToBFDPickYourFavorite, false);
             BFDVOManager.instance.Play_VoiceOver(VO_Enum.WelcomeToBFDPickYourFavorite);
+        }
+        void PlayIdleAnimationWithOffset()
+        {
+            for (int i = 0; i < barbiesAnim.Length; i++)
+            {
+                print("Playing Idle with offset");
+                barbiesAnim[i].Play("Idle", 0, Random.Range(0f, .9f));
+            }
         }
 
         //<---------------------------------------
