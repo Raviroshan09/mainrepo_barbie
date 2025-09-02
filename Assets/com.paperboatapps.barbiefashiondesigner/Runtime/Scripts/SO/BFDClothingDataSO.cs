@@ -49,5 +49,10 @@ namespace BarbieFashionDesigner
 
         [SerializedDictionary("layer", "offset")]
         public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> bottomOffset_Dict_Curvy;
+
+        [Space]
+        [Header("Runtime Patter")]
+        [SerializedDictionary("layer", "offset")]
+        public SerializedDictionary<BFDConstants.BodyLayerType, Vector2> runtime_PatterOffset_Dict;
     }
 }

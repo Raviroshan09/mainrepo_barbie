@@ -24,11 +24,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BasePattern:
-        m_Texture: {fileID: 2800000, guid: 422fdd8ee26b242489608e09780542c5, type: 3}
+        m_Texture: {fileID: 2800000, guid: ab119d31ba6774c96a02697c07dcaec1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseTex:
-        m_Texture: {fileID: 2800000, guid: 8fe39d3e2b9934884b1d9e06d319842d, type: 3}
+        m_Texture: {fileID: 2800000, guid: 74e9856cc172c477dac9dbb0b24e47b7, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0.1}
     - _BumpMap:
@@ -52,7 +52,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Highlight:
-        m_Texture: {fileID: 2800000, guid: 8a7f0b86625da4c16befa26e6dbedd3d, type: 3}
+        m_Texture: {fileID: 2800000, guid: 95cc29bc7baf54ec2aa1cae447ac77d2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0.1}
     - _MainTex:
@@ -76,7 +76,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ShadowTex:
-        m_Texture: {fileID: 2800000, guid: 05c6aa7f6dbdc47238d5a2a9856b0275, type: 3}
+        m_Texture: {fileID: 2800000, guid: d2ce6f4d83e354cf1b35f5fb416f321e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0.1}
     m_Ints: []
@@ -98,8 +98,8 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.56078434, g: 0.64705884, b: 0.77254903, a: 1}
-    - _BasePatternColor: {r: 1, g: 0.69803923, b: 0.85882354, a: 1}
+    - _BaseColor: {r: 0.34509805, g: 0.46666667, b: 0.70980394, a: 1}
+    - _BasePatternColor: {r: 1, g: 1, b: 1, a: 0.14901961}
     - _BasePatternTex_ST: {r: 1, g: 1, b: 0, a: 0.1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
@@ -107,5 +107,5 @@ Material:
     - _MainColor: {r: 1, g: 1, b: 1, a: 1}
     - _PatternColor: {r: 1, g: 1, b: 1, a: 1}
     - _ReferenceResolution: {r: 1125.4, g: 1903, b: 0, a: 0}
-    - _ShadowColor: {r: 0.4509804, g: 0.5411765, b: 0.69803923, a: 1}
+    - _ShadowColor: {r: 0.27058825, g: 0.38431373, b: 0.6392157, a: 1}
   m_BuildTextureStacks: []

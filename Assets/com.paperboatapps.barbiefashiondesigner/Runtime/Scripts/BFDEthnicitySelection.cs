@@ -86,7 +86,12 @@ namespace BarbieFashionDesigner
 
         public void LoadScene_BackToHome()
         {
-            //StartCoroutine(LoadScene(BFDConstants.Scene_Home, .25f));
+#if !Kiddopia
+            print("Loading Home Scene");
+            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+
+            StartCoroutine(LoadScene(BFDConstants.Scene_Home, .25f));
+#endif
         }
 
 

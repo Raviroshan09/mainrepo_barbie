@@ -312,6 +312,9 @@ namespace BarbieFashionDesigner
 
         public void WearShoes(ScriptableObject itemSO)
         {
+
+            characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultShoe(false); // Ensure African hair bun is hidden when wearing a top
+
             BFDShoes_SO shoesSO = itemSO as BFDShoes_SO;
 
             Sprite leftShoeSprite = shoesSO.Get_ShoeSprite();
@@ -347,6 +350,7 @@ namespace BarbieFashionDesigner
 
         public void RemoveShoes()
         {
+            characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultShoe(true);
             shoes_sr_left.sprite = null;
             shoes_sr_left.enabled = false;
             shoes_sr_right.sprite = null;
@@ -648,6 +652,8 @@ namespace BarbieFashionDesigner
                 Transform child = itemHolder.transform.GetChild(i);
                 BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
 
+                Vector2 patternOffset = GetLayerOffset_RuntimePattern(bodyPartInfo.bodyLayerType);
+
                 Material mat = child.GetComponent<SpriteRenderer>().material;
                 if (bodyPartInfo.isPrimaryLayer)
                 {
@@ -659,6 +665,7 @@ namespace BarbieFashionDesigner
                         mat.SetTexture("_PatternTex", topPatternTexture);
                         mat.SetColor("_PatternColor", topPatternColor);
                         mat.SetColor("_ShadowColor", shadowClr);
+                        mat.SetVector("_PatternTex_ST", new Vector4(1, 1, patternOffset.x, patternOffset.y));
                     }
                 }
                 else
@@ -670,6 +677,8 @@ namespace BarbieFashionDesigner
 
                         mat.SetColor("_BaseColor", comboClr);
                         mat.SetColor("_ShadowColor", shadowClr);
+                        mat.SetVector("_PatternTex_ST", new Vector4(1, 1, patternOffset.x, patternOffset.y));
+
                     }
                 }
             }
@@ -975,6 +984,10 @@ namespace BarbieFashionDesigner
 
 
             return Vector2.zero;
+        }
+        Vector2 GetLayerOffset_RuntimePattern(BFDConstants.BodyLayerType layerData)
+        {
+            return BFDClothingHandler.Instance.clothingDataSO.runtime_PatterOffset_Dict[layerData];
         }
         Vector2 GetCloth_ReferenceDimension(BFDConstants.BodyType bodyType)
         {
