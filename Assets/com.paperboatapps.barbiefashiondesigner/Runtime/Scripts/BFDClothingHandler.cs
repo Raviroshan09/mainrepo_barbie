@@ -217,6 +217,8 @@ namespace BarbieFashionDesigner
             ScriptableObject bottomPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Bottom);
             BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Bottom, bottomPatternSo);
 
+
+            BFDCharacter.Instance.GetBFDBarbieAnimation().RandomDressEquipped();
         }
 
         public void WearRandomCloth_Individual()
@@ -370,13 +372,7 @@ namespace BarbieFashionDesigner
             BFDPopupBarbie.Instance.PopupBarbie_CustomizationScreenClosed(itemsEnum);
         }
 
-        public Color GetShadowColor(Color baseColor)
-        {
-            return clothingDataSO.colorShadowSO.colorShadowDict.TryGetValue(baseColor, out Color shadowColor) ? shadowColor : Color.black;
-        }
-        public Color GetComboColor(Color baseColor)
-        {
-            return clothingDataSO.colorComboSO.colorComboDict.TryGetValue(baseColor, out Color comboColor) ? comboColor : Color.white;
-        }
+
+
     }
 }

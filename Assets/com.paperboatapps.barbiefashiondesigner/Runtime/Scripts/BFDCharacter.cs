@@ -55,6 +55,7 @@ namespace BarbieFashionDesigner
         [SerializeField] private GameObject topMask;
 
         GameObject parentHolder;
+
         void Awake()
         {
             if (Instance == null)
@@ -553,14 +554,9 @@ namespace BarbieFashionDesigner
         void WearPattern_Top(ScriptableObject itemSO)
         {
             if (crrTopHolder == null) return;
-            BFDTopPattern_SO topPattern_SO = itemSO as BFDTopPattern_SO;
+            BFDTopPattern_SO pattern_SO = itemSO as BFDTopPattern_SO;
 
-            Texture topPatternTexture = topPattern_SO.Get_PatternTexture();
-            Color topPatternColor = topPattern_SO.Get_PatternColor();
-            Color baseColor = topPattern_SO.Get_BaseColor();
-
-            //Add Texture
-            ApplyPattern(crrTopHolder, baseColor, topPatternTexture, topPatternColor, crrTop_SO.CanApplyComboClr());
+            ApplyPattern(crrTopHolder, pattern_SO, crrTop_SO.CanApplyComboClr());
 
             // Update the pattern dictionary
             if (!topsPattern_Dict.ContainsKey(crrTop_SO))
@@ -601,16 +597,9 @@ namespace BarbieFashionDesigner
         {
             if (crrBottomHolder == null) return;
 
-            //BFDPantsPattern_SO pantsPattern_SO = itemSO as BFDPantsPattern_SO;
-            BFDTopPattern_SO pantsPattern_SO = itemSO as BFDTopPattern_SO;
+            BFDTopPattern_SO pattern_SO = itemSO as BFDTopPattern_SO;
 
-
-            Texture pantsPatternTexture = pantsPattern_SO.Get_PatternTexture();
-            Color pantsPatternColor = pantsPattern_SO.Get_PatternColor();
-            Color baseColor = pantsPattern_SO.Get_BaseColor();
-
-            //Add Texture
-            ApplyPattern(crrBottomHolder, baseColor, pantsPatternTexture, pantsPatternColor, crrBottom_SO.CanApplyComboClr());
+            ApplyPattern(crrBottomHolder, pattern_SO, crrBottom_SO.CanApplyComboClr());
 
             // Update the pattern dictionary
             if (!bottomPattern_Dict.ContainsKey(crrBottom_SO))
@@ -645,7 +634,7 @@ namespace BarbieFashionDesigner
 
         #endregion
 
-        void ApplyPattern(GameObject itemHolder, Color baseColor, Texture topPatternTexture, Color topPatternColor, bool canApplyComboClr)
+        void ApplyPattern(GameObject itemHolder, BFDTopPattern_SO pattern_SO, bool canApplyComboClr)
         {
             for (int i = 0; i < itemHolder.transform.childCount; i++)
             {
@@ -655,16 +644,18 @@ namespace BarbieFashionDesigner
                 Vector2 patternOffset = GetLayerOffset_RuntimePattern(bodyPartInfo.bodyLayerType);
 
                 Material mat = child.GetComponent<SpriteRenderer>().material;
+
                 if (bodyPartInfo.isPrimaryLayer)
                 {
                     if (mat.GetTexture("_BaseTex") != null)
                     {
-                        Color shadowClr = BFDClothingHandler.Instance.GetShadowColor(baseColor);
+                        //Color baseColor = pattern_SO.GetBaseColor();// BFDClothingHandler.Instance.GetBaseColor(baseColorIndex);
+                        //Color shadowClr = pattern_SO.GetBaseShadowColor(); //BFDClothingHandler.Instance.GetShadowColor(baseColorIndex);
 
-                        mat.SetColor("_BaseColor", baseColor);
-                        mat.SetTexture("_PatternTex", topPatternTexture);
-                        mat.SetColor("_PatternColor", topPatternColor);
-                        mat.SetColor("_ShadowColor", shadowClr);
+                        mat.SetColor("_BaseColor", pattern_SO.GetBaseColor());
+                        mat.SetTexture("_PatternTex", pattern_SO.Get_PatternTexture());
+                        mat.SetColor("_PatternColor", pattern_SO.GetPatternColor());
+                        mat.SetColor("_ShadowColor", pattern_SO.GetBaseShadowColor());
                         mat.SetVector("_PatternTex_ST", new Vector4(1, 1, patternOffset.x, patternOffset.y));
                     }
                 }
@@ -672,13 +663,14 @@ namespace BarbieFashionDesigner
                 {
                     if (mat.GetTexture("_BaseTex") != null && canApplyComboClr)
                     {
-                        Color comboClr = BFDClothingHandler.Instance.GetComboColor(baseColor);
-                        Color shadowClr = BFDClothingHandler.Instance.GetShadowColor(comboClr);
+                        // int comboClrIndex = BFDClothingHandler.Instance.GetComboColor(baseColorIndex);
 
-                        mat.SetColor("_BaseColor", comboClr);
-                        mat.SetColor("_ShadowColor", shadowClr);
+                        // Color comboClr = BFDClothingHandler.Instance.GetBaseColor(comboClrIndex);
+                        // Color shadowClr = BFDClothingHandler.Instance.GetShadowColor(comboClrIndex);
+
+                        mat.SetColor("_BaseColor", pattern_SO.GetComboColor());
+                        mat.SetColor("_ShadowColor", pattern_SO.GetComboShadowColor());
                         mat.SetVector("_PatternTex_ST", new Vector4(1, 1, patternOffset.x, patternOffset.y));
-
                     }
                 }
             }
@@ -686,7 +678,7 @@ namespace BarbieFashionDesigner
 
         #endregion
 
-        #region Bind Cloths 
+        #region Bind Cloths
 
         //Need to call it first before Binding cloths...
         private void CacheReflectionInfo()
@@ -925,6 +917,9 @@ namespace BarbieFashionDesigner
                 {
                     childMaterial.SetTexture("_BaseTex", null);
                 }
+
+                childMaterial.SetTexture("_PatternTex", null);//runtime pattern not the base pattern
+
             }
 
         }
@@ -1012,5 +1007,8 @@ namespace BarbieFashionDesigner
         }
 
         #endregion
+
+
+
     }
 }

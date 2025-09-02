@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
 
 namespace BarbieFashionDesigner
@@ -9,20 +10,49 @@ namespace BarbieFashionDesigner
     {
         [SerializeField] private Texture patternTexture;
 
+        [Space]
         [SerializeField] private Color baseColor;
+        [SerializeField] private Color baseShadowColor;
+
+        [Space]
         [SerializeField] private Color patternColor;
+
+        [Space]
+        [SerializeField] private Color comboColor;
+        [SerializeField] private Color comboShadowColor;
+
+
 
         public Texture Get_PatternTexture()
         {
             return patternTexture;
         }
-        public Color Get_PatternColor()
+
+
+        public Color GetBaseColor()
+        {
+            return baseColor;
+        }
+        public Color GetBaseShadowColor()
+        {
+            return baseShadowColor;
+        }
+
+
+
+        public Color GetPatternColor()
         {
             return patternColor;
         }
-        public Color Get_BaseColor()
+
+
+        public Color GetComboColor()
         {
-            return baseColor;
+            return comboColor;
+        }
+        public Color GetComboShadowColor()
+        {
+            return comboShadowColor;
         }
     }
 }

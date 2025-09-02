@@ -23,10 +23,6 @@ namespace BarbieFashionDesigner
         public ClothingData[] clothingData;
 
         [Space]
-        public BFDColorComboSO colorComboSO;
-        public BFDColorShadowSO colorShadowSO;
-
-        [Space]
         public Vector2 referenceDimension_Original;
         [Space]
         [SerializedDictionary("layer", "offset")]

@@ -167,6 +167,12 @@ namespace BarbieFashionDesigner
             StartCoroutine(StartAnimationSequence);
         }
 
+        public void RandomDressEquipped()
+        {
+            CustomizationScreenOpened();
+            CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum.Top);
+        }
+
         int GetRandomIndex(int totalCount, ref int lastIndex)
         {
             List<int> availableIndex = new List<int>();
