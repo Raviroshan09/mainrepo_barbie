@@ -2878,32 +2878,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ada8f05fe99484e46b534066b6fc63b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  idleAnimation: original_idle
-  lookingHatAnimation: original_looking_up
+  idleAnimation: curvy_idle
+  lookingHatAnimation: curvy_looking_up
   introAnimSequence_loop: 1
   introAnimSequenceData:
-  - name: original_idle
+  - name: curvy_idle
     duration: 3
-  - name: original_looking_here_there
+  - name: curvy_look_left_right
     duration: 1
-  - name: original_idle
+  - name: curvy_idle
     duration: 1
-  - name: original_looking_here_there_2
+  - name: curvy_hand_on_hip
     duration: 1
   barbirTapAnimation:
-  - original_hi
-  - original_laugh
+  - curvy_clapping
+  - curvy_laugh
+  - curvy_thumbsup
   lastIndex_barbirTapAnimation: -1
   barbirFeedbackAnimation:
-  - original_clapping
-  - original_outfit_change
-  - original_outfit_change2
+  - curvy_outfit_change2
+  - curvy_outfit_change
+  - curvy_outfit_laugh
   lastIndex_barbieFeedbackAnimation: -1
   barbiePhotoStudioPoseAnimation:
-  - original_both_hand_on_hip_loop
-  - original_outfit_change2
-  - original_outfit_change
-  - original_pose0
+  - curvy_both_hand_on_hip_loop
+  - curvy_hand_on_hip
+  - curvy_pose1
+  - curvy_pose0
   lastIndex_barbiePhotoStudioPoseAnimation: -1
 --- !u!114 &7691204078676200294
 MonoBehaviour:
