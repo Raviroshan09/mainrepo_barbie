@@ -380,7 +380,7 @@ namespace BarbieFashionDesigner
 
             for (int i = 0; i < handlesUI.Length; i++)
             {
-                handlesUI[i].GetComponent<Image>().DOFade(alpha, fadeTime);
+                handlesUI[i].GetComponentInChildren<Image>().DOFade(alpha, fadeTime);
             }
 
             //canvasGroup.blocksRaycasts = status;
@@ -391,7 +391,7 @@ namespace BarbieFashionDesigner
             if (sticker) sticker.GetComponent<Image>().maskable = status;
             for (int i = 0; i < handlesUI.Length; i++)
             {
-                handlesUI[i].GetComponent<Image>().maskable = status;
+                handlesUI[i].GetComponentInChildren<Image>().maskable = status;
             }
         }
 
@@ -438,8 +438,8 @@ namespace BarbieFashionDesigner
             DisableEditing();
             for (int i = 0; i < handlesUI.Length; i++)
             {
-                handlesUI[i].GetComponent<Image>().DOKill();
-                handlesUI[i].GetComponent<Image>().DOFade(0, 0f);
+                handlesUI[i].GetComponentInChildren<Image>().DOKill();
+                handlesUI[i].GetComponentInChildren<Image>().DOFade(0, 0f);
             }
         }
         public float GetMinScale()

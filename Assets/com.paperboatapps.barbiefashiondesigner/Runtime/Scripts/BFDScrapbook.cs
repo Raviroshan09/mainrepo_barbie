@@ -1,14 +1,17 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using DG.Tweening;
 
 namespace BarbieFashionDesigner
 {
     public class BFDScrapbook : MonoBehaviour
     {
+        public static BFDScrapbook Instance;
         [SerializeField] private BFDUILongPressController longPressController;
 
         ScrollRect scrollRect;
@@ -25,8 +28,22 @@ namespace BarbieFashionDesigner
         [SerializeField] private int pictureCount_NeedsToLoad;
         [SerializeField] private int dottedBoxCount = 10;
 
+        [Serializable]
+        public class ImagePlacementData
+        {
+            public Vector2 posOffset;
+            public Vector3 rotOffset;
+        }
+        [SerializeField] private ImagePlacementData[] imagePlacementData;
+        int imagePlacementIndex = 0;
+
         void Awake()
         {
+            if (Instance == null)
+            {
+                Instance = this;
+
+            }
             scrollRect = longPressController.GetComponent<ScrollRect>();
             content = scrollRect.content;
             viewport = scrollRect.viewport;
@@ -62,6 +79,7 @@ namespace BarbieFashionDesigner
 
             //ClearContentUI();
             LoadPictures_Initial();
+            SetInnerChildOffset(0);
         }
 
         void LoadPictures_Initial()
@@ -73,13 +91,16 @@ namespace BarbieFashionDesigner
             // }
             // else
             //     noImageUI.SetActive(false);
-
+            imagePlacementIndex = 0;
             for (int i = 0; i < BFDImageProvider.Instance.totalPicturesCount; i++)
             {
                 // Create a new UI object for each image
                 GameObject uiObject = Instantiate(pictureUI, content);
                 uiObject.SetActive(true);
                 uiObject.transform.SetSiblingIndex(i);
+
+
+
                 //DeleteDottedBox(1);
 
                 if (i < BFDImageProvider.Instance.initialPictureCount)
@@ -88,6 +109,8 @@ namespace BarbieFashionDesigner
                     if (sprite != null)
                     {
                         uiObject.GetComponent<Image>().sprite = sprite;
+                        uiObject.transform.GetChild(0).GetComponent<Image>().sprite = sprite;//actaull sprite is inside ,had to add some offset
+
                         uiObject.name = sprite.name;
                     }
                 }
@@ -99,38 +122,20 @@ namespace BarbieFashionDesigner
         GameObject[] dottedBoxArray;
         void SpawnDottedBox(int count)
         {
+            imagePlacementIndex = 0;
             dottedBoxArray = new GameObject[count];
             for (int i = 0; i < count; i++)
             {
                 GameObject dottedBox = Instantiate(dottedBoxUI, content);
                 dottedBox.name = "DottedBox_" + i;
                 dottedBoxArray[i] = dottedBox;
+
                 //dottedBox.SetActive(true);
                 //dottedBoxList.Enqueue(dottedBox);
             }
             ShowRequiredDottedBox();
 
-            return;
-            // int totalPictureNotDotted = 0;
-            // for (int i = 0; i < content.childCount; i++)
-            // {
-            //     if (content.GetChild(i).gameObject.name.Contains("DottedBox")) continue;
-            //     totalPictureNotDotted++;
-            // }
 
-
-            // int requireBoxCount = dottedBoxCount - totalPictureNotDotted;
-            // int currentDottedBoxCount = dottedBoxList.Count;
-
-            // int boxesToCreate = requireBoxCount - currentDottedBoxCount;
-
-            // for (int i = 0; i < boxesToCreate; i++)
-            // {
-            //     GameObject dottedBox = Instantiate(dottedBoxUI, content);
-            //     dottedBox.SetActive(true);
-            //     dottedBox.name = "DottedBox_" + (i + 1);
-            //     dottedBoxList.Add(dottedBox);
-            // }
         }
         void ShowRequiredDottedBox()
         {
@@ -151,19 +156,38 @@ namespace BarbieFashionDesigner
 
         }
 
-        // void DeleteDottedBox(int count)
-        // {
-        //     for (int i = 0; i < count; i++)
-        //     {
-        //         if (dottedBoxList.Count > 0)
-        //         {
-        //             GameObject dottedBox = dottedBoxList.Dequeue();
-        //             Destroy(dottedBox);
-        //         }
-        //     }
+        //The inner boxes rotation and position,OnStart
+        public void SetInnerChildOffset(float duration)
+        {
+            imagePlacementIndex = 0;
+            for (int i = 0; i < content.childCount; i++)
+            {
+                Transform obj = content.GetChild(i);
+                Transform childObj = obj.transform.GetChild(0);
+                childObj.gameObject.SetActive(true);
+                childObj.name = "Child" + i;
 
-        // }
+                //childObj.transform.localPosition = imagePlacementData[imagePlacementIndex].posOffset;
+                childObj.transform.DOLocalMove(imagePlacementData[imagePlacementIndex].posOffset, duration);
+                //childObj.transform.localEulerAngles = imagePlacementData[imagePlacementIndex].rotOffset;
+                childObj.transform.DOLocalRotate(imagePlacementData[imagePlacementIndex].rotOffset, duration);
 
+                imagePlacementIndex++;
+                if (imagePlacementIndex >= imagePlacementData.Length) imagePlacementIndex = 0;
+            }
+        }
+
+        //When some item is deleted, we need to set the inner child offset properly
+        public void SetInnerChildOffset_Single(int childIndex, int placementIndex)
+        {
+            Transform obj = content.GetChild(childIndex);
+            Transform childObj = obj.transform.GetChild(0);
+            childObj.gameObject.SetActive(true);
+            childObj.name = "Child" + childIndex;
+
+            childObj.transform.localPosition = imagePlacementData[placementIndex].posOffset;
+            childObj.transform.localEulerAngles = imagePlacementData[placementIndex].rotOffset;
+        }
 
         #endregion
 
@@ -215,6 +239,8 @@ namespace BarbieFashionDesigner
                     {
                         GameObject uiObject = content.GetChild(i).gameObject;
                         uiObject.GetComponent<Image>().sprite = sprite;
+                        uiObject.GetComponentInChildren<Image>().sprite = sprite;
+
                         uiObject.name = sprite.name;
                     }
                 }

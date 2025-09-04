@@ -178,8 +178,6 @@ namespace BarbieFashionDesigner
             }
         }
 
-
-
         public void EnableEditingFn(RectTransform rect, int touchID)//rect is target object
         {
             if (longPressState == LongPressState.Holding) return;
@@ -229,6 +227,8 @@ namespace BarbieFashionDesigner
 
                 //turn off masking
                 targetRect.GetComponent<Image>().maskable = false;
+                targetRect.transform.GetChild(0).GetComponent<Image>().maskable = false;
+
 
                 //Start the Movement
                 if (MoveToCursorCoroutine != null) StopCoroutine(MoveToCursorCoroutine);
@@ -290,11 +290,13 @@ namespace BarbieFashionDesigner
             canDelete = false;
 
             //move all items except last one
+            BFDScrapbook.Instance.SetInnerChildOffset(.25f);
             for (int i = 0; i < uiElements.Length - 1; i++)
             {
                 ///print("moving all item" + uiElements[i].rectTransform.position + "||" + uiElementsPosition[i]);
                 content.GetChild(i).GetComponent<RectTransform>().DOMove(uiElementsPosition[i], .25f).SetEase(Ease.OutBack);
             }
+
 
 
             deleteUI.DOScale(Vector2.one, 0.5f).SetEase(Ease.OutCubic);
@@ -330,6 +332,8 @@ namespace BarbieFashionDesigner
             {
                 targetRect.SetSiblingIndex(currentLongPressItem.myIndex);
                 targetRect.GetComponent<Image>().maskable = true;
+                targetRect.transform.GetChild(0).GetComponent<Image>().maskable = true;
+
                 DisableEditingFn();
             });
         }

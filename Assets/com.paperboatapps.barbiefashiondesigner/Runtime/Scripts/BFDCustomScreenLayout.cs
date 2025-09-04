@@ -15,6 +15,11 @@ namespace BarbieFashionDesigner
         public float scale_iPad = 1.0f;
         public float scale_iPhone = 1.0f;
 
+        [Header("Change Image Sprite")]
+        public bool isChangeImageSprite = false;
+        public Sprite imageSprite_iPad;
+        public Sprite imageSprite_iPhone;
+
         [Header("Body Type Scene")]
         public bool isBodyTypeScene = false;
         public float bodyTypeCameraSize_iPad = 21f;
@@ -32,9 +37,27 @@ namespace BarbieFashionDesigner
             {
                 SetupCamera_InBodyType();
             }
+            if (isChangeImageSprite)
+            {
+                ChangeImageSprite();
+            }
         }
 
-
+        void ChangeImageSprite()
+        {
+            Image img = GetComponent<Image>();
+            if (img != null)
+            {
+                if (isMobile && imageSprite_iPhone != null)
+                {
+                    img.sprite = imageSprite_iPhone;
+                }
+                else if (!isMobile && imageSprite_iPad != null)
+                {
+                    img.sprite = imageSprite_iPad;
+                }
+            }
+        }
 
         void ChangeScale()
         {

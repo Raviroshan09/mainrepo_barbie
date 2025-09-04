@@ -67,7 +67,6 @@ namespace BarbieFashionDesigner
         {
             if (MovementEnum != null) StopCoroutine(MovementEnum);
 
-
             GameObject sticker = Instantiate(sticker_Polaroid, StickerHolder_Polaroid);
             sticker.GetComponent<Image>().sprite = sprite;
 
@@ -83,7 +82,6 @@ namespace BarbieFashionDesigner
 
             stickerHandle.SetStickerHandle(sticker.GetComponent<RectTransform>());
             stickerHandle.HandleDisable_AfterCooldown();
-
         }
 
         public void DisableStickerHandle()
@@ -157,7 +155,7 @@ namespace BarbieFashionDesigner
                         _rect.position = pos;
 
                         stickerRectTransform.position = pos;
-                        print("Moving");
+                        //print("Moving");
                     }
                 }
                 yield return null;

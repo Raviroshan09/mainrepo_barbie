@@ -27,7 +27,6 @@ namespace BarbieFashionDesigner
         [SerializeField] private Canvas canvas;
 
 
-
         void Start()
         {
             clickPicturePanel.SetActive(true);
