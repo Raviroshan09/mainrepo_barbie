@@ -13,95 +13,85 @@ namespace BarbieFashionDesigner
 {
     public class Home : MonoBehaviour
     {
-        [SerializeField]
-        Button playBtn;
-        [SerializeField]
-        TMP_Dropdown langSelectDD, themeSelectDD;
-
-        public static BFDConstants.CustomLocale currentLocale;
-        public static string localizedBundleName = "barbiefashiondesigner";
-        public static string gameName = "BarbieFashionDesigner";//Also change in BFDConstants.cs
-        public string splashSceneName = "BarbieFashionDesigner";
-        public static string languageCode = "en";
+        [SerializeField] Button playBtn;
+        [SerializeField] TMP_Dropdown langSelectDD, themeSelectDD;
 
         private void OnEnable()
         {
             playBtn.onClick.AddListener(LoadMenu);
-            langSelectDD.onValueChanged.AddListener(SelectLanguage);
-            themeSelectDD.onValueChanged.AddListener(SelectTheme);
+            langSelectDD.onValueChanged.AddListener(SetLanguage);
+            themeSelectDD.onValueChanged.AddListener(SetTheme);
         }
 
         private void OnDisable()
         {
             playBtn.onClick.RemoveListener(LoadMenu);
-            langSelectDD.onValueChanged.RemoveListener(SelectLanguage);
-            themeSelectDD.onValueChanged.RemoveListener(SelectTheme);
+            langSelectDD.onValueChanged.RemoveListener(SetLanguage);
+            themeSelectDD.onValueChanged.RemoveListener(SetTheme);
         }
 
 
         IEnumerator Start()
         {
-            BFDConstants.gameName = gameName;
             string path = Application.streamingAssetsPath;
-            yield return PBAssetBundleManager._Instance.LoadBundleFromPath(path, "Fonts", "fonts", (bool isLoaded) => { });
-            //yield return PBAssetBundleManager._Instance.LoadBundleFromPath(path, gameName, localizedBundleName, OnAssetBundleLoaded);
-            yield return ContentManager.Instance.LoadBundle("kiddleague", localizedBundleName, OnAssetBundleLoaded);
-
-            //yield return PBAssetBundleManager._Instance.LoadBundleFromPath(path, gameName, "localised_audio", (bool isLoaded)=>{});
+            yield return PBAssetBundleManager._Instance.LoadBundleFromPath(path, "Fonts", "fonts", OnFontsLoaded);// (bool isLoaded) => { }
+            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), BFDConstants.gameName.ToLower(), OnAssetBundleLoaded);
         }
 
         AsyncOperation async = null;
         void OnAssetBundleLoaded(bool isLoaded)
         {
-            //if (isLoaded)
-            //    GameManager.DebugLog("Asset bundle loaded - scene");
+            print("Game bundle loaded :" + isLoaded);
         }
+
+        void OnFontsLoaded(bool isLoaded)
+        {
+            print("Fonts loaded successfully" + isLoaded);
+        }
+
         void LoadMenu()
         {
-            async = SceneManager.LoadSceneAsync(splashSceneName);
-            async.allowSceneActivation = true;
+            async = SceneManager.LoadSceneAsync(BFDConstants.Scene_Splash);
+            if (async != null)
+                async.allowSceneActivation = true;
+            else
+                Debug.LogError("AsyncOperation is null. Did you call LoadMenu()?");
         }
 
-        void SelectLanguage(int num)
+        void SetLanguage(int num)
         {
-            print("num : " + num);
-            currentLocale = (BFDConstants.CustomLocale)num;
-            BFDConstants.currentLocale = (BFDConstants.CustomLocale)num;
-            switch (currentLocale)
+            if (num == 0)
             {
-                case BFDConstants.CustomLocale.English:
-                    languageCode = "en";
-                    break;
-                case BFDConstants.CustomLocale.Chinese:
-                    languageCode = "zh-Hans";
-
-                    break;
-                case BFDConstants.CustomLocale.German:
-                    languageCode = "de";
-
-                    break;
-                case BFDConstants.CustomLocale.French:
-                    languageCode = "fr";
-
-                    break;
-                case BFDConstants.CustomLocale.Japanese:
-                    languageCode = "ja";
-
-                    break;
-                case BFDConstants.CustomLocale.Spanish:
-                    languageCode = "es";
-
-                    break;
-                default:
-                    languageCode = "en";
-
-                    break;
+                BFDConstants.SetCurrentLanguage("en");//English
             }
-            SetLocale(languageCode);
-
+            else if (num == 1)
+            {
+                BFDConstants.SetCurrentLanguage("de");//German
+            }
+            else if (num == 2)
+            {
+                BFDConstants.SetCurrentLanguage("fr");//French
+            }
+            else if (num == 3)
+            {
+                BFDConstants.SetCurrentLanguage("es");//Spanish
+            }
+            else if (num == 4)
+            {
+                BFDConstants.SetCurrentLanguage("zh-Hans");//Chinese
+            }
+            else if (num == 5)
+            {
+                BFDConstants.SetCurrentLanguage("ja");//Japanese
+            }
+            else
+            {
+                BFDConstants.SetCurrentLanguage("en");//English
+            }
+            //SetLocale_Localization(languageCode);
         }
 
-        public void SetLocale(string localeCode)
+        public void SetLocale_Localization(string localeCode)
         {
             // var selectedLocale = LocalizationSettings.AvailableLocales.Locales.Find(locale => locale.Identifier.Code == localeCode);
 
@@ -116,15 +106,19 @@ namespace BarbieFashionDesigner
             // }
         }
 
-        void SelectTheme(int num)
+        void SetTheme(int num)
         {
             if (num == 0)
             {
-                BFDConstants.currentTheme = BFDConstants.ThemesEnum.Default;
+                BFDConstants.SetCurrentTheme("default");
             }
             else if (num == 1)
             {
-                BFDConstants.currentTheme = BFDConstants.ThemesEnum.Halloween;
+                BFDConstants.SetCurrentTheme("halloween");
+            }
+            else if (num == 2)
+            {
+                BFDConstants.SetCurrentTheme("christmas");
             }
         }
 

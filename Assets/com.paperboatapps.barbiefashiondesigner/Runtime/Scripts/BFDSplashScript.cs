@@ -1,0 +1,122 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
+using ContentDelivery;
+using pblib;
+using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
+
+
+namespace BarbieFashionDesigner
+{
+    public class BFDSplashScript : MonoBehaviour
+    {
+        [SerializedDictionary("Language code", "GameObject from scene")]
+        [SerializeField] SerializedDictionary<BFDConstants.CustomLocale, GameObject> localisedSplashTitleList;
+
+        [SerializeField] private AudioMixer mixer;
+        [SerializeField] private float waitTime = 3f;
+
+        [SerializeField] private Animation fadeAnim;
+
+        void Awake()
+        {
+            Time.timeScale = 1f;
+        }
+
+        IEnumerator Start()
+        {
+#if KIDDOPIA
+            //Set Theme from Kiddopia
+            string crrTheme = ThemeManager.GetCurrentTheme();
+            SetThemeInGame(crrTheme);
+
+            //Set Language from Kiddopia
+            string lCode = PBLocalizationManager.Instance.GetCurrentLanguageCODE();
+            SetLanguageInGame(lCode);
+           
+            HandleMusic();
+#else
+            Application.targetFrameRate = 60;
+            mixer.SetFloat("musicvolume", 0f);//music always on
+#endif
+
+            //Setting Theme and language is done using 'Home' Scene
+
+            //Load Theme Bundle
+            if ((int)BFDConstants.GetCurrentTheme() != 0)
+            {
+                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower(), null);
+            }
+
+            //Load Language Bundle
+            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio", null);
+            Debug.Log("Language bundle loaded" + "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio");
+
+            ShowSplashTitle();
+
+            BFDVOManager.instance.LoadAll_AudioClips();
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.BarbieFashionDesigner);
+
+            Invoke(nameof(LoadIntroVideo), waitTime);
+        }
+
+
+        void LoadIntroVideo()
+        {
+            StartCoroutine(LoadGameScene());
+        }
+        IEnumerator LoadGameScene()
+        {
+            fadeAnim.Play("FadeIn");
+            yield return new WaitForSeconds(.5f);
+            SceneManager.LoadScene(BFDConstants.Scene_Ethnicity);
+        }
+
+
+
+
+        #region Helper Methods
+
+        void SetThemeInGame(string _theme)
+        {
+            BFDConstants.SetCurrentTheme(_theme);
+        }
+
+        void SetLanguageInGame(string code)
+        {
+            BFDConstants.SetCurrentLanguage(code);
+        }
+
+        void HandleMusic()
+        {
+            PBAudioManager.Instance.StopBGMusic();
+            if (PBPlayerPrefs.GetBool("PBSetting.MusicOn", true)) //music
+            {
+                mixer.SetFloat("music_volume", 0f);
+                //float dbVolume = Mathf.Log10(volume) * 20;
+                //mixer.SetFloat("MasterVolume", dbVolume);
+            }
+            else
+            {
+                mixer.SetFloat("music_volume", -80f);
+            }
+        }
+
+        void ShowSplashTitle()
+        {
+            if (localisedSplashTitleList.TryGetValue(BFDConstants.GetCurrentLanguage(), out GameObject localisedSplashTitle))
+            {
+                localisedSplashTitle.SetActive(true);
+            }
+            else
+            {
+                Debug.LogError("Localised splash title not found for language code: " + BFDConstants.GetCurrentLanguage());
+            }
+        }
+
+        #endregion
+    }
+}

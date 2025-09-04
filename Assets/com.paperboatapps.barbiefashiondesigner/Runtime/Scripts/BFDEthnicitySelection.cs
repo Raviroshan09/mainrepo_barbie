@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using pblib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -89,6 +90,25 @@ namespace BarbieFashionDesigner
 #if !Kiddopia
             print("Loading Home Scene");
             BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+
+            if (BFDVOManager.instance != null)
+            {
+                Destroy(BFDVOManager.instance.gameObject);
+                BFDVOManager.instance = null;
+            }
+
+            if (BFDSoundManager.Instance != null)
+            {
+                Destroy(BFDSoundManager.Instance.gameObject);
+                BFDSoundManager.Instance = null;
+
+            }
+            if (BFDImageProvider.Instance != null)
+            {
+                Destroy(BFDImageProvider.Instance.gameObject);
+                BFDImageProvider.Instance = null;
+
+            }
 
             StartCoroutine(LoadScene(BFDConstants.Scene_Home, .25f));
 #endif

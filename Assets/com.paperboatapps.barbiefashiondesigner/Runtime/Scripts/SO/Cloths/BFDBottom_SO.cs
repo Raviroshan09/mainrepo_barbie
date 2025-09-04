@@ -17,7 +17,7 @@ namespace BarbieFashionDesigner
         /// If this dress have multiple layer of same body part 'torso', 'arm_l' etc..
         /// Then should we have to apply the combo color on secondary layer, as in some cases we don't need that.
         /// </summary>
-        [SerializeField] private bool canApplyComboClr = true;
+        [SerializeField] private bool isApplyComboClr = false;
 
         public List<ClothLayerData> GetClothData(BFDConstants.BodyType bodyType)
         {
@@ -46,7 +46,7 @@ namespace BarbieFashionDesigner
         }
         public bool CanApplyComboClr()
         {
-            return canApplyComboClr;
+            return isApplyComboClr;
         }
 
 

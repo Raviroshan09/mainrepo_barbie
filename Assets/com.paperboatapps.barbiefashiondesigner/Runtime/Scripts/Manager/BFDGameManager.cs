@@ -22,6 +22,7 @@ namespace BarbieFashionDesigner
 
         void Awake()
         {
+            isTestingOn = false;
 #if UNITY_EDITOR
 
             if (isTestingOn)

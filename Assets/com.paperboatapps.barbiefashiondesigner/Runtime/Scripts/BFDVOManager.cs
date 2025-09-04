@@ -80,7 +80,7 @@ namespace BarbieFashionDesigner
 
         void Start()
         {
-            StartCoroutine(LoadBundlesForTesting());
+            //StartCoroutine(LoadBundlesForTesting());//Testing
         }
 
         int lastPriority = 0;
@@ -147,10 +147,11 @@ namespace BarbieFashionDesigner
 
         public void LoadAll_AudioClips()
         {
+            print("LoadAll_AudioClips");
             //print("Loading all audio clips for VO...");
             //1. Get current locale
-            BFDConstants.CustomLocale currentLocale = BFDConstants.currentLocale;
-            currentLocale = BFDConstants.CustomLocale.English;
+            BFDConstants.CustomLocale currentLocale = BFDConstants.GetCurrentLanguage();
+            //currentLocale = BFDConstants.CustomLocale.English;//Testing
 
             //2. Load the appropriate asset bundle based on the locale
             if (voiceBundleDictionary.ContainsKey(currentLocale))
@@ -163,16 +164,22 @@ namespace BarbieFashionDesigner
 
                 if (PBAssetBundleManager._Instance.IsAssetBundleLoaded(BFDConstants.gameName, voiceBundleDictionary[currentLocale]))
                 {
+                    print("LoadAll_AudioClips" + voiceBundleDictionary[currentLocale]);
+
                     audioBundle = PBAssetBundleManager._Instance.GetBundleFromLoadedList(BFDConstants.gameName, voiceBundleDictionary[currentLocale]);
                 }
                 else
                 {
                     if (PBAssetBundleManager._Instance.IsAssetBundleLoaded(BFDConstants.gameName, voiceBundleDictionary[BFDConstants.CustomLocale.English]))
                     {
+                        print("LoadAll_AudioClips Fallback english" + voiceBundleDictionary[BFDConstants.CustomLocale.English]);
+
                         audioBundle = PBAssetBundleManager._Instance.GetBundleFromLoadedList(BFDConstants.gameName, voiceBundleDictionary[BFDConstants.CustomLocale.English]);
                     }
                     else
                     {
+                        print("LoadAll_AudioClips null");
+
                         return;
                     }
                 }

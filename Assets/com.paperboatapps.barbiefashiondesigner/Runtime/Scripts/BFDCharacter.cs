@@ -1,8 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.U2D.Animation;
 
 namespace BarbieFashionDesigner
@@ -56,6 +58,9 @@ namespace BarbieFashionDesigner
 
         GameObject parentHolder;
 
+        BarbiePlacementData gameplayPlacementData;
+        BarbiePlacementData studioPlacementData;
+
         void Awake()
         {
             if (Instance == null)
@@ -70,6 +75,7 @@ namespace BarbieFashionDesigner
                 print("Duplicate BFDCharacter instance destroyed");
                 Destroy(gameObject);
             }
+            SetPlacementData();
 
             // if (characterBody != null) Destroy(characterBody.gameObject);
             // if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Original)
@@ -111,6 +117,26 @@ namespace BarbieFashionDesigner
             RemoveShoes();
 
             Attach_Accessories();
+
+
+            ScriptableObject firstTop = BFDClothingHandler.Instance.clothingDataSO.clothingData[0].items[BFDConstants.CustomizableItemsEnum.Top][0];
+            WearCloths(BFDConstants.CustomizableItemsEnum.Top, firstTop);
+
+            ScriptableObject firstBottom = BFDClothingHandler.Instance.clothingDataSO.clothingData[0].items[BFDConstants.CustomizableItemsEnum.Bottom][0];
+            WearCloths(BFDConstants.CustomizableItemsEnum.Bottom, firstBottom);
+
+            ScriptableObject firstShoe = BFDClothingHandler.Instance.clothingDataSO.clothingData[0].items[BFDConstants.CustomizableItemsEnum.Shoes][0];
+            WearCloths(BFDConstants.CustomizableItemsEnum.Shoes, firstShoe);
+        }
+
+        void OnEnable()
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
         #region Setup Character Body
@@ -1006,9 +1032,42 @@ namespace BarbieFashionDesigner
             Destroy(parentHolder);
         }
 
+        void SetPlacementData()
+        {
+            gameplayPlacementData = new BarbiePlacementData();
+            gameplayPlacementData.position = new Vector3(.05f, -4f, 0);
+            gameplayPlacementData.rotation = Quaternion.identity;
+            gameplayPlacementData.scale = Vector3.one * .25f;
+
+            studioPlacementData = new BarbiePlacementData();
+            studioPlacementData.position = new Vector3(.05f, -3.45f, 0);
+            studioPlacementData.rotation = Quaternion.identity;
+            studioPlacementData.scale = Vector3.one * .2f;
+        }
+        void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name == BFDConstants.Scene_GamePlayMain.ToString())
+            {
+                // Set the character's position, rotation, and scale for the gameplay scene
+                parentHolder.transform.position = gameplayPlacementData.position;
+                parentHolder.transform.rotation = gameplayPlacementData.rotation;
+                parentHolder.transform.localScale = gameplayPlacementData.scale;
+            }
+            else if (scene.name == BFDConstants.Scene_Studio.ToString())
+            {
+                // Set the character's position, rotation, and scale for the studio scene
+                parentHolder.transform.position = studioPlacementData.position;
+                parentHolder.transform.rotation = studioPlacementData.rotation;
+                parentHolder.transform.localScale = studioPlacementData.scale;
+            }
+        }
         #endregion
-
-
-
+    }
+    [Serializable]
+    public class BarbiePlacementData
+    {
+        public Vector3 position;
+        public Quaternion rotation;
+        public Vector3 scale;
     }
 }

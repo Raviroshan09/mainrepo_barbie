@@ -106,9 +106,9 @@ namespace BarbieFashionDesigner
 
 
             //Checking theme content
-            if (BFDConstants.currentTheme != BFDConstants.ThemesEnum.Default)
+            if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default)
             {
-                AddThemeContent(itemsEnum, BFDConstants.currentTheme, BFDConstants.CURRENT_BODY_TYPE);//some items are specific to Original/Curvy
+                AddThemeContent(itemsEnum, BFDConstants.GetCurrentTheme(), BFDConstants.CURRENT_BODY_TYPE);//some items are specific to Original/Curvy
             }
             //Adding default items
             AddThemeContent(itemsEnum, BFDConstants.ThemesEnum.Default, BFDConstants.CURRENT_BODY_TYPE);
@@ -309,7 +309,7 @@ namespace BarbieFashionDesigner
                 }
             }
             else
-                Debug.Log($"No patterns found for {itemsEnum} in theme {BFDConstants.currentLocale}");
+                Debug.Log($"No patterns found for {itemsEnum} in theme {BFDConstants.GetCurrentLanguage()}");
         }
 
         ScriptableObject GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum itemEnum)

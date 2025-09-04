@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 namespace BarbieFashionDesigner
 {
@@ -16,16 +17,19 @@ namespace BarbieFashionDesigner
         public static BodyType CURRENT_BODY_TYPE;
 
 
-        public static CustomLocale currentLocale = CustomLocale.English; // Default locale
-        public static ThemesEnum currentTheme = ThemesEnum.Default; // Default theme
+        private static ThemesEnum currentTheme = ThemesEnum.Default; // Default theme
+        private static CustomLocale currentLocale = CustomLocale.English; // Default locale
+        private static string currentLocaleCode = "en";
 
-        public static string gameName = "BarbieFashionDesigner";
+
+        public const string gameName = "BarbieFashionDesigner";
 
         /// <summary>
         /// Scene names constants
         /// </summary>
         public const string Scene_Home = "Home";
-        public const string Scene_Ethnicity = "BarbieFashionDesigner";
+        public const string Scene_Splash = "BarbieFashionDesigner";
+        public const string Scene_Ethnicity = "Ethnicity";
         public const string Scene_BodyType = "BodyType";
         public const string Scene_GamePlayMain = "GamePlayMain";
         public const string Scene_Studio = "Studio";
@@ -120,6 +124,70 @@ namespace BarbieFashionDesigner
         }
 
         #endregion
+
+
+
+        public static void SetCurrentLanguage(string languageCode)
+        {
+            currentLocaleCode = languageCode;
+            switch (languageCode)
+            {
+                case "en":
+                    currentLocale = CustomLocale.English;
+                    break;
+                case "de":
+                    currentLocale = CustomLocale.German;
+                    break;
+                case "zh-Hans":
+                    currentLocale = CustomLocale.Chinese;
+                    break;
+                case "ja":
+                    currentLocale = CustomLocale.Japanese;
+                    break;
+                case "fr":
+                    currentLocale = CustomLocale.French;
+                    break;
+                case "es":
+                    currentLocale = CustomLocale.Spanish;
+                    break;
+                default:
+                    currentLocale = CustomLocale.English;
+                    break;
+            }
+        }
+        public static CustomLocale GetCurrentLanguage()
+        {
+            return currentLocale;
+        }
+        public static string GetCurrentLanguageCode()
+        {
+            return currentLocaleCode;
+        }
+
+        public static void SetCurrentTheme(string theme)
+        {
+            if (theme == "default")
+                currentTheme = ThemesEnum.Default;
+            else if (theme == "summer")
+                currentTheme = ThemesEnum.Summer;
+            else if (theme == "easter")
+                currentTheme = ThemesEnum.Easter;
+            else if (theme == "halloween")
+                currentTheme = ThemesEnum.Halloween;
+            else if (theme == "christmas")
+                currentTheme = ThemesEnum.Christmas;
+            else if (theme == "candy")
+                currentTheme = ThemesEnum.Candy;
+            else if (theme == "usindependence")
+                currentTheme = ThemesEnum.USIndependance;
+            else if (theme == "backtoschool")
+                currentTheme = ThemesEnum.BackToSchool;
+        }
+        public static ThemesEnum GetCurrentTheme()
+        {
+            return currentTheme;
+        }
+
 
     }
 
