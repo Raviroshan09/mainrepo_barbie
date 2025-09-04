@@ -16,13 +16,15 @@ MonoBehaviour:
   thumbnail: {fileID: 21300000, guid: ddb14e9dbc0354f6f8ff5e78126d5cd3, type: 3}
   theme: 0
   isLocked: 0
+  createMissingEntries: 0
   clothData_Dict:
     _serializedList:
     - Key: 1
       Value:
       - layerName: arm l
         layerType: 3
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
         highlightTexture: {fileID: 2800000, guid: 3bb266489b86b44baa19311abd087717, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: 81eb31dba4a444c48817f14a97130511, type: 3}
@@ -33,7 +35,8 @@ MonoBehaviour:
         baseShapeColor: {r: 0.22745098, g: 0.48235294, b: 0.78431374, a: 1}
       - layerName: arm r
         layerType: 1
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
         highlightTexture: {fileID: 2800000, guid: da61ebaf05426434ea3b400e4aa0b80a, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: a581e733f8ced4e2498aee5634909330, type: 3}
@@ -44,7 +47,8 @@ MonoBehaviour:
         baseShapeColor: {r: 0.22745098, g: 0.48235294, b: 0.78431374, a: 1}
       - layerName: forearm r
         layerType: 2
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
         highlightTexture: {fileID: 0}
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
@@ -55,7 +59,8 @@ MonoBehaviour:
         baseShapeColor: {r: 0, g: 0, b: 0, a: 0}
       - layerName: forearm l
         layerType: 4
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
         highlightTexture: {fileID: 0}
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
@@ -66,7 +71,8 @@ MonoBehaviour:
         baseShapeColor: {r: 0, g: 0, b: 0, a: 0}
       - layerName: torso
         layerType: 5
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
         highlightTexture: {fileID: 2800000, guid: f2418e36139c44c31b8d56891c18ee6f, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: 669e93410c7af4b9fa84c45f80e684c1, type: 3}
@@ -77,7 +83,8 @@ MonoBehaviour:
         baseShapeColor: {r: 0.22745098, g: 0.48235294, b: 0.78431374, a: 1}
       - layerName: torso (1)
         layerType: 5
-        canHavePattern: 1
+        isPrimaryLayer: 0
+        isSecondaryLayer: 1
         highlightTexture: {fileID: 0}
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
@@ -90,7 +97,8 @@ MonoBehaviour:
       Value:
       - layerName: arm l
         layerType: 3
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
         highlightTexture: {fileID: 2800000, guid: bab9a405d755e432abb4ff02f38b8368, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: e821db75102374161b1cc00a2020d88e, type: 3}
@@ -101,7 +109,8 @@ MonoBehaviour:
         baseShapeColor: {r: 0.22745098, g: 0.48235294, b: 0.78431374, a: 1}
       - layerName: arm r
         layerType: 1
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
         highlightTexture: {fileID: 2800000, guid: f805ed2ebb8bd4cc388c1a3f8551463f, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: 9066c30d0a97c4af1a11cbd5d7cddd35, type: 3}
@@ -112,7 +121,8 @@ MonoBehaviour:
         baseShapeColor: {r: 0.22745098, g: 0.48235294, b: 0.78431374, a: 1}
       - layerName: forearm r
         layerType: 2
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
         highlightTexture: {fileID: 0}
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
@@ -123,7 +133,8 @@ MonoBehaviour:
         baseShapeColor: {r: 0, g: 0, b: 0, a: 0}
       - layerName: forearm l
         layerType: 4
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
         highlightTexture: {fileID: 0}
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
@@ -134,7 +145,8 @@ MonoBehaviour:
         baseShapeColor: {r: 0, g: 0, b: 0, a: 0}
       - layerName: torso
         layerType: 5
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
         highlightTexture: {fileID: 2800000, guid: 0d3509e71bcfa4673822fdfbe933f303, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: aef191ec6b13444768fb5b846695cffc, type: 3}
@@ -145,7 +157,8 @@ MonoBehaviour:
         baseShapeColor: {r: 0.22745098, g: 0.48235294, b: 0.78431374, a: 1}
       - layerName: torso (1)
         layerType: 5
-        canHavePattern: 1
+        isPrimaryLayer: 0
+        isSecondaryLayer: 1
         highlightTexture: {fileID: 0}
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
@@ -154,3 +167,5 @@ MonoBehaviour:
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: 0d0cfa9e84c3f4fc0b957b0cda45a940, type: 3}
         baseShapeColor: {r: 1, g: 0.9454185, b: 0, a: 1}
+  isBodyMaskRequired: 1
+  isApplyComboClr: 0

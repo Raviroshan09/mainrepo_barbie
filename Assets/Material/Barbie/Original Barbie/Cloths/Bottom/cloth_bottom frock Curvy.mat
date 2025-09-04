@@ -24,11 +24,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BasePattern:
-        m_Texture: {fileID: 2800000, guid: ab119d31ba6774c96a02697c07dcaec1, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseTex:
-        m_Texture: {fileID: 2800000, guid: 74e9856cc172c477dac9dbb0b24e47b7, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2824843c3db4841ffa4908c1c874d838, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0.1}
     - _BumpMap:
@@ -52,7 +52,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Highlight:
-        m_Texture: {fileID: 2800000, guid: 95cc29bc7baf54ec2aa1cae447ac77d2, type: 3}
+        m_Texture: {fileID: 2800000, guid: c7831f393f86f4000bf8ef26f151f969, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0.1}
     - _MainTex:
@@ -76,7 +76,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ShadowTex:
-        m_Texture: {fileID: 2800000, guid: d2ce6f4d83e354cf1b35f5fb416f321e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 1e7594340b77e40d09d6b29565bd930b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0.1}
     m_Ints: []
@@ -98,8 +98,8 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.34509805, g: 0.46666667, b: 0.70980394, a: 1}
-    - _BasePatternColor: {r: 1, g: 1, b: 1, a: 0.14901961}
+    - _BaseColor: {r: 1, g: 0.7647059, b: 0.8862745, a: 1}
+    - _BasePatternColor: {r: 1, g: 0.69803923, b: 0.85882354, a: 1}
     - _BasePatternTex_ST: {r: 1, g: 1, b: 0, a: 0.1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
@@ -107,5 +107,5 @@ Material:
     - _MainColor: {r: 1, g: 1, b: 1, a: 1}
     - _PatternColor: {r: 1, g: 1, b: 1, a: 1}
     - _ReferenceResolution: {r: 1125.4, g: 1903, b: 0, a: 0}
-    - _ShadowColor: {r: 0.27058825, g: 0.38431373, b: 0.6392157, a: 1}
+    - _ShadowColor: {r: 1, g: 0.5372549, b: 0.78039217, a: 1}
   m_BuildTextureStacks: []
