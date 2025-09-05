@@ -662,15 +662,20 @@ namespace BarbieFashionDesigner
 
         void ApplyPattern(GameObject itemHolder, BFDTopPattern_SO pattern_SO, bool canApplyComboClr)
         {
+            print("Apply pattern");
             for (int i = 0; i < itemHolder.transform.childCount; i++)
             {
                 Transform child = itemHolder.transform.GetChild(i);
+                if (!child.gameObject.activeInHierarchy) continue;
                 BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
                 ClothLayerData layerData = bodyPartInfo.clothLayerData;
 
+                print("Get Layer Runtime Offset" + child.name + layerData.layerType);
                 Vector2 patternOffset = GetLayerOffset_RuntimePattern(layerData.layerType);
 
                 Material mat = child.GetComponent<SpriteRenderer>().material;
+
+                print("Get Layer data ");
 
                 if (layerData.isPrimaryLayer || layerData.isMask)
                 {
