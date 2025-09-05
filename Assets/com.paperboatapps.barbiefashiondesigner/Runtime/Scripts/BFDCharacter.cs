@@ -666,12 +666,13 @@ namespace BarbieFashionDesigner
             {
                 Transform child = itemHolder.transform.GetChild(i);
                 BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
+                ClothLayerData layerData = bodyPartInfo.clothLayerData;
 
-                Vector2 patternOffset = GetLayerOffset_RuntimePattern(bodyPartInfo.bodyLayerType);
+                Vector2 patternOffset = GetLayerOffset_RuntimePattern(layerData.layerType);
 
                 Material mat = child.GetComponent<SpriteRenderer>().material;
 
-                if (bodyPartInfo.isPrimaryLayer)
+                if (layerData.isPrimaryLayer || layerData.isMask)
                 {
                     if (mat.GetTexture("_BaseTex") != null)
                     {
@@ -679,10 +680,14 @@ namespace BarbieFashionDesigner
                         //Color shadowClr = pattern_SO.GetBaseShadowColor(); //BFDClothingHandler.Instance.GetShadowColor(baseColorIndex);
 
                         mat.SetColor("_BaseColor", pattern_SO.GetBaseColor());
-                        mat.SetTexture("_PatternTex", pattern_SO.Get_PatternTexture());
-                        mat.SetColor("_PatternColor", pattern_SO.GetPatternColor());
-                        mat.SetColor("_ShadowColor", pattern_SO.GetBaseShadowColor());
-                        mat.SetVector("_PatternTex_ST", new Vector4(1, 1, patternOffset.x, patternOffset.y));
+                        if (!layerData.isMask)
+                        {
+                            mat.SetTexture("_PatternTex", pattern_SO.Get_PatternTexture());
+                            mat.SetColor("_PatternColor", pattern_SO.GetPatternColor());
+                            mat.SetColor("_ShadowColor", pattern_SO.GetBaseShadowColor());
+                            mat.SetColor("_BasePatternColor", pattern_SO.GetBaseShadowColor());
+                            mat.SetVector("_PatternTex_ST", new Vector4(1, 1, patternOffset.x, patternOffset.y));
+                        }
                     }
                 }
                 else
@@ -891,8 +896,7 @@ namespace BarbieFashionDesigner
                     childObj.GetComponent<SpriteRenderer>().material = newMaterial;
                 }
                 childObj.gameObject.SetActive(true);
-                childObj.GetComponent<BFDBodyPartInfo>().isPrimaryLayer = layerData.isPrimaryLayer;
-
+                childObj.GetComponent<BFDBodyPartInfo>().clothLayerData = layerData;
                 Material childMaterial = childObj.GetComponent<SpriteRenderer>().sharedMaterial;
                 //childMaterial.SetVector("_ReferenceResolution", referenceDimension);
 

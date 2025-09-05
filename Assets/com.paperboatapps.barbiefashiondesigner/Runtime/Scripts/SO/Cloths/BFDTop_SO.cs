@@ -126,6 +126,7 @@ namespace BarbieFashionDesigner
                     dst.layerType = src.layerType;
                     dst.isPrimaryLayer = src.isPrimaryLayer;
                     dst.isSecondaryLayer = src.isSecondaryLayer;
+                    dst.isMask = src.isMask;
 
                     dst.highlightColor = src.highlightColor;
                     dst.shadowColor = src.shadowColor;

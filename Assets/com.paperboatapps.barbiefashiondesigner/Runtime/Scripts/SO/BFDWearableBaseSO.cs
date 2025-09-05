@@ -11,6 +11,7 @@ namespace BarbieFashionDesigner
         public BFDConstants.BodyLayerType layerType;
         public bool isPrimaryLayer = true;
         public bool isSecondaryLayer = false;
+        public bool isMask = false;
         [Space]
 
         //Highlight

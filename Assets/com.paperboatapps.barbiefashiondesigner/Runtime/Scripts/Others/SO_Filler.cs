@@ -40,7 +40,7 @@ namespace BarbieFashionDesigner
                 int sortingLayerValue = child.GetComponent<SpriteRenderer>().sortingOrder;
 
                 BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
-                BFDConstants.BodyLayerType layerType = bodyPartInfo.bodyLayerType;
+                BFDConstants.BodyLayerType layerType = bodyPartInfo.clothLayerData.layerType;
 
                 //Highlight
                 Texture highlightTex = childMaterial.GetTexture("_Highlight");
