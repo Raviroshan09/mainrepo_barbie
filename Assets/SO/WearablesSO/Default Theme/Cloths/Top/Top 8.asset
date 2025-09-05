@@ -25,6 +25,7 @@ MonoBehaviour:
         layerType: 3
         isPrimaryLayer: 0
         isSecondaryLayer: 1
+        isMask: 0
         highlightTexture: {fileID: 2800000, guid: a07611b2b90914394a308edbd356cce9, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: f9700a123037f48a884aa87b1a9ab158, type: 3}
@@ -37,6 +38,7 @@ MonoBehaviour:
         layerType: 1
         isPrimaryLayer: 0
         isSecondaryLayer: 1
+        isMask: 0
         highlightTexture: {fileID: 2800000, guid: 98b347af29c6c4be08bd89959793f175, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: be394cfddb83e49bf82bff34b2853673, type: 3}
@@ -49,6 +51,7 @@ MonoBehaviour:
         layerType: 4
         isPrimaryLayer: 0
         isSecondaryLayer: 1
+        isMask: 0
         highlightTexture: {fileID: 0}
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
@@ -61,6 +64,7 @@ MonoBehaviour:
         layerType: 2
         isPrimaryLayer: 0
         isSecondaryLayer: 1
+        isMask: 0
         highlightTexture: {fileID: 0}
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
@@ -73,6 +77,7 @@ MonoBehaviour:
         layerType: 5
         isPrimaryLayer: 0
         isSecondaryLayer: 1
+        isMask: 0
         highlightTexture: {fileID: 2800000, guid: 329b138c8b8eb45cd91ff6bb8c4db647, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: 4a53fc2d467bd463ea0f3827f3261282, type: 3}
@@ -85,6 +90,7 @@ MonoBehaviour:
         layerType: 5
         isPrimaryLayer: 1
         isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 2800000, guid: 55619bd1049264930bd538493c713cdf, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: 5dc4217f08c0a4f3a9732cb0255c1d30, type: 3}
@@ -99,6 +105,7 @@ MonoBehaviour:
         layerType: 3
         isPrimaryLayer: 0
         isSecondaryLayer: 1
+        isMask: 0
         highlightTexture: {fileID: 2800000, guid: 5d8ecbb23048b4cb58ddff61935e6cd6, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: 89c3f96df32174c3fac9bdf3f584535c, type: 3}
@@ -111,6 +118,7 @@ MonoBehaviour:
         layerType: 1
         isPrimaryLayer: 0
         isSecondaryLayer: 1
+        isMask: 0
         highlightTexture: {fileID: 2800000, guid: 4b93e0dee819349aabf31d7dfdcad21e, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: 19cb16996a34542df96c18e80688a08b, type: 3}
@@ -123,6 +131,7 @@ MonoBehaviour:
         layerType: 4
         isPrimaryLayer: 0
         isSecondaryLayer: 1
+        isMask: 0
         highlightTexture: {fileID: 0}
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
@@ -135,6 +144,7 @@ MonoBehaviour:
         layerType: 2
         isPrimaryLayer: 0
         isSecondaryLayer: 1
+        isMask: 0
         highlightTexture: {fileID: 0}
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
@@ -147,6 +157,7 @@ MonoBehaviour:
         layerType: 5
         isPrimaryLayer: 0
         isSecondaryLayer: 1
+        isMask: 0
         highlightTexture: {fileID: 2800000, guid: 43ccf5cbd0da3484eb487f40cf982cf7, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: 296fd7372f10b4becbb5c98091ea477d, type: 3}
@@ -159,13 +170,14 @@ MonoBehaviour:
         layerType: 5
         isPrimaryLayer: 1
         isSecondaryLayer: 0
-        highlightTexture: {fileID: 2800000, guid: a2b6bff3347194f54a4c2f56665ccda2, type: 3}
+        isMask: 0
+        highlightTexture: {fileID: 0}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
-        shadowTexture: {fileID: 2800000, guid: ce375b473893d483a8bddb9107af3cd0, type: 3}
+        shadowTexture: {fileID: 0}
         shadowColor: {r: 0.8980392, g: 0.81960785, b: 0.24313726, a: 1}
         basePatternTexture: {fileID: 0}
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: 3367484a858f14a30a5bf77e276bd063, type: 3}
         baseShapeColor: {r: 0.95686275, g: 0.92156863, b: 0.3764706, a: 1}
   isBodyMaskRequired: 1
-  canApplyComboClr: 0
+  isApplyComboClr: 0
