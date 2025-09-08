@@ -16,33 +16,39 @@ MonoBehaviour:
   thumbnail: {fileID: 21300000, guid: 97d7111e8c70249d29160349a3e1edbf, type: 3}
   theme: 0
   isLocked: 0
+  createMissingEntries: 0
   clothData_Dict:
     _serializedList:
     - Key: 1
       Value:
       - layerName: Pant
         layerType: 6
-        canHavePattern: 1
-        highlightTexture: {fileID: 2800000, guid: 89281b9c29df343558c51b2618c29276, type: 3}
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 2800000, guid: be91107dd0d314fe4987d366fa156dac, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
-        shadowTexture: {fileID: 2800000, guid: aa047a5f759e1427e8f55c22d62064e4, type: 3}
-        shadowColor: {r: 0.043137256, g: 0.09019608, b: 0.3137255, a: 1}
-        basePatternTexture: {fileID: 2800000, guid: 8284b33dcfe6a4323b2f311c8ab700b7, type: 3}
+        shadowTexture: {fileID: 2800000, guid: 8c766c741aaea4e3293cc2e278322eb8, type: 3}
+        shadowColor: {r: 0.64705884, g: 0.90588236, b: 0.94509804, a: 1}
+        basePatternTexture: {fileID: 2800000, guid: a9becf28f31224c79af1b21e2875fc1e, type: 3}
         basePatternColor: {r: 0.49803922, g: 0.8, b: 0.9098039, a: 1}
-        baseShapeTexture: {fileID: 2800000, guid: 3736f83e120c54c56b146c8253ac693f, type: 3}
-        baseShapeColor: {r: 0.043137256, g: 0.1254902, b: 0.35686275, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: e9b7ed672f7d34993ba2bae66c80aa80, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
     - Key: 0
       Value:
       - layerName: Pant
         layerType: 6
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 2800000, guid: cc8540e439c834c50b71357abffa27c9, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: b42caacbacd8348fe8b69eb71e78f63f, type: 3}
-        shadowColor: {r: 0.043137256, g: 0.09019608, b: 0.3137255, a: 1}
+        shadowColor: {r: 0.64705884, g: 0.90588236, b: 0.94509804, a: 1}
         basePatternTexture: {fileID: 2800000, guid: 5a38087a3b1b74d0eba147ddf0b08bf8, type: 3}
         basePatternColor: {r: 0.49803922, g: 0.8, b: 0.9098039, a: 1}
         baseShapeTexture: {fileID: 2800000, guid: 992f416502a4d4fc4a330800915ceaf9, type: 3}
-        baseShapeColor: {r: 0.043137256, g: 0.1254902, b: 0.35686275, a: 1}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
   isPants: 1
   isFrock: 0
+  isApplyComboClr: 0

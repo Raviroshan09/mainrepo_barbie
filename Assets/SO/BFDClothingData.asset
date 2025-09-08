@@ -128,7 +128,6 @@ MonoBehaviour:
         - {fileID: 11400000, guid: 2abaf3bf60ab6426abcb1fd8222f14f7, type: 2}
         - {fileID: 11400000, guid: 0653f5cc6e0a74916b691da82296937e, type: 2}
         - {fileID: 11400000, guid: 3656d5a52ba4741ebaa49fb9d12aa509, type: 2}
-        - {fileID: 11400000, guid: b44486e19e7294a3ca5347aa9debd826, type: 2}
         - {fileID: 11400000, guid: b94454213c06c4ac6a6a28d7d2b6f64f, type: 2}
         - {fileID: 11400000, guid: c4a96b5f2935841bb93940d438671dd3, type: 2}
         - {fileID: 11400000, guid: fa491fa1deeb14a1d8298b58f1a846dd, type: 2}
@@ -173,7 +172,6 @@ MonoBehaviour:
         - {fileID: 11400000, guid: 2abaf3bf60ab6426abcb1fd8222f14f7, type: 2}
         - {fileID: 11400000, guid: 0653f5cc6e0a74916b691da82296937e, type: 2}
         - {fileID: 11400000, guid: 3656d5a52ba4741ebaa49fb9d12aa509, type: 2}
-        - {fileID: 11400000, guid: b44486e19e7294a3ca5347aa9debd826, type: 2}
         - {fileID: 11400000, guid: b94454213c06c4ac6a6a28d7d2b6f64f, type: 2}
         - {fileID: 11400000, guid: c4a96b5f2935841bb93940d438671dd3, type: 2}
         - {fileID: 11400000, guid: fa491fa1deeb14a1d8298b58f1a846dd, type: 2}
@@ -210,7 +208,7 @@ MonoBehaviour:
   topOffset_Dict_Original:
     _serializedList:
     - Key: 1
-      Value: {x: 0.19, y: 0.04}
+      Value: {x: 0.185, y: 0.04}
     - Key: 2
       Value: {x: 0.133, y: -0.38}
     - Key: 3
@@ -226,7 +224,7 @@ MonoBehaviour:
     - Key: 2
       Value: {x: 0.13, y: -0.38}
     - Key: 3
-      Value: {x: 0.18, y: 0.07}
+      Value: {x: 0.19, y: 0.07}
     - Key: 4
       Value: {x: 0.1, y: -0.38}
     - Key: 5
@@ -237,6 +235,8 @@ MonoBehaviour:
       Value: {x: 0.40925, y: -0.434}
     - Key: 7
       Value: {x: 0, y: 0}
+  mask_top_original: {fileID: 2800000, guid: 3e5d38b23eda44de6b52f66e5b5d8a15, type: 3}
+  mask_top_offset_original: {x: 0.67, y: 0.596}
   referenceDimension_Curvy: {x: 2062.782, y: 4095.855}
   topOffset_Dict_Curvy:
     _serializedList:
@@ -268,6 +268,8 @@ MonoBehaviour:
       Value: {x: 0.405, y: -0.449}
     - Key: 7
       Value: {x: 0, y: 0.1}
+  mask_top_curvy: {fileID: 2800000, guid: 0ee1afb05f405498e88d47fb353aa3fb, type: 3}
+  mask_top_offset_curvy: {x: 0.667, y: 0.581}
   runtime_PatterOffset_Dict:
     _serializedList:
     - Key: 1

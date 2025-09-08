@@ -16,26 +16,31 @@ MonoBehaviour:
   thumbnail: {fileID: 21300000, guid: 0677c3e676d4345f7b71cdb6fa82b70e, type: 3}
   theme: 0
   isLocked: 0
+  createMissingEntries: 0
   clothData_Dict:
     _serializedList:
     - Key: 1
       Value:
       - layerName: Frock
         layerType: 7
-        canHavePattern: 1
-        highlightTexture: {fileID: 2800000, guid: 63e98671f984d4e59a88d8d44826c451, type: 3}
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 2800000, guid: 713e1335f69fe4d728f43825256c3f89, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
-        shadowTexture: {fileID: 2800000, guid: a703ef72a1ce0487783564bc79dc5556, type: 3}
+        shadowTexture: {fileID: 2800000, guid: 24389de59a9aa45fcb3650133d036935, type: 3}
         shadowColor: {r: 0.4509804, g: 0.5411765, b: 0.69803923, a: 1}
-        basePatternTexture: {fileID: 2800000, guid: 835c7faa0f1cc4b478e197682b572129, type: 3}
+        basePatternTexture: {fileID: 2800000, guid: 6a4757b8434964df1bf5e6bb12cf4909, type: 3}
         basePatternColor: {r: 1, g: 0.69803923, b: 0.85882354, a: 1}
-        baseShapeTexture: {fileID: 2800000, guid: 0fdd028df442f4e5fb2da41ce7eea115, type: 3}
+        baseShapeTexture: {fileID: 2800000, guid: 0af7e6c2d79d345e3bc01b304c9fb21d, type: 3}
         baseShapeColor: {r: 0.56078434, g: 0.64705884, b: 0.77254903, a: 1}
     - Key: 0
       Value:
       - layerName: Frock
         layerType: 7
-        canHavePattern: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 2800000, guid: 8a7f0b86625da4c16befa26e6dbedd3d, type: 3}
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: 05c6aa7f6dbdc47238d5a2a9856b0275, type: 3}
@@ -46,3 +51,5 @@ MonoBehaviour:
         baseShapeColor: {r: 0.56078434, g: 0.64705884, b: 0.77254903, a: 1}
   isPants: 0
   isFrock: 1
+  isLongFrock: 1
+  isApplyComboClr: 0
