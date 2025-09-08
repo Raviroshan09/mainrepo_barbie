@@ -340,8 +340,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c31f119249604d209ebf448963fd7c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyLayerType: 7
-  isPrimaryLayer: 0
+  clothLayerData:
+    layerName: 
+    layerType: 0
+    isPrimaryLayer: 1
+    isSecondaryLayer: 0
+    isMask: 0
+    highlightTexture: {fileID: 0}
+    highlightColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowTexture: {fileID: 0}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    basePatternTexture: {fileID: 0}
+    basePatternColor: {r: 0, g: 0, b: 0, a: 0}
+    baseShapeTexture: {fileID: 0}
+    baseShapeColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &19099790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1513,7 +1525,7 @@ Transform:
   m_GameObject: {fileID: 175311017}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.19, y: 2.039, z: 0}
+  m_LocalPosition: {x: -2.19, y: 1.994, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -7955,7 +7967,7 @@ Transform:
   m_GameObject: {fileID: 1641639088}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.438, y: -1.926, z: 0}
+  m_LocalPosition: {x: -2.438, y: -1.9, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -8889,7 +8901,7 @@ Transform:
   m_GameObject: {fileID: 1825977694}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.299, y: -0.93, z: 0}
+  m_LocalPosition: {x: 2.31, y: -0.93, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []

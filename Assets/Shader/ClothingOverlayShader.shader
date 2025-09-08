@@ -27,6 +27,10 @@ Shader "PB/ClothingOverlayShader"
     [NoScaleOffset]_BaseTex("Base Texture", 2D) = "white" {}
     _BaseColor("Base Color", Color) = (1,1,1,1)
     _BaseTex_ST("Base Tiling & Offset", Vector) = (1,1,0,0)
+    
+    // New Ultimate Mask property
+    [NoScaleOffset]_UltimateMask("Ultimate Mask", 2D) = "white" {}
+    _UltimateMask_ST("Ultimate Mask Tiling & Offset", Vector) = (1,1,0,0)
     }
     
     SubShader
@@ -65,6 +69,7 @@ Shader "PB/ClothingOverlayShader"
     sampler2D _ShadowTex;
     sampler2D _PatternTex;
     sampler2D _BasePattern;
+    sampler2D _UltimateMask; // New ultimate mask sampler
     
     float4 _MainTex_ST;
     float4 _MainTex_TexelSize;
@@ -73,6 +78,7 @@ Shader "PB/ClothingOverlayShader"
     float4 _Highlight_TexelSize;
     float4 _PatternTex_TexelSize;
     float4 _BasePattern_TexelSize;
+    float4 _UltimateMask_TexelSize; // New ultimate mask texel size
     
     float4 _BaseColor;
     float4 _HighlightColor;
@@ -85,6 +91,7 @@ Shader "PB/ClothingOverlayShader"
     float4 _ShadowTex_ST;
     float4 _PatternTex_ST;
     float4 _BasePatternTex_ST;
+    float4 _UltimateMask_ST; // New ultimate mask tiling & offset
     
     float4 _ReferenceResolution;
     
@@ -103,10 +110,24 @@ Shader "PB/ClothingOverlayShader"
         float2 BaseUV;
         fixed4 col = float4(0, 0, 0, 0);
     
-    
         float alphaMask = tex2D(_MainTex, i.uv).a;
-    
-    
+        
+        // Calculate ultimate mask early (if assigned)
+        float ultimateMask = 1.0;
+        if (_UltimateMask_TexelSize.z > 1) // Check if texture is assigned
+        {
+            float2 ultimateMaskSize = float2(1.0 / _UltimateMask_TexelSize.x, 1.0 / _UltimateMask_TexelSize.y);
+            float2 scale = RefSize / ultimateMaskSize;
+            float2 ultimateMaskUV = (i.uv - 0.5) * scale + 0.5 + _UltimateMask_ST.zw;
+            ultimateMaskUV *= _UltimateMask_ST.xy;
+            
+            // Use the alpha channel of the ultimate mask (white cutout with transparency)
+            ultimateMask = tex2D(_UltimateMask, ultimateMaskUV).a;
+        }
+        
+        // Apply ultimate mask to the main alpha mask
+        alphaMask *= ultimateMask;
+
         fixed4 BaseCol;
         // Base (preserves its own proportion relative to reference resolution)
         if (_BaseTex_TexelSize.z > 1)
@@ -174,8 +195,17 @@ Shader "PB/ClothingOverlayShader"
             highlightCol.a *= alphaMask;
             col = lerp(col, float4(highlightCol.rgb, 1), highlightCol.a);
         }
+        
+        // Apply final ultimate mask to the entire result
+        // If no ultimate mask or mask value is 0, make it completely transparent
+        if (_UltimateMask_TexelSize.z > 1 && ultimateMask < 0.01)
+        {
+            return float4(0, 0, 0, 0); // Completely transparent
+        }
+        
+        col.a *= ultimateMask;
     
-        // Final alpha should be alphaMask
+        // Final alpha should be alphaMask (which now includes ultimate mask)
         //col.a = alphaMask;
     
         return col;
@@ -184,4 +214,4 @@ Shader "PB/ClothingOverlayShader"
     ENDCG
     }
     }
-    }
+}
