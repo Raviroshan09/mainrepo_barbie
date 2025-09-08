@@ -32,7 +32,7 @@ Material:
     - _BaseTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.102, y: -0.39}
+        m_Offset: {x: 0.1, y: -0.42}
     - _ClothTex:
         m_Texture: {fileID: 2800000, guid: 54d3db9d6660b462f816343c5114cd90, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -40,7 +40,7 @@ Material:
     - _Highlight:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.102, y: -0.39}
+        m_Offset: {x: 0.1, y: -0.42}
     - _HighlightTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -72,7 +72,11 @@ Material:
     - _ShadowTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.102, y: -0.39}
+        m_Offset: {x: 0.1, y: -0.42}
+    - _UltimateMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Alpha: 1
@@ -105,7 +109,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 0.24313726, b: 0.7019608, a: 1}
     - _BasePatternColor: {r: 0, g: 0.34901962, b: 0.8352941, a: 1}
-    - _BasePatternTex_ST: {r: 1, g: 1, b: 0.102, a: -0.39}
+    - _BasePatternTex_ST: {r: 1, g: 1, b: 0.1, a: -0.42}
     - _BottomMask: {r: 0, g: 0.2, b: 0, a: 1}
     - _ClothColor: {r: 1, g: 0.33490568, b: 0.8701876, a: 1}
     - _ClothOffset: {r: 0, g: 0, b: 0, a: 0}

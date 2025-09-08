@@ -53,13 +53,15 @@ namespace BarbieFashionDesigner
         public SerializedDictionary<ScriptableObject, ScriptableObject> topsPattern_Dict;
         public SerializedDictionary<ScriptableObject, ScriptableObject> bottomPattern_Dict;
 
-        [SerializeField] private GameObject bodyMask;
-        [SerializeField] private GameObject topMask;
+        //[SerializeField] private GameObject bodyMask;
+        [SerializeField] private SpriteRenderer body_torso;
 
         GameObject parentHolder;
 
         BarbiePlacementData gameplayPlacementData;
         BarbiePlacementData studioPlacementData;
+
+        public bool isLongFrock = false;
 
         void Awake()
         {
@@ -400,7 +402,9 @@ namespace BarbieFashionDesigner
 
             Setup_Cloth(ref crrTopHolder, topsHolder, topSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Top);
 
-            bodyMask.SetActive(crrTop_SO.IsBodyMaskRequired());
+
+            //bodyMask.SetActive(crrTop_SO.IsBodyMaskRequired());
+            AlterBodyMask(crrTop_SO.IsBodyMaskRequired());
             HideTopArmsIfJacketOnTop(crrJacket_SO);
 
             // Check if there's a pattern for the top
@@ -418,7 +422,8 @@ namespace BarbieFashionDesigner
         {
             Destroy(crrTopHolder);
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultTop(true); // Ensure African hair bun is hidden when wearing a top
-            bodyMask.SetActive(false);
+                                                                                     //bodyMask.SetActive(false);
+            AlterBodyMask(false);
 
             // foreach (Transform child in topsHolder)
             // {
@@ -474,7 +479,7 @@ namespace BarbieFashionDesigner
             BFDBottom_SO bottomSO = itemSO as BFDBottom_SO;
 
             Setup_Cloth(ref crrBottomHolder, bottomsHolder, bottomSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Bottom);
-
+            isLongFrock = bottomSO.isLongFrock;
             if (bottomSO.isFrock)
             {
                 Transform hipBone = characterBody.Get_HipBone();
@@ -518,13 +523,13 @@ namespace BarbieFashionDesigner
             BFDJacket_SO jacketSO = itemSO as BFDJacket_SO;
             Setup_Cloth(ref crrJacketHolder, jacketsHolder, jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Jacket);
 
-            topMask.SetActive(jacketSO.IsTopMaskRequired());
+            AlterTopMask(jacketSO.IsTopMaskRequired());
             HideTopArmsIfJacketOnTop(jacketSO);
         }
 
         public void RemoveJacket()
         {
-            topMask.SetActive(false);
+            AlterTopMask(false);
             Destroy(crrJacketHolder);
             crrJacket_SO = null;
             HideTopArmsIfJacketOnTop(null);
@@ -685,11 +690,12 @@ namespace BarbieFashionDesigner
                         //Color shadowClr = pattern_SO.GetBaseShadowColor(); //BFDClothingHandler.Instance.GetShadowColor(baseColorIndex);
 
                         mat.SetColor("_BaseColor", pattern_SO.GetBaseColor());
+                        mat.SetColor("_ShadowColor", pattern_SO.GetBaseShadowColor());
+
                         if (!layerData.isMask)
                         {
                             mat.SetTexture("_PatternTex", pattern_SO.Get_PatternTexture());
                             mat.SetColor("_PatternColor", pattern_SO.GetPatternColor());
-                            mat.SetColor("_ShadowColor", pattern_SO.GetBaseShadowColor());
                             mat.SetColor("_BasePatternColor", pattern_SO.GetBaseShadowColor());
                             mat.SetVector("_PatternTex_ST", new Vector4(1, 1, patternOffset.x, patternOffset.y));
                         }
@@ -1071,6 +1077,42 @@ namespace BarbieFashionDesigner
             }
         }
         #endregion
+
+        void AlterBodyMask(bool isActive)
+        {
+            body_torso.GetComponent<SpriteRenderer>().material.SetFloat("_MaskOpacity", isActive ? 1 : 0);
+        }
+        void AlterTopMask(bool isActive)
+        {
+            if (crrTopHolder == null)
+            {
+                return;
+            }
+
+            Texture mask;
+            Vector2 offset;
+            if (isActive)
+            {
+                (mask, offset) = BFDClothingHandler.Instance.clothingDataSO.GetTopMaskAndOffset();//original or curvy
+            }
+            else
+            {
+                mask = null;
+                offset = Vector2.zero;
+            }
+
+            for (int i = 0; i < crrTopHolder.transform.childCount; i++)
+            {
+                Transform child = crrTopHolder.transform.GetChild(i);
+                BFDSortingLayer bFDSortingLayer = child.GetComponent<BFDSortingLayer>();
+                if (bFDSortingLayer != null && bFDSortingLayer.sortingOrderEnum == BFDConstants.SortingOrderEnum.Top_Torso)
+                {
+                    child.GetComponent<SpriteRenderer>().material.SetTexture("_UltimateMask", mask);
+                    child.GetComponent<SpriteRenderer>().material.SetVector("_UltimateMask_ST", new Vector4(1, 1, offset.x, offset.y));
+                }
+            }
+
+        }
     }
     [Serializable]
     public class BarbiePlacementData
@@ -1079,4 +1121,5 @@ namespace BarbieFashionDesigner
         public Quaternion rotation;
         public Vector3 scale;
     }
+
 }

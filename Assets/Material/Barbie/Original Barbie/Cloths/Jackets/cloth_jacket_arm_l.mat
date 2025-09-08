@@ -30,7 +30,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseTex:
-        m_Texture: {fileID: 2800000, guid: 10cc6abd1dad74aa7928b10acc705138, type: 3}
+        m_Texture: {fileID: 2800000, guid: e51041a3337cd440e83506a5b82d1024, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0.18, y: 0.07}
     - _ClothTex:
@@ -73,6 +73,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0.671, y: -0.465}
+    - _UltimateMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Alpha: 1

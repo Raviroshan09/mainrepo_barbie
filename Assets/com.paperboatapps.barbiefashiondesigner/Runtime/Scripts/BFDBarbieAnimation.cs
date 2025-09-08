@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using AYellowpaper.SerializedCollections;
+using PlasticPipe.PlasticProtocol.Messages;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace BarbieFashionDesigner
 {
@@ -32,6 +34,8 @@ namespace BarbieFashionDesigner
         public int lastIndex_barbieFeedbackAnimation = -1;
 
         public List<string> barbiePhotoStudioPoseAnimation = new List<string>();
+        public List<string> barbiePhotoStudioPoseAnimation_Actual = new List<string>();//will create this on runtime, as long frocks will not have some poses
+
         public int lastIndex_barbiePhotoStudioPoseAnimation = -1;
         // [SerializedDictionary("Name", "Duration")]//same name 2 times it will not take
         // public SerializedDictionary<string, float> barbieIntroAnimations;
@@ -46,6 +50,18 @@ namespace BarbieFashionDesigner
             //StartGameplayAnimation();
         }
 
+        void OnEnable()
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+
+
+        void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+
         void Update()
         {
 #if UNITY_EDITOR
@@ -53,6 +69,10 @@ namespace BarbieFashionDesigner
             {
                 GetComponent<CharacterAnimatorSequence>().PlayNextAnimation();
 
+            }
+            if (Input.GetKeyDown(KeyCode.P))
+            {
+                ChangePoseSequence();
             }
 #endif
         }
@@ -104,7 +124,6 @@ namespace BarbieFashionDesigner
         IEnumerator BarbieClickCoroutine;
         IEnumerator BCCoroutine()
         {
-
             int randomIndex = GetRandomIndex(barbirTapAnimation.Count, ref lastIndex_barbirTapAnimation);
             PlayCrossFadeAnimaion(barbirTapAnimation[randomIndex], 0.2f);
 
@@ -201,13 +220,42 @@ namespace BarbieFashionDesigner
         IEnumerator PhotoStudioPoseAnimationCoroutine;
         IEnumerator PSPAnimationCoroutine()
         {
+            if (barbiePhotoStudioPoseAnimation_Actual.Count == 0)
+            {
+                for (int i = 0; i < barbiePhotoStudioPoseAnimation.Count; i++)
+                {
+                    if (BFDCharacter.Instance.isLongFrock)
+                    {
+                        String animName = barbiePhotoStudioPoseAnimation[i];
+                        if (!animName.Contains("original_pose0") && !animName.Contains("curvy_pose0") && !animName.Contains("curvy_pose1"))
+                        {
+                            barbiePhotoStudioPoseAnimation_Actual.Add(barbiePhotoStudioPoseAnimation[i]);
+                        }
+                    }
+                    else
+                    {
+                        barbiePhotoStudioPoseAnimation_Actual.Add(barbiePhotoStudioPoseAnimation[i]);
+                    }
+                }
+            }
+
+
             while (true)
             {
-                int randomIndex = GetRandomIndex(barbiePhotoStudioPoseAnimation.Count, ref lastIndex_barbiePhotoStudioPoseAnimation);
-                PlayCrossFadeAnimaion(barbiePhotoStudioPoseAnimation[randomIndex], 0.2f);
+                int randomIndex = GetRandomIndex(barbiePhotoStudioPoseAnimation_Actual.Count, ref lastIndex_barbiePhotoStudioPoseAnimation);
+                PlayCrossFadeAnimaion(barbiePhotoStudioPoseAnimation_Actual[randomIndex], 0.2f);
                 float waitTime = UnityEngine.Random.Range(4f, 8f);
                 yield return new WaitForSeconds(waitTime);
             }
+        }
+        //Testing
+        int poseIndex = 0;
+        void ChangePoseSequence()
+        {
+            StopCoroutine(PhotoStudioPoseAnimationCoroutine);
+            PlayCrossFadeAnimaion(barbiePhotoStudioPoseAnimation_Actual[poseIndex], 0.2f);
+            poseIndex++;
+            if (poseIndex >= barbiePhotoStudioPoseAnimation_Actual.Count) poseIndex = 0;
         }
 
         void PlayCrossFadeAnimaion(string animName, float transitionTime)
@@ -238,7 +286,10 @@ namespace BarbieFashionDesigner
         }
 
 
-
+        private void OnSceneLoaded(Scene arg0, LoadSceneMode arg1)
+        {
+            barbiePhotoStudioPoseAnimation_Actual.Clear();
+        }
 
     }
 }

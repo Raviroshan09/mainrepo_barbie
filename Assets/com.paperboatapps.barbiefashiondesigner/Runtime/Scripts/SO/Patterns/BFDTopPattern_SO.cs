@@ -54,5 +54,13 @@ namespace BarbieFashionDesigner
         {
             return comboShadowColor;
         }
+
+        // [ContextMenu("Set Base shadow color opacity to 1")]
+        // public void BaseShadowColorOpacity()
+        // {
+        //     Color clr = baseShadowColor;
+        //     clr.a = 1f;
+        //     baseShadowColor = clr;
+        // }
     }
 }

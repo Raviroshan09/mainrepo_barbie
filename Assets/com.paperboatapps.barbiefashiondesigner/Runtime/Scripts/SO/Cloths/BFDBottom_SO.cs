@@ -13,6 +13,8 @@ namespace BarbieFashionDesigner
 
         public bool isPants = true;
         public bool isFrock = false;
+
+        public bool isLongFrock = false;
         /// <summary>
         /// If this dress have multiple layer of same body part 'torso', 'arm_l' etc..
         /// Then should we have to apply the combo color on secondary layer, as in some cases we don't need that.
