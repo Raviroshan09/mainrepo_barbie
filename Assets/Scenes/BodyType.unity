@@ -2564,6 +2564,9 @@ MonoBehaviour:
   isChangeScale: 0
   scale_iPad: 1
   scale_iPhone: 1
+  isChangeImageSprite: 0
+  imageSprite_iPad: {fileID: 0}
+  imageSprite_iPhone: {fileID: 0}
   isBodyTypeScene: 1
   bodyTypeCameraSize_iPad: 21
   bodyTypeCameraSize_iPhone: 35
@@ -3437,6 +3440,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barbie_Original_Menu
       objectReference: {fileID: 0}
+    - target: {fileID: 3735336483318640611, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99999666
+      objectReference: {fileID: 0}
+    - target: {fileID: 3735336483318640611, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.002582957
+      objectReference: {fileID: 0}
+    - target: {fileID: 5966591446993571766, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.0017350726
+      objectReference: {fileID: 0}
+    - target: {fileID: 5966591446993571766, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.99999857
+      objectReference: {fileID: 0}
     - target: {fileID: 6029352634493398066, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
       propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -3445,6 +3464,14 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 5ef42730904ee46c2b7edd9799f01116, type: 2}
+    - target: {fileID: 6582716336126817699, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99147797
+      objectReference: {fileID: 0}
+    - target: {fileID: 6582716336126817699, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.13027483
+      objectReference: {fileID: 0}
     - target: {fileID: 9203079343718508334, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.41
