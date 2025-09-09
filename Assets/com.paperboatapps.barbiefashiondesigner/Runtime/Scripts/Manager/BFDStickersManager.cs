@@ -13,6 +13,7 @@ namespace BarbieFashionDesigner
         [SerializeField] private Sprite[] stickers;
         [SerializeField] private BFDStickersHandle stickerHandle;
         RectTransform stickerRectTransform;
+        public Vector2 randomStickerPositionArea = Vector2.zero;
 
         [Header("Bottom Panel")]
         [SerializeField] private GameObject sticker_BottomPanel;
@@ -62,7 +63,6 @@ namespace BarbieFashionDesigner
                 sticker.GetComponent<Button>().onClick.AddListener(() => AddSticker_OnPolaroid(stickers[num]));
             }
         }
-
         public void AddSticker_OnPolaroid(Sprite sprite)
         {
             if (MovementEnum != null) StopCoroutine(MovementEnum);
@@ -73,7 +73,7 @@ namespace BarbieFashionDesigner
             sticker.GetComponent<BFDStickers>().stickerHandle = stickerHandle;
 
             RectTransform rectTransform = sticker.GetComponent<RectTransform>();
-            rectTransform.localPosition = Vector2.zero;
+            rectTransform.localPosition = new Vector2(Random.Range(-randomStickerPositionArea.x, randomStickerPositionArea.x), Random.Range(-randomStickerPositionArea.y, randomStickerPositionArea.y));
             rectTransform.localRotation = Quaternion.identity;
             rectTransform.localScale = Vector3.one * stickerHandle.GetMinScale();
 

@@ -15,10 +15,10 @@ namespace BarbieFashionDesigner
         public float scale_iPad = 1.0f;
         public float scale_iPhone = 1.0f;
 
-        [Header("Change Image Sprite")]
-        public bool isChangeImageSprite = false;
-        public Sprite imageSprite_iPad;
-        public Sprite imageSprite_iPhone;
+        [Header("Change Child obj")]
+        public bool canChangeChildObj = false;
+        public GameObject obj_iPad;
+        public GameObject obj_iPhone;
 
         [Header("Body Type Scene")]
         public bool isBodyTypeScene = false;
@@ -37,24 +37,28 @@ namespace BarbieFashionDesigner
             {
                 SetupCamera_InBodyType();
             }
-            if (isChangeImageSprite)
+            if (canChangeChildObj)
             {
-                ChangeImageSprite();
+                ChangeChildObject();
             }
         }
 
-        void ChangeImageSprite()
+        void ChangeChildObject()
         {
-            Image img = GetComponent<Image>();
-            if (img != null)
+            if (isMobile)
             {
-                if (isMobile && imageSprite_iPhone != null)
+                if (obj_iPhone != null && obj_iPad != null)
                 {
-                    img.sprite = imageSprite_iPhone;
+                    obj_iPad.SetActive(false);
+                    obj_iPhone.SetActive(true);
                 }
-                else if (!isMobile && imageSprite_iPad != null)
+            }
+            else
+            {
+                if (obj_iPhone != null && obj_iPad != null)
                 {
-                    img.sprite = imageSprite_iPad;
+                    obj_iPad.SetActive(true);
+                    obj_iPhone.SetActive(false);
                 }
             }
         }

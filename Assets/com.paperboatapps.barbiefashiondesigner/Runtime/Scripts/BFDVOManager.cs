@@ -83,29 +83,18 @@ namespace BarbieFashionDesigner
             //StartCoroutine(LoadBundlesForTesting());//Testing
         }
 
-        int lastPriority = 0;
-        public void Play_VoiceOver(VO_Enum voType, int priority = 0)
+        public void Play_VoiceOver(VO_Enum voType, int index = -1)
         {
-            //check if audiosource is still playing 
-            if (audioSource.isPlaying && lastPriority > priority)
-            {
-                print("AudioSource is already playing a voiceover with equal or higher priority. Skipping: " + voType);
-                return;
-            }
-            else if (audioSource.isPlaying && lastPriority < priority)
-            {
-                print("Stopping current voiceover to play: " + voType);
-                audioSource.Stop(); // Stop the current voiceover if it's playing
-            }
-            // if (voType == VO_Enum.dress_btn_callout || voType == VO_Enum.bag_btn_callout) return;//Temp
-
+            audioSource.Stop();
             if (voiceClips.ContainsKey(voType) && voiceClips[voType].Length > 0)
             {
-                print("Playing VO: " + voType);
-
+                if (index == -1)
+                {
+                    index = Random.Range(0, voiceClips[voType].Length);
+                }
 
                 AudioClip[] clips = voiceClips[voType];
-                AudioClip clipToPlay = clips[Random.Range(0, clips.Length)];
+                AudioClip clipToPlay = clips[index];
                 audioSource.clip = clipToPlay;
                 audioSource.Play();
             }
@@ -113,8 +102,70 @@ namespace BarbieFashionDesigner
             {
                 print("No VO clips found for: " + voType);
             }
-            lastPriority = priority;
         }
+
+        public int Get_Random_VoiceOver_Index(VO_Enum voType)
+        {
+            if (voiceClips.ContainsKey(voType) && voiceClips[voType].Length > 0)
+            {
+                AudioClip[] clips = voiceClips[voType];
+                int randomIndex = Random.Range(0, clips.Length);
+                return randomIndex;
+            }
+            else
+            {
+                print("No VO clips found for: " + voType);
+                return -1;
+            }
+        }
+
+        public float Get_VoiceOver_Length(VO_Enum voType, int index = 0)
+        {
+            if (voiceClips.ContainsKey(voType) && voiceClips[voType].Length > 0)
+            {
+                AudioClip[] clips = voiceClips[voType];
+                AudioClip clipToCheck = clips[index];
+                return clipToCheck.length;
+            }
+            else
+            {
+                print("No VO clips found for: " + voType);
+                return 0f;
+            }
+        }
+
+        // int lastPriority = 0;
+        // public void Play_VoiceOver(VO_Enum voType, int priority = 0)
+        // {
+        //     //check if audiosource is still playing 
+        //     if (audioSource.isPlaying && lastPriority > priority)
+        //     {
+        //         print("AudioSource is already playing a voiceover with equal or higher priority. Skipping: " + voType);
+        //         return;
+        //     }
+        //     else if (audioSource.isPlaying && lastPriority < priority)
+        //     {
+        //         print("Stopping current voiceover to play: " + voType);
+        //         audioSource.Stop(); // Stop the current voiceover if it's playing
+        //     }
+        //     // if (voType == VO_Enum.dress_btn_callout || voType == VO_Enum.bag_btn_callout) return;//Temp
+
+        //     if (voiceClips.ContainsKey(voType) && voiceClips[voType].Length > 0)
+        //     {
+        //         print("Playing VO: " + voType);
+
+
+        //         AudioClip[] clips = voiceClips[voType];
+        //         AudioClip clipToPlay = clips[Random.Range(0, clips.Length)];
+        //         audioSource.clip = clipToPlay;
+        //         audioSource.Play();
+        //     }
+        //     else
+        //     {
+        //         print("No VO clips found for: " + voType);
+        //     }
+        //     lastPriority = priority;
+        // }
 
         #region loading bundle testing
 

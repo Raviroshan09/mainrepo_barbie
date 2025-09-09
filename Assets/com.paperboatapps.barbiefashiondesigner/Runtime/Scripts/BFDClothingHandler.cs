@@ -334,7 +334,7 @@ namespace BarbieFashionDesigner
             if (DeviceInfo.IsPhone)
             {
                 Vector3 camPos_iPhone = BFDCameraScript.Instance.transform.position;
-                camPos_iPhone.y -= 1;
+                camPos_iPhone.y -= .5f;
                 BFDCameraScript.Instance.transform.position = camPos_iPhone;
 
                 BFDCameraScript.Instance.SetZoom_Instant(camSize_iPhone);

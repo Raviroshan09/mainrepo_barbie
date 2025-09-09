@@ -348,7 +348,7 @@ namespace BarbieFashionDesigner
             if (status)
             {
                 targetRect.DOScale(Vector2.one * 0.5f, 0.5f).SetEase(Ease.OutCubic);
-                deleteUI.DOScale(Vector2.one * 2f, 0.5f).SetEase(Ease.OutCubic);
+                deleteUI.DOScale(Vector2.one * 1.5f, 0.5f).SetEase(Ease.OutCubic);
             }
             else
             {

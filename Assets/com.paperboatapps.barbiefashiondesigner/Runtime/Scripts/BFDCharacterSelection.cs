@@ -22,14 +22,13 @@ namespace BarbieFashionDesigner
         [SerializeField] private string selection_Animation = "FinalSelection";
 
         [Header("Testing Variables")]
-        public bool isTestingOn = false;
-        public BFDConstants.Ethnicity testEthnicity;
+        public BFDConstants.Ethnicity testEthnicity;//Turn on testing in BFDGameDataSO to use this
         public bool isStatic = false;
 
         private void Awake()
         {
 #if UNITY_EDITOR
-            if (isTestingOn)
+            if (BFDGameDataSO.isTestingMode)
             {
                 BFDConstants.CURRENT_ETHNICITY = testEthnicity;
             }
@@ -56,8 +55,7 @@ namespace BarbieFashionDesigner
 
         void PopupBarbie_IntroDialogue()
         {
-            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.WhomeDoYouWantToStyleChooseOne, false);
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.WhomeDoYouWantToStyleChooseOne);
+            BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.WhomeDoYouWantToStyleChooseOne, false);
         }
 
         public void LoadScene_Ethnicity()//Back to Ethnicity selection scene from body type selection
@@ -71,8 +69,7 @@ namespace BarbieFashionDesigner
         //<---------------------------------------
         public void SelectBodyType(int index)
         {
-            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.GoodJob, false);
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.GoodJob);
+            BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.GoodJob, false);
 
             BFDConstants.CURRENT_BODY_TYPE = (BFDConstants.BodyType)index;
 

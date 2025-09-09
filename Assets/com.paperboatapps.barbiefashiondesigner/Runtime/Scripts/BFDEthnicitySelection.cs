@@ -33,8 +33,7 @@ namespace BarbieFashionDesigner
         }
         void PopupBarbieWelcome()
         {
-            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.WelcomeToBFDPickYourFavorite, false);
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.WelcomeToBFDPickYourFavorite);
+            BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.WelcomeToBFDPickYourFavorite, false);
         }
         void PlayIdleAnimationWithOffset()
         {
@@ -57,8 +56,7 @@ namespace BarbieFashionDesigner
         {
             BFDScreenBlocker.instance.ActivateScreenBlocker(true);
 
-            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.GreatChoice, false);
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.GreatChoice);
+            BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.GreatChoice, false);
 
             BFDConstants.CURRENT_ETHNICITY = (BFDConstants.Ethnicity)index;
 

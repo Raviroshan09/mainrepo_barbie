@@ -29,11 +29,11 @@ namespace BarbieFashionDesigner
         IEnumerator Start()
         {
 #if KIDDOPIA
-            //Set Theme from Kiddopia
+            //Get Theme from Kiddopia
             string crrTheme = ThemeManager.GetCurrentTheme();
             SetThemeInGame(crrTheme);
 
-            //Set Language from Kiddopia
+            //Get Language from Kiddopia
             string lCode = PBLocalizationManager.Instance.GetCurrentLanguageCODE();
             SetLanguageInGame(lCode);
            
@@ -58,7 +58,7 @@ namespace BarbieFashionDesigner
             ShowSplashTitle();
 
             BFDVOManager.instance.LoadAll_AudioClips();
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.BarbieFashionDesigner);
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.BarbieFashionDesigner);//Intro
 
             Invoke(nameof(LoadIntroVideo), waitTime);
         }

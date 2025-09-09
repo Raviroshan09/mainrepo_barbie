@@ -99,8 +99,6 @@ namespace BarbieFashionDesigner
                 uiObject.SetActive(true);
                 uiObject.transform.SetSiblingIndex(i);
 
-
-
                 //DeleteDottedBox(1);
 
                 if (i < BFDImageProvider.Instance.initialPictureCount)
@@ -110,7 +108,6 @@ namespace BarbieFashionDesigner
                     {
                         uiObject.GetComponent<Image>().sprite = sprite;
                         uiObject.transform.GetChild(0).GetComponent<Image>().sprite = sprite;//actaull sprite is inside ,had to add some offset
-
                         uiObject.name = sprite.name;
                     }
                 }
@@ -239,7 +236,8 @@ namespace BarbieFashionDesigner
                     {
                         GameObject uiObject = content.GetChild(i).gameObject;
                         uiObject.GetComponent<Image>().sprite = sprite;
-                        uiObject.GetComponentInChildren<Image>().sprite = sprite;
+                        uiObject.transform.GetChild(0).GetComponent<Image>().sprite = sprite;//actaull sprite is inside ,had to add some offset
+
 
                         uiObject.name = sprite.name;
                     }

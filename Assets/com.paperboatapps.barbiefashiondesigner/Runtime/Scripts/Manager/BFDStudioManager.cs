@@ -23,6 +23,8 @@ namespace BarbieFashionDesigner
         [SerializeField] private Animation flashAnim;
 
         [Header("Image Saving")]
+        [SerializeField] private RectTransform saveAreaRect;
+
         [SerializeField] private RectTransform uiTarget;
         [SerializeField] private Canvas canvas;
 
@@ -48,7 +50,7 @@ namespace BarbieFashionDesigner
 
         void PopupBarbie_IntroDialogue()
         {
-            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.AndClickClickClick, false);
+            //BFDPopupBarbie.Instance.PlayPopupAnimation(VO_Enum.AndClickClickClick, false);//no popup barbie in the scene
             BFDVOManager.instance.Play_VoiceOver(VO_Enum.AndClickClickClick);
         }
 
@@ -100,6 +102,7 @@ namespace BarbieFashionDesigner
         }
         IEnumerator SavePictureCoroutine()
         {
+
             BFDStickersManager.Instance.PictureClickSetup();
             yield return StartCoroutine(CaptureUI());
 
@@ -114,7 +117,7 @@ namespace BarbieFashionDesigner
         {
             // Convert UI RectTransform to screen coordinates
             Vector3[] corners = new Vector3[4];
-            uiTarget.GetWorldCorners(corners);
+            saveAreaRect.GetWorldCorners(corners);
 
             float x = corners[0].x;
             float y = corners[0].y;

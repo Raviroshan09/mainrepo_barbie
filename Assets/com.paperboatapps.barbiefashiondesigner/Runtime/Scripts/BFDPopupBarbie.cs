@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
@@ -27,16 +28,50 @@ namespace BarbieFashionDesigner
 
         #region Main functions 
 
-        public void PlayAnimation_VO_Enum(VO_Enum voEnum, bool loop)
+        public void PlayPopupAnimation(VO_Enum voEnum, bool loop)//Only Animation
         {
             if (skeleton != null)
             {
                 if (animEnumDict.ContainsKey(voEnum))
                 {
                     string animClipName = animEnumDict[voEnum];
-                    skeleton.AnimationState.SetAnimation(0, animClipName, loop);
+                    skeleton.AnimationState.SetAnimation(0, animClipName, loop).Complete += (trackEntry) =>
+                    {
+                        skeleton.AnimationState.SetAnimation(0, "HomeScreen/Idle", true);
+                    };
                 }
             }
+        }
+
+        public void PlayPopupAnimation_WithAudio(VO_Enum voEnum, bool loop)//Animation with Audio
+        {
+            int randomVOIndex = BFDVOManager.instance.Get_Random_VoiceOver_Index(voEnum);//Every voEnum have multiple audio variations
+            float voLength = BFDVOManager.instance.Get_VoiceOver_Length(voEnum, randomVOIndex);
+            BFDVOManager.instance.Play_VoiceOver(voEnum, randomVOIndex);
+
+            string animClipName = animEnumDict[voEnum];
+            float animLength = GetAnimationLength(animClipName);
+
+            if (voLength < animLength)//cut the animation when VO ends
+            {
+                skeleton.AnimationState.SetAnimation(0, animClipName, loop);
+                Invoke(nameof(PlayIdleAnimation), voLength);
+            }
+            else
+            {
+                float diff = voLength - animLength;
+                skeleton.AnimationState.SetAnimation(0, animClipName, loop).Complete += (trackEntry) =>
+                {
+                    skeleton.AnimationState.SetAnimation(0, "dialouge/lipsync", true);
+                    Invoke(nameof(PlayIdleAnimation), diff);
+                };
+            }
+        }
+
+        void PlayIdleAnimation()
+        {
+            //Stop current animation and play idle
+            skeleton.AnimationState.SetAnimation(0, "HomeScreen/Idle", true);
         }
 
 
@@ -47,6 +82,15 @@ namespace BarbieFashionDesigner
                 skeleton.AnimationState.SetAnimation(0, animName, loop);
             }
         }
+
+        public float GetAnimationLength(string animName)
+        {
+            Spine.Animation anim = skeleton.Skeleton.Data.FindAnimation(animName);
+            float length = anim.Duration;
+
+            return length;
+        }
+
 
         #endregion
 
@@ -68,11 +112,10 @@ namespace BarbieFashionDesigner
                 }
             }
 
-            int randomIndex = Random.Range(0, possibleIndexes.Count);
+            int randomIndex = UnityEngine.Random.Range(0, possibleIndexes.Count);
             lastVoEnum = possibleIndexes[randomIndex];
 
-            PlayAnimation_VO_Enum(voEnums[lastVoEnum], false);
-            BFDVOManager.instance.Play_VoiceOver(voEnums[lastVoEnum]);
+            PlayPopupAnimation_WithAudio(voEnums[lastVoEnum], false);
         }
 
         #endregion

@@ -14,18 +14,16 @@ namespace BarbieFashionDesigner
 
         public Transform playerHolder;
         [Header("Testing Variables")]
-        public bool isTestingOn = false;
-        public BFDConstants.Ethnicity testEthnicity;
-        public BFDConstants.BodyType testBodyType; // For testing purposes
+        public BFDConstants.Ethnicity testEthnicity;// Turn on testing in BFDGameDataSO to use this
+        public BFDConstants.BodyType testBodyType; // Turn on testing in BFDGameDataSO to use this
 
 
 
         void Awake()
         {
-            //isTestingOn = false;
 #if UNITY_EDITOR
 
-            if (isTestingOn)
+            if (BFDGameDataSO.isTestingMode)
             {
                 BFDConstants.CURRENT_ETHNICITY = testEthnicity;
                 BFDConstants.CURRENT_BODY_TYPE = testBodyType;
@@ -40,7 +38,6 @@ namespace BarbieFashionDesigner
             {
                 Destroy(gameObject);
             }
-            Application.targetFrameRate = 60;
         }
 
         IEnumerator Start()
@@ -74,8 +71,7 @@ namespace BarbieFashionDesigner
 
         void PopupBarbie_IntroDialogue()
         {
-            BFDPopupBarbie.Instance.PlayAnimation_VO_Enum(VO_Enum.WowSoManyCuteOptionsTakeYourPick, false);
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.WowSoManyCuteOptionsTakeYourPick);
+            BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.WowSoManyCuteOptionsTakeYourPick, false);
         }
 
 
