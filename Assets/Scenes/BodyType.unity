@@ -1270,10 +1270,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5124969353354999299, guid: 4ce89c959548b424ca51ffd2839c086a, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 14c11958277d24801b42ff9d5897f4ea, type: 2}
     - target: {fileID: 5159303985255033811, guid: 4ce89c959548b424ca51ffd2839c086a, type: 3}
       propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -2324,7 +2320,6 @@ MonoBehaviour:
   barbieAnimIndex: 
   transitionTime: 0.25
   selection_Animation: FinalSelection
-  isTestingOn: 0
   testEthnicity: 0
   isStatic: 0
 --- !u!1001 &1574371143
@@ -2564,9 +2559,9 @@ MonoBehaviour:
   isChangeScale: 0
   scale_iPad: 1
   scale_iPhone: 1
-  isChangeImageSprite: 0
-  imageSprite_iPad: {fileID: 0}
-  imageSprite_iPhone: {fileID: 0}
+  canChangeChildObj: 0
+  obj_iPad: {fileID: 0}
+  obj_iPhone: {fileID: 0}
   isBodyTypeScene: 1
   bodyTypeCameraSize_iPad: 21
   bodyTypeCameraSize_iPhone: 35
@@ -3460,10 +3455,6 @@ PrefabInstance:
       propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1561068754}
-    - target: {fileID: 6274493879535937098, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 5ef42730904ee46c2b7edd9799f01116, type: 2}
     - target: {fileID: 6582716336126817699, guid: c3c319458c9734cfabc560d063ca6eed, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.99147797
