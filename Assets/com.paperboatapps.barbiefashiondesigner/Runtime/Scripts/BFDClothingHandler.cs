@@ -108,7 +108,7 @@ namespace BarbieFashionDesigner
             //Checking theme content
             if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default)
             {
-                AddThemeContent(itemsEnum, BFDConstants.GetCurrentTheme(), BFDConstants.CURRENT_BODY_TYPE);//some items are specific to Original/Curvy
+                AddThemeContent(itemsEnum, BFDConstants.GetCurrentTheme(), BFDConstants.CURRENT_BODY_TYPE);//ex: Glasses, Halloween, Curvy
             }
             //Adding default items
             AddThemeContent(itemsEnum, BFDConstants.ThemesEnum.Default, BFDConstants.CURRENT_BODY_TYPE);

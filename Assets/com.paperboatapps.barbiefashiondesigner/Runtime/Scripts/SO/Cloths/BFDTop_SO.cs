@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using AYellowpaper.SerializedCollections;
+using System.Linq;
 
 namespace BarbieFashionDesigner
 {
@@ -137,9 +138,39 @@ namespace BarbieFashionDesigner
                 }
             }
 
-            Debug.Log("✅ Copied 'Original' data to all body types (except textures). " +
+            Debug.Log("Copied 'Original' data to all body types (except textures). " +
                       (createMissingEntries ? "Created missing entries." : "Skipped missing entries."));
         }
+
+
+        public void RemoveAllReferences()
+        {
+            for (int i = 0; i < clothData_Dict.Count; i++)
+            {
+                ClothLayerData[] layerData = clothData_Dict.ElementAt(i).Value.ToArray();
+                for (int j = 0; j < layerData.Length; j++)
+                {
+                    layerData[j].isPrimaryLayer = true;
+                    layerData[j].isSecondaryLayer = false;
+                    layerData[j].isMask = false;
+
+                    layerData[j].highlightTexture = null;
+                    layerData[j].shadowTexture = null;
+                    layerData[j].basePatternTexture = null;
+                    layerData[j].baseShapeTexture = null;
+
+                    layerData[j].highlightColor = Color.white;
+                    layerData[j].shadowColor = Color.white;
+                    layerData[j].basePatternColor = Color.white;
+                    layerData[j].baseShapeColor = Color.white;
+                }
+
+
+            }
+        }
+
+
+
 
 
     }

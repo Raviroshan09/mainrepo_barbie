@@ -125,8 +125,6 @@ namespace BarbieFashionDesigner
 
         #endregion
 
-
-
         public static void SetCurrentLanguage(string languageCode)
         {
             currentLocaleCode = languageCode;
