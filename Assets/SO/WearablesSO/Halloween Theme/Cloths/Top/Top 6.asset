@@ -1,0 +1,157 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0482e3c0239b43038cff32e8974cd05, type: 3}
+  m_Name: Top 6
+  m_EditorClassIdentifier: 
+  id: 0
+  thumbnail: {fileID: 21300000, guid: 9b4fa75a23b534262bc82cdd5edfc9d6, type: 3}
+  theme: 0
+  isLocked: 0
+  createMissingEntries: 0
+  clothData_Dict:
+    _serializedList:
+    - Key: 1
+      Value:
+      - layerName: arm l
+        layerType: 3
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: b953b23eceefb45b6b3ccce22f37c261, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+      - layerName: arm r
+        layerType: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: e0cd5a469604c41ddada1584a880c515, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+      - layerName: forearm r
+        layerType: 2
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: 0c91cc2acfbcc42ebad1f1022bc66a8b, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+      - layerName: forearm l
+        layerType: 4
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: 9025f8dfbc36f4c9187aacbd86ede244, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+      - layerName: torso
+        layerType: 5
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: 9b4fa75a23b534262bc82cdd5edfc9d6, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+    - Key: 0
+      Value:
+      - layerName: arm l
+        layerType: 3
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: c056586bb0ece4e999de58440a202c99, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+      - layerName: arm r
+        layerType: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: f1b336c0ffeef488a80a760bd625c7d2, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+      - layerName: forearm r
+        layerType: 2
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: ed92fd491e23c41f5970ee190f138695, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+      - layerName: forearm l
+        layerType: 4
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: 6d38391124dd94754b4c59abe942998c, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+      - layerName: torso
+        layerType: 5
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: c1bc2715f7be44c10a04b7ec14eb294f, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+  isBodyMaskRequired: 1
+  isApplyComboClr: 0
