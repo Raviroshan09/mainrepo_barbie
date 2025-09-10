@@ -24,6 +24,10 @@ namespace BarbieFashionDesigner
         void Awake()
         {
             Time.timeScale = 1f;
+
+#if !UNITY_EDITOR
+            BFDGameDataSO.isTestingMode = false;
+#endif
         }
 
         IEnumerator Start()
