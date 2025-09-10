@@ -25,6 +25,19 @@ public class BFDTopSOEditor : Editor
             // Mark the object dirty so Unity saves the changes
             EditorUtility.SetDirty(myTarget);
         }
+        if (GUILayout.Button("Remove All References"))
+        {
+            //first show a dialog to confirm the action
+            if (!EditorUtility.DisplayDialog("Confirm Remove All References", "Are you sure you want to remove all references? This action cannot be undone.", "Yes", "No"))
+            {
+                return; // User clicked "No", so exit the method
+            }
+            BFDTop_SO myTarget = (BFDTop_SO)target;
+            myTarget.RemoveAllReferences();
+
+            // Mark the object dirty so Unity saves the changes
+            EditorUtility.SetDirty(myTarget);
+        }
 
         GUILayout.Space(10);
         if (GUILayout.Button("Locate in Project"))
