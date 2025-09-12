@@ -395,10 +395,18 @@ namespace BarbieFashionDesigner
 
         public void WearTop(ScriptableObject itemSO)
         {
+
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultTop(false); // Ensure African hair bun is hidden when wearing a top
 
             crrTop_SO = (BFDTop_SO)itemSO;
             BFDTop_SO topSO = itemSO as BFDTop_SO;
+
+            //Hide pattern pallet for themematic content
+            if (topSO.theme == BFDConstants.ThemesEnum.Default)
+                BFDUIManager.Instance.AlterPatternPallet(true);
+            else
+                BFDUIManager.Instance.AlterPatternPallet(false);
+
 
             Setup_Cloth(ref crrTopHolder, topsHolder, topSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Top);
 
@@ -477,6 +485,12 @@ namespace BarbieFashionDesigner
 
             crrBottom_SO = (BFDBottom_SO)itemSO;
             BFDBottom_SO bottomSO = itemSO as BFDBottom_SO;
+
+            //Hide pattern pallet for themematic content
+            if (bottomSO.theme == BFDConstants.ThemesEnum.Default)
+                BFDUIManager.Instance.AlterPatternPallet(true);
+            else
+                BFDUIManager.Instance.AlterPatternPallet(false);
 
             Setup_Cloth(ref crrBottomHolder, bottomsHolder, bottomSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Bottom);
             isLongFrock = bottomSO.isLongFrock;
@@ -585,6 +599,8 @@ namespace BarbieFashionDesigner
         void WearPattern_Top(ScriptableObject itemSO)
         {
             if (crrTopHolder == null) return;
+            if (crrTop_SO.theme != BFDConstants.ThemesEnum.Default) return;
+
             BFDTopPattern_SO pattern_SO = itemSO as BFDTopPattern_SO;
 
             ApplyPattern(crrTopHolder, pattern_SO, crrTop_SO.CanApplyComboClr());
@@ -627,6 +643,8 @@ namespace BarbieFashionDesigner
         void WearPattern_Bottom(ScriptableObject itemSO)
         {
             if (crrBottomHolder == null) return;
+            if (crrBottom_SO.theme != BFDConstants.ThemesEnum.Default) return;
+
 
             BFDTopPattern_SO pattern_SO = itemSO as BFDTopPattern_SO;
 

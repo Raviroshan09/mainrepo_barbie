@@ -36,6 +36,8 @@ namespace BarbieFashionDesigner
         [SerializeField] private float animDuration_PatternScrollbar = 0.5f;
         [SerializeField] private float normalizedPosition_PatternScrollbar = 0.5f;
 
+        public Animation patternPalletAnim;
+
         [Header("Cloths Pool")]
         [SerializeField] private Button clothBtn_Prefab;
         [SerializeField] private Button clothRemoveBtn_Prefab;
@@ -142,6 +144,19 @@ namespace BarbieFashionDesigner
 
             bool havePattern = patterns_SO != null && patterns_SO.Length > 0;
             patternScrollView.SetActive(havePattern);
+
+            //Auto hide pattern pellte if theme is ON and item is Top or bottom
+            if (itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Bottom)
+            {
+                if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default)
+                {
+                    //AlterPatternPallet(false);
+                    showingPatternPallet = false;
+
+                    patternPalletAnim.Play("HidePatternUI_Instant");
+
+                }
+            }
 
             //Setup Cloth Buttons
             if (itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Bottom || itemsEnum == BFDConstants.CustomizableItemsEnum.Shoes)
@@ -397,5 +412,30 @@ namespace BarbieFashionDesigner
         #endregion
 
         #endregion
+
+
+        bool showingPatternPallet = true;
+        public void AlterPatternPallet(bool status)
+        {
+            if (status)
+            {
+                if (!showingPatternPallet)
+                {
+                    showingPatternPallet = true;
+                    patternPalletAnim.Play("ShowPatternUI");
+
+
+                }
+            }
+            else
+            {
+                if (showingPatternPallet)
+                {
+                    showingPatternPallet = false;
+                    patternPalletAnim.Play("HidePatternUI");
+                }
+            }
+
+        }
     }
 }
