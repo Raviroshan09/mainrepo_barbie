@@ -395,7 +395,6 @@ namespace BarbieFashionDesigner
 
         public void WearTop(ScriptableObject itemSO)
         {
-
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultTop(false); // Ensure African hair bun is hidden when wearing a top
 
             crrTop_SO = (BFDTop_SO)itemSO;
@@ -494,13 +493,29 @@ namespace BarbieFashionDesigner
 
             Setup_Cloth(ref crrBottomHolder, bottomsHolder, bottomSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Bottom);
             isLongFrock = bottomSO.isLongFrock;
-            if (bottomSO.isFrock)
+
+            bool hasFrockElement = CheckIfFrockElement(bottomSO);
+            if (hasFrockElement)
             {
                 Transform hipBone = characterBody.Get_HipBone();
-                crrBottomHolder.transform.SetParent(hipBone);
+                int childCount = crrBottomHolder.transform.childCount;
 
-                crrBottomHolder.transform.localPosition = Vector3.zero;
-                crrBottomHolder.transform.localRotation = Quaternion.identity;
+                List<GameObject> frockLayer = new List<GameObject>();
+                for (int i = 0; i < childCount; i++)
+                {
+                    Transform child = crrBottomHolder.transform.GetChild(i);
+                    BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
+                    if (bodyPartInfo.clothLayerData.layerType == BFDConstants.BodyLayerType.frock)
+                    {
+                        frockLayer.Add(child.gameObject);
+                    }
+                }
+                for (int i = 0; i < frockLayer.Count; i++)
+                {
+                    Transform child = frockLayer[i].transform;
+                    child.transform.SetParent(hipBone);
+                    child.GetComponent<BFDBoneFollower>().SetLocalPosition();
+                }
             }
 
             // Check if there's a pattern for the bottom
@@ -512,7 +527,20 @@ namespace BarbieFashionDesigner
             {
                 RemovePattern_Bottom();
             }
+        }
 
+        bool CheckIfFrockElement(BFDBottom_SO bottomSO)
+        {
+            bool hasFrockElement = false;
+            for (int i = 0; i < bottomSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE).Count; i++)
+            {
+                if (bottomSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE)[i].layerType == BFDConstants.BodyLayerType.frock)
+                {
+                    hasFrockElement = true;
+                    break;
+                }
+            }
+            return hasFrockElement;
         }
 
         public void RemoveBottom()
@@ -896,7 +924,7 @@ namespace BarbieFashionDesigner
 
             crrClothHolder.name = clothHolder.name + "_Instance";
             crrClothHolder.SetActive(true);
-            TurnOffClothChild(crrClothHolder);
+            TurnOffAllChild(crrClothHolder);
 
             Vector2 referenceDimension = GetCloth_ReferenceDimension(BFDConstants.CURRENT_BODY_TYPE);
             int sortingOrderOffset = 1;
@@ -918,8 +946,8 @@ namespace BarbieFashionDesigner
                     childObj = Instantiate(targetChild, crrClothHolder.transform);//Create a new instance of the child object
                     childObj.name = layerName;
 
-                    childObj.GetComponent<BFDSortingLayer>().sortingOrder_Offset += sortingOrderOffset;//For additional layers
-                    sortingOrderOffset++;
+                    // childObj.GetComponent<BFDSortingLayer>().sortingOrder_Offset += sortingOrderOffset;//For additional layers
+                    // sortingOrderOffset++;
 
                     Material newMaterial = new Material(targetSpriteRenderer.sharedMaterial); // Create a new instance of the material
                     childObj.GetComponent<SpriteRenderer>().material = newMaterial;
@@ -928,6 +956,9 @@ namespace BarbieFashionDesigner
                 childObj.GetComponent<BFDBodyPartInfo>().clothLayerData = layerData;
                 Material childMaterial = childObj.GetComponent<SpriteRenderer>().sharedMaterial;
                 //childMaterial.SetVector("_ReferenceResolution", referenceDimension);
+
+                childObj.GetComponent<BFDSortingLayer>().sortingOrder_Offset += sortingOrderOffset;//For additional layers
+                sortingOrderOffset++;
 
                 //Highlight
                 if (layerData.highlightTexture != null)
@@ -981,6 +1012,8 @@ namespace BarbieFashionDesigner
 
             }
 
+            crrClothHolder.GetComponent<SO_Filler>().SaveChildReference();
+
         }
 
         public void PauseCharacterAnimation(bool isStatus)
@@ -988,7 +1021,7 @@ namespace BarbieFashionDesigner
             characterBody.PauseAnimator(isStatus);
         }
 
-        void TurnOffClothChild(GameObject cloths)
+        void TurnOffAllChild(GameObject cloths)
         {
             foreach (Transform child in cloths.transform)
             {

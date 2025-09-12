@@ -19,6 +19,35 @@ namespace BarbieFashionDesigner
         [SerializedDictionary("BodyLayerEnum", "Gameobject")]
         public SerializedDictionary<BFDConstants.BodyLayerType, GameObject> bodyLayerGameObjects;
 
+        [Space]
+        [SerializeField] private GameObject[] allChild;
+
+        //After setup of cloths on barbie, some layers may not end up have the same parent,
+        //  like some halloween dress have pants and frocks in same time, so take reference, 
+        // as we need to destroy all child that belongs to this dress.
+
+        public void SaveChildReference()
+        {
+            allChild = new GameObject[transform.childCount];
+            for (int i = 0; i < transform.childCount; i++)
+            {
+                allChild[i] = transform.GetChild(i).gameObject;
+            }
+
+        }
+        void OnDestroy()
+        {
+            //Destroy all child too...
+            if (allChild != null && allChild.Length > 0)
+            {
+                for (int i = 0; i < allChild.Length; i++)
+                {
+                    if (allChild[i] != null)
+                        Destroy(allChild[i]);
+                }
+            }
+        }
+
 
 #if UNITY_EDITOR
 
@@ -104,17 +133,17 @@ namespace BarbieFashionDesigner
                 }
 
                 //Additional check: if bottom then check for Bottom
-                if (layerType == BFDConstants.BodyLayerType.pants && bottomSO != null)
-                {
-                    bottomSO.isPants = true;
-                    bottomSO.isFrock = false;
+                // if (layerType == BFDConstants.BodyLayerType.pants && bottomSO != null)
+                // {
+                //     bottomSO.isPants = true;
+                //     bottomSO.isFrock = false;
 
-                }
-                else if (layerType == BFDConstants.BodyLayerType.frock && bottomSO != null)
-                {
-                    bottomSO.isFrock = true;
-                    bottomSO.isPants = false;
-                }
+                // }
+                // else if (layerType == BFDConstants.BodyLayerType.frock && bottomSO != null)
+                // {
+                //     bottomSO.isFrock = true;
+                //     bottomSO.isPants = false;
+                // }
 
                 //Add the layerData to the respective SO
                 if (topSO != null)

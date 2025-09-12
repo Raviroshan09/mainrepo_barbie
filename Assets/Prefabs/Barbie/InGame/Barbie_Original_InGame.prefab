@@ -862,6 +862,7 @@ MonoBehaviour:
       Value: {fileID: 2833061717634247669}
     - Key: 7
       Value: {fileID: 409273835599677071}
+  allChild: []
   testCloth: {fileID: 0}
 --- !u!1 &2833061717634247669
 GameObject:
@@ -877,7 +878,7 @@ GameObject:
   - component: {fileID: 5702246141878169704}
   - component: {fileID: 1401362955194724023}
   m_Layer: 0
-  m_Name: Pant
+  m_Name: Pants
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -938,7 +939,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 7108
+  m_SortingOrder: 7000
   m_Sprite: {fileID: -8090363211489139766, guid: 86ca517b2899841a7ab4005b6a91a65a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1079,6 +1080,7 @@ MonoBehaviour:
       Value: {fileID: 6803672302638549870}
     - Key: 5
       Value: {fileID: 8598494726034189689}
+  allChild: []
   testCloth: {fileID: 0}
 --- !u!1 &3797751520393155399
 GameObject:
@@ -1328,6 +1330,7 @@ MonoBehaviour:
       Value: {fileID: 332548539150691508}
     - Key: 5
       Value: {fileID: 1175957206142307645}
+  allChild: []
   testCloth: {fileID: 0}
 --- !u!1 &6126660030187143880
 GameObject:
@@ -3067,6 +3070,7 @@ MonoBehaviour:
   bottomPattern_Dict:
     _serializedList: []
   body_torso: {fileID: 5335874008325864141}
+  isLongFrock: 0
 --- !u!114 &5587995752207883566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3136,6 +3140,7 @@ MonoBehaviour:
   - original_outfit_change2
   - original_outfit_change
   - original_pose0
+  barbiePhotoStudioPoseAnimation_Actual: []
   lastIndex_barbiePhotoStudioPoseAnimation: -1
 --- !u!114 &8212707491266949354
 MonoBehaviour:

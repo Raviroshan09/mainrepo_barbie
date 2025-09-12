@@ -16,6 +16,12 @@ namespace BarbieFashionDesigner
             transform.localRotation = Quaternion.Euler(0, 0, rotOffset);
         }
 
+        public void SetLocalPosition()
+        {
+            transform.localPosition = posOffset;
+            transform.localRotation = Quaternion.Euler(0, 0, rotOffset);
+        }
+
         // void Update()
         // {
         //     transform.localPosition = posOffset;

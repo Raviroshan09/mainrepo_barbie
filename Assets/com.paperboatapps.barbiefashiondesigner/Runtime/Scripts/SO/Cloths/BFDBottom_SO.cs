@@ -11,8 +11,7 @@ namespace BarbieFashionDesigner
     {
         public SerializedDictionary<BFDConstants.BodyType, List<ClothLayerData>> clothData_Dict = new SerializedDictionary<BFDConstants.BodyType, List<ClothLayerData>>();
 
-        public bool isPants = true;
-        public bool isFrock = false;
+
 
         public bool isLongFrock = false;
         /// <summary>
