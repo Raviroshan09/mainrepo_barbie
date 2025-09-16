@@ -28,6 +28,8 @@ namespace BarbieFashionDesigner
 #if !UNITY_EDITOR
             BFDGameDataSO.isTestingMode = false;
 #endif
+
+            BFDPlayerPrefManager.IncrementLaunchCount();
         }
 
         IEnumerator Start()

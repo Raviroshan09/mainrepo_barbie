@@ -409,7 +409,6 @@ namespace BarbieFashionDesigner
 
             Setup_Cloth(ref crrTopHolder, topsHolder, topSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Top);
 
-
             //bodyMask.SetActive(crrTop_SO.IsBodyMaskRequired());
             AlterBodyMask(crrTop_SO.IsBodyMaskRequired());
             HideTopArmsIfJacketOnTop(crrJacket_SO);
@@ -474,6 +473,7 @@ namespace BarbieFashionDesigner
             }
 
         }
+
         #endregion
 
         #region Bottoms
@@ -713,10 +713,10 @@ namespace BarbieFashionDesigner
 
         void ApplyPattern(GameObject itemHolder, BFDTopPattern_SO pattern_SO, bool canApplyComboClr)
         {
-            print("Apply pattern");
-            for (int i = 0; i < itemHolder.transform.childCount; i++)
+            SO_Filler itemSOFiller = itemHolder.GetComponent<SO_Filler>();
+            for (int i = 0; i < itemSOFiller.allChild.Count; i++)
             {
-                Transform child = itemHolder.transform.GetChild(i);
+                Transform child = itemSOFiller.allChild[i].transform;
                 if (!child.gameObject.activeInHierarchy) continue;
                 BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
                 ClothLayerData layerData = bodyPartInfo.clothLayerData;
@@ -921,38 +921,32 @@ namespace BarbieFashionDesigner
                 Destroy(crrClothHolder);
             }
             crrClothHolder = Instantiate(clothHolder.gameObject, clothHolder.parent);
+            SO_Filler crrSOFiller = crrClothHolder.GetComponent<SO_Filler>();
+
 
             crrClothHolder.name = clothHolder.name + "_Instance";
             crrClothHolder.SetActive(true);
-            TurnOffAllChild(crrClothHolder);
 
             Vector2 referenceDimension = GetCloth_ReferenceDimension(BFDConstants.CURRENT_BODY_TYPE);
             int sortingOrderOffset = 1;
+
             for (int i = 0; i < clothData.Count; i++)
             {
                 ClothLayerData layerData = clothData[i];
 
                 Vector2 layerOffset = GetLayerOffset(layerData, itemType, BFDConstants.CURRENT_BODY_TYPE);
 
-                string layerName = layerData.layerName;
 
-                GameObject childObj = GetChildByName(crrClothHolder.transform, layerName);
+                GameObject ogObj = crrSOFiller.GetObjectFromLayer(layerData.layerType);
 
-                if (childObj == null)
-                {
-                    GameObject targetChild = GetChildContainingName(crrClothHolder.transform, layerName);
-                    SpriteRenderer targetSpriteRenderer = targetChild.GetComponent<SpriteRenderer>();
-
-                    childObj = Instantiate(targetChild, crrClothHolder.transform);//Create a new instance of the child object
-                    childObj.name = layerName;
-
-                    // childObj.GetComponent<BFDSortingLayer>().sortingOrder_Offset += sortingOrderOffset;//For additional layers
-                    // sortingOrderOffset++;
-
-                    Material newMaterial = new Material(targetSpriteRenderer.sharedMaterial); // Create a new instance of the material
-                    childObj.GetComponent<SpriteRenderer>().material = newMaterial;
-                }
+                GameObject childObj = Instantiate(ogObj, crrClothHolder.transform);// GetChildByName(crrClothHolder.transform, layerName);
                 childObj.gameObject.SetActive(true);
+                childObj.name = layerData.layerType.ToString() + "_Instance";
+                crrSOFiller.SaveChildReference(childObj);
+
+
+                Material newMaterial = new Material(ogObj.GetComponent<SpriteRenderer>().sharedMaterial); // Create a new instance of the material
+                childObj.GetComponent<SpriteRenderer>().material = newMaterial;
                 childObj.GetComponent<BFDBodyPartInfo>().clothLayerData = layerData;
                 Material childMaterial = childObj.GetComponent<SpriteRenderer>().sharedMaterial;
                 //childMaterial.SetVector("_ReferenceResolution", referenceDimension);
@@ -1012,8 +1006,7 @@ namespace BarbieFashionDesigner
 
             }
 
-            crrClothHolder.GetComponent<SO_Filler>().SaveChildReference();
-
+            crrSOFiller.DeleteAllBodyLayerExtraObject();
         }
 
         public void PauseCharacterAnimation(bool isStatus)
@@ -1023,8 +1016,9 @@ namespace BarbieFashionDesigner
 
         void TurnOffAllChild(GameObject cloths)
         {
-            foreach (Transform child in cloths.transform)
+            for (int i = 0; i < cloths.transform.childCount; i++)
             {
+                Transform child = cloths.transform.GetChild(i);
                 child.gameObject.SetActive(false);
             }
         }
@@ -1074,7 +1068,11 @@ namespace BarbieFashionDesigner
         }
         Vector2 GetLayerOffset_RuntimePattern(BFDConstants.BodyLayerType layerData)
         {
-            return BFDClothingHandler.Instance.clothingDataSO.runtime_PatterOffset_Dict[layerData];
+            if (BFDClothingHandler.Instance.clothingDataSO.runtime_PatterOffset_Dict.TryGetValue(layerData, out Vector2 offset))
+            {
+                return offset;
+            }
+            return Vector2.zero;
         }
         Vector2 GetCloth_ReferenceDimension(BFDConstants.BodyType bodyType)
         {

@@ -29,6 +29,8 @@ namespace BarbieFashionDesigner
         [SerializeField] private GameObject sticker_Polaroid;
         [SerializeField] private Transform StickerHolder_Polaroid;
 
+        public GameObject smokePuff;
+
 
 
         private void Awake()
@@ -65,6 +67,8 @@ namespace BarbieFashionDesigner
         }
         public void AddSticker_OnPolaroid(Sprite sprite)
         {
+            BFDVOManager.instance.PlayRandomEncouragementVO_NonFrequent();
+
             if (MovementEnum != null) StopCoroutine(MovementEnum);
 
             GameObject sticker = Instantiate(sticker_Polaroid, StickerHolder_Polaroid);
@@ -136,10 +140,7 @@ namespace BarbieFashionDesigner
                 MovementEnum = null;
 
                 stickerHandle.HandleDisable_AfterCooldown();
-
             }
-
-
         }
 
         IEnumerator MovementEnum;

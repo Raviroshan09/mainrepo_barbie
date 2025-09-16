@@ -11,6 +11,8 @@ namespace BarbieFashionDesigner
 {
     public class BFDStudioManager : MonoBehaviour
     {
+        public static BFDStudioManager Instance { get; private set; }
+
         public SpriteRenderer background;
         public Image backgroundUI;
         public Sprite[] backgroundSprites;
@@ -21,6 +23,9 @@ namespace BarbieFashionDesigner
 
 
         [SerializeField] private Animation flashAnim;
+        [SerializeField] private Animation saveButtonAnim;
+        public Animation bgSwapButtonAnim;
+
 
         [Header("Image Saving")]
         [SerializeField] private RectTransform saveAreaRect;
@@ -28,6 +33,15 @@ namespace BarbieFashionDesigner
         [SerializeField] private RectTransform uiTarget;
         [SerializeField] private Canvas canvas;
 
+        public static bool isStickerModeOn = false;
+
+        void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+        }
 
         void Start()
         {
@@ -36,8 +50,15 @@ namespace BarbieFashionDesigner
 
             if (BFDCharacter.Instance != null) BFDCharacter.Instance.GetBFDBarbieAnimation().StartPhotoStudioPoseAnimation();
 
-            Invoke(nameof(PopupBarbie_IntroDialogue), 0.5f);
-
+            //Check tutorial
+            if (BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio) == false)
+            {
+                Invoke(nameof(ShowTutorial_ChangeBG), .5f);
+            }
+            else
+            {
+                Invoke(nameof(PopupBarbie_IntroDialogue), 0.5f);
+            }
         }
 
         void Update()
@@ -47,6 +68,28 @@ namespace BarbieFashionDesigner
                 CaptureUI();
             }
         }
+
+        void ShowTutorial_ChangeBG()
+        {
+            BFDTutorialManager.Instance.ShowTutorial_ChangeBG();
+            StartCoroutine(PlayClickClickClick(5f));
+        }
+        IEnumerator PlayClickClickClick(float waitTime)
+        {
+            float ct = 0;
+            while (!isStickerModeOn && ct < waitTime + 1)
+            {
+                ct += Time.deltaTime;
+                if (ct > waitTime)
+                {
+                    BFDVOManager.instance.Play_VoiceOver(VO_Enum.AndClickClickClick);
+                    yield break;
+                }
+                yield return null;
+            }
+        }
+
+
 
         void PopupBarbie_IntroDialogue()
         {
@@ -72,11 +115,49 @@ namespace BarbieFashionDesigner
 
         public void ClickPicture()
         {
+            if (Time.timeSinceLevelLoad < .6f) return;//Curtain animation time
+
+            isStickerModeOn = true;
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.TimeToAddStickers);
             StartCoroutine(ClickPictureCoroutine());
+
+
+            //Tutorial 5
+            if (BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_DontForgotToSave_Studio) == false)
+            {
+                //Don't forget to save picture
+                if (WaitAndShow_DontForgotToSaveIEnum != null)
+                {
+                    StopCoroutine(WaitAndShow_DontForgotToSaveIEnum);
+                }
+                WaitAndShow_DontForgotToSaveIEnum = WaitAndShow_DontForgotToSave();
+                StartCoroutine(WaitAndShow_DontForgotToSaveIEnum);
+            }
+
+        }
+
+        IEnumerator WaitAndShow_DontForgotToSaveIEnum;
+        IEnumerator WaitAndShow_DontForgotToSave()
+        {
+            float waitTime = 7f;
+            float ct = 0;
+            while (ct < waitTime + 1 && isStickerModeOn)
+            {
+                ct += Time.deltaTime;
+                if (ct > waitTime)
+                {
+                    BFDPlayerPrefManager.Set_IsTutorialShown_True(BFDPlayerPrefManager.pref_DontForgotToSave_Studio);
+                    BFDVOManager.instance.Play_VoiceOver(VO_Enum.DontForgetToSaveYourNewLook);
+                    saveButtonAnim.Play();
+                    yield break;
+                }
+                yield return null;
+            }
         }
 
         IEnumerator ClickPictureCoroutine()
         {
+
             BFDCharacter.Instance.PauseCharacterAnimation(true);
             flashAnim.Play();
             yield return new WaitForSeconds(.1f);
@@ -87,6 +168,7 @@ namespace BarbieFashionDesigner
 
         public void ClickPictureAgain()
         {
+            isStickerModeOn = false;
             BFDCharacter.Instance.PauseCharacterAnimation(false);
 
             clickPicturePanel.SetActive(true);
