@@ -163,6 +163,7 @@ namespace BarbieFashionDesigner
 
         public void WearRandomCloths()
         {
+            BFDGameManager.Instance.Play_RandomOutfitChangeEffect();
             //Hat
             if (UnityEngine.Random.value < .8f)
             {
@@ -370,6 +371,8 @@ namespace BarbieFashionDesigner
         }
         public void CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
+            BFDGameManager.Instance.Play_CustomizationCompleteEffect(BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum));
+
             BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
             BFDPopupBarbie.Instance.PopupBarbie_CustomizationScreenClosed(itemsEnum);
         }

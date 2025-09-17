@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -20,6 +21,7 @@ namespace BarbieFashionDesigner
 
         [Space]
         [SerializeField] private string selection_Animation = "FinalSelection";
+        [SerializeField] private ParticleSystem selection_Particles;
 
         [Header("Testing Variables")]
         public BFDConstants.Ethnicity testEthnicity;//Turn on testing in BFDGameDataSO to use this
@@ -69,6 +71,7 @@ namespace BarbieFashionDesigner
         //<---------------------------------------
         public void SelectBodyType(int index)
         {
+            PlaySelectionParticles(index);
             BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.GoodJob, false);
 
             BFDConstants.CURRENT_BODY_TYPE = (BFDConstants.BodyType)index;
@@ -108,6 +111,17 @@ namespace BarbieFashionDesigner
             StartCoroutine(PlayBarbieAnimation(index));
         }
 
+        void PlaySelectionParticles(int index)
+        {
+            if (selection_Particles != null)
+            {
+                float x = barbieAnimators[index].transform.position.x;
+                Vector3 myPos = selection_Particles.transform.position;
+                myPos.x = x;
+                selection_Particles.transform.position = myPos;
+                selection_Particles.Play();
+            }
+        }
 
 
         #region Helper Functions

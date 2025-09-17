@@ -420,6 +420,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 168237471}
   m_CullTransparentMesh: 1
+--- !u!198 &225759694 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3115501163231842775, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
+  m_PrefabInstance: {fileID: 574828488}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &261498426
 GameObject:
   m_ObjectHideFlags: 0
@@ -688,7 +693,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 917715499935069364, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.38
+      value: 3.1
       objectReference: {fileID: 0}
     - target: {fileID: 917715499935069364, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
       propertyPath: m_LocalPosition.z
@@ -726,33 +731,21 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1161811966603496944, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
-      propertyPath: m_SortingOrder
-      value: 32767
-      objectReference: {fileID: 0}
     - target: {fileID: 2606878031618721539, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
       propertyPath: playOnAwake
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3115501163231842775, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
       propertyPath: playOnAwake
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3172198841366078783, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
-      propertyPath: m_SortingOrder
-      value: 32767
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3486643649070073823, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
       propertyPath: playOnAwake
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195970332837295918, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
-      propertyPath: m_SortingOrder
-      value: 32767
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5273423246195580781, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
       propertyPath: playOnAwake
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2425,6 +2418,7 @@ MonoBehaviour:
   barbieAnimIndex: 
   transitionTime: 0.25
   selection_Animation: FinalSelection
+  selection_Particles: {fileID: 225759694}
   testEthnicity: 0
   isStatic: 0
 --- !u!1001 &1574371143

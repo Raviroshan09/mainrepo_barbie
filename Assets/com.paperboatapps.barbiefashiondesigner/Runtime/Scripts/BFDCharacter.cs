@@ -302,6 +302,13 @@ namespace BarbieFashionDesigner
 
         void RemoveHat()
         {
+            if (hat_sr.sprite == null && hat_sr_back.sprite == null)
+            {
+                return; // No hat to remove
+            }
+
+            BFDGameManager.Instance.Play_ObjectPoofEffect(BFDCharacter.Instance.GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum.Hat));
+
             hat_sr.sprite = null;
             hat_sr.enabled = false;
             hat_sr_back.sprite = null;
@@ -331,6 +338,12 @@ namespace BarbieFashionDesigner
 
         public void RemoveGlasses()
         {
+            if (glasses_sr.sprite == null)
+            {
+                return; // No glasses to remove
+            }
+            BFDGameManager.Instance.Play_ObjectPoofEffect(BFDCharacter.Instance.GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum.Glasses));
+
             glasses_sr.sprite = null;
             glasses_sr.enabled = false;
         }
@@ -444,9 +457,10 @@ namespace BarbieFashionDesigner
 
             if (jacketSO == null)//Jacket is removed, Show full top
             {
-                for (int i = 0; i < crrTopHolder.transform.childCount; i++)
+                SO_Filler itemSOFiller = crrTopHolder.GetComponent<SO_Filler>();
+                for (int i = 0; i < itemSOFiller.allChild.Count; i++)
                 {
-                    Transform child = crrTopHolder.transform.GetChild(i);
+                    Transform child = itemSOFiller.allChild[i].transform;
                     child.gameObject.SetActive(true);
                 }
             }

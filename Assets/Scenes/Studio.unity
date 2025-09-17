@@ -2117,7 +2117,7 @@ Animation:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 820789186}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Animation: {fileID: 7400000, guid: 2875c81da9ed74cf9a61e48105e90c05, type: 2}
   m_Animations:
@@ -2253,7 +2253,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 1662.7687}
+  m_SizeDelta: {x: 0, y: 1661.5511}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &824697081
 MonoBehaviour:
@@ -5559,6 +5559,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1910627328}
   - component: {fileID: 1910627331}
+  - component: {fileID: 1910627332}
   m_Layer: 5
   m_Name: Sticker Handles
   m_TagString: Untagged
@@ -5586,7 +5587,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 495, y: 56}
+  m_AnchoredPosition: {x: 649, y: 56}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1910627331
@@ -5621,6 +5622,22 @@ MonoBehaviour:
   stickerSR: {fileID: 820789188}
   handleDeactivate_Cooldown: 3
   mRect: {fileID: 0}
+--- !u!111 &1910627332
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1910627327}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Animation: {fileID: 7400000, guid: 85565bcd424f74611a01498e530174df, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 85565bcd424f74611a01498e530174df, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_CullingType: 0
 --- !u!1 &1923973451
 GameObject:
   m_ObjectHideFlags: 0

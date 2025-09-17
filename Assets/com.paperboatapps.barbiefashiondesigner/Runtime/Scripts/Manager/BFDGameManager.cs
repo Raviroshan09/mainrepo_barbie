@@ -18,6 +18,13 @@ namespace BarbieFashionDesigner
         public BFDConstants.BodyType testBodyType; // Turn on testing in BFDGameDataSO to use this
 
 
+        [Header("Particle Effects")]
+        public ParticleSystem randomOutfitChangeEffect;
+        public ParticleSystem objectRemoveEffect;
+        public ParticleSystem customizationCompleteEffect;
+
+
+
 
         void Awake()
         {
@@ -107,6 +114,33 @@ namespace BarbieFashionDesigner
         }
 
 
+        public void Play_RandomOutfitChangeEffect()
+        {
+            if (randomOutfitChangeEffect != null)
+            {
+                randomOutfitChangeEffect.Play();
+            }
+        }
+        public void Play_ObjectPoofEffect(Vector3 position)
+        {
+            if (Time.timeSinceLevelLoad < .5f) return;
+            if (objectRemoveEffect != null)
+            {
+                position.z = -1;
+                objectRemoveEffect.transform.position = position;
 
+                objectRemoveEffect.Play();
+            }
+        }
+        public void Play_CustomizationCompleteEffect(Vector3 position)
+        {
+            if (customizationCompleteEffect != null)
+            {
+                position.z = -1;
+                customizationCompleteEffect.transform.position = position;
+
+                customizationCompleteEffect.Play();
+            }
+        }
     }
 }
