@@ -97,25 +97,19 @@ namespace BarbieFashionDesigner
 
         #region  Game calls 
 
-        VO_Enum[] voEnums = { VO_Enum.SoPretty, VO_Enum.Nice, VO_Enum.Amazing };
-        int lastVoEnum = -1;
-
         public void PopupBarbie_CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum itemsEnum)//item not needed but still, for future use...
         {
-            List<int> possibleIndexes = new List<int>();
-            possibleIndexes.Clear();
-            for (int i = 0; i < voEnums.Length; i++)
-            {
-                if (i != lastVoEnum)
-                {
-                    possibleIndexes.Add(i);
-                }
-            }
+            PlayEncouragementVO();
+        }
 
-            int randomIndex = UnityEngine.Random.Range(0, possibleIndexes.Count);
-            lastVoEnum = possibleIndexes[randomIndex];
 
-            PlayPopupAnimation_WithAudio(voEnums[lastVoEnum], false);
+
+
+        public void PlayEncouragementVO()
+        {
+            VO_Enum encouragement = BFDVOManager.instance.Get_Random_Encouragement_VO();
+            PlayPopupAnimation_WithAudio(encouragement, false);
+
         }
 
         #endregion

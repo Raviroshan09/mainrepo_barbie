@@ -8,7 +8,7 @@ namespace BarbieFashionDesigner
     [CreateAssetMenu(fileName = "BFDGameData", menuName = "Barbie Fashion Designer/Game Data")]
     public class BFDGameDataSO : ScriptableObject
     {
-        public static bool isTestingMode = false;
+        public static bool isTestingMode = true;
 
         [System.Serializable]
         public class CharacterClass

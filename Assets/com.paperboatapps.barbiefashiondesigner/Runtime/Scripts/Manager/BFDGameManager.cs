@@ -18,6 +18,13 @@ namespace BarbieFashionDesigner
         public BFDConstants.BodyType testBodyType; // Turn on testing in BFDGameDataSO to use this
 
 
+        [Header("Particle Effects")]
+        public ParticleSystem randomOutfitChangeEffect;
+        public ParticleSystem objectRemoveEffect;
+        public ParticleSystem customizationCompleteEffect;
+
+
+
 
         void Awake()
         {
@@ -40,9 +47,20 @@ namespace BarbieFashionDesigner
             }
         }
 
+
         IEnumerator Start()
         {
-            Invoke(nameof(PopupBarbie_IntroDialogue), 0.5f);
+            if (BFDPlayerPrefManager.GetLaunchCount() >= 2 && !BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnRandomOutfit))
+            {
+                Invoke(nameof(ShowTutorial_ClickOnRandomOutfit), 1f);
+            }
+            else
+            {
+                Invoke(nameof(PopupBarbie_IntroDialogue), 0.5f);
+                Invoke(nameof(ShowTutorial_ClickOnTop), 1f);
+            }
+
+
 
             //delete all child of player holder
             print("Deleting all child objects of player holder");
@@ -74,7 +92,55 @@ namespace BarbieFashionDesigner
             BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.WowSoManyCuteOptionsTakeYourPick, false);
         }
 
+        void ShowTutorial_ClickOnTop()
+        {
+            BFDTutorialManager.Instance.ShowTutorial_ClickOnTops();
+        }
+        void ShowTutorial_ClickOnRandomOutfit()
+        {
+            StartCoroutine(ShowTutorial_ClickOnRandomOutfit_Ienum());
+        }
+        IEnumerator ShowTutorial_ClickOnRandomOutfit_Ienum()
+        {
+            BFDTutorialManager.Instance.ShowTutorial_ClickOnRandomOutfit();
+            float voLength = BFDVOManager.instance.Get_VoiceOver_Length(VO_Enum.OooLetsTrySomethingFunTapTap, 0);
+
+            string anim = "dialouge/lipsync";
+            float animLen = BFDPopupBarbie.Instance.GetAnimationLength(anim);
+            BFDPopupBarbie.Instance.PlayAnimation_String(anim, true);
+
+            yield return new WaitForSeconds(voLength);
+            BFDPopupBarbie.Instance.PlayAnimation_String("HomeScreen/Idle", true);
+        }
 
 
+        public void Play_RandomOutfitChangeEffect()
+        {
+            if (randomOutfitChangeEffect != null)
+            {
+                randomOutfitChangeEffect.Play();
+            }
+        }
+        public void Play_ObjectPoofEffect(Vector3 position)
+        {
+            if (Time.timeSinceLevelLoad < .5f) return;
+            if (objectRemoveEffect != null)
+            {
+                position.z = -1;
+                objectRemoveEffect.transform.position = position;
+
+                objectRemoveEffect.Play();
+            }
+        }
+        public void Play_CustomizationCompleteEffect(Vector3 position)
+        {
+            if (customizationCompleteEffect != null)
+            {
+                position.z = -1;
+                customizationCompleteEffect.transform.position = position;
+
+                customizationCompleteEffect.Play();
+            }
+        }
     }
 }

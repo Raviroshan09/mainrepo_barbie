@@ -46,11 +46,7 @@ namespace BarbieFashionDesigner
             }
             else
             {
-                if (BFDStickersManager.Instance.GetStickersHandle().sticker == this)
-                {
-                    BFDStickersManager.Instance.GetStickersHandle().DisableEditingInstant();
-                }
-                Destroy(gameObject);
+                DestorySticker();
             }
         }
 
@@ -65,6 +61,19 @@ namespace BarbieFashionDesigner
             {
                 return false;
             }
+        }
+
+        void DestorySticker()
+        {
+            GameObject smoke = Instantiate(BFDStickersManager.Instance.smokePuff, transform.position, Quaternion.identity, BFDStickersManager.Instance.smokePuff.transform.parent);
+            smoke.SetActive(true);
+            Destroy(smoke, 2f);
+
+            if (BFDStickersManager.Instance.GetStickersHandle().sticker == this)
+            {
+                BFDStickersManager.Instance.GetStickersHandle().DisableEditingInstant();
+            }
+            Destroy(gameObject);
         }
     }
 }

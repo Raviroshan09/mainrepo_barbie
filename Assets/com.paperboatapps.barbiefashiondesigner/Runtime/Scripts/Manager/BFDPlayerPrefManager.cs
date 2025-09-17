@@ -7,6 +7,17 @@ namespace BarbieFashionDesigner
 {
     public static class BFDPlayerPrefManager
     {
+
+        public const string pref_ClickOnTop = "BFDPref_ClickOnTop";
+        public const string pref_ClickOnColorPellet = "BFDPref_ClickOnColorPellet";
+        public const string pref_ClickOnPattern = "BFDPref_ClickOnPattern";
+        public const string pref_ClickOnChangeBGInStudio = "BFDPref_ClickOnChangeBGInStudio";
+        public const string pref_DontForgotToSave_Studio = "BFDPref_DontForgotToSave_Studio";
+        public const string pref_ClickOnRandomOutfit = "BFDPref_ClickOnRandomOutfit";
+        public const string pref_LaunchCount = "BFDPref_LaunchCount";
+
+
+
         //Int
         public static void SetInt(string key, int value)
         {
@@ -41,5 +52,36 @@ namespace BarbieFashionDesigner
         {
             return PBPlayerPrefs.GetFloat(BFDConstants.prefPrefix + key, defaultValue);
         }
+
+
+        //Check tutorial
+        public static bool Get_IsTutorialShown(string key)
+        {
+            if (PBPlayerPrefs.GetInt(BFDConstants.prefPrefix + key, 0) == 1)
+            {
+                return true;
+            }
+            return false;
+        }
+        public static void Set_IsTutorialShown_True(string key)
+        {
+            PBPlayerPrefs.SetInt(BFDConstants.prefPrefix + key, 1);
+        }
+
+
+        public static void IncrementLaunchCount()
+        {
+            int count = GetInt(pref_LaunchCount, 0);
+            count++;
+            SetInt(pref_LaunchCount, count);
+        }
+
+        public static int GetLaunchCount()
+        {
+            return GetInt(pref_LaunchCount, 0);
+        }
+
+
+
     }
 }

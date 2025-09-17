@@ -86,26 +86,32 @@ namespace BarbieFashionDesigner
 
         public void Customize_Hat()
         {
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Headwear);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Hat);
         }
         public void Customize_Glasses()
         {
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Eyewear);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Glasses);
         }
         public void Customize_Top()
         {
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Tops);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Top);
         }
         public void Customize_Jacket()
         {
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Jackets);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Jacket);
         }
         public void Customize_Pants()
         {
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Bottoms);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Bottom);
         }
         public void Customize_Shoes()
         {
+            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Footwear);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Shoes);
         }
 
@@ -233,6 +239,35 @@ namespace BarbieFashionDesigner
 
             AnimateClothAndPatternScrollBarFn();
 
+            //Color pellet tutorial
+            if (itemsEnum == BFDConstants.CustomizableItemsEnum.Top)
+            {
+                StartCoroutine(ShowColorPelleteTutorial());
+            }
+
+            //Pattern pellet tutorial
+            if (itemsEnum == BFDConstants.CustomizableItemsEnum.Bottom)
+            {
+                StartCoroutine(ShowPatternPelleteTutorial());
+            }
+
+        }
+        IEnumerator ShowColorPelleteTutorial(float waitTime = .5f)
+        {
+            yield return new WaitForSeconds(waitTime);
+
+            int pelletIndex = BFDTutorialManager.colorPelletTutorialIndex;
+            RectTransform targetColorPellet = patterBtn_List[pelletIndex].GetComponent<RectTransform>();
+            BFDTutorialManager.Instance.ShowTutorial_ClickOnColorPellet(targetColorPellet);
+        }
+
+        IEnumerator ShowPatternPelleteTutorial(float waitTime = .75f)
+        {
+            yield return new WaitForSeconds(waitTime);
+
+            int pelletIndex = BFDTutorialManager.patternPelletTutorialIndex;
+            RectTransform targetPatternPellet = patterBtn_List[pelletIndex].GetComponent<RectTransform>();
+            BFDTutorialManager.Instance.ShowTutorial_ClickOnPattern(targetPatternPellet);
         }
 
         public void SelectPattern(int id)

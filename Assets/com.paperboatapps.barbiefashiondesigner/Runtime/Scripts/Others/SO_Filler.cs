@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using AYellowpaper.SerializedCollections;
+using System.Linq;
+
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -20,27 +22,46 @@ namespace BarbieFashionDesigner
         public SerializedDictionary<BFDConstants.BodyLayerType, GameObject> bodyLayerGameObjects;
 
         [Space]
-        [SerializeField] private GameObject[] allChild;
+        public List<GameObject> allChild;
 
         //After setup of cloths on barbie, some layers may not end up have the same parent,
         //  like some halloween dress have pants and frocks in same time, so take reference, 
         // as we need to destroy all child that belongs to this dress.
 
-        public void SaveChildReference()
+        public GameObject GetObjectFromLayer(BFDConstants.BodyLayerType layerType)
         {
-            allChild = new GameObject[transform.childCount];
-            for (int i = 0; i < transform.childCount; i++)
+            if (bodyLayerGameObjects.TryGetValue(layerType, out GameObject go))
             {
-                allChild[i] = transform.GetChild(i).gameObject;
+                return go;
             }
-
+            return null;
         }
+
+        public void DeleteAllBodyLayerExtraObject()
+        {
+            if (bodyLayerGameObjects != null && bodyLayerGameObjects.Count > 0)
+            {
+                foreach (var kvp in bodyLayerGameObjects)
+                {
+                    if (kvp.Value != null)
+                        Destroy(kvp.Value);
+                }
+            }
+        }
+
+        public void SaveChildReference(GameObject obj)
+        {
+            allChild.Add(obj);
+        }
+
+
+
         void OnDestroy()
         {
             //Destroy all child too...
-            if (allChild != null && allChild.Length > 0)
+            if (allChild != null && allChild.Count > 0)
             {
-                for (int i = 0; i < allChild.Length; i++)
+                for (int i = 0; i < allChild.Count; i++)
                 {
                     if (allChild[i] != null)
                         Destroy(allChild[i]);
@@ -100,7 +121,6 @@ namespace BarbieFashionDesigner
 
                 //Add it in the topData. <<-----------
                 ClothLayerData layerData = new ClothLayerData();
-                layerData.layerName = childName;
                 layerData.layerType = layerType;
 
 

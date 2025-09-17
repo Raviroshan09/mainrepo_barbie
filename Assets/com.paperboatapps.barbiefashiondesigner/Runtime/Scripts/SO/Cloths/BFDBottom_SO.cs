@@ -107,7 +107,6 @@ namespace BarbieFashionDesigner
                     ClothLayerData dst = targetList[i];
 
                     // Copy all non-texture fields
-                    dst.layerName = src.layerName;
                     dst.layerType = src.layerType;
                     dst.isPrimaryLayer = src.isPrimaryLayer;
                     dst.isSecondaryLayer = src.isSecondaryLayer;

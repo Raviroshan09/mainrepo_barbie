@@ -42,7 +42,6 @@ namespace BarbieFashionDesigner
         WowSoManyCuteOptionsTakeYourPick
     }
 
-
     public class BFDVOManager : MonoBehaviour
     {
 
@@ -76,6 +75,7 @@ namespace BarbieFashionDesigner
 
             // Initialize the voiceClips dictionary
             voiceClips = new SerializedDictionary<VO_Enum, AudioClip[]>();
+            lastEncouragement = Random.Range(0, 4);
         }
 
         void Start()
@@ -134,6 +134,60 @@ namespace BarbieFashionDesigner
             }
         }
 
+        public void PlayRandomEncouragementVO()
+        {
+            VO_Enum voToPlay = Get_Random_Encouragement_VO();
+            int randomIndex = Get_Random_VoiceOver_Index(voToPlay);
+            Play_VoiceOver(voToPlay, randomIndex);
+        }
+
+
+        //1.While adding sticker
+        //2.On adding cloths and patterns
+        int lastEncouragement;
+        public void PlayRandomEncouragementVO_NonFrequent()
+        {
+            if (lastEncouragement <= 0)
+            {
+                lastEncouragement = Random.Range(1, 4);
+
+                VO_Enum voToPlay = Get_Random_Encouragement_VO();
+                int randomIndex = Get_Random_VoiceOver_Index(voToPlay);
+                Play_VoiceOver(voToPlay, randomIndex);
+
+            }
+            else
+            {
+                lastEncouragement--;
+            }
+        }
+
+
+        VO_Enum[] voEnums = { VO_Enum.SoPretty, VO_Enum.Nice, VO_Enum.Amazing };
+        int lastVoEnum = -1;
+
+        public VO_Enum Get_Random_Encouragement_VO()
+        {
+            List<int> possibleIndexes = new List<int>();
+            possibleIndexes.Clear();
+            for (int i = 0; i < voEnums.Length; i++)
+            {
+                if (i != lastVoEnum)
+                {
+                    possibleIndexes.Add(i);
+                }
+            }
+
+            int randomIndex = UnityEngine.Random.Range(0, possibleIndexes.Count);
+            lastVoEnum = possibleIndexes[randomIndex];
+            return voEnums[lastVoEnum];
+        }
+
+
+
+
+
+
         // int lastPriority = 0;
         // public void Play_VoiceOver(VO_Enum voType, int priority = 0)
         // {
@@ -166,6 +220,9 @@ namespace BarbieFashionDesigner
         //     }
         //     lastPriority = priority;
         // }
+
+
+
 
         #region loading bundle testing
 

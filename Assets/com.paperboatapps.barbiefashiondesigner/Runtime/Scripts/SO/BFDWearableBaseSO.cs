@@ -7,7 +7,6 @@ namespace BarbieFashionDesigner
     [System.Serializable]
     public class ClothLayerData
     {
-        public string layerName;
         public BFDConstants.BodyLayerType layerType;
         public bool isPrimaryLayer = true;
         public bool isSecondaryLayer = false;

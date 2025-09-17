@@ -1,0 +1,158 @@
+using System.Collections;
+using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace BarbieFashionDesigner
+{
+    public enum TutorialType
+    {
+        none,
+        ClickOnTop,
+        ClickOnColorPellet,
+        ClickOnPattern,
+        ClickOnChangeBGInStudio,
+        DontForgotToSave_Studio,
+        ClickOnRandomOutfit,//Second launch
+    }
+
+
+    public class BFDTutorialManager : MonoBehaviour
+    {
+        public static BFDTutorialManager Instance { get; private set; }
+
+        [SerializedDictionary("Tut Enum", "Tut Obj")]
+        public SerializedDictionary<TutorialType, BFDTutorial_Identity> tutorialDictionary;
+
+        //Tutorial static variables
+        public static int colorPelletTutorialIndex = 2;
+        public static int patternPelletTutorialIndex = 4;
+
+
+        void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+        }
+
+        void Start()
+        {
+            //Invoke(nameof(ShowTutorial_ClickOnTop), 2f);
+        }
+
+        //Tutorial 1
+        public void ShowTutorial_ClickOnTops()
+        {
+            bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnTop);
+            if (!isShown)
+            {
+                BFDPlayerPrefManager.Set_IsTutorialShown_True(BFDPlayerPrefManager.pref_ClickOnTop);
+                ShowTutorial(TutorialType.ClickOnTop);
+            }
+        }
+
+        //Tutorial 2
+        public void ShowTutorial_ClickOnColorPellet(RectTransform targetUI)
+        {
+            bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnColorPellet);
+            if (!isShown)
+            {
+                BFDPlayerPrefManager.Set_IsTutorialShown_True(BFDPlayerPrefManager.pref_ClickOnColorPellet);
+
+                //Set target object for tutorial, as it is dynamic
+                BFDTutorial_Identity tutorial_Identity = GetTutorialVisuals(TutorialType.ClickOnColorPellet);
+                tutorial_Identity.SetTargetObject(targetUI.gameObject);
+
+                ShowTutorial(TutorialType.ClickOnColorPellet);
+                BFDVOManager.instance.Play_VoiceOver(VO_Enum.NowPickTheColorYouLikeMost);
+            }
+        }
+
+        //Tutorial 3
+        public void ShowTutorial_ClickOnPattern(RectTransform targetUI)
+        {
+            bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnPattern);
+            if (!isShown)
+            {
+                BFDPlayerPrefManager.Set_IsTutorialShown_True(BFDPlayerPrefManager.pref_ClickOnPattern);
+
+                //Set target object for tutorial, as it is dynamic
+                BFDTutorial_Identity tutorial_Identity = GetTutorialVisuals(TutorialType.ClickOnPattern);
+                tutorial_Identity.SetTargetObject(targetUI.gameObject);
+
+                ShowTutorial(TutorialType.ClickOnPattern);
+                BFDVOManager.instance.Play_VoiceOver(VO_Enum.PlayWithPatternsPickTheCutest);
+            }
+        }
+
+
+        //Tutorial 4
+        public void ShowTutorial_ChangeBG()
+        {
+            bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio);
+            if (!isShown)
+            {
+                BFDPlayerPrefManager.Set_IsTutorialShown_True(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio);
+
+                BFDStudioManager.Instance.bgSwapButtonAnim.Play();
+
+                ShowTutorial(TutorialType.ClickOnChangeBGInStudio);
+                BFDVOManager.instance.Play_VoiceOver(VO_Enum.HmmLetsChangeTheBGPickNewOne);
+            }
+        }
+
+        //Tutorial 5 is in studio manager
+
+        //Tutorial 6
+        public void ShowTutorial_ClickOnRandomOutfit()
+        {
+            if (BFDPlayerPrefManager.GetLaunchCount() < 2)
+            {
+                return;
+            }
+            bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnRandomOutfit);
+            if (!isShown)
+            {
+                BFDPlayerPrefManager.Set_IsTutorialShown_True(BFDPlayerPrefManager.pref_ClickOnRandomOutfit);
+                ShowTutorial(TutorialType.ClickOnRandomOutfit);
+                BFDVOManager.instance.Play_VoiceOver(VO_Enum.OooLetsTrySomethingFunTapTap);
+            }
+        }
+
+        #region  Helper function
+
+        void ShowTutorial(TutorialType _tutType)
+        {
+            BFDTutorial_Identity tutObj = GetTutorialVisuals(_tutType);
+
+            if (tutObj != null)
+            {
+                tutObj.ShowTutorial(true);
+            }
+            else
+            {
+                Debug.LogError("Tutorial Type: " + _tutType + " not found in dictionary");
+            }
+        }
+
+        BFDTutorial_Identity GetTutorialVisuals(TutorialType _tutType)
+        {
+            if (tutorialDictionary.TryGetValue(_tutType, out BFDTutorial_Identity tutObj))
+            {
+                return tutObj;
+            }
+            return null;
+        }
+        public void ClearPlayerPrefsAndRelaunchScene()
+        {
+            PlayerPrefs.DeleteAll();
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        #endregion
+    }
+}
+
