@@ -238,7 +238,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     m_ConstantMin: 0
-    m_ConstantMax: 2
+    m_ConstantMax: 1
   _startSpeed:
     m_Mode: 0
     m_CurveMultiplier: 0
@@ -981,7 +981,7 @@ MonoBehaviour:
       m_RotationOrder: 4
     m_ConstantMin: 0
     m_ConstantMax: 1
-  _alignToDirection: 0
+  _alignToDirection: 1
   _gravity:
     m_Mode: 0
     m_CurveMultiplier: 0
@@ -1184,7 +1184,7 @@ MonoBehaviour:
   _bursts:
   - time: 0
     count: 1
-    used: 0
+    used: 1
   _particleTrailRenderer: {fileID: 0}
   _trailModule:
     enabled: 0
