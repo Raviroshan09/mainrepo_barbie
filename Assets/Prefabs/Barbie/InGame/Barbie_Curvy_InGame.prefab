@@ -135,7 +135,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -158,6 +157,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1688631920074995600}
   - component: {fileID: 4412226006519820970}
+  - component: {fileID: 994241151968765297}
   m_Layer: 0
   m_Name: shoeRight
   m_TagString: Untagged
@@ -218,9 +218,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1385269055
-  m_SortingLayer: 18
-  m_SortingOrder: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 3002
   m_Sprite: {fileID: 21300000, guid: 9396b0be8236b46daa054f9debb4ed64, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -232,6 +232,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &994241151968765297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 278324691796660898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 2
+  sortingOrder_Offset: 2
+  animationOffset: 0
 --- !u!1 &691202361344495933
 GameObject:
   m_ObjectHideFlags: 0
@@ -242,6 +257,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3723578436248410991}
   - component: {fileID: 3846108189557993709}
+  - component: {fileID: 5664497292495109953}
   m_Layer: 0
   m_Name: shoeLeft
   m_TagString: Untagged
@@ -302,9 +318,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1385269055
-  m_SortingLayer: 18
-  m_SortingOrder: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 3002
   m_Sprite: {fileID: 21300000, guid: 9396b0be8236b46daa054f9debb4ed64, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -316,6 +332,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &5664497292495109953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 691202361344495933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 2
+  sortingOrder_Offset: 2
+  animationOffset: 0
 --- !u!1 &1227838598137317975
 GameObject:
   m_ObjectHideFlags: 0
@@ -451,7 +482,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -632,7 +662,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -780,7 +809,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -933,7 +961,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -1181,7 +1208,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -1461,7 +1487,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -1666,7 +1691,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -1914,7 +1938,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -2266,7 +2289,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -2394,7 +2416,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -2560,7 +2581,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -2711,11 +2731,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1183892347441166183, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9999997
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1183892347441166183, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.00077575055
+      value: -0.00002192514
+      objectReference: {fileID: 0}
+    - target: {fileID: 1183892347441166183, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -0.004
       objectReference: {fileID: 0}
     - target: {fileID: 1399031571707828664, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_Color.b
@@ -2729,25 +2753,33 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2449605724688679221, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.694861
+      objectReference: {fileID: 0}
     - target: {fileID: 3400057133056298277, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9915898
+      value: 0.99160147
       objectReference: {fileID: 0}
     - target: {fileID: 3400057133056298277, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.12942116
+      value: 0.12933123
+      objectReference: {fileID: 0}
+    - target: {fileID: 3400057133056298277, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 15.121
       objectReference: {fileID: 0}
     - target: {fileID: 5885692281904438017, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.8
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5885692281904438017, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2.8
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5885692281904438017, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalScale.z
-      value: 2.8
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5885692281904438017, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2755,7 +2787,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5885692281904438017, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 16
+      value: 948
       objectReference: {fileID: 0}
     - target: {fileID: 5885692281904438017, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2789,13 +2821,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5885692281904438017, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6304108855154752681, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 53cd72468bdde4d908a29ccb932e48d4, type: 2}
+    - target: {fileID: 6954209948357343240, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9999889
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954209948357343240, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0047132317
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954209948357343240, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -2.003
+      objectReference: {fileID: 0}
+    - target: {fileID: 6959343892370771922, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8175445250901579570, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.00028254278
+      value: 0.000668563
+      objectReference: {fileID: 0}
+    - target: {fileID: 8175445250901579570, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.9999998
       objectReference: {fileID: 0}
     - target: {fileID: 8400140331282252854, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_Name
@@ -2803,19 +2859,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8648982200137659577, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.0012206591
+      value: 0.0013026197
       objectReference: {fileID: 0}
     - target: {fileID: 8648982200137659577, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.9999993
+      value: 0.99999917
       objectReference: {fileID: 0}
     - target: {fileID: 8710545302822907175, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9918974
+      value: 0.9919496
       objectReference: {fileID: 0}
     - target: {fileID: 8710545302822907175, guid: 05757ce899b88480d9418853c6911aae, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.12704217
+      value: -0.12663384
+      objectReference: {fileID: 0}
+    - target: {fileID: 8710545302822907175, guid: 05757ce899b88480d9418853c6911aae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -13.419
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3041,6 +3101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   idleAnimation: curvy_idle
   lookingHatAnimation: curvy_looking_up
+  hatWearAnimation: curvy_outfit_bounce
   introAnimSequence_loop: 1
   introAnimSequenceData:
   - name: curvy_idle

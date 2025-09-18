@@ -141,6 +141,7 @@ GameObject:
   - component: {fileID: 2745783930610157233}
   - component: {fileID: 8057266150039495214}
   - component: {fileID: 4347801023059636171}
+  - component: {fileID: 3920037976670678113}
   m_Layer: 0
   m_Name: palm_r_sprite
   m_TagString: Untagged
@@ -245,6 +246,21 @@ MonoBehaviour:
   m_labelHash: 5.449709e-22
   m_SpriteKey: 0
   m_SpriteHash: 927333883
+--- !u!114 &3920037976670678113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 455202946000705107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 18
+  sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &2957502745895323811
 GameObject:
   m_ObjectHideFlags: 0
@@ -586,6 +602,7 @@ GameObject:
   - component: {fileID: 8839346142228125408}
   - component: {fileID: 1066776936361710343}
   - component: {fileID: 2104533713243035155}
+  - component: {fileID: 9062376501348203784}
   m_Layer: 0
   m_Name: palm_l_sprite
   m_TagString: Untagged
@@ -690,6 +707,21 @@ MonoBehaviour:
   m_labelHash: 5.449709e-22
   m_SpriteKey: 0
   m_SpriteHash: 927333883
+--- !u!114 &9062376501348203784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4652177208702078656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 18
+  sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &5010837941287921252
 GameObject:
   m_ObjectHideFlags: 0
@@ -1104,6 +1136,8 @@ MonoBehaviour:
   - {fileID: 8057266150039495214}
   defaultTop: {fileID: 0}
   defaultBottom: {fileID: 0}
+  defaultShoeL: {fileID: 0}
+  defaultShoeR: {fileID: 0}
 --- !u!1 &9102633520553296922
 GameObject:
   m_ObjectHideFlags: 0
@@ -1303,7 +1337,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1360605113244745196, guid: 8971801db0ff14cbbb69b2fb2055a697, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.00021181769
+      value: 0.00028254278
       objectReference: {fileID: 0}
     - target: {fileID: 1360605113244745196, guid: 8971801db0ff14cbbb69b2fb2055a697, type: 3}
       propertyPath: m_LocalRotation.y
@@ -1319,7 +1353,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1978982162901764089, guid: 8971801db0ff14cbbb69b2fb2055a697, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.99188733
+      value: 0.99190056
       objectReference: {fileID: 0}
     - target: {fileID: 1978982162901764089, guid: 8971801db0ff14cbbb69b2fb2055a697, type: 3}
       propertyPath: m_LocalRotation.x
@@ -1331,7 +1365,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1978982162901764089, guid: 8971801db0ff14cbbb69b2fb2055a697, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.12712051
+      value: -0.12701692
       objectReference: {fileID: 0}
     - target: {fileID: 1987081923298418279, guid: 8971801db0ff14cbbb69b2fb2055a697, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1463,11 +1497,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: dfae0f8bc3f684f4e9fa2b81f1c9c6c4, type: 2}
     - target: {fileID: 8357226078147993017, guid: 8971801db0ff14cbbb69b2fb2055a697, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9999996
+      value: 0.99999976
       objectReference: {fileID: 0}
     - target: {fileID: 8357226078147993017, guid: 8971801db0ff14cbbb69b2fb2055a697, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.000925447
+      value: 0.0007502911
       objectReference: {fileID: 0}
     - target: {fileID: 8837171168213171463, guid: 8971801db0ff14cbbb69b2fb2055a697, type: 3}
       propertyPath: m_SortingOrder

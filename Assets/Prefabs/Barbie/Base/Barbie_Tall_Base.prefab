@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 318581635197464590}
   - component: {fileID: 4527778146872124477}
   - component: {fileID: 1766969733909045890}
+  - component: {fileID: 4084940575813219945}
   m_Layer: 0
   m_Name: palm_r_sprite
   m_TagString: Untagged
@@ -72,9 +73,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1385269055
-  m_SortingLayer: 18
-  m_SortingOrder: 110
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 19000
   m_Sprite: {fileID: 21300000, guid: 1e85bfbc58384421985380e3edfbc03b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -116,6 +117,21 @@ MonoBehaviour:
   m_labelHash: 5.449709e-22
   m_SpriteKey: 0
   m_SpriteHash: 927333883
+--- !u!114 &4084940575813219945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 578359629442719426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 18
+  sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &904020452232923023
 GameObject:
   m_ObjectHideFlags: 0
@@ -161,6 +177,7 @@ GameObject:
   - component: {fileID: 4129217531925129547}
   - component: {fileID: 4181829929814462445}
   - component: {fileID: 7151850872378600299}
+  - component: {fileID: 8186480833355078848}
   m_Layer: 0
   m_Name: palm_l_sprite
   m_TagString: Untagged
@@ -221,9 +238,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1385269055
-  m_SortingLayer: 18
-  m_SortingOrder: 100
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 19000
   m_Sprite: {fileID: 21300000, guid: 1e85bfbc58384421985380e3edfbc03b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -265,6 +282,21 @@ MonoBehaviour:
   m_labelHash: 5.449709e-22
   m_SpriteKey: 0
   m_SpriteHash: 927333883
+--- !u!114 &8186480833355078848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1130223135997017978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 18
+  sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &1504451998199024302
 GameObject:
   m_ObjectHideFlags: 0
@@ -1330,6 +1362,10 @@ PrefabInstance:
     - target: {fileID: 1978982162901764089, guid: 98fe9b786cc04487d909700796869297, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0.1509931
+      objectReference: {fileID: 0}
+    - target: {fileID: 1978982162901764089, guid: 98fe9b786cc04487d909700796869297, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -17.369
       objectReference: {fileID: 0}
     - target: {fileID: 1987081923298418279, guid: 98fe9b786cc04487d909700796869297, type: 3}
       propertyPath: m_LocalRotation.w

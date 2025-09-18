@@ -66,6 +66,8 @@ MonoBehaviour:
   - {fileID: 2564262416418445360}
   defaultTop: {fileID: 0}
   defaultBottom: {fileID: 0}
+  defaultShoeL: {fileID: 0}
+  defaultShoeR: {fileID: 0}
 --- !u!1 &1515365876423665147
 GameObject:
   m_ObjectHideFlags: 0
@@ -78,6 +80,7 @@ GameObject:
   - component: {fileID: 7778774388972643951}
   - component: {fileID: 3077001920945291642}
   - component: {fileID: 3617798919737390404}
+  - component: {fileID: 1412996914900094564}
   m_Layer: 0
   m_Name: palm_l_sprite
   m_TagString: Untagged
@@ -138,9 +141,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1385269055
-  m_SortingLayer: 18
-  m_SortingOrder: 100
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 19000
   m_Sprite: {fileID: 21300000, guid: 1e85bfbc58384421985380e3edfbc03b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -182,6 +185,21 @@ MonoBehaviour:
   m_labelHash: 5.449709e-22
   m_SpriteKey: 0
   m_SpriteHash: 927333883
+--- !u!114 &1412996914900094564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1515365876423665147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 18
+  sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &1745133135927782832
 GameObject:
   m_ObjectHideFlags: 0
@@ -574,6 +592,7 @@ GameObject:
   - component: {fileID: 8714695875159810882}
   - component: {fileID: 2564262416418445360}
   - component: {fileID: 1694164491325008993}
+  - component: {fileID: 874883833473274062}
   m_Layer: 0
   m_Name: palm_r_sprite
   m_TagString: Untagged
@@ -634,9 +653,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1385269055
-  m_SortingLayer: 18
-  m_SortingOrder: 110
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 19000
   m_Sprite: {fileID: 21300000, guid: 1e85bfbc58384421985380e3edfbc03b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -678,6 +697,21 @@ MonoBehaviour:
   m_labelHash: 5.449709e-22
   m_SpriteKey: 0
   m_SpriteHash: 927333883
+--- !u!114 &874883833473274062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4852460179106389994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 18
+  sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &5152063840949403401
 GameObject:
   m_ObjectHideFlags: 0

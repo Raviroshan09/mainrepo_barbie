@@ -478,6 +478,7 @@ GameObject:
   - component: {fileID: 2731230964615142574}
   - component: {fileID: 5511110358758172428}
   - component: {fileID: 935045113236800526}
+  - component: {fileID: 6788832285387413034}
   m_Layer: 0
   m_Name: palm_l_sprite
   m_TagString: Untagged
@@ -582,6 +583,21 @@ MonoBehaviour:
   m_labelHash: 5.449709e-22
   m_SpriteKey: 0
   m_SpriteHash: 927333883
+--- !u!114 &6788832285387413034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3220066987947801052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 18
+  sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1 &3796243993209462905
 GameObject:
   m_ObjectHideFlags: 0
@@ -1067,6 +1083,7 @@ GameObject:
   - component: {fileID: 2303431722221318040}
   - component: {fileID: 6369772353841754494}
   - component: {fileID: 3959522963784455809}
+  - component: {fileID: 3600652575953951474}
   m_Layer: 0
   m_Name: palm_r_sprite
   m_TagString: Untagged
@@ -1171,6 +1188,21 @@ MonoBehaviour:
   m_labelHash: 5.449709e-22
   m_SpriteKey: 0
   m_SpriteHash: 927333883
+--- !u!114 &3600652575953951474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8943218105838039839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 18
+  sortingOrder_Offset: 0
+  animationOffset: 0
 --- !u!1001 &2308997118065176514
 PrefabInstance:
   m_ObjectHideFlags: 0

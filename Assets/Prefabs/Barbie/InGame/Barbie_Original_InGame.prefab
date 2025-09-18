@@ -135,7 +135,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -263,7 +262,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -530,7 +528,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -678,7 +675,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -733,6 +729,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2500553834102456494}
   - component: {fileID: 501849873488312870}
+  - component: {fileID: 5300127272943105747}
   m_Layer: 0
   m_Name: shoeRight
   m_TagString: Untagged
@@ -793,9 +790,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1385269055
-  m_SortingLayer: 18
-  m_SortingOrder: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 3001
   m_Sprite: {fileID: 21300000, guid: 9396b0be8236b46daa054f9debb4ed64, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -807,6 +804,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &5300127272943105747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2294263236585035909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 2
+  sortingOrder_Offset: 1
+  animationOffset: 0
 --- !u!1 &2302750988402040762
 GameObject:
   m_ObjectHideFlags: 0
@@ -1003,7 +1015,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -1092,6 +1103,7 @@ GameObject:
   m_Component:
   - component: {fileID: 363528943396802629}
   - component: {fileID: 8541127214037039503}
+  - component: {fileID: 2347846052450343303}
   m_Layer: 0
   m_Name: shoeLeft
   m_TagString: Untagged
@@ -1152,8 +1164,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1385269055
-  m_SortingLayer: 18
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 9396b0be8236b46daa054f9debb4ed64, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1166,6 +1178,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2347846052450343303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3797751520393155399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8869e96c6f2f84d76a785a89bb1473d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sortingOrderEnum: 2
+  sortingOrder_Offset: 1
+  animationOffset: 0
 --- !u!1 &4405123222077361927
 GameObject:
   m_ObjectHideFlags: 0
@@ -1467,7 +1494,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -1615,7 +1641,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -1763,7 +1788,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -1911,7 +1935,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -2264,7 +2287,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -2412,7 +2434,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -2560,7 +2581,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clothLayerData:
-    layerName: 
     layerType: 0
     isPrimaryLayer: 1
     isSecondaryLayer: 0
@@ -2967,7 +2987,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8588310585968482705, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_SortingOrder
-      value: 5050
+      value: 7000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
