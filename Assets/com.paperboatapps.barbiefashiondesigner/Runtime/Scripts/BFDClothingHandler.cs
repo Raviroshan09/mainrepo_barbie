@@ -26,6 +26,9 @@ namespace BarbieFashionDesigner
         [Header("Scene Values")]
         [SerializeField] private float camSize_iPad = 5.0f;
         [SerializeField] private float camSize_iPhone = 8f;
+        [Space]
+        [SerializeField] private float camY_iPad = 0;
+        [SerializeField] private float camY_iPhone = -0.75f;
 
         [Space]
         [SerializedDictionary("Item", "Zoom value")]
@@ -61,6 +64,10 @@ namespace BarbieFashionDesigner
 
         void Start()
         {
+            if (BFDCharacter.Instance != null)
+                BFDCharacter.Instance.GetBFDBarbieAnimation().StartGameplayAnimation();
+            else
+                Debug.Log("XXXXXXX.  BFDCharacter Instance is null in BFDClothingHandler");
             UpdateZoomInfo_Dict();
             CustomizationBegin();
         }
@@ -343,13 +350,17 @@ namespace BarbieFashionDesigner
             if (DeviceInfo.IsPhone)
             {
                 Vector3 camPos_iPhone = BFDCameraScript.Instance.transform.position;
-                camPos_iPhone.y -= .5f;
+                camPos_iPhone.y = camY_iPhone;
                 BFDCameraScript.Instance.transform.position = camPos_iPhone;
 
                 BFDCameraScript.Instance.SetZoom_Instant(camSize_iPhone);
             }
             else
             {
+                Vector3 camPos_iPad = BFDCameraScript.Instance.transform.position;
+                camPos_iPad.y = camY_iPad;
+                BFDCameraScript.Instance.transform.position = camPos_iPad;
+
                 BFDCameraScript.Instance.SetZoom_Instant(camSize_iPad);
             }
 
@@ -377,7 +388,7 @@ namespace BarbieFashionDesigner
         }
         public void CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
-            BFDGameManager.Instance.Play_CustomizationCompleteEffect(BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum));
+            BFDGameManager.Instance.Play_CustomizationCompleteEffect(BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum), itemsEnum);
 
             BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
             BFDPopupBarbie.Instance.PopupBarbie_CustomizationScreenClosed(itemsEnum);

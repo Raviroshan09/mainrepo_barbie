@@ -168,7 +168,7 @@ namespace BarbieFashionDesigner
                 }
                 else
                 {
-                    Debug.LogError("Sorting order enum not found in dictionary: " + sortingOrderValue);
+                    //Debug.LogError("Sorting order enum not found in dictionary: " + sortingOrderValue);
                 }
             }
 

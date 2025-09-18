@@ -37,6 +37,7 @@ namespace BarbieFashionDesigner
         public List<string> barbiePhotoStudioPoseAnimation_Actual = new List<string>();//will create this on runtime, as long frocks will not have some poses
 
         public int lastIndex_barbiePhotoStudioPoseAnimation = -1;
+
         // [SerializedDictionary("Name", "Duration")]//same name 2 times it will not take
         // public SerializedDictionary<string, float> barbieIntroAnimations;
 
@@ -79,6 +80,9 @@ namespace BarbieFashionDesigner
 
         public void StartGameplayAnimation()
         {
+            print("Animation: StartGameplayAnimation >>-------------------------");
+            GetComponent<BFDCharacter>().GetBFDBarbieAppearance().SetShadowOpcity(1f);
+
             if (StartAnimationSequence != null)
             {
                 StopCoroutine(StartAnimationSequence);
@@ -90,10 +94,13 @@ namespace BarbieFashionDesigner
         IEnumerator StartAnimationSequence;
         IEnumerator AnimSequence()
         {
+            print("Animation:Starting");
             yield return new WaitForSeconds(.3f);
+            print("Animation:Starting2");
 
             for (int i = 0; i < introAnimSequenceData.Count; i++)
             {
+                print("Animation: Intro Animation Sequence >> " + introAnimSequenceData[i].name);
                 PlayCrossFadeAnimaion(introAnimSequenceData[i].name, 0.2f);
                 yield return new WaitForSeconds(introAnimSequenceData[i].duration);
             }
@@ -107,7 +114,7 @@ namespace BarbieFashionDesigner
 
         public void BarbieClicked()
         {
-            print(" Barbie Clicked ");
+            print("Animation: Barbie Clicked ");
             if (isOnCustomizationScreen) return;
             // if (BarbieClickCoroutine != null)
             // {
@@ -145,7 +152,7 @@ namespace BarbieFashionDesigner
         public void CustomizationScreenOpened()
         {
             isOnCustomizationScreen = true;
-            StopCoroutines("CustomizationScreenOpened");
+            StopCoroutines("Animation:CustomizationScreenOpened");
             PlayCrossFadeAnimaion(idleAnimation, 0.2f);
         }
 
@@ -153,7 +160,7 @@ namespace BarbieFashionDesigner
         public void CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
             isOnCustomizationScreen = false;
-            StopCoroutines("CustomizationScreenClosed");
+            StopCoroutines("Animation:CustomizationScreenClosed");
 
             StartCoroutine(CustomizationScreenClosedCoroutine(itemsEnum));
         }
@@ -188,6 +195,7 @@ namespace BarbieFashionDesigner
 
         public void RandomDressEquipped()
         {
+            print("Animation: RandomDressEquipped >>-------------------------");
             CustomizationScreenOpened();
             CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum.Top);
         }
@@ -211,7 +219,8 @@ namespace BarbieFashionDesigner
 
         public void StartPhotoStudioPoseAnimation()
         {
-            StopCoroutines("StartPhotoStudioPoseAnimation");
+            GetComponent<BFDCharacter>().GetBFDBarbieAppearance().SetShadowOpcity(0.5f);
+            StopCoroutines("Animation:StartPhotoStudioPoseAnimation>>-------------------------");
 
             PhotoStudioPoseAnimationCoroutine = PSPAnimationCoroutine();
             StartCoroutine(PhotoStudioPoseAnimationCoroutine);
@@ -264,7 +273,7 @@ namespace BarbieFashionDesigner
         }
         void StopCoroutines(string id)
         {
-            print("not hatStopping coroutines for: " + id);
+            print("Animation: Stopping coroutines for: " + id);
             StopAllCoroutines();
         }
 
@@ -293,7 +302,8 @@ namespace BarbieFashionDesigner
 
         public void PlayBounceAnimation()
         {
-
+            if (Time.timeSinceLevelLoad < .5f) return;
+            print("Animation: PlayBounceAnimation >>-------------------------");
             //if (isOnCustomizationScreen) return;
             StopAllCoroutines();
             CancelInvoke();

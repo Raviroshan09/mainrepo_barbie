@@ -22,9 +22,9 @@ namespace BarbieFashionDesigner
         public GameObject randomOutfitChangeEffect2;
         public ParticleSystem randomOutfitChangeEffect;
         public ParticleSystem objectRemoveEffect;
-        public ParticleSystem customizationCompleteEffect;
-
-
+        [SerializedDictionary("item", "particle")]
+        public SerializedDictionary<BFDConstants.CustomizableItemsEnum, ParticleSystem> customizationParticles;
+        public Vector2 hatOffset;//For particle
 
 
         void Awake()
@@ -135,12 +135,12 @@ namespace BarbieFashionDesigner
             eff2.SetActive(true);
             Destroy(eff2, 3f);
 
-            // if (randomOutfitChangeEffect != null)
-            // {
-            //     randomOutfitChangeEffect.Play();
-            //     BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.randomButton);
+            if (randomOutfitChangeEffect != null)
+            {
+                randomOutfitChangeEffect.Play();
+                BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.randomButton);
 
-            // }
+            }
         }
         public void Play_ObjectPoofEffect(Vector3 position)
         {
@@ -156,17 +156,28 @@ namespace BarbieFashionDesigner
 
             }
         }
-        public void Play_CustomizationCompleteEffect(Vector3 position)
+        public void Play_CustomizationCompleteEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
         {
-            if (customizationCompleteEffect != null)
+
+            if (customizationParticles.TryGetValue(item, out ParticleSystem customizationCompleteEffect))
             {
-                position.z = -1;
-                customizationCompleteEffect.transform.position = position;
+                if (customizationCompleteEffect != null)
+                {
+                    print("Playing customization complete effect at " + position);
+                    position.z = -1;
+                    customizationCompleteEffect.transform.position = position;
+                    if (item == BFDConstants.CustomizableItemsEnum.Hat)
+                    {
+                        Vector3 offset = new Vector3(hatOffset.x, hatOffset.y, 0);
+                        customizationCompleteEffect.transform.position += offset;
+                    }
 
-                customizationCompleteEffect.Play();
-                BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.particleAnimation);
+                    customizationCompleteEffect.Play();
+                    BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.particleAnimation);
 
+                }
             }
+
         }
     }
 }

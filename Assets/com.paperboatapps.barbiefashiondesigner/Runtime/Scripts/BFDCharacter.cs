@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using AYellowpaper.SerializedCollections;
+using pblib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.U2D.Animation;
@@ -698,6 +699,9 @@ namespace BarbieFashionDesigner
             if (crrTopHolder == null) return;
             if (crrTop_SO.theme != BFDConstants.ThemesEnum.Default) return;
 
+            bfdBarbieAnimation.PlayBounceAnimation();
+
+
             BFDTopPattern_SO pattern_SO = itemSO as BFDTopPattern_SO;
 
             ApplyPattern(crrTopHolder, pattern_SO, crrTop_SO.CanApplyComboClr());
@@ -743,6 +747,8 @@ namespace BarbieFashionDesigner
             if (crrBottomHolder == null) return;
             if (crrBottom_SO.theme != BFDConstants.ThemesEnum.Default) return;
 
+
+            bfdBarbieAnimation.PlayBounceAnimation();
 
             BFDTopPattern_SO pattern_SO = itemSO as BFDTopPattern_SO;
 
@@ -1161,6 +1167,10 @@ namespace BarbieFashionDesigner
         {
             return bfdBarbieAnimation;
         }
+        public BFDBarbieAppearance GetBFDBarbieAppearance()
+        {
+            return characterBody.GetComponent<BFDBarbieAppearance>();
+        }
         public void DestroyCharacter()
         {
             Destroy(parentHolder);
@@ -1168,15 +1178,30 @@ namespace BarbieFashionDesigner
 
         void SetPlacementData()
         {
-            gameplayPlacementData = new BarbiePlacementData();
-            gameplayPlacementData.position = new Vector3(.05f, -4f, 0);
-            gameplayPlacementData.rotation = Quaternion.identity;
-            gameplayPlacementData.scale = Vector3.one * .25f;
+            if (DeviceInfo.IsPhone)
+            {
+                gameplayPlacementData = new BarbiePlacementData();
+                gameplayPlacementData.position = new Vector3(.05f, -4f, 0);
+                gameplayPlacementData.rotation = Quaternion.identity;
+                gameplayPlacementData.scale = Vector3.one * .25f;
 
-            studioPlacementData = new BarbiePlacementData();
-            studioPlacementData.position = new Vector3(.05f, -3.45f, 0);
-            studioPlacementData.rotation = Quaternion.identity;
-            studioPlacementData.scale = Vector3.one * .2f;
+                studioPlacementData = new BarbiePlacementData();
+                studioPlacementData.position = new Vector3(.05f, -2.85f, 0);
+                studioPlacementData.rotation = Quaternion.identity;
+                studioPlacementData.scale = Vector3.one * .17f;
+            }
+            else
+            {
+                gameplayPlacementData = new BarbiePlacementData();
+                gameplayPlacementData.position = new Vector3(.05f, -4f, 0);
+                gameplayPlacementData.rotation = Quaternion.identity;
+                gameplayPlacementData.scale = Vector3.one * .25f;
+
+                studioPlacementData = new BarbiePlacementData();
+                studioPlacementData.position = new Vector3(.05f, -3.45f, 0);
+                studioPlacementData.rotation = Quaternion.identity;
+                studioPlacementData.scale = Vector3.one * .2f;
+            }
         }
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
@@ -1186,6 +1211,7 @@ namespace BarbieFashionDesigner
                 parentHolder.transform.position = gameplayPlacementData.position;
                 parentHolder.transform.rotation = gameplayPlacementData.rotation;
                 parentHolder.transform.localScale = gameplayPlacementData.scale;
+
             }
             else if (scene.name == BFDConstants.Scene_Studio.ToString())
             {
@@ -1193,6 +1219,7 @@ namespace BarbieFashionDesigner
                 parentHolder.transform.position = studioPlacementData.position;
                 parentHolder.transform.rotation = studioPlacementData.rotation;
                 parentHolder.transform.localScale = studioPlacementData.scale;
+
             }
         }
         #endregion

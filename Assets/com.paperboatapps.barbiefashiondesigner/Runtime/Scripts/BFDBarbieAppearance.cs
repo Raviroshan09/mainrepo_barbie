@@ -41,6 +41,7 @@ namespace BarbieFashionDesigner
         [SerializeField] private GameObject defaultTop;
         [SerializeField] private GameObject defaultBottom;
         [SerializeField] private GameObject defaultShoeL, defaultShoeR;
+        [SerializeField] private GameObject shadow;
 
         void Awake()
         {
@@ -199,6 +200,13 @@ namespace BarbieFashionDesigner
         {
             defaultShoeL.SetActive(status);
             defaultShoeR.SetActive(status);
+        }
+        public void SetShadowOpcity(float opacity)
+        {
+            SpriteRenderer sr = shadow.GetComponent<SpriteRenderer>();
+            Color color = sr.color;
+            color.a = opacity;
+            sr.color = color;
         }
     }
 
