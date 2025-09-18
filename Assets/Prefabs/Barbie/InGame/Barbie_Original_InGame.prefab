@@ -1166,7 +1166,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 3001
   m_Sprite: {fileID: 21300000, guid: 9396b0be8236b46daa054f9debb4ed64, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -2737,6 +2737,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barbie_Original_InGame
       objectReference: {fileID: 0}
+    - target: {fileID: 779875649821058459, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1269915065785271392, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.90977305
@@ -3026,6 +3030,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4030659413974944866, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4647917036488918334}
+    - targetCorrespondingSourceObject: {fileID: 976642030216777720, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5119145229866207357}
   m_SourcePrefab: {fileID: 100100000, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
 --- !u!4 &203129327182921192 stripped
 Transform:
@@ -3042,11 +3049,35 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1764189970318075176, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
   m_PrefabInstance: {fileID: 2050131518814404928}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &907473805949113761 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1217231249556526305, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
+  m_PrefabInstance: {fileID: 2050131518814404928}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1003215056144401696 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1269915065785271392, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
   m_PrefabInstance: {fileID: 2050131518814404928}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1296540819817909944 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 976642030216777720, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
+  m_PrefabInstance: {fileID: 2050131518814404928}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5119145229866207357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296540819817909944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ee740e64d7c4f44ae69370c2372c7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leftFoot: {fileID: 6582716336126817699}
+  rightFoot: {fileID: 907473805949113761}
 --- !u!4 &1591558965462766977 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 749248675216938177, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
@@ -3136,6 +3167,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   idleAnimation: original_idle
   lookingHatAnimation: original_looking_up
+  hatWearAnimation: original_outfit_bounce
   introAnimSequence_loop: 1
   introAnimSequenceData:
   - name: original_idle
@@ -3322,6 +3354,11 @@ Transform:
 --- !u!95 &6274493879535937098 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5431619539833579274, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
+  m_PrefabInstance: {fileID: 2050131518814404928}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6582716336126817699 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5127636662779393251, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
   m_PrefabInstance: {fileID: 2050131518814404928}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &6610498538322812374 stripped
