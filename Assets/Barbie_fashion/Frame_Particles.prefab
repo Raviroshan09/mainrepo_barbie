@@ -86,7 +86,7 @@ MonoBehaviour:
   _emitterThickness: 0
   _loop: 0
   _duration: 1
-  _playMode: 1
+  _playMode: 2
   _startSize:
     separable: 1
     separated: 0
@@ -221,7 +221,7 @@ MonoBehaviour:
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     m_ColorMin: {r: 0, g: 0, b: 0, a: 1}
-    m_ColorMax: {r: 1, g: 0.6698081, b: 0, a: 1}
+    m_ColorMax: {r: 1, g: 1, b: 1, a: 1}
   _lifetime:
     m_Mode: 0
     m_CurveMultiplier: 0
@@ -1178,10 +1178,13 @@ MonoBehaviour:
     to: 1
   _textureSheetFPS: 48
   _textureSheetCycles: 1
-  _rate: 1
+  _rate: 0
   _rateOverLifetime: 0
   _rateOverDistance: 0
-  _bursts: []
+  _bursts:
+  - time: 0
+    count: 1
+    used: 0
   _particleTrailRenderer: {fileID: 0}
   _trailModule:
     enabled: 0
@@ -1499,7 +1502,7 @@ MonoBehaviour:
   _emitterThickness: 0
   _loop: 0
   _duration: 1
-  _playMode: 1
+  _playMode: 2
   _startSize:
     separable: 1
     separated: 0
