@@ -161,8 +161,14 @@ namespace BarbieFashionDesigner
             BFDCharacter.Instance.RemoveCloths(crrItemEnum);
         }
 
+        public static bool wearingRandomOutfit = false;
+        void Set_RandomOutfit_False() => wearingRandomOutfit = false;
+
         public void WearRandomCloths()
         {
+            wearingRandomOutfit = true;
+            Invoke(nameof(Set_RandomOutfit_False), 0.5f);
+
             BFDGameManager.Instance.Play_RandomOutfitChangeEffect();
             //Hat
             if (UnityEngine.Random.value < .8f)
@@ -376,8 +382,5 @@ namespace BarbieFashionDesigner
             BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
             BFDPopupBarbie.Instance.PopupBarbie_CustomizationScreenClosed(itemsEnum);
         }
-
-
-
     }
 }

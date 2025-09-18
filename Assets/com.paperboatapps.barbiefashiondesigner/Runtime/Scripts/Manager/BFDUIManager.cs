@@ -251,6 +251,8 @@ namespace BarbieFashionDesigner
                 StartCoroutine(ShowPatternPelleteTutorial());
             }
 
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.selectionScreenSlideIn);
+
         }
         IEnumerator ShowColorPelleteTutorial(float waitTime = .5f)
         {
@@ -292,6 +294,8 @@ namespace BarbieFashionDesigner
 
         public void BackToCategory()
         {
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.zoomOut);
+
             ShowCategoryPanel();
 
             BFDClothingHandler.Instance.BackToCategory();

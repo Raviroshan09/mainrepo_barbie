@@ -22,6 +22,7 @@ namespace BarbieFashionDesigner
         Animator anim;
         public string idleAnimation = "original_idle";
         public string lookingHatAnimation = "original_looking_up";
+        public string hatWearAnimation = "original_outfit_bounce";
         public bool introAnimSequence_loop = true;
 
         public List<AnimationClipData> introAnimSequenceData = new List<AnimationClipData>();
@@ -290,5 +291,16 @@ namespace BarbieFashionDesigner
             barbiePhotoStudioPoseAnimation_Actual.Clear();
         }
 
+        public void PlayBounceAnimation()
+        {
+
+            //if (isOnCustomizationScreen) return;
+            StopAllCoroutines();
+            CancelInvoke();
+            PlayCrossFadeAnimaion(hatWearAnimation, 0.2f);
+            // float animLength = GetAnimationClipLength(anim, hatWearAnimation);
+            // Invoke(nameof(StartGameplayAnimation), animLength + 0.1f);
+
+        }
     }
 }

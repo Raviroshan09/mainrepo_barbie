@@ -82,6 +82,7 @@ namespace BarbieFashionDesigner
             SetInnerChildOffset(0);
 
             BFDVOManager.instance.Play_VoiceOver(VO_Enum.KeepStylingToCreateYourVeryOwnLookBook);
+
         }
 
         void LoadPictures_Initial()
@@ -301,6 +302,33 @@ namespace BarbieFashionDesigner
             SceneManager.LoadScene(sceneName);
         }
         #endregion
+
+
+
+        public void ReverseChildren()
+        {
+            if (content == null) return;
+
+            int childCount = content.childCount;
+
+            // Loop through only half the children and swap positions
+            for (int i = 0; i < childCount / 2; i++)
+            {
+                int oppositeIndex = childCount - 1 - i;
+                Transform childA = content.GetChild(i);
+                Transform childB = content.GetChild(oppositeIndex);
+
+                int siblingA = childA.GetSiblingIndex();
+                int siblingB = childB.GetSiblingIndex();
+
+                // Swap sibling indices
+                childA.SetSiblingIndex(siblingB);
+                childB.SetSiblingIndex(siblingA);
+            }
+
+            // Optionally force layout rebuild if needed
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content as RectTransform);
+        }
 
 
     }

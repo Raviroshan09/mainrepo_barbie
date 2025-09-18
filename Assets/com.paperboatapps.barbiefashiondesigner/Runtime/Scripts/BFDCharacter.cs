@@ -267,9 +267,15 @@ namespace BarbieFashionDesigner
 
 
         #region Hat
-
+        ScriptableObject lastHatSO;
         void WearHat(ScriptableObject itemSO)
         {
+            if (itemSO == lastHatSO) return;
+            lastHatSO = itemSO;
+
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.hatSwitch);
+
+            bfdBarbieAnimation.PlayBounceAnimation();
             BFDHat_SO hatSO = itemSO as BFDHat_SO;
 
             Sprite hatSprite = hatSO.Get_HatSprite();
@@ -318,9 +324,16 @@ namespace BarbieFashionDesigner
         #endregion
 
         #region Glasses
-
+        ScriptableObject lastGlassesSO;
         public void WearGlasses(ScriptableObject itemSO)
         {
+            if (itemSO == lastGlassesSO) return;
+            lastGlassesSO = itemSO;
+
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.sunglassesSwitch);
+
+            bfdBarbieAnimation.PlayBounceAnimation();
+
             BFDGlasses_SO glassesSO = itemSO as BFDGlasses_SO;
 
             Sprite glassesSprite = glassesSO.Get_GlassesSprite();
@@ -352,8 +365,16 @@ namespace BarbieFashionDesigner
 
         #region Shoes
 
+        ScriptableObject lastShoeSO;
+
         public void WearShoes(ScriptableObject itemSO)
         {
+            if (itemSO == lastShoeSO) return;
+            lastShoeSO = itemSO;
+
+            bfdBarbieAnimation.PlayBounceAnimation();
+
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.shoesSwitch);
 
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultShoe(false); // Ensure African hair bun is hidden when wearing a top
 
@@ -406,8 +427,17 @@ namespace BarbieFashionDesigner
 
         #region Tops
 
+        ScriptableObject lastTopSO;
+
         public void WearTop(ScriptableObject itemSO)
         {
+            if (itemSO == lastTopSO) return;
+            lastTopSO = itemSO;
+
+            bfdBarbieAnimation.PlayBounceAnimation();
+
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.topSwitch);
+
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultTop(false); // Ensure African hair bun is hidden when wearing a top
 
             crrTop_SO = (BFDTop_SO)itemSO;
@@ -472,16 +502,21 @@ namespace BarbieFashionDesigner
 
                     //Check base shape texture
                     BFDConstants.BodyLayerType layerType = jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE)[i].layerType;
-                    GameObject topLayerObj = crrTopHolder.GetComponent<SO_Filler>().bodyLayerGameObjects[layerType];
-
+                    List<GameObject> layerObjs = crrTopHolder.GetComponent<SO_Filler>().GetObjectListFrom_AllChildList(layerType);
 
                     if (jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE)[i].baseShapeTexture != null)
                     {
-                        topLayerObj.SetActive(false);
+                        for (int j = 0; j < layerObjs.Count; j++)
+                        {
+                            layerObjs[j].SetActive(false);
+                        }
                     }
                     else
                     {
-                        topLayerObj.SetActive(true);
+                        for (int j = 0; j < layerObjs.Count; j++)
+                        {
+                            layerObjs[j].SetActive(true);
+                        }
                     }
                 }
             }
@@ -492,8 +527,17 @@ namespace BarbieFashionDesigner
 
         #region Bottoms
 
+        ScriptableObject lastBottomSO;
+
         public void WearBottom(ScriptableObject itemSO)
         {
+            if (itemSO == lastBottomSO) return;
+            lastBottomSO = itemSO;
+
+            bfdBarbieAnimation.PlayBounceAnimation();
+
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.bottomSwitch);
+
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultBottom(false); // Ensure African hair bun is hidden when wearing a top
 
             crrBottom_SO = (BFDBottom_SO)itemSO;
@@ -572,8 +616,17 @@ namespace BarbieFashionDesigner
 
         #region Jackets
 
+        ScriptableObject lastJacketSO;
+
         public void WearJacket(ScriptableObject itemSO)
         {
+            if (itemSO == lastJacketSO) return;
+            lastJacketSO = itemSO;
+
+            bfdBarbieAnimation.PlayBounceAnimation();
+
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.jacketSwitch);
+
             crrJacket_SO = (BFDJacket_SO)itemSO;
 
             BFDJacket_SO jacketSO = itemSO as BFDJacket_SO;
@@ -604,6 +657,8 @@ namespace BarbieFashionDesigner
 
         public void WearPattern(BFDConstants.CustomizableItemsEnum itemEnum, ScriptableObject itemSO)
         {
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.colorSwitch);
+
             print("Wearing pattern for item enum: " + itemEnum);
             switch (itemEnum)
             {
@@ -663,9 +718,10 @@ namespace BarbieFashionDesigner
             if (crrTopHolder == null) return;
 
             //Remove Texture
-            for (int i = 0; i < crrTopHolder.transform.childCount; i++)
+            SO_Filler itemSOFiller = crrTopHolder.GetComponent<SO_Filler>();
+            for (int i = 0; i < itemSOFiller.allChild.Count; i++)
             {
-                Transform child = crrTopHolder.transform.GetChild(i);
+                Transform child = itemSOFiller.allChild[i].transform;
                 Material mat = child.GetComponent<SpriteRenderer>().material;
                 mat.SetTexture("_PatternTex", null);
                 mat.SetColor("_PatternColor", new Color(0, 0, 0, 0));
@@ -731,7 +787,7 @@ namespace BarbieFashionDesigner
             for (int i = 0; i < itemSOFiller.allChild.Count; i++)
             {
                 Transform child = itemSOFiller.allChild[i].transform;
-                if (!child.gameObject.activeInHierarchy) continue;
+                //if (!child.gameObject.activeInHierarchy) continue;
                 BFDBodyPartInfo bodyPartInfo = child.GetComponent<BFDBodyPartInfo>();
                 ClothLayerData layerData = bodyPartInfo.clothLayerData;
 
@@ -951,7 +1007,7 @@ namespace BarbieFashionDesigner
                 Vector2 layerOffset = GetLayerOffset(layerData, itemType, BFDConstants.CURRENT_BODY_TYPE);
 
 
-                GameObject ogObj = crrSOFiller.GetObjectFromLayer(layerData.layerType);
+                GameObject ogObj = crrSOFiller.GetObjectFrom_Dictonary(layerData.layerType);
 
                 GameObject childObj = Instantiate(ogObj, crrClothHolder.transform);// GetChildByName(crrClothHolder.transform, layerName);
                 childObj.gameObject.SetActive(true);
@@ -1164,9 +1220,10 @@ namespace BarbieFashionDesigner
                 offset = Vector2.zero;
             }
 
-            for (int i = 0; i < crrTopHolder.transform.childCount; i++)
+            SO_Filler itemSOFiller = crrTopHolder.GetComponent<SO_Filler>();
+            for (int i = 0; i < itemSOFiller.allChild.Count; i++)
             {
-                Transform child = crrTopHolder.transform.GetChild(i);
+                Transform child = itemSOFiller.allChild[i].transform;
                 BFDSortingLayer bFDSortingLayer = child.GetComponent<BFDSortingLayer>();
                 if (bFDSortingLayer != null && bFDSortingLayer.sortingOrderEnum == BFDConstants.SortingOrderEnum.Top_Torso)
                 {

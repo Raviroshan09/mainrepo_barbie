@@ -9,10 +9,32 @@ namespace BarbieFashionDesigner
         public static BFDSoundManager Instance;
 
         private AudioSource audioSource;
+
         // public BFDSFXLibrary sfxLibrary;
 
         [Header("Sound Effects")]
         public AudioClip buttonClick;
+        public AudioClip bodyTypeSelected;
+        public AudioClip barbieTileClick;
+        public AudioClip selectionScreenSlideIn;
+        public AudioClip bottomSwitch;
+        public AudioClip cameraShutter;
+        public AudioClip colorSwitch;
+        public AudioClip curtainClose;
+        public AudioClip curtainOpen;
+        public AudioClip hatSwitch;
+        public AudioClip jacketSwitch;
+        public AudioClip particleAnimation;
+        public AudioClip puffAnimation;
+        public AudioClip randomButton;
+        public AudioClip shoesSwitch;
+        public AudioClip stickerClick;
+        public AudioClip sunglassesSwitch;
+        public AudioClip topSwitch;
+        public AudioClip zoomOut;
+
+
+
 
         private void Awake()
         {

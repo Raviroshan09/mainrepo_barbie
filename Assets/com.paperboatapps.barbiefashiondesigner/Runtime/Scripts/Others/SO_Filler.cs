@@ -28,7 +28,7 @@ namespace BarbieFashionDesigner
         //  like some halloween dress have pants and frocks in same time, so take reference, 
         // as we need to destroy all child that belongs to this dress.
 
-        public GameObject GetObjectFromLayer(BFDConstants.BodyLayerType layerType)
+        public GameObject GetObjectFrom_Dictonary(BFDConstants.BodyLayerType layerType)
         {
             if (bodyLayerGameObjects.TryGetValue(layerType, out GameObject go))
             {
@@ -67,6 +67,21 @@ namespace BarbieFashionDesigner
                         Destroy(allChild[i]);
                 }
             }
+        }
+
+        public List<GameObject> GetObjectListFrom_AllChildList(BFDConstants.BodyLayerType layerType)
+        {
+            //get all child with same layerType from allChild list
+            List<GameObject> objs = new List<GameObject>();
+            for (int i = 0; i < allChild.Count; i++)
+            {
+                BFDBodyPartInfo bodyPartInfo = allChild[i].GetComponent<BFDBodyPartInfo>();
+                if (bodyPartInfo != null && bodyPartInfo.clothLayerData.layerType == layerType)
+                {
+                    objs.Add(allChild[i]);
+                }
+            }
+            return objs;
         }
 
 

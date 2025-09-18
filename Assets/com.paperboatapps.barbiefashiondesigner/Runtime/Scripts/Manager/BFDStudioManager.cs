@@ -117,6 +117,8 @@ namespace BarbieFashionDesigner
         {
             if (Time.timeSinceLevelLoad < .6f) return;//Curtain animation time
 
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.cameraShutter);
+
             isStickerModeOn = true;
             BFDVOManager.instance.Play_VoiceOver(VO_Enum.TimeToAddStickers);
             StartCoroutine(ClickPictureCoroutine());

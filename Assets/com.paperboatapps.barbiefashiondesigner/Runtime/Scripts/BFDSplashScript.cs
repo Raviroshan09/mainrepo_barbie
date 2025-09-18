@@ -52,32 +52,35 @@ namespace BarbieFashionDesigner
             //Setting Theme and language is done using 'Home' Scene
 
             //Load Theme Bundle
-            if ((int)BFDConstants.GetCurrentTheme() != 0)
+            if ((int)BFDConstants.GetCurrentTheme() != 0 && ContentManager.Instance != null)
             {
                 yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower(), null);
             }
 
             //Load Language Bundle
-            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio", null);
-            Debug.Log("Language bundle loaded" + "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio");
+            if (ContentManager.Instance != null)
+            {
+                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio", null);
+                Debug.Log("Language bundle loaded" + "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio");
+            }
+
 
             ShowSplashTitle();
 
             BFDVOManager.instance.LoadAll_AudioClips();
             BFDVOManager.instance.Play_VoiceOver(VO_Enum.BarbieFashionDesigner);//Intro
 
-            Invoke(nameof(LoadIntroVideo), waitTime);
-        }
-
-
-        void LoadIntroVideo()
-        {
             StartCoroutine(LoadGameScene());
         }
+
+
+
         IEnumerator LoadGameScene()
         {
-            fadeAnim.Play("FadeIn");
-            yield return new WaitForSeconds(.5f);
+            yield return new WaitForSeconds(waitTime);
+            //fadeAnim.Play("FadeIn");
+            //yield return new WaitForSeconds(.5f);
+            print("Loading Scene: " + BFDConstants.Scene_Ethnicity);
             SceneManager.LoadScene(BFDConstants.Scene_Ethnicity);
         }
 

@@ -71,7 +71,9 @@ namespace BarbieFashionDesigner
         //<---------------------------------------
         public void SelectBodyType(int index)
         {
+
             PlaySelectionParticles(index);
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.bodyTypeSelected);
             BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.GoodJob, false);
 
             BFDConstants.CURRENT_BODY_TYPE = (BFDConstants.BodyType)index;

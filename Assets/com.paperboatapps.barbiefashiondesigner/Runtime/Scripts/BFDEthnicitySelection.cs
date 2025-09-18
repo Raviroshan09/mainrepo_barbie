@@ -11,6 +11,9 @@ namespace BarbieFashionDesigner
         public static BFDEthnicitySelection Instance { get; private set; }
 
         [SerializeField] private Animator[] barbiesAnim;
+        [SerializeField] private GameObject[] selection_Particles;
+
+        public float waitTime = 0.7f;
 
         void Awake()
         {
@@ -49,6 +52,9 @@ namespace BarbieFashionDesigner
         //<---------------------------------------
         public void SelectEthnicity(int index)
         {
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.barbieTileClick);
+
+            selection_Particles[index].SetActive(true);
             StartCoroutine(SelectEthnicity_IEnum(index));
         }
 
@@ -60,7 +66,7 @@ namespace BarbieFashionDesigner
 
             BFDConstants.CURRENT_ETHNICITY = (BFDConstants.Ethnicity)index;
 
-            yield return new WaitForSeconds(1f);//Button animation
+            yield return new WaitForSeconds(waitTime);//Button animation
             BFDCurtains.Instance.CloseCurtains();
 
             StartCoroutine(LoadScene(BFDConstants.Scene_BodyType, .7f));

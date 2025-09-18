@@ -19,6 +19,7 @@ namespace BarbieFashionDesigner
 
 
         [Header("Particle Effects")]
+        public GameObject randomOutfitChangeEffect2;
         public ParticleSystem randomOutfitChangeEffect;
         public ParticleSystem objectRemoveEffect;
         public ParticleSystem customizationCompleteEffect;
@@ -36,6 +37,7 @@ namespace BarbieFashionDesigner
                 BFDConstants.CURRENT_BODY_TYPE = testBodyType;
             }
 
+
 #endif
             if (Instance == null)
             {
@@ -46,6 +48,7 @@ namespace BarbieFashionDesigner
                 Destroy(gameObject);
             }
         }
+
 
 
         IEnumerator Start()
@@ -87,6 +90,18 @@ namespace BarbieFashionDesigner
             }
         }
 
+        void Update()
+        {
+#if UNITY_EDITOR
+
+            if (Input.GetKeyDown(KeyCode.P))
+            {
+                Debug.Break();
+            }
+#endif
+
+        }
+
         void PopupBarbie_IntroDialogue()
         {
             BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.WowSoManyCuteOptionsTakeYourPick, false);
@@ -116,20 +131,29 @@ namespace BarbieFashionDesigner
 
         public void Play_RandomOutfitChangeEffect()
         {
-            if (randomOutfitChangeEffect != null)
-            {
-                randomOutfitChangeEffect.Play();
-            }
+            GameObject eff2 = Instantiate(randomOutfitChangeEffect2);
+            eff2.SetActive(true);
+            Destroy(eff2, 3f);
+
+            // if (randomOutfitChangeEffect != null)
+            // {
+            //     randomOutfitChangeEffect.Play();
+            //     BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.randomButton);
+
+            // }
         }
         public void Play_ObjectPoofEffect(Vector3 position)
         {
             if (Time.timeSinceLevelLoad < .5f) return;
+            if (BFDClothingHandler.wearingRandomOutfit) return;
             if (objectRemoveEffect != null)
             {
                 position.z = -1;
                 objectRemoveEffect.transform.position = position;
 
                 objectRemoveEffect.Play();
+                BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.puffAnimation);
+
             }
         }
         public void Play_CustomizationCompleteEffect(Vector3 position)
@@ -140,6 +164,8 @@ namespace BarbieFashionDesigner
                 customizationCompleteEffect.transform.position = position;
 
                 customizationCompleteEffect.Play();
+                BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.particleAnimation);
+
             }
         }
     }
