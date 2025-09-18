@@ -309,12 +309,13 @@ namespace BarbieFashionDesigner
 
         void RemoveHat()
         {
+            lastHatSO = null;
             if (hat_sr.sprite == null && hat_sr_back.sprite == null)
             {
                 return; // No hat to remove
             }
 
-            BFDGameManager.Instance.Play_ObjectPoofEffect(BFDCharacter.Instance.GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum.Hat));
+            BFDGameManager.Instance.Play_ObjectPoofEffect(BFDCharacter.Instance.GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum.Hat), BFDConstants.CustomizableItemsEnum.Hat);
 
             hat_sr.sprite = null;
             hat_sr.enabled = false;
@@ -352,11 +353,12 @@ namespace BarbieFashionDesigner
 
         public void RemoveGlasses()
         {
+            lastGlassesSO = null;
             if (glasses_sr.sprite == null)
             {
                 return; // No glasses to remove
             }
-            BFDGameManager.Instance.Play_ObjectPoofEffect(BFDCharacter.Instance.GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum.Glasses));
+            BFDGameManager.Instance.Play_ObjectPoofEffect(BFDCharacter.Instance.GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum.Glasses), BFDConstants.CustomizableItemsEnum.Glasses);
 
             glasses_sr.sprite = null;
             glasses_sr.enabled = false;
@@ -414,6 +416,7 @@ namespace BarbieFashionDesigner
 
         public void RemoveShoes()
         {
+            lastShoeSO = null;
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultShoe(true);
             shoes_sr_left.sprite = null;
             shoes_sr_left.enabled = false;
@@ -470,6 +473,7 @@ namespace BarbieFashionDesigner
 
         public void RemoveTop()
         {
+            lastTopSO = null;
             Destroy(crrTopHolder);
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultTop(true); // Ensure African hair bun is hidden when wearing a top
                                                                                      //bodyMask.SetActive(false);
@@ -604,6 +608,7 @@ namespace BarbieFashionDesigner
 
         public void RemoveBottom()
         {
+            lastBottomSO = null;
             Destroy(crrBottomHolder);
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultBottom(true); // Ensure African hair bun is hidden when wearing a top
 
@@ -639,6 +644,7 @@ namespace BarbieFashionDesigner
 
         public void RemoveJacket()
         {
+            lastJacketSO = null;
             AlterTopMask(false);
             Destroy(crrJacketHolder);
             crrJacket_SO = null;

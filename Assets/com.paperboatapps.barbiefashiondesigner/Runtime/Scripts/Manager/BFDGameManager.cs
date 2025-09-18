@@ -142,14 +142,19 @@ namespace BarbieFashionDesigner
 
             }
         }
-        public void Play_ObjectPoofEffect(Vector3 position)
+        public void Play_ObjectPoofEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
         {
             if (Time.timeSinceLevelLoad < .5f) return;
             if (BFDClothingHandler.wearingRandomOutfit) return;
             if (objectRemoveEffect != null)
             {
                 position.z = -1;
+                if (item == BFDConstants.CustomizableItemsEnum.Hat)
+                {
+                    position.y += hatOffset.y;
+                }
                 objectRemoveEffect.transform.position = position;
+
 
                 objectRemoveEffect.Play();
                 BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.puffAnimation);

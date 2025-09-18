@@ -731,9 +731,17 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2347426133857914643, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2606878031618721539, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
       propertyPath: playOnAwake
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2606878031618721539, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.a
+      value: 0.2509804
       objectReference: {fileID: 0}
     - target: {fileID: 3115501163231842775, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
       propertyPath: playOnAwake
@@ -742,6 +750,18 @@ PrefabInstance:
     - target: {fileID: 3486643649070073823, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
       propertyPath: playOnAwake
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3486643649070073823, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
+      propertyPath: ClampVelocityModule.dampen
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3486643649070073823, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3486643649070073823, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
+      propertyPath: EmissionModule.m_Bursts.Array.data[0].countCurve.scalar
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 5273423246195580781, guid: 84f5b4972c244493892c50b8c3f17b14, type: 3}
       propertyPath: playOnAwake
