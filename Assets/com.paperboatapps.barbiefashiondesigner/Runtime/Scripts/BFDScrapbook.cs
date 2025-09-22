@@ -36,6 +36,7 @@ namespace BarbieFashionDesigner
         }
         [SerializeField] private ImagePlacementData[] imagePlacementData;
         int imagePlacementIndex = 0;
+        public static bool playPopupAnimAll = true;
 
         void Awake()
         {
@@ -101,6 +102,7 @@ namespace BarbieFashionDesigner
                 GameObject uiObject = Instantiate(pictureUI, content);
                 uiObject.SetActive(true);
                 uiObject.transform.SetSiblingIndex(i);
+                if (playPopupAnimAll || i == 0) uiObject.GetComponent<Animation>().Play();
 
                 //DeleteDottedBox(1);
 
@@ -115,6 +117,7 @@ namespace BarbieFashionDesigner
                     }
                 }
             }
+            playPopupAnimAll = true;//it should be true always, except coming from studio
             longPressController.SetupUIElementsFn();
         }
 

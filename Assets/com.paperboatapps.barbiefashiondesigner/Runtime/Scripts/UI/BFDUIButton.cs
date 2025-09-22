@@ -11,6 +11,7 @@ namespace BarbieFashionDesigner
     {
         Button mButton;
         public BFDUIButtonSO buttonSO;
+        [SerializeField] private bool canPlayClickSound = true;
 
         void Start()
         {
@@ -28,7 +29,7 @@ namespace BarbieFashionDesigner
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.buttonClick);
+            if (canPlayClickSound) BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.buttonClick);
             AnimateScale(buttonSO.pointerUpScale, buttonSO.pointerDownScale, buttonSO.pointerDownDuration, buttonSO.pointerDownCurve);
         }
 

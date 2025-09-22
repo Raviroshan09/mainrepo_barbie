@@ -83,6 +83,31 @@ namespace BarbieFashionDesigner
         /// This function loads the paths of all the images in the scrapbook.
         /// It creates the scrapbook folder if it doesn't exist.
         /// </summary>
+        //         public void LoadImagePaths()
+        //         {
+        //             m_sprites_path.Clear();
+
+        //             string directoryPath = Application.persistentDataPath + "/" + BFDConstants.ScrapbookFolder;
+        //             if (!Directory.Exists(directoryPath)) Directory.CreateDirectory(directoryPath);
+        //             print("path:" + directoryPath);
+        //             string[] allPath = Directory.GetFiles(directoryPath, "*.png");
+        //             m_sprites_path = allPath.ToList();
+
+        // #if UNITY_EDITOR
+        //             // Sort the list by numeric values in the file names
+        //             m_sprites_path = m_sprites_path
+        //                 .OrderBy(path =>
+        //                 {
+        //                     string fileName = Path.GetFileNameWithoutExtension(path);
+        //                     Match match = Regex.Match(fileName, @"\d+");
+        //                     return match.Success ? int.Parse(match.Value) : 0;
+        //                 })
+        //                 .ToList(); // Convert back to a List<string>
+        // #endif
+
+        //             totalPicturesCount = m_sprites_path.Count;
+        //             print("Total Pictures Count: " + totalPicturesCount);
+        //         }
         public void LoadImagePaths()
         {
             m_sprites_path.Clear();
@@ -93,17 +118,10 @@ namespace BarbieFashionDesigner
             string[] allPath = Directory.GetFiles(directoryPath, "*.png");
             m_sprites_path = allPath.ToList();
 
-#if UNITY_EDITOR
-            // Sort the list by numeric values in the file names
+            // Sort by creation time - newest first
             m_sprites_path = m_sprites_path
-                .OrderBy(path =>
-                {
-                    string fileName = Path.GetFileNameWithoutExtension(path);
-                    Match match = Regex.Match(fileName, @"\d+");
-                    return match.Success ? int.Parse(match.Value) : 0;
-                })
-                .ToList(); // Convert back to a List<string>
-#endif
+                .OrderByDescending(path => File.GetCreationTime(path))
+                .ToList();
 
             totalPicturesCount = m_sprites_path.Count;
             print("Total Pictures Count: " + totalPicturesCount);
@@ -202,12 +220,12 @@ namespace BarbieFashionDesigner
             }
 
             print("Adding image in msprites_path");
-            m_sprites_path.Add(imagePath);
+            m_sprites_path.Insert(0, imagePath);
 
 
             print("Adding image in m_sprites");
             Sprite sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f));
-            m_sprites.Add(sprite);
+            m_sprites.Insert(0, sprite);
             sprite.name = imageName;
 
             totalPicturesCount += 1;

@@ -182,6 +182,7 @@ namespace BarbieFashionDesigner
 
         public void SavePicture()
         {
+            BFDScrapbook.playPopupAnimAll = false;
             StartCoroutine(SavePictureCoroutine());
         }
         IEnumerator SavePictureCoroutine()

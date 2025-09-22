@@ -213,9 +213,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   longPressState: 0
-  longPressDuration: 0.2
-  longPressThreshold: 0.2
+  longPressDuration: 0.5
+  longPressThreshold: 0.1
   currentLongPressItem: {fileID: 0}
+  myTouchID: 0
   longPressCurve:
     serializedVersion: 2
     m_Curve:
@@ -241,6 +242,8 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   scaleDownValue: 1.1
+  scaleSelectedFinal: 1.2
+  scaleOnDelete: 0.5
   preserveOffset: 1
   deleteUI: {fileID: 1313728820}
   deleteUIDistance: 300
@@ -754,6 +757,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
+  canPlayClickSound: 1
 --- !u!1 &527280750
 GameObject:
   m_ObjectHideFlags: 0
@@ -1580,7 +1584,6 @@ GameObject:
   - component: {fileID: 1277017974}
   - component: {fileID: 1277017976}
   - component: {fileID: 1277017975}
-  - component: {fileID: 1277017977}
   m_Layer: 5
   m_Name: Pic
   m_TagString: Untagged
@@ -1646,27 +1649,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1277017973}
   m_CullTransparentMesh: 1
---- !u!95 &1277017977
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1277017973}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e5cde33ebe57c4063b13166262e9875d, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1313728819
 GameObject:
   m_ObjectHideFlags: 0
@@ -1754,6 +1736,7 @@ GameObject:
   - component: {fileID: 1332428184}
   - component: {fileID: 1332428183}
   - component: {fileID: 1332428182}
+  - component: {fileID: 1332428185}
   m_Layer: 5
   m_Name: Picture UI
   m_TagString: Untagged
@@ -1795,7 +1778,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   myIndex: 0
   pointerDownID: 0
-  rectTransform: {fileID: 0}
+  rectTransform: {fileID: 1332428181}
 --- !u!114 &1332428183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1834,6 +1817,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1332428180}
   m_CullTransparentMesh: 1
+--- !u!111 &1332428185
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332428180}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Animation: {fileID: 7400000, guid: 72b9de1f9ac5847078b3b81572636f4b, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 72b9de1f9ac5847078b3b81572636f4b, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 0
+  m_AnimatePhysics: 0
+  m_CullingType: 0
 --- !u!1 &1347162429
 GameObject:
   m_ObjectHideFlags: 0
