@@ -21,7 +21,7 @@ namespace BarbieFashionDesigner
 
         [Space]
         [SerializeField] private GameObject BarbiePopupPanel;
-        [SerializeField] private Animation ClothingButtonAnim;
+        [SerializeField] private Animation ClothingButtonAnim, propsAnim;
 
 
         [Header("Pattern Pool")]
@@ -372,10 +372,12 @@ namespace BarbieFashionDesigner
             if (show)
             {
                 ClothingButtonAnim.Play("Show_ClothingButton");
+                propsAnim.Play("Show_Props");
             }
             else
             {
                 ClothingButtonAnim.Play("Hide_ClothingButton");
+                propsAnim.Play("Hide_Props");
             }
         }
         IEnumerator BlockScreenAndCloseCurtains()
