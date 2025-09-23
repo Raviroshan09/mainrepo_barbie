@@ -2847,27 +2847,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5105928899435617138, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[1].w
-      value: 0.998302
+      value: 0.9983023
       objectReference: {fileID: 0}
     - target: {fileID: 5105928899435617138, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[1].z
-      value: -0.05825228
+      value: -0.05824613
       objectReference: {fileID: 0}
     - target: {fileID: 5105928899435617138, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[2].w
-      value: -0.9877734
+      value: 0.9877742
       objectReference: {fileID: 0}
     - target: {fileID: 5105928899435617138, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[2].x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5105928899435617138, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[2].y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5105928899435617138, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[2].z
-      value: -0.15589674
+      value: 0.15589146
       objectReference: {fileID: 0}
     - target: {fileID: 5119918440940002306, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[0].w
@@ -2883,27 +2883,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5119918440940002306, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[1].w
-      value: 0.99999666
+      value: 0.99999696
       objectReference: {fileID: 0}
     - target: {fileID: 5119918440940002306, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[1].z
-      value: 0.0025830655
+      value: 0.0024695487
       objectReference: {fileID: 0}
     - target: {fileID: 5119918440940002306, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[2].w
-      value: 0.991486
+      value: 0.9914859
       objectReference: {fileID: 0}
     - target: {fileID: 5119918440940002306, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[2].x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5119918440940002306, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[2].y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5119918440940002306, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_Chain.m_StoredLocalRotations.Array.data[2].z
-      value: -0.13021342
+      value: -0.13021472
       objectReference: {fileID: 0}
     - target: {fileID: 5127636662779393251, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3121,6 +3121,7 @@ MonoBehaviour:
   bottomPattern_Dict:
     _serializedList: []
   body_torso: {fileID: 5335874008325864141}
+  body_legs: {fileID: 8859243551783830742}
   isLongFrock: 0
 --- !u!114 &5587995752207883566
 MonoBehaviour:
@@ -3168,6 +3169,7 @@ MonoBehaviour:
   idleAnimation: original_idle
   lookingHatAnimation: original_looking_up
   hatWearAnimation: original_outfit_bounce
+  shoeBounceAnimation: shoes_bounce
   introAnimSequence_loop: 1
   introAnimSequenceData:
   - name: original_idle
@@ -3374,6 +3376,11 @@ Transform:
 --- !u!4 &8610344321942883872 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7713981490596859744, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
+  m_PrefabInstance: {fileID: 2050131518814404928}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &8859243551783830742 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7386427664463889814, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
   m_PrefabInstance: {fileID: 2050131518814404928}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &9203079343718508334 stripped

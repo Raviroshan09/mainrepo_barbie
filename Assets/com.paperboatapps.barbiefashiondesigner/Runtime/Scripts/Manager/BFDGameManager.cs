@@ -31,7 +31,7 @@ namespace BarbieFashionDesigner
         {
 #if UNITY_EDITOR
 
-            if (BFDGameDataSO.isTestingMode)
+            if (BFDConstants.isTestingMode)
             {
                 BFDConstants.CURRENT_ETHNICITY = testEthnicity;
                 BFDConstants.CURRENT_BODY_TYPE = testBodyType;
@@ -163,6 +163,7 @@ namespace BarbieFashionDesigner
         }
         public void Play_CustomizationCompleteEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
         {
+            if (!BFDCharacter.Instance.IsNewItemEquipped(item)) return;
 
             if (customizationParticles.TryGetValue(item, out ParticleSystem customizationCompleteEffect))
             {
@@ -179,7 +180,6 @@ namespace BarbieFashionDesigner
 
                     customizationCompleteEffect.Play();
                     BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.particleAnimation);
-
                 }
             }
 

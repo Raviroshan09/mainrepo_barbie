@@ -160,7 +160,7 @@ namespace BarbieFashionDesigner
         IEnumerator ClickPictureCoroutine()
         {
 
-            BFDCharacter.Instance.PauseCharacterAnimation(true);
+            if (BFDCharacter.Instance) BFDCharacter.Instance.PauseCharacterAnimation(true);
             flashAnim.Play();
             yield return new WaitForSeconds(.1f);
 

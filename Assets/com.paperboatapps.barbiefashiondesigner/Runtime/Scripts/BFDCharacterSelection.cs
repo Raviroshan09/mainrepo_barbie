@@ -30,7 +30,7 @@ namespace BarbieFashionDesigner
         private void Awake()
         {
 #if UNITY_EDITOR
-            if (BFDGameDataSO.isTestingMode)
+            if (BFDConstants.isTestingMode)
             {
                 BFDConstants.CURRENT_ETHNICITY = testEthnicity;
             }

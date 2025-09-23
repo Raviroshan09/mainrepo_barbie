@@ -5,8 +5,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using DG.Tweening;
 
-
-
 namespace BarbieFashionDesigner
 {
     public class BFDUILongPressItem : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
@@ -17,36 +15,28 @@ namespace BarbieFashionDesigner
         private BFDUILongPressController longPressController;
         public RectTransform rectTransform;
 
-
-        private Vector2 pointerDownPosition;
-
+        void Awake()
+        {
+            rectTransform = GetComponent<RectTransform>();
+        }
 
         public void SetupLongPressItemFn(BFDUILongPressController longPressController)
         {
             myIndex = transform.GetSiblingIndex();
-            rectTransform = GetComponent<RectTransform>();
             this.longPressController = longPressController;
         }
 
+
+
         public void OnPointerDown(PointerEventData eventData)
         {
-            print("pointer down");
             pointerDownID = eventData.pointerId;
-
-            //Only works in simulator 
-            longPressController.PointerDown(eventData.pointerId, Input.touches[pointerDownID].position, rectTransform);
-        }
-
-        public void FingerReleased()
-        {
-            transform.DOScale(Vector2.one, 0.2f).SetEase(Ease.OutCubic);
+            longPressController.PointerDown(pointerDownID, Input.touches[pointerDownID].position, rectTransform);
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            longPressController.PointerUp();
-            FingerReleased();
+            // longPressController.PointerUp();
         }
-
     }
 }

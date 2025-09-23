@@ -8,14 +8,12 @@ namespace BarbieFashionDesigner
     [CreateAssetMenu(fileName = "BFDGameData", menuName = "Barbie Fashion Designer/Game Data")]
     public class BFDGameDataSO : ScriptableObject
     {
-        public static bool isTestingMode = false;
 
         [System.Serializable]
         public class CharacterClass
         {
             public BFDConstants.Ethnicity ethnicity;
             public SerializedDictionary<BFDConstants.BodyType, BFDBarbieProfileSO> barbieSO;
-
         }
         [Header("Character Profiles")]
         public List<CharacterClass> barbieProfiles = new List<CharacterClass>();

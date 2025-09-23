@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using pblib;
 using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Video;
@@ -41,6 +42,10 @@ namespace BarbieFashionDesigner
         [SerializeField]
         private List<Sprite> m_sprites = new List<Sprite>();
 
+        [Space]
+        [SerializeField]
+        private Texture2D[] defaultPictures;
+
         private void Awake()
         {
             if (Instance == null)
@@ -75,8 +80,15 @@ namespace BarbieFashionDesigner
         /// </summary>
         public void SetupImageProvider()
         {
-            LoadImagePaths();
-            LoadInitialSprites();
+            StartCoroutine(LoadImagePathsCoroutine());
+        }
+
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.L))
+            {
+                CopyDefaultImagesFromInspector(Application.persistentDataPath + "/" + BFDConstants.ScrapbookFolder);
+            }
         }
 
         /// <summary>
@@ -108,23 +120,62 @@ namespace BarbieFashionDesigner
         //             totalPicturesCount = m_sprites_path.Count;
         //             print("Total Pictures Count: " + totalPicturesCount);
         //         }
-        public void LoadImagePaths()
+
+        private IEnumerator LoadImagePathsCoroutine()
         {
             m_sprites_path.Clear();
 
-            string directoryPath = Application.persistentDataPath + "/" + BFDConstants.ScrapbookFolder;
-            if (!Directory.Exists(directoryPath)) Directory.CreateDirectory(directoryPath);
-            print("path:" + directoryPath);
-            string[] allPath = Directory.GetFiles(directoryPath, "*.png");
-            m_sprites_path = allPath.ToList();
+            string directoryPath = Path.Combine(Application.persistentDataPath, BFDConstants.ScrapbookFolder);
+            if (!Directory.Exists(directoryPath))
+                Directory.CreateDirectory(directoryPath);
 
-            // Sort by creation time - newest first
-            m_sprites_path = m_sprites_path
+            // Wait until default images are copied
+            yield return StartCoroutine(CopyDefaultImagesFromInspector(directoryPath));
+
+            // Now load all paths
+            string[] allPath = Directory.GetFiles(directoryPath, "*.png");
+            m_sprites_path = allPath
                 .OrderByDescending(path => File.GetCreationTime(path))
                 .ToList();
 
             totalPicturesCount = m_sprites_path.Count;
-            print("Total Pictures Count: " + totalPicturesCount);
+            Debug.Log("Total Pictures Count: " + totalPicturesCount);
+
+            LoadInitialSprites();
+
+        }
+
+        private IEnumerator CopyDefaultImagesFromInspector(string targetDirectory)
+        {
+            for (int i = defaultPictures.Length - 1; i >= 0; i--) // reverse order
+            {
+                var tex = defaultPictures[i];
+                if (tex == null) continue;
+
+                if (BFDPlayerPrefManager.IsDefaultImageDeleted(tex.name))
+                    continue;
+
+                string targetPath = Path.Combine(targetDirectory, tex.name + ".png");
+
+                if (!File.Exists(targetPath))
+                {
+                    byte[] pngData = tex.EncodeToPNG();
+                    File.WriteAllBytes(targetPath, pngData);
+                    Debug.Log($"Copied default image: {tex.name} to {targetPath}");
+
+                    // Yield here to avoid freezing if there are many images
+                    yield return null;
+                }
+            }
+        }
+        public bool CheckIfDefaultImage(string imageName)
+        {
+            foreach (var tex in defaultPictures)
+            {
+                if (string.Compare(tex.name, imageName, true) == 0)
+                    return true;
+            }
+            return false;
         }
 
 

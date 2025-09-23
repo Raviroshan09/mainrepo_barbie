@@ -23,6 +23,7 @@ namespace BarbieFashionDesigner
         public string idleAnimation = "original_idle";
         public string lookingHatAnimation = "original_looking_up";
         public string hatWearAnimation = "original_outfit_bounce";
+        public string shoeBounceAnimation = "shoes_bounce";
         public bool introAnimSequence_loop = true;
 
         public List<AnimationClipData> introAnimSequenceData = new List<AnimationClipData>();
@@ -68,8 +69,8 @@ namespace BarbieFashionDesigner
 #if UNITY_EDITOR
             if (Input.GetKeyDown(KeyCode.B))
             {
-                GetComponent<CharacterAnimatorSequence>().PlayNextAnimation();
-
+                //GetComponent<CharacterAnimatorSequence>().PlayNextAnimation();
+                PlayBounceTest();
             }
             if (Input.GetKeyDown(KeyCode.P))
             {
@@ -248,7 +249,6 @@ namespace BarbieFashionDesigner
                 }
             }
 
-
             while (true)
             {
                 int randomIndex = GetRandomIndex(barbiePhotoStudioPoseAnimation_Actual.Count, ref lastIndex_barbiePhotoStudioPoseAnimation);
@@ -300,16 +300,28 @@ namespace BarbieFashionDesigner
             barbiePhotoStudioPoseAnimation_Actual.Clear();
         }
 
-        public void PlayBounceAnimation()
+        public void PlayTopBounceAnimation() { PlayBounceAnimation(hatWearAnimation); }
+        public void PlayShoeBounceAnimation() { PlayBounceAnimation(shoeBounceAnimation, 0); }
+
+
+        void PlayBounceAnimation(string animName, float transitionTime = 0.1f)
         {
             if (Time.timeSinceLevelLoad < .5f) return;
             print("Animation: PlayBounceAnimation >>-------------------------");
             //if (isOnCustomizationScreen) return;
             StopAllCoroutines();
             CancelInvoke();
-            PlayCrossFadeAnimaion(hatWearAnimation, 0.2f);
+            PlayCrossFadeAnimaion(animName, transitionTime);
             // float animLength = GetAnimationClipLength(anim, hatWearAnimation);
             // Invoke(nameof(StartGameplayAnimation), animLength + 0.1f);
+
+        }
+        void PlayBounceTest()
+        {
+            // StopAllCoroutines();
+            // CancelInvoke();
+            // print("Animation: PlayBounceTest >>-------------------------");
+            // anim.CrossFadeInFixedTime("bounceTest", 0);
 
         }
     }

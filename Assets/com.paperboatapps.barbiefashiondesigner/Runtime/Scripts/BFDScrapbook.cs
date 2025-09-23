@@ -200,12 +200,20 @@ namespace BarbieFashionDesigner
 
             if (File.Exists(path))
             {
-                print("Deleting file: " + path);
+                print("Deleting file from path: " + path);
                 File.Delete(path);
             }
             else
             {
                 print("File not found: " + path);
+            }
+
+            //Mark default image as deleted- if it is a default image
+            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(fileName);
+            if (BFDImageProvider.Instance.CheckIfDefaultImage(fileNameWithoutExt))
+            {
+                print("Marking default image as deleted: " + fileNameWithoutExt);
+                BFDPlayerPrefManager.SetDefaultImageAsDeleted(fileNameWithoutExt);
             }
 
             //As a image is deleted, we need to load the next image

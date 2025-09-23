@@ -55,7 +55,7 @@ namespace BarbieFashionDesigner
         public SerializedDictionary<ScriptableObject, ScriptableObject> bottomPattern_Dict;
 
         //[SerializeField] private GameObject bodyMask;
-        [SerializeField] private SpriteRenderer body_torso;
+        [SerializeField] private SpriteRenderer body_torso, body_legs;
 
         GameObject parentHolder;
 
@@ -266,17 +266,77 @@ namespace BarbieFashionDesigner
             }
         }
 
+        /// <summary>
+        /// These two function set/get the isNew'Item'Equipped  vaariable to false/true, currently used to show star particle on them if new item is equipped
+        /// </summary>
+        public void SetNewItemEquippedFalse()
+        {
+            isNewHatEquipped = false;
+            isNewGlassesEquipped = false;
+            isNewTopEquipped = false;
+            isNewBottomEquipped = false;
+            isNewJacketEquipped = false;
+            isNewShoeEquipped = false;
+
+            isNewTopPatternEquipped = false;
+            isNewBottomPatternEquipped = false;
+        }
+        public bool IsNewItemEquipped(BFDConstants.CustomizableItemsEnum itemEnum)
+        {
+            if (itemEnum == BFDConstants.CustomizableItemsEnum.Hat)
+            {
+                return isNewHatEquipped;
+            }
+            else if (itemEnum == BFDConstants.CustomizableItemsEnum.Glasses)
+            {
+                return isNewGlassesEquipped;
+            }
+            else if (itemEnum == BFDConstants.CustomizableItemsEnum.Top)
+            {
+                if (isNewTopEquipped || isNewTopPatternEquipped)
+                    return true;
+                else
+                    return false;
+            }
+            else if (itemEnum == BFDConstants.CustomizableItemsEnum.Bottom)
+            {
+                if (isNewBottomEquipped || isNewBottomPatternEquipped)
+                    return true;
+                else
+                    return false;
+            }
+            else if (itemEnum == BFDConstants.CustomizableItemsEnum.Jacket)
+            {
+                return isNewJacketEquipped;
+            }
+            else if (itemEnum == BFDConstants.CustomizableItemsEnum.Shoes)
+            {
+                return isNewShoeEquipped;
+            }
+            else
+            {
+                return false;
+            }
+        }
 
         #region Hat
         ScriptableObject lastHatSO;
+        bool isNewHatEquipped = false;
         void WearHat(ScriptableObject itemSO)
         {
+            if (itemSO == null)
+            {
+                RemoveHat();
+                return;
+            }
             if (itemSO == lastHatSO) return;
             lastHatSO = itemSO;
 
+            isNewHatEquipped = true;
+
             BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.hatSwitch);
 
-            bfdBarbieAnimation.PlayBounceAnimation();
+            bfdBarbieAnimation.PlayTopBounceAnimation();
             BFDHat_SO hatSO = itemSO as BFDHat_SO;
 
             Sprite hatSprite = hatSO.Get_HatSprite();
@@ -310,6 +370,7 @@ namespace BarbieFashionDesigner
         void RemoveHat()
         {
             lastHatSO = null;
+            isNewHatEquipped = false;
             if (hat_sr.sprite == null && hat_sr_back.sprite == null)
             {
                 return; // No hat to remove
@@ -327,14 +388,22 @@ namespace BarbieFashionDesigner
 
         #region Glasses
         ScriptableObject lastGlassesSO;
+        bool isNewGlassesEquipped = false;
         public void WearGlasses(ScriptableObject itemSO)
         {
+            if (itemSO == null)
+            {
+                RemoveGlasses();
+                return;
+            }
             if (itemSO == lastGlassesSO) return;
             lastGlassesSO = itemSO;
 
+            isNewGlassesEquipped = true;
+
             BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.sunglassesSwitch);
 
-            bfdBarbieAnimation.PlayBounceAnimation();
+            bfdBarbieAnimation.PlayTopBounceAnimation();
 
             BFDGlasses_SO glassesSO = itemSO as BFDGlasses_SO;
 
@@ -354,6 +423,7 @@ namespace BarbieFashionDesigner
         public void RemoveGlasses()
         {
             lastGlassesSO = null;
+            isNewGlassesEquipped = false;
             if (glasses_sr.sprite == null)
             {
                 return; // No glasses to remove
@@ -369,13 +439,20 @@ namespace BarbieFashionDesigner
         #region Shoes
 
         ScriptableObject lastShoeSO;
-
+        bool isNewShoeEquipped = false;
         public void WearShoes(ScriptableObject itemSO)
         {
+            if (itemSO == null)
+            {
+                RemoveShoes();
+                return;
+            }
             if (itemSO == lastShoeSO) return;
             lastShoeSO = itemSO;
 
-            bfdBarbieAnimation.PlayBounceAnimation();
+            isNewShoeEquipped = true;
+
+            bfdBarbieAnimation.PlayShoeBounceAnimation();
 
             BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.shoesSwitch);
 
@@ -417,6 +494,7 @@ namespace BarbieFashionDesigner
         public void RemoveShoes()
         {
             lastShoeSO = null;
+            isNewShoeEquipped = false;
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultShoe(true);
             shoes_sr_left.sprite = null;
             shoes_sr_left.enabled = false;
@@ -432,13 +510,21 @@ namespace BarbieFashionDesigner
         #region Tops
 
         ScriptableObject lastTopSO;
-
+        bool isNewTopEquipped = false;
         public void WearTop(ScriptableObject itemSO)
         {
+            if (itemSO == null)
+            {
+                RemoveTop();
+                return;
+            }
+
             if (itemSO == lastTopSO) return;
             lastTopSO = itemSO;
 
-            bfdBarbieAnimation.PlayBounceAnimation();
+            isNewTopEquipped = true;
+
+            bfdBarbieAnimation.PlayTopBounceAnimation();
 
             BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.topSwitch);
 
@@ -474,6 +560,7 @@ namespace BarbieFashionDesigner
         public void RemoveTop()
         {
             lastTopSO = null;
+            isNewTopEquipped = false;
             Destroy(crrTopHolder);
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultTop(true); // Ensure African hair bun is hidden when wearing a top
                                                                                      //bodyMask.SetActive(false);
@@ -533,13 +620,21 @@ namespace BarbieFashionDesigner
         #region Bottoms
 
         ScriptableObject lastBottomSO;
-
+        bool isNewBottomEquipped = false;
         public void WearBottom(ScriptableObject itemSO)
         {
+            if (itemSO == null)
+            {
+                RemoveBottom();
+                return;
+            }
+
             if (itemSO == lastBottomSO) return;
             lastBottomSO = itemSO;
 
-            bfdBarbieAnimation.PlayBounceAnimation();
+            isNewBottomEquipped = true;
+
+            bfdBarbieAnimation.PlayTopBounceAnimation();
 
             BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.bottomSwitch);
 
@@ -554,12 +649,15 @@ namespace BarbieFashionDesigner
             else
                 BFDUIManager.Instance.AlterPatternPallet(false);
 
+
             Setup_Cloth(ref crrBottomHolder, bottomsHolder, bottomSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Bottom);
             isLongFrock = bottomSO.isLongFrock;
 
             bool hasFrockElement = CheckIfFrockElement(bottomSO);
             if (hasFrockElement)
             {
+                AlterLegsMask(false);
+
                 Transform hipBone = characterBody.Get_HipBone();
                 int childCount = crrBottomHolder.transform.childCount;
 
@@ -580,6 +678,9 @@ namespace BarbieFashionDesigner
                     child.GetComponent<BFDBoneFollower>().SetLocalPosition();
                 }
             }
+            else
+                AlterLegsMask(true);//hide top part of legs, so skin is not visible 
+
 
             // Check if there's a pattern for the bottom
             if (bottomPattern_Dict.TryGetValue(itemSO, out ScriptableObject patternSO))
@@ -609,6 +710,7 @@ namespace BarbieFashionDesigner
         public void RemoveBottom()
         {
             lastBottomSO = null;
+            isNewBottomEquipped = false;
             Destroy(crrBottomHolder);
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultBottom(true); // Ensure African hair bun is hidden when wearing a top
 
@@ -623,13 +725,21 @@ namespace BarbieFashionDesigner
         #region Jackets
 
         ScriptableObject lastJacketSO;
-
+        bool isNewJacketEquipped = false;
         public void WearJacket(ScriptableObject itemSO)
         {
+            if (itemSO == null)
+            {
+                RemoveJacket();
+                return;
+            }
+
             if (itemSO == lastJacketSO) return;
             lastJacketSO = itemSO;
 
-            bfdBarbieAnimation.PlayBounceAnimation();
+            isNewJacketEquipped = true;
+
+            bfdBarbieAnimation.PlayTopBounceAnimation();
 
             BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.jacketSwitch);
 
@@ -645,6 +755,7 @@ namespace BarbieFashionDesigner
         public void RemoveJacket()
         {
             lastJacketSO = null;
+            isNewJacketEquipped = false;
             AlterTopMask(false);
             Destroy(crrJacketHolder);
             crrJacket_SO = null;
@@ -699,14 +810,21 @@ namespace BarbieFashionDesigner
         }
 
         #region Pattern Top
-
+        ScriptableObject lastTopPatternSO;
+        bool isNewTopPatternEquipped = false;
         void WearPattern_Top(ScriptableObject itemSO)
         {
+            if (itemSO == null) return;
+
             if (crrTopHolder == null) return;
             if (crrTop_SO.theme != BFDConstants.ThemesEnum.Default) return;
 
-            bfdBarbieAnimation.PlayBounceAnimation();
+            if (itemSO == lastTopPatternSO) return;
+            lastTopPatternSO = itemSO;
 
+            isNewTopPatternEquipped = true;
+
+            bfdBarbieAnimation.PlayTopBounceAnimation();
 
             BFDTopPattern_SO pattern_SO = itemSO as BFDTopPattern_SO;
 
@@ -725,6 +843,8 @@ namespace BarbieFashionDesigner
 
         void RemovePattern_Top()
         {
+            lastTopPatternSO = null;
+            isNewTopPatternEquipped = false;
             if (crrTopHolder == null) return;
 
             //Remove Texture
@@ -747,14 +867,23 @@ namespace BarbieFashionDesigner
         #endregion
 
         #region Pattern Bottom
+        ScriptableObject lastBottomPatternSO;
+        bool isNewBottomPatternEquipped = false;
 
         void WearPattern_Bottom(ScriptableObject itemSO)
         {
+            if (itemSO == null) return;
+
             if (crrBottomHolder == null) return;
             if (crrBottom_SO.theme != BFDConstants.ThemesEnum.Default) return;
 
+            if (itemSO == lastBottomPatternSO) return;
+            lastBottomPatternSO = itemSO;
 
-            bfdBarbieAnimation.PlayBounceAnimation();
+            isNewBottomPatternEquipped = true;
+
+
+            bfdBarbieAnimation.PlayTopBounceAnimation();
 
             BFDTopPattern_SO pattern_SO = itemSO as BFDTopPattern_SO;
 
@@ -773,6 +902,8 @@ namespace BarbieFashionDesigner
 
         void RemovePattern_Bottom()
         {
+            lastBottomPatternSO = null;
+            isNewBottomPatternEquipped = false;
             if (crrBottomHolder == null) return;
 
             //Remove Texture
@@ -1233,6 +1364,10 @@ namespace BarbieFashionDesigner
         void AlterBodyMask(bool isActive)
         {
             body_torso.GetComponent<SpriteRenderer>().material.SetFloat("_MaskOpacity", isActive ? 1 : 0);
+        }
+        void AlterLegsMask(bool isFrock)
+        {
+            body_legs.GetComponent<SpriteRenderer>().material.SetFloat("_MaskOpacity", isFrock ? 1 : 0);
         }
         void AlterTopMask(bool isActive)
         {

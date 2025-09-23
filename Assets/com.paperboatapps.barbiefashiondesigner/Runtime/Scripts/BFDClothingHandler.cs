@@ -171,16 +171,29 @@ namespace BarbieFashionDesigner
         public static bool wearingRandomOutfit = false;
         void Set_RandomOutfit_False() => wearingRandomOutfit = false;
 
+        int GetRandomOutfitThemeIndex()
+        {
+            int randomThemeIndex = 0;//Default theme
+            if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default && UnityEngine.Random.value < .4f)
+            {
+                randomThemeIndex = (int)BFDConstants.GetCurrentTheme();
+            }
+            return randomThemeIndex;
+        }
+
         public void WearRandomCloths()
         {
             wearingRandomOutfit = true;
             Invoke(nameof(Set_RandomOutfit_False), 0.5f);
 
+            int themeIndex = GetRandomOutfitThemeIndex();
+
             BFDGameManager.Instance.Play_RandomOutfitChangeEffect();
+
             //Hat
             if (UnityEngine.Random.value < .8f)
             {
-                ScriptableObject hat_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Hat);
+                ScriptableObject hat_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Hat, themeIndex);
                 BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Hat, hat_SO);
             }
             else
@@ -192,7 +205,7 @@ namespace BarbieFashionDesigner
             //Glasses
             if (UnityEngine.Random.value < .8f)
             {
-                ScriptableObject glasses_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Glasses);
+                ScriptableObject glasses_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Glasses, themeIndex);
                 BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Glasses, glasses_SO);
             }
             else
@@ -202,13 +215,13 @@ namespace BarbieFashionDesigner
 
 
             //Top
-            ScriptableObject top_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Top);
+            ScriptableObject top_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Top, themeIndex);
             BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Top, top_SO);
 
             //Jacket
             if (UnityEngine.Random.value < .6f)
             {
-                ScriptableObject jacket_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Jacket);
+                ScriptableObject jacket_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Jacket, themeIndex);
                 BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Jacket, jacket_SO);
             }
             else
@@ -218,19 +231,19 @@ namespace BarbieFashionDesigner
 
 
             //Bottom
-            ScriptableObject bottom_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Bottom);
+            ScriptableObject bottom_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Bottom, themeIndex);
             BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Bottom, bottom_SO);
 
             //Shoes
-            ScriptableObject shoes_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Shoes);
+            ScriptableObject shoes_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Shoes, themeIndex);
             BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Shoes, shoes_SO);
 
             //Patterns Top
-            ScriptableObject topPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Top);
+            ScriptableObject topPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Top, themeIndex);
             BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Top, topPatternSo);
 
             //Patterns Bottom
-            ScriptableObject bottomPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Bottom);
+            ScriptableObject bottomPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Bottom, themeIndex);
             BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Bottom, bottomPatternSo);
 
 
@@ -317,31 +330,45 @@ namespace BarbieFashionDesigner
                 Debug.Log($"No patterns found for {itemsEnum} in theme {BFDConstants.GetCurrentLanguage()}");
         }
 
-        ScriptableObject GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum itemEnum)
+        ScriptableObject GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum itemEnum, int themeIndex = -1)//-1 means random theme index
         {
-            int randomThemeIndex = 0;//Default theme
-            if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default && UnityEngine.Random.value < .35f)
+            if (themeIndex == -1)
             {
-                randomThemeIndex = (int)BFDConstants.GetCurrentTheme();
+                themeIndex = 0;
+                if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default && UnityEngine.Random.value < .4f)
+                {
+                    themeIndex = (int)BFDConstants.GetCurrentTheme();
+                }
             }
 
-            int randomItemIndex = UnityEngine.Random.Range(0, clothingDataSO.clothingData[randomThemeIndex].items[itemEnum].Length);
-            return clothingDataSO.clothingData[randomThemeIndex].items[itemEnum][randomItemIndex];
+
+
+            int totalItems = clothingDataSO.clothingData[themeIndex].items[itemEnum].Length;
+            if (totalItems == 0) return null;
+
+            int randomItemIndex = UnityEngine.Random.Range(0, clothingDataSO.clothingData[themeIndex].items[itemEnum].Length);
+            return clothingDataSO.clothingData[themeIndex].items[itemEnum][randomItemIndex];
         }
 
-        ScriptableObject GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum itemEnum)
+        ScriptableObject GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum itemEnum, int themeIndex = -1)//-1 means any random theme
         {
-            int randomThemeIndex = 0;//Default theme
+            if (themeIndex == -1)
+            {
+                themeIndex = 0;
+                if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default && UnityEngine.Random.value < .4f)
+                {
+                    if (clothingDataSO.clothingData[themeIndex].itemsPattern[itemEnum].Length > 0)//theme should have enough patterns, as some themes do not have patterns
+                    {
+                        themeIndex = (int)BFDConstants.GetCurrentTheme();
+                    }
+                }
+            }
 
-            //Patterns does not have themes
-            // if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default && UnityEngine.Random.value < .35f)
-            // {
-            //     randomThemeIndex = (int)BFDConstants.GetCurrentTheme();
-            // }
+            int totalItems = clothingDataSO.clothingData[themeIndex].itemsPattern[itemEnum].Length;
+            if (totalItems == 0) return null;
 
-            int randomItemIndex = UnityEngine.Random.Range(0, clothingDataSO.clothingData[randomThemeIndex].itemsPattern[itemEnum].Length);
-
-            return clothingDataSO.clothingData[randomThemeIndex].itemsPattern[itemEnum][randomItemIndex];
+            int randomItemIndex = UnityEngine.Random.Range(0, clothingDataSO.clothingData[themeIndex].itemsPattern[itemEnum].Length);
+            return clothingDataSO.clothingData[themeIndex].itemsPattern[itemEnum][randomItemIndex];
         }
 
         void SetupCameraZoom_Initial()
@@ -384,6 +411,7 @@ namespace BarbieFashionDesigner
 
         public void CustomizationScreenOpened()
         {
+            BFDCharacter.Instance.SetNewItemEquippedFalse();//No new item equipped as of now!!
             BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenOpened();
         }
         public void CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum itemsEnum)

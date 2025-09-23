@@ -66,21 +66,7 @@ namespace BarbieFashionDesigner
         }
 
 
-#if UNITY_EDITOR
 
-        void Update()
-        {
-            if (Input.GetKeyDown(KeyCode.G))
-            {
-                StartCoroutine(ScrollBackAnim_PatternIEnum());
-            }
-            else if (Input.GetKeyDown(KeyCode.H))
-            {
-                StartCoroutine(ScrollBackAnim_ClothIEnum());
-            }
-
-        }
-#endif
 
         #region Input Methods
 
@@ -408,48 +394,13 @@ namespace BarbieFashionDesigner
         IEnumerator animateClothAndPatternScrollBar;
         IEnumerator AnimateClothAndPatternScrollBar()
         {
-            StartCoroutine(ScrollBackAnim_ClothIEnum());
+            //StartCoroutine(ScrollBackAnim_ClothIEnum());
+            clothScrollView.GetComponent<BFDScrollBackAnimation>().AnimateScrollBar();
             yield return new WaitForSeconds(0.05f);
-            StartCoroutine(ScrollBackAnim_PatternIEnum());
+            // StartCoroutine(ScrollBackAnim_PatternIEnum());
+            patternScrollView.GetComponent<BFDScrollBackAnimation>().AnimateScrollBar();
         }
 
-
-        //Animating Pattern scroll bar 
-        IEnumerator ScrollBackAnim_PatternIEnum()//<-------------------------------------------
-        {
-            float ct = 0;
-            float nt;
-            float tot = animDuration_PatternScrollbar;
-            ScrollRect scrollRect = patternScrollView.GetComponent<ScrollRect>();
-            float startNormalizedPos = normalizedPosition_PatternScrollbar;
-            while (ct < tot)
-            {
-                ct += Time.deltaTime;
-                nt = animCurve_PatternScrollbar.Evaluate(ct / tot);
-                scrollRect.horizontalNormalizedPosition = Mathf.LerpUnclamped(startNormalizedPos, 0, nt);
-                yield return null;
-            }
-            scrollRect.horizontalNormalizedPosition = 0;
-        }
-
-        //Animating Cloth scroll bar
-        IEnumerator ScrollBackAnim_ClothIEnum()//<-------------------------------------------
-        {
-            float ct = 0;
-            float nt;
-            float tot = animDuration_ClothScrollbar;
-            ScrollRect scrollRect = clothScrollView.GetComponent<ScrollRect>();
-
-            float startNormalizedPos = normalizedPosition_ClothScrollbar;
-            while (ct < tot)
-            {
-                ct += Time.deltaTime;
-                nt = animCurve_ClothScrollbar.Evaluate(ct / tot);
-                scrollRect.horizontalNormalizedPosition = Mathf.LerpUnclamped(startNormalizedPos, 0, nt);
-                yield return null;
-            }
-            scrollRect.horizontalNormalizedPosition = 0;
-        }
         #endregion
 
         #endregion

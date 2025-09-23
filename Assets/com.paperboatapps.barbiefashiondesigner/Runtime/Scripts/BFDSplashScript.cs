@@ -26,7 +26,7 @@ namespace BarbieFashionDesigner
             Time.timeScale = 1f;
 
 #if !UNITY_EDITOR
-            BFDGameDataSO.isTestingMode = false;
+            BFDConstants.isTestingMode = false;
 #endif
 
             BFDPlayerPrefManager.IncrementLaunchCount();

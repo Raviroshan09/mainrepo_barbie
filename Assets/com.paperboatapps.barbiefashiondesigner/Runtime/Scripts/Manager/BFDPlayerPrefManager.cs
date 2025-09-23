@@ -15,17 +15,21 @@ namespace BarbieFashionDesigner
         public const string pref_DontForgotToSave_Studio = "BFDPref_DontForgotToSave_Studio";
         public const string pref_ClickOnRandomOutfit = "BFDPref_ClickOnRandomOutfit";
         public const string pref_LaunchCount = "BFDPref_LaunchCount";
+        public const string pref_IsDefaultImageDeleted = "BFDPref_IsDefaultImageDeleted";
 
 
 
         //Int
         public static void SetInt(string key, int value)
         {
+            Debug.Log("SET--->" + BFDConstants.prefPrefix + key);
+
             PBPlayerPrefs.SetInt(BFDConstants.prefPrefix + key, value);
         }
 
         public static int GetInt(string key, int defaultValue = 0)
         {
+            Debug.Log("GET--->" + BFDConstants.prefPrefix + key);
             return PBPlayerPrefs.GetInt(BFDConstants.prefPrefix + key, defaultValue);
         }
 
@@ -69,6 +73,7 @@ namespace BarbieFashionDesigner
         }
 
 
+        //Launch count
         public static void IncrementLaunchCount()
         {
             int count = GetInt(pref_LaunchCount, 0);
@@ -79,6 +84,18 @@ namespace BarbieFashionDesigner
         public static int GetLaunchCount()
         {
             return GetInt(pref_LaunchCount, 0);
+        }
+
+
+        //Default Image Delete Logic
+        public static bool IsDefaultImageDeleted(string imageName)
+        {
+            return GetInt(pref_IsDefaultImageDeleted + imageName) == 1;//1 means deleted
+        }
+
+        public static void SetDefaultImageAsDeleted(string imageName)
+        {
+            SetInt(pref_IsDefaultImageDeleted + imageName, 1);
         }
 
 

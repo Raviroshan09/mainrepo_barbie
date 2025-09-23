@@ -7,6 +7,8 @@ namespace BarbieFashionDesigner
 {
     public class BFDConstants
     {
+        public static bool isTestingMode = false;
+
         #region Variables
 
         public const string prefPrefix = "BarbieFashionDesigner_";//Prefix for all the player prefs, to avoid conflicts with other games
@@ -15,7 +17,6 @@ namespace BarbieFashionDesigner
 
         public static Ethnicity CURRENT_ETHNICITY;
         public static BodyType CURRENT_BODY_TYPE;
-
 
         private static ThemesEnum currentTheme = ThemesEnum.Default; // Default theme
         private static CustomLocale currentLocale = CustomLocale.English; // Default locale
