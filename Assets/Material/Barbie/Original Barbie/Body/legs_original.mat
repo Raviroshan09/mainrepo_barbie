@@ -49,6 +49,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: 2b1ff95818e7e48cb873d656ab3f10f3, type: 3}
         m_Scale: {x: 0.9, y: 0.9}
         m_Offset: {x: 0, y: 0}
+    - _UltimateMask:
+        m_Texture: {fileID: 2800000, guid: 5e1edfba11be84786b0d6c57415374b3, type: 3}
+        m_Scale: {x: 1, y: 0.56}
+        m_Offset: {x: 0, y: 0.72}
     m_Ints: []
     m_Floats:
     - _Alpha: 1
@@ -60,6 +64,7 @@ Material:
     - _EnablePatternScaling: 1
     - _HighlightPreservation: 0.8
     - _MaintainAspectRatio: 1
+    - _MaskOpacity: 1
     - _OverlayOpacity: 1
     - _PatternReferenceSize: 324.2
     - _PatternRotation: 0
