@@ -1395,6 +1395,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   animationDuration: 0.75
   normalizedPosition_OnStart: 0.2
+  startDelay: 0
   autoPlay: 1
 --- !u!1 &640382282
 GameObject:
@@ -2294,7 +2295,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 1662.7687}
+  m_SizeDelta: {x: 0, y: 1661.5511}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &824697081
 MonoBehaviour:
@@ -5912,6 +5913,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1973178293}
+  - component: {fileID: 1973178294}
   m_Layer: 5
   m_Name: 4 Add Stickers!
   m_TagString: Untagged
@@ -5944,6 +5946,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!111 &1973178294
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1973178292}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Animation: {fileID: 7400000, guid: 3e9985cdbb46349ea89d29171b5b19b9, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 3e9985cdbb46349ea89d29171b5b19b9, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_CullingType: 0
 --- !u!1 &1978765739
 GameObject:
   m_ObjectHideFlags: 0

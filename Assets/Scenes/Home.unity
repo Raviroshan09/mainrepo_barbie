@@ -383,7 +383,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5965550982719141574, guid: a79ec07ea638044598743f687bbec686, type: 3}
       propertyPath: m_Options.m_Options.Array.size
-      value: 2
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5965550982719141574, guid: a79ec07ea638044598743f687bbec686, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[2].m_Text
+      value: Christmas
       objectReference: {fileID: 0}
     - target: {fileID: 5965550984596099448, guid: a79ec07ea638044598743f687bbec686, type: 3}
       propertyPath: m_Name
