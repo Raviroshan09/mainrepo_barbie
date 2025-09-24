@@ -124,6 +124,17 @@ namespace BarbieFashionDesigner
             frock
         }
 
+
+        public enum SingleClickPref
+        {
+            Hat_SingleClick,
+            Glasses_SingleClick,
+            Top_SingleClick,
+            Jacket_SingleClick,
+            Bottom_SingleClick,
+            Shoes_SingleClick
+        }
+
         #endregion
 
         public static void SetCurrentLanguage(string languageCode)

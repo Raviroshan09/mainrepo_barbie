@@ -40,7 +40,8 @@ namespace BarbieFashionDesigner
 
         public void AnimateScrollBar()
         {
-            StartCoroutine(ScrollBackAnim_IEnum());
+            if (gameObject.activeInHierarchy)
+                StartCoroutine(ScrollBackAnim_IEnum());
         }
 
         IEnumerator ScrollBackAnim_IEnum()//<-------------------------------------------

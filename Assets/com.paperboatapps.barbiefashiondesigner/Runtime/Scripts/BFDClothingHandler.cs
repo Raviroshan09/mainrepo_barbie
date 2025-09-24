@@ -41,6 +41,8 @@ namespace BarbieFashionDesigner
         [Header("Clothing Database")]
         public BFDClothingDataSO clothingDataSO;
 
+        [Space]
+        public BFDStickerThemeIcon[] themeIcons;
 
 
         [Header("Runtime Variables")]
@@ -59,6 +61,14 @@ namespace BarbieFashionDesigner
             }
             SetupCameraZoom_Initial();
 
+        }
+
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                WearRandomCloths();
+            }
         }
 
 
@@ -413,6 +423,7 @@ namespace BarbieFashionDesigner
         {
             BFDCharacter.Instance.SetNewItemEquippedFalse();//No new item equipped as of now!!
             BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenOpened();
+            ChangeThemeIconVisibility(false);
         }
         public void CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
@@ -420,6 +431,15 @@ namespace BarbieFashionDesigner
 
             BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
             BFDPopupBarbie.Instance.PopupBarbie_CustomizationScreenClosed(itemsEnum);
+            ChangeThemeIconVisibility(true);
+        }
+
+        void ChangeThemeIconVisibility(bool x)
+        {
+            foreach (var icon in themeIcons)
+            {
+                icon.SetThemeIconTempVisiblity(x);
+            }
         }
     }
 }

@@ -19,6 +19,9 @@ namespace BarbieFashionDesigner
 
 
 
+        public const string pref_lastThemeIndex = "BFDPref_lastThemeIndex";
+
+
         //Int
         public static void SetInt(string key, int value)
         {
@@ -99,6 +102,23 @@ namespace BarbieFashionDesigner
         }
 
 
+
+
+        /// <summary>
+        /// Basically whenever new theme is set in the game, then we have to show some theme icon on category items
+        /// Those will be single click , once user click on it then it will be disappear 
+        /// enums are actually the PlayerPref keys
+        /// </summary>
+        public static void ActivateThemeItemClickPrefs()//Simply telling user to click on items and get rid of those theme icons
+        {
+            int totalEnums = System.Enum.GetNames(typeof(BFDConstants.SingleClickPref)).Length;
+
+            for (int i = 0; i < totalEnums; i++)
+            {
+                BFDConstants.SingleClickPref item = (BFDConstants.SingleClickPref)i;
+                SetInt(item.ToString(), 1);//1 means not clicked yet
+            }
+        }
 
     }
 }

@@ -178,6 +178,23 @@ namespace BarbieFashionDesigner
                         clothBtn_List[i].gameObject.SetActive(true);
                         clothBtn_List[i].GetComponent<Image>().sprite = crrClothSO.thumbnail;
 
+                        //Theme sticker handling
+                        GameObject sticker = clothBtn_List[i].transform.GetChild(0).gameObject;
+                        if (sticker != null)
+                        {
+                            BFDWearableBaseSO bFDWearableBaseSO = cloths_SO[i] as BFDWearableBaseSO;
+                            if (bFDWearableBaseSO.theme != BFDConstants.ThemesEnum.Default)
+                            {
+                                sticker.SetActive(true);
+                                sticker.GetComponent<Image>().sprite = BFDClothingHandler.Instance.clothingDataSO.GetThemeSticker(bFDWearableBaseSO.theme);
+                            }
+                            else
+                            {
+                                sticker.SetActive(false);
+                            }
+                        }
+
+
                         int index = i; // Capture the current index for the listener
                         clothBtn_List[i].onClick.RemoveAllListeners();
                         clothBtn_List[i].onClick.AddListener(() => SelectCloth(index));
@@ -210,6 +227,22 @@ namespace BarbieFashionDesigner
 
                         patterBtn_List[i].gameObject.SetActive(true);
                         patterBtn_List[i].GetComponent<Image>().sprite = crrPatternSO.thumbnail;
+
+                        //Theme sticker handling
+                        GameObject sticker = patterBtn_List[i].transform.GetChild(0).gameObject;
+                        if (sticker != null)
+                        {
+                            BFDWearableBaseSO bFDWearableBaseSO = patterns_SO[i] as BFDWearableBaseSO;
+                            if (bFDWearableBaseSO.theme != BFDConstants.ThemesEnum.Default)
+                            {
+                                sticker.SetActive(true);
+                                sticker.GetComponent<Image>().sprite = BFDClothingHandler.Instance.clothingDataSO.GetThemeSticker(bFDWearableBaseSO.theme);
+                            }
+                            else
+                            {
+                                sticker.SetActive(false);
+                            }
+                        }
 
                         int index = i; // Capture the current index for the listener
                         patterBtn_List[i].onClick.RemoveAllListeners();

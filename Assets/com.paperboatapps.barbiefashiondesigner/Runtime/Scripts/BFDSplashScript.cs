@@ -28,9 +28,9 @@ namespace BarbieFashionDesigner
 #if !UNITY_EDITOR
             BFDConstants.isTestingMode = false;
 #endif
-
             BFDPlayerPrefManager.IncrementLaunchCount();
         }
+
 
         IEnumerator Start()
         {
@@ -62,6 +62,21 @@ namespace BarbieFashionDesigner
             {
                 yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio", null);
                 Debug.Log("Language bundle loaded" + "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio");
+            }
+
+            //Check theme items 
+            BFDConstants.ThemesEnum crrTheme = BFDConstants.GetCurrentTheme();
+            int crrThemeIndex = (int)crrTheme;
+            if (crrThemeIndex != 0)
+            {
+                int lastThemeIndex = BFDPlayerPrefManager.GetInt(BFDPlayerPrefManager.pref_lastThemeIndex, 0);
+                if (lastThemeIndex != crrThemeIndex) //theme changed
+                {
+                    BFDPlayerPrefManager.SetInt(BFDPlayerPrefManager.pref_lastThemeIndex, crrThemeIndex);
+
+                    //mark all items of this theme as new
+                    BFDPlayerPrefManager.ActivateThemeItemClickPrefs();
+                }
             }
 
 

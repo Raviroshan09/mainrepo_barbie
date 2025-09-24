@@ -58,6 +58,10 @@ namespace BarbieFashionDesigner
         public Texture mask_top_curvy;
         public Vector2 mask_top_offset_curvy;
 
+        [Header("Theme Sticker")]
+        [SerializedDictionary("Theme", "sticker")]
+        public SerializedDictionary<BFDConstants.ThemesEnum, Sprite> themeSticker_Dict;
+
         [Header("-----------------------")]
         [Space]
         [Header("Runtime Patter")]
@@ -76,6 +80,15 @@ namespace BarbieFashionDesigner
             {
                 return (mask_top_original, mask_top_offset_original);
             }
+        }
+
+        public Sprite GetThemeSticker(BFDConstants.ThemesEnum theme)
+        {
+            if (themeSticker_Dict.ContainsKey(theme))
+            {
+                return themeSticker_Dict[theme];
+            }
+            return null;
         }
     }
 }
