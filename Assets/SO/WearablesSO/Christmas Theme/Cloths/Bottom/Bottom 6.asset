@@ -21,8 +21,7 @@ MonoBehaviour:
     _serializedList:
     - Key: 1
       Value:
-      - layerName: Pant
-        layerType: 6
+      - layerType: 6
         isPrimaryLayer: 1
         isSecondaryLayer: 0
         isMask: 0
@@ -34,10 +33,21 @@ MonoBehaviour:
         basePatternColor: {r: 1, g: 1, b: 1, a: 1}
         baseShapeTexture: {fileID: 2800000, guid: 2a8191740bb594f5cae8c2c21825cc24, type: 3}
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+      - layerType: 7
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: d578b98c85b394b288a8e8f940d6240b, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
     - Key: 0
       Value:
-      - layerName: Pant
-        layerType: 6
+      - layerType: 6
         isPrimaryLayer: 1
         isSecondaryLayer: 0
         isMask: 0
@@ -49,7 +59,17 @@ MonoBehaviour:
         basePatternColor: {r: 1, g: 1, b: 1, a: 1}
         baseShapeTexture: {fileID: 2800000, guid: 688fb627ca9aa4907935ae896a267699, type: 3}
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
-  isPants: 1
-  isFrock: 0
+      - layerType: 7
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
+        highlightTexture: {fileID: 0}
+        highlightColor: {r: 1, g: 1, b: 1, a: 1}
+        shadowTexture: {fileID: 0}
+        shadowColor: {r: 1, g: 1, b: 1, a: 1}
+        basePatternTexture: {fileID: 0}
+        basePatternColor: {r: 1, g: 1, b: 1, a: 1}
+        baseShapeTexture: {fileID: 2800000, guid: 8bc10c9c3dc834aa398f59e2e020c2af, type: 3}
+        baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
   isLongFrock: 0
   isApplyComboClr: 0
