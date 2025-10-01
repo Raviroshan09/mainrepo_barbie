@@ -66,7 +66,7 @@ public class WearableThumbnailAssigner : EditorWindow
 
         for (int i = 0; i < soList.Count; i++)
         {
-            soList[i].thumbnail = spriteList[i];
+            soList[i].Set_Thumbnail_Sprite(spriteList[i]);
             EditorUtility.SetDirty(soList[i]);
         }
 

@@ -7,7 +7,7 @@ public class TopKeywordRenamer : EditorWindow
     private string keyword = "Top";               // Default keyword
     private DefaultAsset targetFolder = null;     // Drag & drop folder here
 
-    [MenuItem("Tools/Rename Files By Keyword")]
+    [MenuItem("Tools/Remove front of Files By Keyword")]
     private static void ShowWindow()
     {
         GetWindow<TopKeywordRenamer>("Keyword Renamer");
@@ -15,7 +15,7 @@ public class TopKeywordRenamer : EditorWindow
 
     private void OnGUI()
     {
-        GUILayout.Label("Rename Files Containing Keyword", EditorStyles.boldLabel);
+        GUILayout.Label("Remove front of Files By Keyword", EditorStyles.boldLabel);
 
         // Keyword input
         keyword = EditorGUILayout.TextField("Keyword", keyword);
