@@ -42,8 +42,10 @@ namespace BarbieFashionDesigner
 
 
 #if KIDDOPIA
-            Destroy(reporter);
-#endif
+           reporter.SetActive(false);
+#elif !KIDDOPIA
+            reporter.SetActive(BFDConstants.isTestingMode);
+#endif  
 
             if (Instance == null)
             {
