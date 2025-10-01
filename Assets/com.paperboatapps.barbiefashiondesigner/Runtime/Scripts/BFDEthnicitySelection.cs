@@ -165,13 +165,10 @@ namespace BarbieFashionDesigner
         }
         void Event_GameExited()
         {
-            if (isGameSelectedEventCalled)
-            {
-                isGameSelectedEventCalled = false;
+            isGameSelectedEventCalled = false;
 
-                print("Analytic Event : Game Exited - BarbieFashionDesigner");
-                PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.GAME_EXITED_EVENT, new Dictionary<string, string> { { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
-            }
+            print("Analytic Event : Game Exited - BarbieFashionDesigner");
+            PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.GAME_EXITED_EVENT, new Dictionary<string, string> { { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
         }
 
         void Event_SubGameSelected(string subGameName)
