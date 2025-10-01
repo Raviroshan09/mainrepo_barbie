@@ -32,7 +32,9 @@ namespace BarbieFashionDesigner
         public AudioClip sunglassesSwitch;
         public AudioClip topSwitch;
         public AudioClip zoomOut;
-
+        public AudioClip bgSwitch;
+        public AudioClip stickerDelete;
+        public AudioClip photoDelete;
 
 
 

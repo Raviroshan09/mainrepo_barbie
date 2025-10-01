@@ -17,6 +17,7 @@ namespace BarbieFashionDesigner
         [SerializeField] SerializedDictionary<BFDConstants.CustomLocale, GameObject> localisedSplashTitleList;
 
         [SerializeField] private AudioMixer mixer;
+        [SerializeField] private string musicVolumeKey = "music_volume";
         [SerializeField] private float waitTime = 3f;
 
         [SerializeField] private Animation fadeAnim;
@@ -46,28 +47,27 @@ namespace BarbieFashionDesigner
             HandleMusic();
 #else
             Application.targetFrameRate = 60;
-            mixer.SetFloat("musicvolume", 0f);//music always on
+            mixer.SetFloat(musicVolumeKey, 0f);//music always on
 #endif
 
             //Setting Theme and language is done using 'Home' Scene
 
             //Load Theme Bundle
-            if ((int)BFDConstants.GetCurrentTheme() != 0 && ContentManager.Instance != null)
+            if ((int)BFDConstants.GetCurrentTheme() != 0)
             {
+                print("Splash ------->>>>>>>> :: " + "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower());
                 yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower(), null);
             }
 
             //Load Language Bundle
-            if (ContentManager.Instance != null)
-            {
-                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio", null);
-                Debug.Log("Language bundle loaded" + "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio");
-            }
+            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio", null);
+            Debug.Log("Language bundle loaded" + "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio");
+
 
             //Check theme items 
             BFDConstants.ThemesEnum crrTheme = BFDConstants.GetCurrentTheme();
             int crrThemeIndex = (int)crrTheme;
-            if (crrThemeIndex != 0)
+            if (true)//crrThemeIndex != 0)
             {
                 int lastThemeIndex = BFDPlayerPrefManager.GetInt(BFDPlayerPrefManager.pref_lastThemeIndex, 0);
                 if (lastThemeIndex != crrThemeIndex) //theme changed
@@ -119,13 +119,13 @@ namespace BarbieFashionDesigner
             PBAudioManager.Instance.StopBGMusic();
             if (PBPlayerPrefs.GetBool("PBSetting.MusicOn", true)) //music
             {
-                mixer.SetFloat("music_volume", 0f);
+                mixer.SetFloat(musicVolumeKey, 0f);
                 //float dbVolume = Mathf.Log10(volume) * 20;
                 //mixer.SetFloat("MasterVolume", dbVolume);
             }
             else
             {
-                mixer.SetFloat("music_volume", -80f);
+                mixer.SetFloat(musicVolumeKey, -80f);
             }
         }
 

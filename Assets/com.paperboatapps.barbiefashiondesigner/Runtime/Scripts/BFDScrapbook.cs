@@ -38,6 +38,8 @@ namespace BarbieFashionDesigner
         int imagePlacementIndex = 0;
         public static bool playPopupAnimAll = true;
 
+
+
         void Awake()
         {
             if (Instance == null)
@@ -287,6 +289,7 @@ namespace BarbieFashionDesigner
 
         public void BackToHome()
         {
+            DeleteBtnReleased();
             StartCoroutine(BlockScreenAndCloseCurtains());
             StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, 0.7f));
         }
@@ -339,6 +342,71 @@ namespace BarbieFashionDesigner
 
             // Optionally force layout rebuild if needed
             LayoutRebuilder.ForceRebuildLayoutImmediate(content as RectTransform);
+        }
+
+        public bool canWork_ClickToDeleteMechnanism = true;
+        public bool isDeleteBtnActive = false;
+        public GameObject deleteRemoveButton;
+        int shakingPictureCount = 0;
+        public void DeleteBtnPressed()
+        {
+            if (!canWork_ClickToDeleteMechnanism) return;
+
+            if (isDeleteBtnActive)
+            {
+                DeleteBtnReleased();
+                return;
+            }
+
+            isDeleteBtnActive = true;
+
+            BFDUILongPressController.Instance.canWork = false;
+            deleteRemoveButton.SetActive(true);
+            ShakePictures(true);
+        }
+
+        public void DeleteBtnReleased()
+        {
+            if (!canWork_ClickToDeleteMechnanism) return;
+
+            if (!isDeleteBtnActive) return;
+            isDeleteBtnActive = false;
+
+            BFDUILongPressController.Instance.canWork = true;
+
+
+            deleteRemoveButton.SetActive(false);
+            ShakePictures(false);
+        }
+
+        void ShakePictures(bool isShake)
+        {
+            for (int i = 0; i < content.childCount; i++)
+            {
+                if (content.GetChild(i).name.Contains("DottedBox") || !content.GetChild(i).gameObject.activeInHierarchy)
+                    continue;
+
+
+                Animation anim = content.GetChild(i).GetComponent<Animation>();
+                if (isShake)
+                {
+                    anim.Play("PictureShake");
+                    content.GetChild(i).GetComponent<BFDUILongPressItem>().ShowDeleteIcon(true);
+                }
+                else
+                {
+                    anim.Stop();
+                    content.GetChild(i).GetComponent<RectTransform>().localRotation = Quaternion.identity;
+                    content.GetChild(i).GetComponent<BFDUILongPressItem>().ShowDeleteIcon(false);
+                }
+                shakingPictureCount++;
+            }
+
+            if (shakingPictureCount == 0)
+            {
+                //No pictures to shake, so we can turn off the delete button
+                DeleteBtnReleased();
+            }
         }
 
 

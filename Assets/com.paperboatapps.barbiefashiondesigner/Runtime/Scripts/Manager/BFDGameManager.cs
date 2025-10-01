@@ -25,7 +25,7 @@ namespace BarbieFashionDesigner
         [SerializedDictionary("item", "particle")]
         public SerializedDictionary<BFDConstants.CustomizableItemsEnum, ParticleSystem> customizationParticles;
         public Vector2 hatOffset;//For particle
-
+        public GameObject reporter;
 
         void Awake()
         {
@@ -39,6 +39,12 @@ namespace BarbieFashionDesigner
 
 
 #endif
+
+
+#if KIDDOPIA
+            Destroy(reporter);
+#endif
+
             if (Instance == null)
             {
                 Instance = this;

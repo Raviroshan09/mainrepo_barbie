@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
+using System.Linq;
+using pblib;
 
 namespace BarbieFashionDesigner
 {
@@ -50,6 +52,77 @@ namespace BarbieFashionDesigner
         }
 
 
+
+        public override void SaveAssetsPath()
+        {
+#if UNITY_EDITOR
+
+            base.SaveAssetsPath();//Thumbnail
+
+
+            for (int i = 0; i < clothData_Dict.Count; i++)
+            {
+                var list = clothData_Dict.ElementAt(i).Value;
+                for (int j = 0; j < list.Count; j++)
+                {
+                    var data = list[j];
+                    data.SetHighlightTexturePath(UnityEditor.AssetDatabase.GetAssetPath(data.highlightTexture));
+                    data.SetShadowTexturePath(UnityEditor.AssetDatabase.GetAssetPath(data.shadowTexture));
+                    data.SetBasePatternTexturePath(UnityEditor.AssetDatabase.GetAssetPath(data.basePatternTexture));
+                    data.SetBaseShapeTexturePath(UnityEditor.AssetDatabase.GetAssetPath(data.baseShapeTexture));
+                }
+            }
+#endif
+        }
+
+        public override void LoadAssetsFromPath()
+        {
+            Debug.Log("LoadAssetsFromPath: Jackets");
+
+            base.LoadAssetsFromPath();//Thumbnail
+
+            for (int i = 0; i < clothData_Dict.Count; i++)
+            {
+                var list = clothData_Dict.ElementAt(i).Value;
+                for (int j = 0; j < list.Count; j++)
+                {
+                    var data = list[j];
+                    if (data.highlightTexture == null && !string.IsNullOrEmpty(data.GetHighlightTexturePath()))//Load from bundle
+                    {
+                        data.highlightTexture = PBAssetBundleManager._Instance.LoadAsset<Texture>(
+                             BFDConstants.gameName,
+                         "bfd_" + theme.ToString().ToLower(),
+                         data.GetHighlightTexturePath());
+
+                    }
+                    if (data.shadowTexture == null && !string.IsNullOrEmpty(data.GetShadowTexturePath()))//Load from bundle
+                    {
+                        data.shadowTexture = PBAssetBundleManager._Instance.LoadAsset<Texture>(
+                             BFDConstants.gameName,
+                         "bfd_" + theme.ToString().ToLower(),
+                         data.GetShadowTexturePath());
+
+                    }
+                    if (data.basePatternTexture == null && !string.IsNullOrEmpty(data.GetBasePatternTexturePath()))//Load from bundle
+                    {
+                        data.basePatternTexture = PBAssetBundleManager._Instance.LoadAsset<Texture>(
+                            BFDConstants.gameName,
+                         "bfd_" + theme.ToString().ToLower(),
+                         data.GetBasePatternTexturePath());
+
+                    }
+                    if (data.baseShapeTexture == null && !string.IsNullOrEmpty(data.GetBaseShapeTexturePath()))//Load from bundle
+                    {
+                        data.baseShapeTexture = PBAssetBundleManager._Instance.LoadAsset<Texture>(
+                             BFDConstants.gameName,
+                         "bfd_" + theme.ToString().ToLower(),
+                         data.GetBaseShapeTexturePath());
+
+                    }
+                }
+            }
+
+        }
 
 
 

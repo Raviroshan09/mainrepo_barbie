@@ -15,6 +15,7 @@ namespace BarbieFashionDesigner
     {
         [SerializeField] Button playBtn;
         [SerializeField] TMP_Dropdown langSelectDD, themeSelectDD;
+        public static bool firstLaunch = true;
 
         private void OnEnable()
         {
@@ -33,10 +34,20 @@ namespace BarbieFashionDesigner
 
         IEnumerator Start()
         {
-            string path = Application.streamingAssetsPath;
-            yield return PBAssetBundleManager._Instance.LoadBundleFromPath(path, "Fonts", "fonts", OnFontsLoaded);// (bool isLoaded) => { }
-            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), BFDConstants.gameName.ToLower(), OnAssetBundleLoaded);
+            if (firstLaunch)
+            {
+                firstLaunch = false;
+
+                SetLanguage(0);
+                SetTheme(0);
+
+                string path = Application.streamingAssetsPath;
+                yield return PBAssetBundleManager._Instance.LoadBundleFromPath(path, "Fonts", "fonts", OnFontsLoaded);// (bool isLoaded) => { }
+                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), BFDConstants.gameName.ToLower(), OnAssetBundleLoaded);
+
+            }
         }
+
 
         AsyncOperation async = null;
         void OnAssetBundleLoaded(bool isLoaded)
@@ -120,6 +131,11 @@ namespace BarbieFashionDesigner
             {
                 BFDConstants.SetCurrentTheme("christmas");
             }
+        }
+        public void EraseGameData()
+        {
+            PlayerPrefs.DeleteAll();
+            Debug.Log("Game data erased.");
         }
 
     }

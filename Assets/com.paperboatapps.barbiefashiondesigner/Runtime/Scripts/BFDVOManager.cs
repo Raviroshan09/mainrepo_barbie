@@ -78,10 +78,18 @@ namespace BarbieFashionDesigner
             lastEncouragement = Random.Range(0, 4);
         }
 
-        void Start()
+#if UNITY_EDITOR
+        void Update()
         {
-            //StartCoroutine(LoadBundlesForTesting());//Testing
+            if (Input.GetKeyDown(KeyCode.L))
+            {
+                StartCoroutine(LoadBundlesForTesting());//Testing
+                Invoke(nameof(LoadAll_AudioClips), 1f);
+
+            }
         }
+#endif
+
 
         public void Play_VoiceOver(VO_Enum voType, int index = -1)
         {
@@ -252,7 +260,6 @@ namespace BarbieFashionDesigner
 
         public AssetBundle audioBundle; // Must be loaded before use
 
-
         public void LoadAll_AudioClips()
         {
             print("LoadAll_AudioClips");
@@ -327,6 +334,14 @@ namespace BarbieFashionDesigner
             }
         }
 
+        /// <summary>
+        /// In this bundle is assumed to be loaded already, weather english or any other language
+        /// it just search for perticular VO , like awesome, amazing etc and load all variants of it.
+        /// Like in a game there are mulitple type of "Awesome" VO, so all will be loaded and stored in dictionary against that VO_Enum
+        /// </summary>
+        /// <param name="baseName"></param>
+        /// base name for example will be "awesome" , "amazing" etc
+        /// <returns></returns>
 
         List<AudioClip> LoadVoiceOverVariants(string baseName)
         {

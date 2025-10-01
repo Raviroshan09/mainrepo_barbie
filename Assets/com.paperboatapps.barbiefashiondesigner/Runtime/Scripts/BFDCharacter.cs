@@ -371,6 +371,8 @@ namespace BarbieFashionDesigner
         {
             lastHatSO = null;
             isNewHatEquipped = false;
+            Alter_AfricanHairBun(true);
+
             if (hat_sr.sprite == null && hat_sr_back.sprite == null)
             {
                 return; // No hat to remove
@@ -513,11 +515,11 @@ namespace BarbieFashionDesigner
         bool isNewTopEquipped = false;
         public void WearTop(ScriptableObject itemSO)
         {
-            if (itemSO == null)
-            {
-                RemoveTop();
-                return;
-            }
+            // if (itemSO == null)//can not remove top and bottom
+            // {
+            //     RemoveTop();
+            //     return;
+            // }
 
             if (itemSO == lastTopSO) return;
             lastTopSO = itemSO;
@@ -544,6 +546,7 @@ namespace BarbieFashionDesigner
 
             //bodyMask.SetActive(crrTop_SO.IsBodyMaskRequired());
             AlterBodyMask(crrTop_SO.IsBodyMaskRequired());
+            if (crrJacket_SO != null) AlterTopMask(crrJacket_SO.IsTopMaskRequired());
             HideTopArmsIfJacketOnTop(crrJacket_SO);
 
             // Check if there's a pattern for the top
@@ -623,11 +626,11 @@ namespace BarbieFashionDesigner
         bool isNewBottomEquipped = false;
         public void WearBottom(ScriptableObject itemSO)
         {
-            if (itemSO == null)
-            {
-                RemoveBottom();
-                return;
-            }
+            // if (itemSO == null)//can not remove top and bottom
+            // {
+            //     RemoveBottom();
+            //     return;
+            // }
 
             if (itemSO == lastBottomSO) return;
             lastBottomSO = itemSO;
@@ -658,7 +661,7 @@ namespace BarbieFashionDesigner
             {
                 AlterLegsMask(false);
 
-                Transform hipBone = characterBody.Get_HipBone();
+                Transform hipBone = characterBody.Get_FrockHolder();
                 int childCount = crrBottomHolder.transform.childCount;
 
                 List<GameObject> frockLayer = new List<GameObject>();

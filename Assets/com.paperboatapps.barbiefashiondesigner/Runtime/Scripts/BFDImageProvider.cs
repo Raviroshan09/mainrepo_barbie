@@ -224,6 +224,7 @@ namespace BarbieFashionDesigner
 
         public Sprite GetSprite_FromPath(int index)
         {
+            print("Getting sprite from path: " + index);
             string mPath = m_sprites_path[index];
             return GetSprite_FromPath(mPath);
         }
@@ -235,17 +236,19 @@ namespace BarbieFashionDesigner
 
         void ImageDeleted(string fileName)
         {
+            print("Image Deleted: " + fileName);
             for (int i = 0; i < m_sprites_path.Count; i++)
             {
                 string fName = Path.GetFileName(m_sprites_path[i]);
                 if (fName == fileName)//the file that is deleted
                 {
+                    print("Image Deleted: file found");
                     m_sprites_path.RemoveAt(i);//remove the path from the list
                     if (i < m_sprites.Count)
                     {
                         //removing the sprite from the list
                         m_sprites.RemoveAt(i);
-
+                        print("Image Deleted: setup");
                         //adding the new sprite to the list
 
                         if (m_sprites.Count < initialPictureCount && initialPictureCount - 1 < m_sprites_path.Count)

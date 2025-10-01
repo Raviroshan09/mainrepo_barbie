@@ -87,6 +87,7 @@ namespace BarbieFashionDesigner
         }
         public void Customize_Jacket()
         {
+            print("Customize_Jacket");
             BFDVOManager.instance.Play_VoiceOver(VO_Enum.Jackets);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Jacket);
         }
@@ -101,13 +102,25 @@ namespace BarbieFashionDesigner
             Customize_Item(BFDConstants.CustomizableItemsEnum.Shoes);
         }
 
-
+        BFDConstants.CustomizableItemsEnum itemEnum_loopBreak;
         //Final Method
         void Customize_Item(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
             if (BFDClothingHandler.Instance.isCustomizing) return;
+
+            itemEnum_loopBreak = itemsEnum;
             BFDClothingHandler.Instance.Customize_ItemFn(itemsEnum);
         }
+
+        public bool ShouldBreakNextLoop(BFDConstants.CustomizableItemsEnum itemsEnum)
+        {
+            if (itemsEnum == itemEnum_loopBreak)
+            {
+                return true;
+            }
+            return false;
+        }
+
         public void Customize_NextItem()
         {
             BFDClothingHandler.Instance.Customize_NextItem();
@@ -176,7 +189,7 @@ namespace BarbieFashionDesigner
                         BFDWearableBaseSO crrClothSO = cloths_SO[i] as BFDWearableBaseSO;
 
                         clothBtn_List[i].gameObject.SetActive(true);
-                        clothBtn_List[i].GetComponent<Image>().sprite = crrClothSO.thumbnail;
+                        clothBtn_List[i].GetComponent<Image>().sprite = crrClothSO.Get_Thumbnail_Sprite();
 
                         //Theme sticker handling
                         GameObject sticker = clothBtn_List[i].transform.GetChild(0).gameObject;
@@ -226,7 +239,7 @@ namespace BarbieFashionDesigner
                         BFDWearableBaseSO crrPatternSO = patterns_SO[i] as BFDWearableBaseSO;
 
                         patterBtn_List[i].gameObject.SetActive(true);
-                        patterBtn_List[i].GetComponent<Image>().sprite = crrPatternSO.thumbnail;
+                        patterBtn_List[i].GetComponent<Image>().sprite = crrPatternSO.Get_Thumbnail_Sprite();
 
                         //Theme sticker handling
                         GameObject sticker = patterBtn_List[i].transform.GetChild(0).gameObject;

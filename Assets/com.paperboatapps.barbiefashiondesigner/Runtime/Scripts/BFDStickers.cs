@@ -65,6 +65,8 @@ namespace BarbieFashionDesigner
 
         void DestorySticker()
         {
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.stickerDelete);
+
             GameObject smoke = Instantiate(BFDStickersManager.Instance.smokePuff, transform.position, Quaternion.identity, BFDStickersManager.Instance.smokePuff.transform.parent);
             smoke.SetActive(true);
             Destroy(smoke, 2f);

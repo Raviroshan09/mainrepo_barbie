@@ -72,16 +72,17 @@ namespace BarbieFashionDesigner
                 //GetComponent<CharacterAnimatorSequence>().PlayNextAnimation();
                 PlayBounceTest();
             }
-            if (Input.GetKeyDown(KeyCode.P))
+            if (Input.GetKeyDown(KeyCode.A))
             {
-                ChangePoseSequence();
+                //ChangePoseSequence();
+                PlayFeedbackAnim_Sequence();
             }
 #endif
         }
 
         public void StartGameplayAnimation()
         {
-            print("Animation: StartGameplayAnimation >>-------------------------");
+            //print("Animation: StartGameplayAnimation >>-------------------------");
             GetComponent<BFDCharacter>().GetBFDBarbieAppearance().SetShadowOpcity(1f);
 
             if (StartAnimationSequence != null)
@@ -95,13 +96,13 @@ namespace BarbieFashionDesigner
         IEnumerator StartAnimationSequence;
         IEnumerator AnimSequence()
         {
-            print("Animation:Starting");
+            //print("Animation:Starting");
             yield return new WaitForSeconds(.3f);
-            print("Animation:Starting2");
+            //print("Animation:Starting2");
 
             for (int i = 0; i < introAnimSequenceData.Count; i++)
             {
-                print("Animation: Intro Animation Sequence >> " + introAnimSequenceData[i].name);
+                //print("Animation: Intro Animation Sequence >> " + introAnimSequenceData[i].name);
                 PlayCrossFadeAnimaion(introAnimSequenceData[i].name, 0.2f);
                 yield return new WaitForSeconds(introAnimSequenceData[i].duration);
             }
@@ -115,7 +116,7 @@ namespace BarbieFashionDesigner
 
         public void BarbieClicked()
         {
-            print("Animation: Barbie Clicked ");
+            //print("Animation: Barbie Clicked ");
             if (isOnCustomizationScreen) return;
             // if (BarbieClickCoroutine != null)
             // {
@@ -196,7 +197,7 @@ namespace BarbieFashionDesigner
 
         public void RandomDressEquipped()
         {
-            print("Animation: RandomDressEquipped >>-------------------------");
+            //print("Animation: RandomDressEquipped >>-------------------------");
             CustomizationScreenOpened();
             CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum.Top);
         }
@@ -273,7 +274,7 @@ namespace BarbieFashionDesigner
         }
         void StopCoroutines(string id)
         {
-            print("Animation: Stopping coroutines for: " + id);
+            //print("Animation: Stopping coroutines for: " + id);
             StopAllCoroutines();
         }
 
@@ -307,7 +308,7 @@ namespace BarbieFashionDesigner
         void PlayBounceAnimation(string animName, float transitionTime = 0.1f)
         {
             if (Time.timeSinceLevelLoad < .5f) return;
-            print("Animation: PlayBounceAnimation >>-------------------------");
+            //print("Animation: PlayBounceAnimation >>-------------------------");
             //if (isOnCustomizationScreen) return;
             StopAllCoroutines();
             CancelInvoke();
@@ -323,6 +324,12 @@ namespace BarbieFashionDesigner
             // print("Animation: PlayBounceTest >>-------------------------");
             // anim.CrossFadeInFixedTime("bounceTest", 0);
 
+        }
+
+        public int testIndex = 0;
+        void PlayFeedbackAnim_Sequence()
+        {
+            PlayCrossFadeAnimaion(barbirFeedbackAnimation[testIndex], 0f);
         }
     }
 }

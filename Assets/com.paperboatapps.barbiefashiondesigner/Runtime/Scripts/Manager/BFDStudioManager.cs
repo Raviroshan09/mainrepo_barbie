@@ -108,6 +108,8 @@ namespace BarbieFashionDesigner
         int backgroundIndex = 0;
         public void ChangeBackground()
         {
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.bgSwitch);
+
             backgroundIndex = (backgroundIndex + 1) % backgroundSprites.Length;
             background.sprite = backgroundSprites[backgroundIndex];
             backgroundUI.sprite = backgroundSprites[backgroundIndex];

@@ -20,6 +20,8 @@ namespace BarbieFashionDesigner
 
         BFDBarbieFace barbieFace;
         [SerializeField] private Transform hipBone;
+        [SerializeField] private Transform frockHolder;
+
 
 
         public Transform Get_RootBone()
@@ -51,6 +53,10 @@ namespace BarbieFashionDesigner
         public Transform Get_HipBone()
         {
             return hipBone;
+        }
+        public Transform Get_FrockHolder()
+        {
+            return frockHolder;
         }
 
         public void PauseAnimator(bool pause)

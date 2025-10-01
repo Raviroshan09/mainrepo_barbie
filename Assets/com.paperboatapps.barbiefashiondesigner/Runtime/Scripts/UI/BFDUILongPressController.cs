@@ -11,6 +11,8 @@ namespace BarbieFashionDesigner
 {
     public class BFDUILongPressController : MonoBehaviour
     {
+        public static BFDUILongPressController Instance;
+        public bool canWork = true;
         public enum LongPressState
         {
             None,
@@ -66,6 +68,8 @@ namespace BarbieFashionDesigner
         public RectTransform deleteUI;
         public float deleteUIDistance = 300f;
         bool canDelete = false;
+        public Sprite deleteIcon_Open;
+        public Sprite deleteIcon_Closed;
 
         /// <summary>
         /// This is the function that will be called when the item is deleted.
@@ -84,6 +88,11 @@ namespace BarbieFashionDesigner
 
         void Awake()
         {
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+
 #if UNITY_EDITOR
             Application.targetFrameRate = 60;
 #endif
@@ -125,6 +134,8 @@ namespace BarbieFashionDesigner
         //Step 1: Select element to work with
         public void PointerDown(int pointerDownID, Vector2 pointerDownPosition, RectTransform rect)
         {
+            if (!canWork) return;
+
             if (longPressState == LongPressState.None)
             {
                 longPressState = LongPressState.Selecting;
@@ -209,6 +220,8 @@ namespace BarbieFashionDesigner
             if (longPressState == LongPressState.Holding) return;
             longPressState = LongPressState.Holding;
 
+            BFDScrapbook.Instance.canWork_ClickToDeleteMechnanism = false;
+
             scrollRect.enabled = false;
             layoutGroup.enabled = false;
 
@@ -239,6 +252,8 @@ namespace BarbieFashionDesigner
 
             targetRect.transform.localScale = Vector2.one * scaleSelectedFinal;
 
+            ChangeSiblingIndex_DeleteIcon(0);
+
             //Start the Movement
             ogPos = targetRect.position;
             if (MoveToCursorCoroutine != null) StopCoroutine(MoveToCursorCoroutine);
@@ -263,6 +278,8 @@ namespace BarbieFashionDesigner
                 targetRect.DOMove(ogPos, .25f);
             }
 
+            ChangeSiblingIndex_DeleteIcon(-1);
+
             Invoke(nameof(ResetEditing), .3f);
         }
         void ResetEditing()
@@ -272,6 +289,9 @@ namespace BarbieFashionDesigner
             scrollRect.enabled = true;
             layoutGroup.enabled = true;
             longPressState = LongPressState.None;
+
+            BFDScrapbook.Instance.canWork_ClickToDeleteMechnanism = true;
+
         }
 
         // void AlterEditing(bool status, RectTransform rect)
@@ -375,6 +395,8 @@ namespace BarbieFashionDesigner
         /// </summary>
         void DeleteTheItem()
         {
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.photoDelete);
+
             canDelete = false;
 
             //move all items except last one
@@ -385,21 +407,68 @@ namespace BarbieFashionDesigner
                 content.GetChild(i).GetComponent<RectTransform>().DOMove(uiElementsPosition[i], .25f).SetEase(Ease.OutBack);
             }
 
-
-
             deleteUI.DOScale(Vector2.one, 0.5f).SetEase(Ease.OutCubic);
             targetRect.DOScale(Vector2.zero, 0.5f).SetEase(Ease.OutCubic);
             targetRect.DOMove(deleteUI.position, 0.5f).SetEase(Ease.OutCubic).OnComplete(() =>
             {
-                StartCoroutine(DelteCourotine());
-
+                StartCoroutine(DeleteCourotine());
             });
+        }
+        public void DeleteTheItem_DirectClick(BFDUILongPressItem longPressItem)
+        {
+            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.photoDelete);
+
+            targetRect = longPressItem.rectTransform;
+
+
+            BFDScrapbook.Instance.DeleteBtnReleased();
+            SendDeleteFileEvent(longPressItem.name);
+
+
+            scrollRect.enabled = false;
+            layoutGroup.enabled = false;
+
+            //save all uiElementsPosition
+            uiElementsPosition = new Vector2[uiElements.Length];
+            for (int i = 0; i < uiElements.Length; i++)
+            {
+                uiElementsPosition[i] = uiElements[i].GetComponent<RectTransform>().position;
+            }
+
+            //Put "rect" to last position
+            targetRect.GetComponent<BFDUILongPressItem>().myIndex = targetRect.GetSiblingIndex();
+            targetRect.SetAsLastSibling();
+
+            targetRect.DOScale(Vector2.zero, 0.5f).SetEase(Ease.OutCubic).OnComplete(() =>
+            {
+                Destroy(targetRect.gameObject);
+
+                SetupUIElementsFn();
+                BFDScrapbook.Instance.SetInnerChildOffset(.25f);
+                for (int i = 0; i < uiElements.Length - 1; i++)
+                {
+                    ///print("moving all item" + uiElements[i].rectTransform.position + "||" + uiElementsPosition[i]);
+                    content.GetChild(i).GetComponent<RectTransform>().DOMove(uiElementsPosition[i], .25f).SetEase(Ease.OutBack);
+                }
+
+                StartCoroutine(DeleteCourotineIEnum(longPressItem));
+            });
+        }
+        IEnumerator DeleteCourotineIEnum(BFDUILongPressItem longPressItem)
+        {
+            yield return new WaitForSeconds(.5f);
+            scrollRect.enabled = true;
+            layoutGroup.enabled = true;
+
+
 
         }
+
         string currentImageName;
-        IEnumerator DelteCourotine()
+        IEnumerator DeleteCourotine()
         {
-            onItemDeleted?.Invoke(currentImageName);
+            ChangeDeleteIcon(false);
+            SendDeleteFileEvent(currentImageName);
             Destroy(targetRect.gameObject);
             yield return null;
 
@@ -407,7 +476,7 @@ namespace BarbieFashionDesigner
 
             DisableEditingFn();
         }
-
+        public void SendDeleteFileEvent(string imageName) => onItemDeleted?.Invoke(imageName);
 
         /// <summary>
         /// This function will be called when the user is holding the image on top of the deleteUI, or moved away from it.
@@ -420,6 +489,8 @@ namespace BarbieFashionDesigner
             {
                 targetRect.localScale = Vector2.Lerp(targetRect.localScale, Vector2.one * scaleOnDelete, Time.deltaTime * 10f);
                 deleteUI.localScale = Vector2.Lerp(deleteUI.localScale, Vector2.one * 1.5f, Time.deltaTime * 10f);
+                targetRect.GetComponent<CanvasGroup>().DOFade(.2f, .2f);
+                ChangeDeleteIcon(true);
                 // targetRect.DOScale(Vector2.one * 0.5f, 0.5f).SetEase(Ease.OutCubic);
                 // deleteUI.DOScale(Vector2.one * 1.5f, 0.5f).SetEase(Ease.OutCubic);
             }
@@ -427,10 +498,41 @@ namespace BarbieFashionDesigner
             {
                 targetRect.localScale = Vector2.Lerp(targetRect.localScale, Vector2.one * scaleSelectedFinal, Time.deltaTime * 10f);
                 deleteUI.localScale = Vector2.Lerp(deleteUI.localScale, Vector2.one, Time.deltaTime * 10f);
+                targetRect.GetComponent<CanvasGroup>().DOFade(1, .2f);
+
+                ChangeDeleteIcon(false);
                 // targetRect.DOScale(Vector2.one, 0.5f).SetEase(Ease.OutCubic);
                 // deleteUI.DOScale(Vector2.one, 0.5f).SetEase(Ease.OutCubic);
 
             }
+        }
+
+        void ChangeDeleteIcon(bool open)
+        {
+            if (open)
+            {
+                deleteUI.GetComponent<Image>().sprite = deleteIcon_Open;
+            }
+            else
+            {
+                deleteUI.GetComponent<Image>().sprite = deleteIcon_Closed;
+            }
+        }
+        int deleteSiblingIndex = -1;
+        void ChangeSiblingIndex_DeleteIcon(int index)
+        {
+            if (deleteSiblingIndex == -1)
+                deleteSiblingIndex = deleteUI.GetSiblingIndex();
+
+            if (index == -1)
+            {
+                if (deleteSiblingIndex != -1)
+                    deleteUI.SetSiblingIndex(deleteSiblingIndex);//Set original index
+            }
+            else
+                deleteUI.SetSiblingIndex(index);
+
+
         }
 
         /// <summary>

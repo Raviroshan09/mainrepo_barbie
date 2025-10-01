@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ namespace BarbieFashionDesigner
     public struct ClothingData
     {
         public BFDConstants.ThemesEnum theme;
+        public bool allowMixAndMatch;//On pressing random outfit, can this theme be mixed with default theme
 
         [SerializedDictionary("Item", "SO")]
         public SerializedDictionary<BFDConstants.CustomizableItemsEnum, BFDWearableBaseSO[]> items;
@@ -89,6 +91,38 @@ namespace BarbieFashionDesigner
                 return themeSticker_Dict[theme];
             }
             return null;
+        }
+
+
+
+        public void PopulateAllThemeAssets()
+        {
+            BFDConstants.ThemesEnum currentTheme = BFDConstants.GetCurrentTheme();
+            if (currentTheme != BFDConstants.ThemesEnum.Default)
+            {
+                for (int i = 0; i < clothingData.Length; i++)
+                {
+                    BFDConstants.ThemesEnum theme = clothingData[i].theme;
+                    if (theme == currentTheme)
+                    {
+                        //Items
+                        for (int j = 0; j < clothingData[i].items.Count; j++)//Hat, glasses  etc...
+                        {
+                            var allItems = clothingData[i].items.ElementAt(j).Value;
+                            for (int k = 0; k < allItems.Length; k++)//Individual items
+                            {
+                                var item = allItems[k];
+                                if (item != null)
+                                {
+                                    item.LoadAssetsFromPath();
+                                }
+                            }
+
+                        }
+                    }
+                }
+            }
+
         }
     }
 }
