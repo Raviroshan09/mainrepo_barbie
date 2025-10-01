@@ -65,8 +65,8 @@ namespace BarbieFashionDesigner
 
 
             //Check theme items 
-            BFDConstants.ThemesEnum crrTheme = BFDConstants.GetCurrentTheme();
-            int crrThemeIndex = (int)crrTheme;
+            BFDConstants.ThemesEnum crrThemeEnum = BFDConstants.GetCurrentTheme();
+            int crrThemeIndex = (int)crrThemeEnum;
             if (true)//crrThemeIndex != 0)
             {
                 int lastThemeIndex = BFDPlayerPrefManager.GetInt(BFDPlayerPrefManager.pref_lastThemeIndex, 0);
