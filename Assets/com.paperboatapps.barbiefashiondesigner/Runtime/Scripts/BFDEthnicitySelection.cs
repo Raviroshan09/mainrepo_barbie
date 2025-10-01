@@ -100,6 +100,8 @@ namespace BarbieFashionDesigner
 
         public void LoadScene_BackToHome()
         {
+            Event_GameExited();
+
             BFDScreenBlocker.instance.ActivateScreenBlocker(true);
 
             BFDCurtains.Instance.CloseCurtains();
@@ -123,6 +125,8 @@ namespace BarbieFashionDesigner
 
             }
 
+
+
 #if !KIDDOPIA
             StartCoroutine(LoadScene(BFDConstants.Scene_Home, .5f));
 #elif KIDDOPIA
@@ -133,7 +137,6 @@ namespace BarbieFashionDesigner
 
         IEnumerator ExitGame_Main()
         {
-            Event_GameExited();
             yield return new WaitForSeconds(.5f);//close curtains
 
             PBAssetBundleManager._Instance.UnloadAllBundlesForGame("BarbieFashionDesigner");
@@ -155,6 +158,12 @@ namespace BarbieFashionDesigner
         static bool isGameSelectedEventCalled = false;
         void Event_GameSelected()
         {
+            if (PBAnalytics.Instance == null)
+            {
+                print("PBAnalytics Instance is null. ");
+                return;
+            }
+
             if (!isGameSelectedEventCalled)
             {
                 isGameSelectedEventCalled = true;
@@ -165,7 +174,11 @@ namespace BarbieFashionDesigner
         }
         void Event_GameExited()
         {
-            isGameSelectedEventCalled = false;
+            if (PBAnalytics.Instance == null)
+            {
+                print("PBAnalytics Instance is null. ");
+                return;
+            }
 
             print("Analytic Event : Game Exited - BarbieFashionDesigner");
             PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.GAME_EXITED_EVENT, new Dictionary<string, string> { { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
@@ -173,6 +186,12 @@ namespace BarbieFashionDesigner
 
         void Event_SubGameSelected(string subGameName)
         {
+            if (PBAnalytics.Instance == null)
+            {
+                print("PBAnalytics Instance is null. ");
+                return;
+            }
+
             print("Analytic Event : Sub Game Selected - " + subGameName);
             PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.SUB_GAME_SELECTED_EVENT, new Dictionary<string, string> { { PBAnalytics.SUB_GAME_PROP_KEY, subGameName }, { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
         }
@@ -181,6 +200,12 @@ namespace BarbieFashionDesigner
 
         void Event_SubGameExited(string subGameName)
         {
+            if (PBAnalytics.Instance == null)
+            {
+                print("PBAnalytics Instance is null. ");
+                return;
+            }
+
             print("Analytic Event : Sub Game Exited - " + subGameName);
             PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.SUB_GAME_EXITED_EVENT, new Dictionary<string, string> { { PBAnalytics.SUB_GAME_PROP_KEY, subGameName }, { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
         }
