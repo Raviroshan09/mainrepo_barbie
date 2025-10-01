@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 0
   thumbnail: {fileID: 21300000, guid: 68c8c7f27b7e44648a3cc2017d3a3d8d, type: 3}
+  thumbnailPath: Assets/Source Files/Cloths/_Default Theme/Original/Bottom/Thumbnails/7.png
   theme: 0
   isLocked: 0
   createMissingEntries: 0
@@ -21,35 +22,47 @@ MonoBehaviour:
     _serializedList:
     - Key: 1
       Value:
-      - layerName: Pant
-        layerType: 6
+      - layerType: 6
         isPrimaryLayer: 1
         isSecondaryLayer: 0
         isMask: 0
         highlightTexture: {fileID: 2800000, guid: 6b0445879eb924cd59c4b512a4ac2a9c, type: 3}
+        highlightTexturePath: Assets/Source Files/Cloths/_Default Theme/Original/Bottom/Actual/Bottom
+          7/o_0006s_0000_Bottom_Base-1_Highlight.png
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: 7f899b2f450cb42869654bdb57433a7e, type: 3}
+        shadowTexturePath: Assets/Source Files/Cloths/_Default Theme/Original/Bottom/Actual/Bottom
+          7/o_0006s_0001_Bottom_Base-1_Multiply.png
         shadowColor: {r: 0.39215687, g: 0.49803922, b: 0.58431375, a: 1}
         basePatternTexture: {fileID: 2800000, guid: 8bbecb186f9934bd484442cf60f714c7, type: 3}
+        basePatternTexturePath: Assets/Source Files/Cloths/_Default Theme/Original/Bottom/Actual/Bottom
+          7/pattern.png
         basePatternColor: {r: 1, g: 1, b: 1, a: 1}
         baseShapeTexture: {fileID: 2800000, guid: 5c77bf7e1754d474f977791489fc54b6, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Original/Bottom/Actual/Bottom
+          7/o_0006s_0002_Bottom_Base-1.png
         baseShapeColor: {r: 0.43137255, g: 0.54509807, b: 0.62352943, a: 1}
     - Key: 0
       Value:
-      - layerName: Pant
-        layerType: 6
+      - layerType: 6
         isPrimaryLayer: 1
         isSecondaryLayer: 0
         isMask: 0
         highlightTexture: {fileID: 2800000, guid: e4a701c96213b40c69455782984450f0, type: 3}
+        highlightTexturePath: Assets/Source Files/Cloths/_Default Theme/Curvy/Bottom/Actual/Bottom
+          7/0_0022_Bottom7_Base-1_Highlight.png
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 2800000, guid: 028705e0f3c0a49b68f99c739a74e07a, type: 3}
+        shadowTexturePath: Assets/Source Files/Cloths/_Default Theme/Curvy/Bottom/Actual/Bottom
+          7/0_0023_Bottom7_Base-1_Multiply.png
         shadowColor: {r: 0.39215687, g: 0.49803922, b: 0.58431375, a: 1}
         basePatternTexture: {fileID: 2800000, guid: 2b31b3a6cb3544a239ebc0f2b5dee2df, type: 3}
+        basePatternTexturePath: Assets/Source Files/Cloths/_Default Theme/Curvy/Bottom/Actual/Bottom
+          7/pattern.png
         basePatternColor: {r: 1, g: 1, b: 1, a: 1}
         baseShapeTexture: {fileID: 2800000, guid: 4ad9c18647e7543d6808efd9cb5b4c00, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Curvy/Bottom/Actual/Bottom
+          7/0_0024_Bottom7_Base-1.png
         baseShapeColor: {r: 0.43137255, g: 0.54509807, b: 0.62352943, a: 1}
-  isPants: 1
-  isFrock: 0
   isLongFrock: 0
   isApplyComboClr: 0

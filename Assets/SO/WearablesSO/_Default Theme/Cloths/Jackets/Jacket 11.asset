@@ -14,121 +14,184 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 0
   thumbnail: {fileID: 21300000, guid: 33f60a78d484245d6bafa457f6d5c999, type: 3}
+  thumbnailPath: Assets/Source Files/Cloths/_Default Theme/Original/Jackets/Thumbnails/11.png
   theme: 0
   isLocked: 0
+  createMissingEntries: 0
   clothData_Dict:
     _serializedList:
     - Key: 1
       Value:
-      - layerName: arm l
-        layerType: 3
-        canHavePattern: 1
+      - layerType: 3
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 0, g: 0, b: 0, a: 0}
         basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: b60ead6f7310c42928c740c55e6344fd, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Original/Jackets/Actual/Jacket
+          11/jacket_arm L.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
-      - layerName: arm r
-        layerType: 1
-        canHavePattern: 1
+      - layerType: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 0, g: 0, b: 0, a: 0}
         basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: fe71a393cf7a545a48e26fdf1cec239f, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Original/Jackets/Actual/Jacket
+          11/jacket_arm R.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
-      - layerName: forearm l
-        layerType: 4
-        canHavePattern: 1
+      - layerType: 4
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 0, g: 0, b: 0, a: 0}
         basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: 7fcda123ff4284edb9c6b7780332f1c3, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Original/Jackets/Actual/Jacket
+          11/jacket_forearm L.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
-      - layerName: forearm r
-        layerType: 2
-        canHavePattern: 1
+      - layerType: 2
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 0, g: 0, b: 0, a: 0}
         basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: 19e39af09648c4d5a84dd15173292f5f, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Original/Jackets/Actual/Jacket
+          11/jacket_forearm_R_.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
-      - layerName: torso
-        layerType: 5
-        canHavePattern: 1
+      - layerType: 5
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 0, g: 0, b: 0, a: 0}
         basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: 84b199b8cec3244a89d5fc574176679e, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Original/Jackets/Actual/Jacket
+          11/jacket_torso.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
     - Key: 0
       Value:
-      - layerName: arm l
-        layerType: 3
-        canHavePattern: 1
+      - layerType: 3
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 0, g: 0, b: 0, a: 0}
         basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: e51041a3337cd440e83506a5b82d1024, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Curvy/Jackets/Actual/Jacket
+          11/0_0008_arm-L11.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
-      - layerName: arm r
-        layerType: 1
-        canHavePattern: 1
+      - layerType: 1
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 0, g: 0, b: 0, a: 0}
         basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: 96de77f3322b54b8f89d4d2f8bef80e7, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Curvy/Jackets/Actual/Jacket
+          11/0_0008_arm-R11.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
-      - layerName: forearm l
-        layerType: 4
-        canHavePattern: 1
+      - layerType: 4
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 0, g: 0, b: 0, a: 0}
         basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: f39be5f7993b4400ea9413705e2085e6, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Curvy/Jackets/Actual/Jacket
+          11/0_0008_forearm-L11.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
-      - layerName: forearm r
-        layerType: 2
-        canHavePattern: 1
+      - layerType: 2
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 0, g: 0, b: 0, a: 0}
         basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: 051ef813fa779413fbf00a9645811ace, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Curvy/Jackets/Actual/Jacket
+          11/0_0008_forearm-R11.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
-      - layerName: torso
-        layerType: 5
-        canHavePattern: 1
+      - layerType: 5
+        isPrimaryLayer: 1
+        isSecondaryLayer: 0
+        isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 0, g: 0, b: 0, a: 0}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 0, g: 0, b: 0, a: 0}
         basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 0, g: 0, b: 0, a: 0}
         baseShapeTexture: {fileID: 2800000, guid: 08ec32712bf63422bb789a2ff80fa8c0, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/_Default Theme/Curvy/Jackets/Actual/Jacket
+          11/jacket_torso_0010_11.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
+  isTopMaskRequired: 1

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clothingData:
   - theme: 0
+    allowMixAndMatch: 1
     items:
       _serializedList:
       - Key: 0
@@ -131,6 +132,7 @@ MonoBehaviour:
         - {fileID: 11400000, guid: 05a1b6864d95d4308bbb8126c051d9c3, type: 2}
         - {fileID: 11400000, guid: f2886f9394934452791b72ffe4c07bb1, type: 2}
         - {fileID: 11400000, guid: c566b6c492069434c9a174e22e38ac01, type: 2}
+        - {fileID: 11400000, guid: 2cff571138f7b408e826078b4e7bf281, type: 2}
         - {fileID: 11400000, guid: ce606fe02a8a843519d0715742a2c8de, type: 2}
         - {fileID: 11400000, guid: b6feb469fd5db4a91b21cd67c7f0b915, type: 2}
         - {fileID: 11400000, guid: 84050793ccdc34d878502c33c338ec86, type: 2}
@@ -176,6 +178,7 @@ MonoBehaviour:
         - {fileID: 11400000, guid: 05a1b6864d95d4308bbb8126c051d9c3, type: 2}
         - {fileID: 11400000, guid: f2886f9394934452791b72ffe4c07bb1, type: 2}
         - {fileID: 11400000, guid: c566b6c492069434c9a174e22e38ac01, type: 2}
+        - {fileID: 11400000, guid: 2cff571138f7b408e826078b4e7bf281, type: 2}
         - {fileID: 11400000, guid: ce606fe02a8a843519d0715742a2c8de, type: 2}
         - {fileID: 11400000, guid: b6feb469fd5db4a91b21cd67c7f0b915, type: 2}
         - {fileID: 11400000, guid: 84050793ccdc34d878502c33c338ec86, type: 2}
@@ -207,6 +210,7 @@ MonoBehaviour:
         - {fileID: 11400000, guid: 8d515295c2bda42fba939e2416e4c22a, type: 2}
         - {fileID: 11400000, guid: c663d0e7384db4a8b83871962187008f, type: 2}
   - theme: 1
+    allowMixAndMatch: 0
     items:
       _serializedList:
       - Key: 0
@@ -255,6 +259,7 @@ MonoBehaviour:
       - Key: 4
         Value: []
   - theme: 2
+    allowMixAndMatch: 1
     items:
       _serializedList:
       - Key: 0

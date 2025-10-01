@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 0
   thumbnail: {fileID: 21300000, guid: cd09b4ba3416847a686e6a20734836c0, type: 3}
+  thumbnailPath: Assets/Source Files/Cloths/Halloween Theme/Original/Bottom/Thumbnail/_0000s_0000s_0001_Haloween-4.png
   theme: 1
   isLocked: 0
   createMissingEntries: 0
@@ -21,35 +22,39 @@ MonoBehaviour:
     _serializedList:
     - Key: 1
       Value:
-      - layerName: Pants
-        layerType: 6
+      - layerType: 6
         isPrimaryLayer: 1
         isSecondaryLayer: 0
         isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 1, g: 1, b: 1, a: 1}
         basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 1, g: 1, b: 1, a: 1}
         baseShapeTexture: {fileID: 2800000, guid: 9a3c0876f356144459648f1ba2444248, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/Halloween Theme/Original/Bottom/Actual/Bottoms_0004_4.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
     - Key: 0
       Value:
-      - layerName: Pants
-        layerType: 6
+      - layerType: 6
         isPrimaryLayer: 1
         isSecondaryLayer: 0
         isMask: 0
         highlightTexture: {fileID: 0}
+        highlightTexturePath: 
         highlightColor: {r: 1, g: 1, b: 1, a: 1}
         shadowTexture: {fileID: 0}
+        shadowTexturePath: 
         shadowColor: {r: 1, g: 1, b: 1, a: 1}
-        basePatternTexture: {fileID: 2800000, guid: 0612187376a5042fa98ef3785819e19f, type: 3}
+        basePatternTexture: {fileID: 0}
+        basePatternTexturePath: 
         basePatternColor: {r: 1, g: 1, b: 1, a: 1}
         baseShapeTexture: {fileID: 2800000, guid: 3bb1290fe3af040fa896b69d372ec0aa, type: 3}
+        baseShapeTexturePath: Assets/Source Files/Cloths/Halloween Theme/Curvy/Bottom/Bottoms_0000s_0004_4.png
         baseShapeColor: {r: 1, g: 1, b: 1, a: 1}
-  isPants: 1
-  isFrock: 0
   isLongFrock: 0
   isApplyComboClr: 0
