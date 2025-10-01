@@ -44,7 +44,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: -908674914235882953, guid: 562eb2f81dd7d40b5829365a1f4c01ea, type: 2}
   m_audioClip: {fileID: 8300000, guid: 9fb0b97892edb4ee88bc0f3e6695aceb, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.3
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -193,6 +193,9 @@ MonoBehaviour:
   sunglassesSwitch: {fileID: 8300000, guid: 42f9df433f55847f19a8fb030176c64a, type: 3}
   topSwitch: {fileID: 8300000, guid: 3faf2f10fcd9348cea3ea2dd22f8935c, type: 3}
   zoomOut: {fileID: 8300000, guid: 5e75eea6decf54672afe7d299f4adec6, type: 3}
+  bgSwitch: {fileID: 8300000, guid: a04948f9f14254478a08d2bf06173134, type: 3}
+  stickerDelete: {fileID: 8300000, guid: b78e5d24bd6cb4e6299b59c48a5699fa, type: 3}
+  photoDelete: {fileID: 8300000, guid: fc2da30f62ab749f5ab2eeb33cc1fec4, type: 3}
 --- !u!82 &3601948503065198580
 AudioSource:
   m_ObjectHideFlags: 0

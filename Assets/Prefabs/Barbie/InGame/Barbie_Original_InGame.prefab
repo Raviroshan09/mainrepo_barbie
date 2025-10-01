@@ -1193,6 +1193,54 @@ MonoBehaviour:
   sortingOrderEnum: 2
   sortingOrder_Offset: 1
   animationOffset: 0
+--- !u!1 &4255987890677071422
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5416301910862466253}
+  - component: {fileID: 4016486715870759425}
+  m_Layer: 0
+  m_Name: FrockHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5416301910862466253
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4255987890677071422}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6610498538322812374}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4016486715870759425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4255987890677071422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 936130a74cc3b473aacb3dd4aadc7e0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leftThigh: {fileID: 5966591446993571766}
+  rightThigh: {fileID: 6611222750971997245}
+  frockHolder: {fileID: 5416301910862466253}
+  rotationOffset: -90
 --- !u!1 &4405123222077361927
 GameObject:
   m_ObjectHideFlags: 0
@@ -3011,6 +3059,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5435864134576097988, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6681519874687524137}
+    - targetCorrespondingSourceObject: {fileID: 5174269441843371158, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5416301910862466253}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 779875649821058459, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       insertIndex: 1
@@ -3154,6 +3205,7 @@ MonoBehaviour:
   shoe_left_Pivot: {fileID: 8610344321942883872}
   shoe_right_Pivot: {fileID: 4678184057856697078}
   hipBone: {fileID: 6610498538322812374}
+  frockHolder: {fileID: 5416301910862466253}
 --- !u!114 &5757608136452575561
 MonoBehaviour:
   m_ObjectHideFlags: 0
