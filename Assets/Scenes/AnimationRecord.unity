@@ -260,12 +260,16 @@ MonoBehaviour:
     isSecondaryLayer: 0
     isMask: 0
     highlightTexture: {fileID: 0}
+    highlightTexturePath: 
     highlightColor: {r: 0, g: 0, b: 0, a: 0}
     shadowTexture: {fileID: 0}
+    shadowTexturePath: 
     shadowColor: {r: 0, g: 0, b: 0, a: 0}
     basePatternTexture: {fileID: 0}
+    basePatternTexturePath: 
     basePatternColor: {r: 0, g: 0, b: 0, a: 0}
     baseShapeTexture: {fileID: 0}
+    baseShapeTexturePath: 
     baseShapeColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &19099790
 MonoBehaviour:
@@ -7616,6 +7620,7 @@ MonoBehaviour:
         zoomValue: 1.75
         zoomOffsetY: 0
   clothingDataSO: {fileID: 11400000, guid: 6fba70a001f2f49b58e83263be389ec7, type: 2}
+  themeIcons: []
   isCustomizing: 0
   crrItemEnum: 0
   crrItemList_Cloth: []
@@ -8937,6 +8942,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7736138767880362193, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5050
+      objectReference: {fileID: 0}
     - target: {fileID: 9203079343718508334, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -9041,7 +9050,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7273443979337305756, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
