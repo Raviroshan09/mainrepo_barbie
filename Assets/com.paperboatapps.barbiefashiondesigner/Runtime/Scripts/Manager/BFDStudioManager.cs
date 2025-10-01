@@ -14,7 +14,6 @@ namespace BarbieFashionDesigner
         public static BFDStudioManager Instance { get; private set; }
 
         public SpriteRenderer background;
-        public Image backgroundUI;
         public Sprite[] backgroundSprites;
 
         [Header("Panels")]
@@ -112,7 +111,6 @@ namespace BarbieFashionDesigner
 
             backgroundIndex = (backgroundIndex + 1) % backgroundSprites.Length;
             background.sprite = backgroundSprites[backgroundIndex];
-            backgroundUI.sprite = backgroundSprites[backgroundIndex];
         }
 
         public void ClickPicture()
