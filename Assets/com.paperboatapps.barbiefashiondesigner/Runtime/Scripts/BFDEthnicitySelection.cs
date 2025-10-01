@@ -91,9 +91,9 @@ namespace BarbieFashionDesigner
 
         public void LoadScene_BackToHome()
         {
-#if !Kiddopia
-            print("Loading Home Scene");
             BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+
+            BFDCurtains.Instance.CloseCurtains();
 
             if (BFDVOManager.instance != null)
             {
@@ -114,9 +114,24 @@ namespace BarbieFashionDesigner
 
             }
 
-            StartCoroutine(LoadScene(BFDConstants.Scene_Home, .25f));
+#if !KIDDOPIA
+            StartCoroutine(LoadScene(BFDConstants.Scene_Home, .5f));
+#elif KIDDOPIA
+            StartCoroutine(ExitGame_Main());
 #endif
         }
+
+
+        IEnumerator ExitGame_Main()
+        {
+            yield return new WaitForSeconds(.5f);//close curtains
+
+            PBAssetBundleManager._Instance.UnloadAllBundlesForGame("BarbieFashionDesigner");
+            PBSceneManager.Instance.PopSceneWithTransition();
+
+            Resources.UnloadUnusedAssets();
+        }
+
 
 
 
