@@ -22,6 +22,13 @@ namespace BarbieFashionDesigner
             {
                 Instance = this;
             }
+            Event_GameSelected();
+
+            if (callSubGameExitEvent)
+            {
+                callSubGameExitEvent = false;
+                Event_SubGameExited(BFDConstants.CURRENT_ETHNICITY.ToString());
+            }
         }
 
         void Start()
@@ -65,6 +72,8 @@ namespace BarbieFashionDesigner
             BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.GreatChoice, false);
 
             BFDConstants.CURRENT_ETHNICITY = (BFDConstants.Ethnicity)index;
+
+            Event_SubGameSelected(BFDConstants.CURRENT_ETHNICITY.ToString());
 
             yield return new WaitForSeconds(waitTime);//Button animation
             BFDCurtains.Instance.CloseCurtains();
@@ -124,6 +133,7 @@ namespace BarbieFashionDesigner
 
         IEnumerator ExitGame_Main()
         {
+            Event_GameExited();
             yield return new WaitForSeconds(.5f);//close curtains
 
             PBAssetBundleManager._Instance.UnloadAllBundlesForGame("BarbieFashionDesigner");
@@ -141,5 +151,35 @@ namespace BarbieFashionDesigner
             SceneManager.LoadScene(sceneName);
         }
 
+
+        static bool isGameSelectedEventCalled = false;
+        void Event_GameSelected()
+        {
+            if (!isGameSelectedEventCalled)
+            {
+                isGameSelectedEventCalled = true;
+                PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.GAME_SELECTED_EVENT, new Dictionary<string, string> { { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
+            }
+        }
+        void Event_GameExited()
+        {
+            if (isGameSelectedEventCalled)
+            {
+                isGameSelectedEventCalled = false;
+                PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.GAME_EXITED_EVENT, new Dictionary<string, string> { { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
+            }
+        }
+
+        void Event_SubGameSelected(string subGameName)
+        {
+            PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.SUB_GAME_SELECTED_EVENT, new Dictionary<string, string> { { PBAnalytics.SUB_GAME_PROP_KEY, subGameName }, { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
+        }
+
+        public static bool callSubGameExitEvent = false;
+
+        void Event_SubGameExited(string subGameName)
+        {
+            PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.SUB_GAME_EXITED_EVENT, new Dictionary<string, string> { { PBAnalytics.SUB_GAME_PROP_KEY, subGameName }, { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
+        }
     }
 }

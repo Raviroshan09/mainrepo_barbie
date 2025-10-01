@@ -62,6 +62,7 @@ namespace BarbieFashionDesigner
 
         public void LoadScene_Ethnicity()//Back to Ethnicity selection scene from body type selection
         {
+            BFDEthnicitySelection.callSubGameExitEvent = true;
             StartCoroutine(BlockScreenAndCloseCurtains());
             StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, .7f));
         }
