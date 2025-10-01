@@ -158,6 +158,8 @@ namespace BarbieFashionDesigner
             if (!isGameSelectedEventCalled)
             {
                 isGameSelectedEventCalled = true;
+
+                print("Analytic Event : Game Selected - BarbieFashionDesigner");
                 PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.GAME_SELECTED_EVENT, new Dictionary<string, string> { { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
             }
         }
@@ -166,12 +168,15 @@ namespace BarbieFashionDesigner
             if (isGameSelectedEventCalled)
             {
                 isGameSelectedEventCalled = false;
+
+                print("Analytic Event : Game Exited - BarbieFashionDesigner");
                 PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.GAME_EXITED_EVENT, new Dictionary<string, string> { { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
             }
         }
 
         void Event_SubGameSelected(string subGameName)
         {
+            print("Analytic Event : Sub Game Selected - " + subGameName);
             PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.SUB_GAME_SELECTED_EVENT, new Dictionary<string, string> { { PBAnalytics.SUB_GAME_PROP_KEY, subGameName }, { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
         }
 
@@ -179,6 +184,7 @@ namespace BarbieFashionDesigner
 
         void Event_SubGameExited(string subGameName)
         {
+            print("Analytic Event : Sub Game Exited - " + subGameName);
             PBAnalytics.Instance.TrackEventWithProps(PBAnalytics.SUB_GAME_EXITED_EVENT, new Dictionary<string, string> { { PBAnalytics.SUB_GAME_PROP_KEY, subGameName }, { PBAnalytics.GAME_PROP_KEY, "BarbieFashionDesigner" } });
         }
     }
