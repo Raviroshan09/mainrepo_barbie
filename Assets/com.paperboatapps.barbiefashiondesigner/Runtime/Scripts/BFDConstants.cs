@@ -7,7 +7,8 @@ namespace BarbieFashionDesigner
 {
     public class BFDConstants
     {
-        public static bool isTestingMode = false;
+        public static bool isTestingMode = true;
+        public static bool isFreeUser;
 
         #region Variables
 
@@ -133,6 +134,12 @@ namespace BarbieFashionDesigner
             Jacket_SingleClick,
             Bottom_SingleClick,
             Shoes_SingleClick
+        }
+
+        public enum ItemType
+        {
+            Free,
+            Paid
         }
 
         #endregion

@@ -14,7 +14,7 @@ namespace BarbieFashionDesigner
     public class Home : MonoBehaviour
     {
         [SerializeField] Button playBtn;
-        [SerializeField] TMP_Dropdown langSelectDD, themeSelectDD;
+        [SerializeField] TMP_Dropdown langSelectDD, themeSelectDD, userSelectDD;
         public static bool firstLaunch = true;
 
         private void OnEnable()
@@ -22,6 +22,7 @@ namespace BarbieFashionDesigner
             playBtn.onClick.AddListener(LoadMenu);
             langSelectDD.onValueChanged.AddListener(SetLanguage);
             themeSelectDD.onValueChanged.AddListener(SetTheme);
+            userSelectDD.onValueChanged.AddListener(SetUser);
         }
 
         private void OnDisable()
@@ -29,6 +30,7 @@ namespace BarbieFashionDesigner
             playBtn.onClick.RemoveListener(LoadMenu);
             langSelectDD.onValueChanged.RemoveListener(SetLanguage);
             themeSelectDD.onValueChanged.RemoveListener(SetTheme);
+            userSelectDD.onValueChanged.RemoveListener(SetUser);
         }
 
 
@@ -40,6 +42,7 @@ namespace BarbieFashionDesigner
 
                 SetLanguage(0);
                 SetTheme(0);
+                SetUser(0);
 
                 string path = Application.streamingAssetsPath;
                 yield return PBAssetBundleManager._Instance.LoadBundleFromPath(path, "Fonts", "fonts", OnFontsLoaded);// (bool isLoaded) => { }
@@ -136,6 +139,19 @@ namespace BarbieFashionDesigner
         {
             PlayerPrefs.DeleteAll();
             Debug.Log("Game data erased.");
+        }
+
+
+        void SetUser(int num)
+        {
+            if (num == 0)
+            {
+                BFDConstants.isFreeUser = true;
+            }
+            else if (num == 1)
+            {
+                BFDConstants.isFreeUser = false;
+            }
         }
 
     }
