@@ -11,6 +11,8 @@ namespace BarbieFashionDesigner
         public static BFDStickersManager Instance;
 
         [SerializeField] private Sprite[] stickers;
+        private int freeStickerCount = 2; //<<-- Change this value to set how many stickers are free
+
         [SerializeField] private BFDStickersHandle stickerHandle;
         RectTransform stickerRectTransform;
         public Vector2 randomStickerPositionArea = Vector2.zero;
@@ -60,6 +62,9 @@ namespace BarbieFashionDesigner
                 GameObject sticker = Instantiate(sticker_BottomPanel, StickerHolder_BottomPanel);
                 sticker.GetComponent<Image>().sprite = stickers[i];
                 sticker.SetActive(true);
+
+                bool isStickerLocked = i >= freeStickerCount;
+                BFDItemLockManager.ToggleLock_Stickers(sticker, isStickerLocked);
 
                 int num = i;
                 sticker.GetComponent<Button>().onClick.AddListener(() => AddSticker_OnPolaroid(stickers[num]));

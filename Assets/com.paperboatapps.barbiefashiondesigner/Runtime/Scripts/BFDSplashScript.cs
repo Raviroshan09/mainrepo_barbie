@@ -35,7 +35,10 @@ namespace BarbieFashionDesigner
 
         IEnumerator Start()
         {
+
 #if KIDDOPIA
+            BFDConstants.isFreeUser = !User.Instance.IsMember;
+
             //Get Theme from Kiddopia
             string crrTheme = ThemeManager.GetCurrentTheme();
             SetThemeInGame(crrTheme);

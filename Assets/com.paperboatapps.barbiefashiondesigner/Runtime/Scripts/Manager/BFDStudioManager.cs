@@ -47,6 +47,9 @@ namespace BarbieFashionDesigner
             clickPicturePanel.SetActive(true);
             addStickerPanel.SetActive(false);
 
+            BFDItemLockManager.ToggleLock_ChangeBG(bgSwapButtonAnim.gameObject, BFDConstants.isFreeUser);
+
+
             if (BFDCharacter.Instance != null) BFDCharacter.Instance.GetBFDBarbieAnimation().StartPhotoStudioPoseAnimation();
 
             //Check tutorial

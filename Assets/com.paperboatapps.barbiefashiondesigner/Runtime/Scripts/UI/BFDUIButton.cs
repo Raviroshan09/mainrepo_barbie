@@ -11,6 +11,7 @@ namespace BarbieFashionDesigner
     {
         Button mButton;
         public BFDUIButtonSO buttonSO;
+        [SerializeField] private bool canAnimate = true;
         [SerializeField] private bool canPlayClickSound = true;
 
         void Start()
@@ -30,12 +31,12 @@ namespace BarbieFashionDesigner
         public void OnPointerDown(PointerEventData eventData)
         {
             if (canPlayClickSound) BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.buttonClick);
-            AnimateScale(buttonSO.pointerUpScale, buttonSO.pointerDownScale, buttonSO.pointerDownDuration, buttonSO.pointerDownCurve);
+            if (canAnimate) AnimateScale(buttonSO.pointerUpScale, buttonSO.pointerDownScale, buttonSO.pointerDownDuration, buttonSO.pointerDownCurve);
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            AnimateScale(transform.localScale.x, buttonSO.pointerUpScale, buttonSO.pointerUpDuration, buttonSO.pointerUpCurve);
+            if (canAnimate) AnimateScale(transform.localScale.x, buttonSO.pointerUpScale, buttonSO.pointerUpDuration, buttonSO.pointerUpCurve);
         }
 
 
@@ -65,6 +66,16 @@ namespace BarbieFashionDesigner
 
             transform.localScale = Vector3.one * targetScale;
         }
+
+        public void Set_CanAnimate(bool canAnimate)
+        {
+            this.canAnimate = canAnimate;
+        }
+        public void Set_CanPlayClickSound(bool canPlayClickSound)
+        {
+            this.canPlayClickSound = canPlayClickSound;
+        }
+
 
 
     }

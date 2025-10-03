@@ -13,6 +13,7 @@ namespace BarbieFashionDesigner
         public BFDGameDataSO gameDataSO;
 
         public Transform playerHolder;
+
         [Header("Testing Variables")]
         public BFDConstants.Ethnicity testEthnicity;// Turn on testing in BFDGameDataSO to use this
         public BFDConstants.BodyType testBodyType; // Turn on testing in BFDGameDataSO to use this
@@ -30,21 +31,19 @@ namespace BarbieFashionDesigner
         void Awake()
         {
 #if UNITY_EDITOR
-
+            BFDConstants.isFreeUser = true;
             if (BFDConstants.isTestingMode)
             {
                 BFDConstants.CURRENT_ETHNICITY = testEthnicity;
                 BFDConstants.CURRENT_BODY_TYPE = testBodyType;
             }
-
-
 #endif
 
 
 #if KIDDOPIA
-           reporter.SetActive(false);
+            if(reporter!=null)Destroy(reporter);
 #elif !KIDDOPIA
-            reporter.SetActive(BFDConstants.isTestingMode);
+            if (reporter != null) reporter.SetActive(BFDConstants.isTestingMode);
 #endif  
 
             if (Instance == null)
@@ -55,6 +54,7 @@ namespace BarbieFashionDesigner
             {
                 Destroy(gameObject);
             }
+
         }
 
 

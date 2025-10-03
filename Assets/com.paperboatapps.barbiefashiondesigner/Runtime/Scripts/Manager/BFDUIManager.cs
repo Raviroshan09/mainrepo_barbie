@@ -49,6 +49,11 @@ namespace BarbieFashionDesigner
         [SerializeField] private float animDuration_ClothScrollbar = 0.5f;
         [SerializeField] private float normalizedPosition_ClothScrollbar = 0.5f;
 
+        [Header("Lock Panel")]
+        [SerializeField]
+        private GameObject randomOutfitButton_Main;
+        [SerializeField]
+        private GameObject randomOutfitButton_Category;
 
 
         void Awake()
@@ -64,9 +69,12 @@ namespace BarbieFashionDesigner
 
             SetupPool();
         }
+        void Start()
+        {
+            BFDItemLockManager.ToggleLock_RandomOutfit(randomOutfitButton_Main, BFDConstants.isFreeUser);
+            BFDItemLockManager.ToggleLock_RandomOutfit_Category(randomOutfitButton_Category, BFDConstants.isFreeUser);
 
-
-
+        }
 
         #region Input Methods
 
@@ -181,12 +189,19 @@ namespace BarbieFashionDesigner
                         AddButtonToPool(clothBtn_List, clothBtn_Prefab, clothBtn_Parent);
                     }
                 }
+                OverrideLockLogicSetup();
 
                 for (int i = 0; i < clothBtn_List.Count; i++)
                 {
                     if (i < cloths_SO.Length)
                     {
                         BFDWearableBaseSO crrClothSO = cloths_SO[i] as BFDWearableBaseSO;
+                        bool isLocked = IsItemLocked(crrClothSO);
+
+                        //Temp
+                        if (BFDConstants.isFreeUser) isLocked = OverrideTheLockLogic(isLocked);
+
+                        BFDItemLockManager.ToggleLock_Cloths(clothBtn_List[i].gameObject, isLocked);
 
                         clothBtn_List[i].gameObject.SetActive(true);
                         clothBtn_List[i].GetComponent<Image>().sprite = crrClothSO.Get_Thumbnail_Sprite();
@@ -237,6 +252,8 @@ namespace BarbieFashionDesigner
                     if (i < patterns_SO.Length)
                     {
                         BFDWearableBaseSO crrPatternSO = patterns_SO[i] as BFDWearableBaseSO;
+                        bool isLocked = IsItemLocked(crrPatternSO);
+                        BFDItemLockManager.ToggleLock_Patterns(patterBtn_List[i].gameObject, isLocked);
 
                         patterBtn_List[i].gameObject.SetActive(true);
                         patterBtn_List[i].GetComponent<Image>().sprite = crrPatternSO.Get_Thumbnail_Sprite();
@@ -286,6 +303,7 @@ namespace BarbieFashionDesigner
             BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.selectionScreenSlideIn);
 
         }
+
         IEnumerator ShowColorPelleteTutorial(float waitTime = .5f)
         {
             yield return new WaitForSeconds(waitTime);
@@ -475,5 +493,51 @@ namespace BarbieFashionDesigner
             }
 
         }
+
+        bool IsItemLocked(BFDWearableBaseSO bFDWearableBaseSO)
+        {
+            if (BFDConstants.isFreeUser)
+            {
+                if (bFDWearableBaseSO.itemType == BFDConstants.ItemType.Free)
+                {
+                    return false;
+                }
+                else //Paid item
+                {
+                    return true;
+                }
+            }
+            else //Paid user
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// This funciton is used to make the unlocked thing locked if any lock thing comes before that
+        /// for ex. halloween theme 2 item is unlcoked other are locked, now in default them no matter there state evreythign will be locked
+        /// </summary>
+
+        bool overrideNow = false;
+
+        void OverrideLockLogicSetup()
+        {
+            overrideNow = false;
+        }
+        bool OverrideTheLockLogic(bool isLocked)
+        {
+            if (isLocked) overrideNow = true;
+
+            if (!overrideNow)
+            {
+                return isLocked;
+            }
+            else
+            {
+                return true;
+            }
+        }
+
+
     }
 }

@@ -87,7 +87,7 @@ namespace BarbieFashionDesigner
         [HideInInspector]
         public string thumbnailPath; // Used only in editor script
         public BFDConstants.ThemesEnum theme;
-        public bool isLocked;
+        public BFDConstants.ItemType itemType = BFDConstants.ItemType.Paid;
 
 
         //For Tops, Bottoms and jacket only
