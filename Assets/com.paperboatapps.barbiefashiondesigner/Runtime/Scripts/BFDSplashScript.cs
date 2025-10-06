@@ -35,7 +35,6 @@ namespace BarbieFashionDesigner
 
         IEnumerator Start()
         {
-
 #if KIDDOPIA
             BFDConstants.isFreeUser = !User.Instance.IsMember;
 
@@ -58,13 +57,17 @@ namespace BarbieFashionDesigner
             //Load Theme Bundle
             if ((int)BFDConstants.GetCurrentTheme() != 0)
             {
-                print("Splash ------->>>>>>>> :: " + "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower());
-                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower(), null);
+                //print("Splash ------->>>>>>>> :: " + "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower());
+                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower() + "_free", null);
+                if (!BFDConstants.isFreeUser)
+                {
+                    yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_paid", "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower() + "_paid", null);
+                }
             }
 
             //Load Language Bundle
-            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio", null);
-            Debug.Log("Language bundle loaded" + "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio");
+            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio", null);
+            //Debug.Log("Language bundle loaded" + "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio");
 
 
             //Check theme items 
@@ -143,6 +146,8 @@ namespace BarbieFashionDesigner
                 Debug.LogError("Localised splash title not found for language code: " + BFDConstants.GetCurrentLanguage());
             }
         }
+
+
 
         #endregion
     }

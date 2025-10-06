@@ -24,18 +24,21 @@ namespace BarbieFashionDesigner
             lockIcon.SetActive(isLocked);
 
             Button outfitButton = clothBtn.GetComponent<Button>();
-            GameObject themeIcon = clothBtn.transform.GetChild(1).gameObject;
+            GameObject themeIcon = clothBtn.transform.GetChild(0).gameObject;
+            BFDUIButton bfdBtn = clothBtn.GetComponent<BFDUIButton>();
 
             if (isLocked)
             {
                 outfitButton.interactable = false;
-                themeIcon.GetComponent<Image>().color = Color.grey;
+                //themeIcon.GetComponent<Image>().color = Color.grey;
+                bfdBtn.showLockPopupOnClick = true;
 
             }
             else
             {
                 outfitButton.interactable = true;
-                themeIcon.GetComponent<Image>().color = Color.white;
+                //themeIcon.GetComponent<Image>().color = Color.white;
+                bfdBtn.showLockPopupOnClick = false;
 
             }
         }
@@ -45,18 +48,20 @@ namespace BarbieFashionDesigner
             lockIcon.SetActive(isLocked);
 
             Button outfitButton = patternBtn.GetComponent<Button>();
-            GameObject themeIcon = patternBtn.transform.GetChild(1).gameObject;
+            GameObject themeIcon = patternBtn.transform.GetChild(0).gameObject;
+            BFDUIButton bfdBtn = patternBtn.GetComponent<BFDUIButton>();
 
             if (isLocked)
             {
                 outfitButton.interactable = false;
-                themeIcon.GetComponent<Image>().color = Color.grey;
-
+                //themeIcon.GetComponent<Image>().color = Color.grey;
+                bfdBtn.showLockPopupOnClick = true;
             }
             else
             {
                 outfitButton.interactable = true;
-                themeIcon.GetComponent<Image>().color = Color.white;
+                //themeIcon.GetComponent<Image>().color = Color.white;
+                bfdBtn.showLockPopupOnClick = false;
             }
         }
 
@@ -70,6 +75,7 @@ namespace BarbieFashionDesigner
 
         public static void ToggleLock_RandomOutfit(GameObject randomOutfitBtn, bool isLocked)
         {
+            print("ToggleLock_RandomOutfit: " + isLocked);
             GameObject lockIcon = randomOutfitBtn.transform.GetChild(0).gameObject;
             lockIcon.SetActive(isLocked);
 
@@ -79,11 +85,13 @@ namespace BarbieFashionDesigner
             {
                 outfitButton.interactable = false;
                 bfdBtn.Set_CanAnimate(false);
+                bfdBtn.showLockPopupOnClick = true;
             }
             else
             {
                 outfitButton.interactable = true;
                 bfdBtn.Set_CanAnimate(true);
+                bfdBtn.showLockPopupOnClick = false;
             }
         }
         public static void ToggleLock_RandomOutfit_Category(GameObject randomOutfitBtn, bool isLocked)
@@ -96,14 +104,20 @@ namespace BarbieFashionDesigner
             if (isLocked)
             {
                 outfitButton.interactable = false;
+
                 bfdBtn.Set_CanAnimate(false);
                 bfdBtn.Set_CanPlayClickSound(false);
+                bfdBtn.showLockPopupOnClick = true;
+
             }
             else
             {
                 outfitButton.interactable = true;
+
                 bfdBtn.Set_CanAnimate(true);
                 bfdBtn.Set_CanPlayClickSound(true);
+                bfdBtn.showLockPopupOnClick = false;
+
             }
         }
 
@@ -119,14 +133,19 @@ namespace BarbieFashionDesigner
             lockIcon.SetActive(isLocked);
 
             Button outfitButton = stickerBtn.GetComponent<Button>();
+            BFDUIButton bfdBtn = stickerBtn.GetComponent<BFDUIButton>();
 
             if (isLocked)
             {
                 outfitButton.interactable = false;
+                bfdBtn.showLockPopupOnClick = true;
+
             }
             else
             {
                 outfitButton.interactable = true;
+                bfdBtn.showLockPopupOnClick = false;
+
             }
         }
 
@@ -147,11 +166,13 @@ namespace BarbieFashionDesigner
             {
                 outfitButton.interactable = false;
                 bfdBtn.Set_CanAnimate(false);
+                bfdBtn.showLockPopupOnClick = true;
             }
             else
             {
                 outfitButton.interactable = true;
                 bfdBtn.Set_CanAnimate(true);
+                bfdBtn.showLockPopupOnClick = false;
             }
         }
     }

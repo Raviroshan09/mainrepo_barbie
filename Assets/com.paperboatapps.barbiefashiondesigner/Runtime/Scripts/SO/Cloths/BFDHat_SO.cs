@@ -1,5 +1,6 @@
 using UnityEngine;
 using pblib;
+using UnityEditor;
 namespace BarbieFashionDesigner
 {
     [CreateAssetMenu(fileName = "Hat", menuName = "Barbie Fashion Designer/Clothing/Hat")]
@@ -57,5 +58,34 @@ namespace BarbieFashionDesigner
                  hatSprite_backPath);
             }
         }
+
+
+
+#if UNITY_EDITOR
+
+
+
+
+        public void SetBundleName()
+        {
+            string bundleName = GetBundleName();
+            if (string.IsNullOrEmpty(bundleName)) return;
+
+            SetBundle(hatSprite, bundleName);
+            SetBundle(hatSprite_back, bundleName);
+        }
+        private void SetBundle(Sprite tex, string bundleName)
+        {
+            if (tex == null) return;
+
+            string path = AssetDatabase.GetAssetPath(tex);
+            var importer = AssetImporter.GetAtPath(path);
+            if (importer != null)
+            {
+                importer.assetBundleName = bundleName;
+                importer.SaveAndReimport();
+            }
+        }
+#endif
     }
 }

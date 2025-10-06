@@ -78,7 +78,7 @@ namespace BarbieFashionDesigner
         void Start()
         {
             //PBAssetBundleManager._Instance.PrintAllBundles();
-            clothingDataSO.PopulateAllThemeAssets();
+            //clothingDataSO.PopulateAllThemeAssets();
 
             if (BFDCharacter.Instance != null)
                 BFDCharacter.Instance.GetBFDBarbieAnimation().StartGameplayAnimation();

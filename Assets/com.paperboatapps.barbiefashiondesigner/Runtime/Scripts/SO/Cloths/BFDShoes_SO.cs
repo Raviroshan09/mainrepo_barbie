@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using pblib;
+using UnityEditor;
 
 namespace BarbieFashionDesigner
 {
@@ -55,6 +56,33 @@ namespace BarbieFashionDesigner
             }
 
         }
+
+
+#if UNITY_EDITOR
+
+
+
+
+        public void SetBundleName()
+        {
+            string bundleName = GetBundleName();
+            if (string.IsNullOrEmpty(bundleName)) return;
+
+            SetBundle(shoeSprite, bundleName);
+        }
+        private void SetBundle(Sprite tex, string bundleName)
+        {
+            if (tex == null) return;
+
+            string path = AssetDatabase.GetAssetPath(tex);
+            var importer = AssetImporter.GetAtPath(path);
+            if (importer != null)
+            {
+                importer.assetBundleName = bundleName;
+                importer.SaveAndReimport();
+            }
+        }
+#endif
 
     }
 }

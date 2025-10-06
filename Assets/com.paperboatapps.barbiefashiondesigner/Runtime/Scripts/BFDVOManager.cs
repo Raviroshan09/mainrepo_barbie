@@ -237,7 +237,11 @@ namespace BarbieFashionDesigner
         IEnumerator LoadBundlesForTesting()
         {
             //yield return ContentManager.Instance.LoadBundle("citydash", "citydash_" + ThemeManager.GetCurrentTheme(), null);
-            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), "bfd_english_audio", BundleLoaded);
+            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", "bfd_english_audio", BundleLoaded);
+            if (!BFDConstants.isFreeUser)
+            {
+                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_paid", "bfd_english_audio", null);
+            }
             // LoadAll_AudioClips();  //Will load by splash script after bundle is loaded
         }
 

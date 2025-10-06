@@ -46,8 +46,19 @@ namespace BarbieFashionDesigner
 
                 string path = Application.streamingAssetsPath;
                 yield return PBAssetBundleManager._Instance.LoadBundleFromPath(path, "Fonts", "fonts", OnFontsLoaded);// (bool isLoaded) => { }
-                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower(), BFDConstants.gameName.ToLower(), OnAssetBundleLoaded);
+            }
+        }
 
+        IEnumerator LoadGameBundle()
+        {
+            if (BFDConstants.isFreeUser)
+            {
+                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", BFDConstants.gameName.ToLower() + "_free", OnAssetBundleLoaded);
+            }
+            else
+            {
+                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", BFDConstants.gameName.ToLower() + "_free", null);
+                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_paid", BFDConstants.gameName.ToLower() + "_paid", OnAssetBundleLoaded);
             }
         }
 
@@ -55,7 +66,11 @@ namespace BarbieFashionDesigner
         AsyncOperation async = null;
         void OnAssetBundleLoaded(bool isLoaded)
         {
-            print("Game bundle loaded :" + isLoaded);
+            async = SceneManager.LoadSceneAsync(BFDConstants.Scene_Splash);
+            if (async != null)
+                async.allowSceneActivation = true;
+            else
+                Debug.LogError("AsyncOperation is null. Did you call LoadMenu()?");
         }
 
         void OnFontsLoaded(bool isLoaded)
@@ -65,12 +80,9 @@ namespace BarbieFashionDesigner
 
         void LoadMenu()
         {
-            async = SceneManager.LoadSceneAsync(BFDConstants.Scene_Splash);
-            if (async != null)
-                async.allowSceneActivation = true;
-            else
-                Debug.LogError("AsyncOperation is null. Did you call LoadMenu()?");
+            StartCoroutine(LoadGameBundle());
         }
+
 
         void SetLanguage(int num)
         {

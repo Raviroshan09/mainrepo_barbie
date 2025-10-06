@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1629108bea31943e59466b43b775b8d2, type: 3}
+  m_Name: ContentInfo
+  m_EditorClassIdentifier: 
+  contentName: barbiefashiondesigner_paid
+  version: 1
+  gameName: BarbieFashionDesigner
+  iOSConfig:
+    DeliveryType: 1
+    Tag: barbiefashiondesigner
+  googleConfig:
+    DeliveryType: 3
+    Tag: barbiefashiondesigner
+  amazonConfig:
+    DeliveryType: 3
+    Tag: barbiefashiondesigner
+  bundleInfos:
+  - bundleName: barbiefashiondesigner_paid
+    loadMode: 1
+  - bundleName: bfd_christmas_paid
+    loadMode: 0
+  - bundleName: bfd_halloween_paid
+    loadMode: 0

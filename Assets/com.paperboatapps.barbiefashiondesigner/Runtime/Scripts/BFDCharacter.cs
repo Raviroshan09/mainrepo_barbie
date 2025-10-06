@@ -454,7 +454,7 @@ namespace BarbieFashionDesigner
 
             isNewShoeEquipped = true;
 
-            bfdBarbieAnimation.PlayShoeBounceAnimation();
+            //bfdBarbieAnimation.PlayShoeBounceAnimation();
 
             BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.shoesSwitch);
 

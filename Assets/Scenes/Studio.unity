@@ -607,6 +607,7 @@ MonoBehaviour:
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
   canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!1 &207147973
 GameObject:
   m_ObjectHideFlags: 0
@@ -1658,7 +1659,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.00024414062}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &695921590
@@ -3829,6 +3830,7 @@ GameObject:
   - component: {fileID: 1352799691}
   - component: {fileID: 1352799690}
   - component: {fileID: 1352799692}
+  - component: {fileID: 1352799693}
   m_Layer: 5
   m_Name: StickerUI
   m_TagString: Untagged
@@ -3938,6 +3940,22 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1352799693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352799688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7ddb089b36b844fc9eab8b427ff5c85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buttonSO: {fileID: 11400000, guid: 8bdb24abfd3644f0fa1e7571746f08ba, type: 2}
+  canAnimate: 1
+  canPlayClickSound: 0
+  showLockPopupOnClick: 0
 --- !u!1 &1475549412
 GameObject:
   m_ObjectHideFlags: 0
@@ -4042,7 +4060,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.00024414062}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 220}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1481630799
@@ -4233,6 +4251,7 @@ MonoBehaviour:
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
   canAnimate: 1
   canPlayClickSound: 0
+  showLockPopupOnClick: 0
 --- !u!111 &1499307262
 Animation:
   m_ObjectHideFlags: 0
@@ -4963,6 +4982,7 @@ MonoBehaviour:
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
   canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!1001 &1670800559
 PrefabInstance:
   m_ObjectHideFlags: 0

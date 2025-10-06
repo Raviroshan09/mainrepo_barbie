@@ -131,5 +131,23 @@ namespace BarbieFashionDesigner
             }
         }
 
+        public string GetBundleName()
+        {
+            if (itemType == BFDConstants.ItemType.Free && theme == BFDConstants.ThemesEnum.Default) return null;//free assets should be auto included in the bundle, not forcefully
+
+
+            string type = itemType.ToString().ToLower();
+            if (theme == BFDConstants.ThemesEnum.Default)
+            {
+                string bundleName = BFDConstants.gameName.ToLower() + "_" + type;
+                return bundleName;
+            }
+            else //Theme
+            {
+                string bundleName = "bfd_" + theme.ToString().ToLower() + "_" + type;
+                return bundleName;
+            }
+        }
+
     }
 }

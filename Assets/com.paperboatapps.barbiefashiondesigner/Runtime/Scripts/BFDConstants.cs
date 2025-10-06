@@ -2,13 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
+using pblib;
+
 
 namespace BarbieFashionDesigner
 {
     public class BFDConstants
     {
         public static bool isTestingMode = false;
-        public static bool isFreeUser;
+        public static bool isFreeUser = true;
 
         #region Variables
 
@@ -205,7 +207,22 @@ namespace BarbieFashionDesigner
             return currentTheme;
         }
 
+        // public static bool CanShowPaidContent()
+        // {
+        //     if (isFreeUser)
+        //     {
+        //         ShowLockPopup();
+        //         return false;
+        //     }
+        //     else
+        //         return true;
+        // }
+        public static void ShowLockPopup()
+        {
+            Debug.Log("Showing lock popup...");
+            GameInfoPopup.GameInfoPopupConfig config = new GameInfoPopup.GameInfoPopupConfig();
+            GameInfoPopup.Create(gameName.ToLower(), config, () => { });
+        }
 
     }
-
 }

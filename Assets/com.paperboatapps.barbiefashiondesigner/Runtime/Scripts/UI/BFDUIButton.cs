@@ -13,6 +13,7 @@ namespace BarbieFashionDesigner
         public BFDUIButtonSO buttonSO;
         [SerializeField] private bool canAnimate = true;
         [SerializeField] private bool canPlayClickSound = true;
+        public bool showLockPopupOnClick = false;
 
         void Start()
         {
@@ -30,6 +31,10 @@ namespace BarbieFashionDesigner
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (showLockPopupOnClick)
+            {
+                BFDConstants.ShowLockPopup();
+            }
             if (canPlayClickSound) BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.buttonClick);
             if (canAnimate) AnimateScale(buttonSO.pointerUpScale, buttonSO.pointerDownScale, buttonSO.pointerDownDuration, buttonSO.pointerDownCurve);
         }

@@ -364,6 +364,7 @@ namespace BarbieFashionDesigner
         public void RandomCostume()
         {
             BFDClothingHandler.Instance.WearRandomCloths();
+
         }
         public void RandomCostume_Individual()
         {

@@ -4,6 +4,7 @@ using System.Linq;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 using pblib;
+using UnityEditor;
 
 namespace BarbieFashionDesigner
 {
@@ -195,8 +196,38 @@ namespace BarbieFashionDesigner
                       (createMissingEntries ? "Created missing entries." : "Skipped missing entries."));
         }
 
+#if UNITY_EDITOR
 
+        public void SetBundleName()//This fn is called from an editor script ""ExecuteSetBundleNameWindow.cs""
+        {
+            string bundleName = GetBundleName();
+            if (string.IsNullOrEmpty(bundleName)) return;
 
+            foreach (var kvp in clothData_Dict)
+            {
+                List<ClothLayerData> layers = kvp.Value;
+                foreach (var layer in layers)
+                {
+                    SetBundle(layer.highlightTexture, bundleName);
+                    SetBundle(layer.shadowTexture, bundleName);
+                    SetBundle(layer.basePatternTexture, bundleName);
+                    SetBundle(layer.baseShapeTexture, bundleName);
+                }
+
+            }
+        }
+        private void SetBundle(Texture tex, string bundleName)
+        {
+            if (tex == null) return;
+
+            string path = AssetDatabase.GetAssetPath(tex);
+            var importer = AssetImporter.GetAtPath(path);
+            if (importer != null)
+            {
+                importer.assetBundleName = bundleName;
+            }
+        }
+#endif
 
     }
 }
