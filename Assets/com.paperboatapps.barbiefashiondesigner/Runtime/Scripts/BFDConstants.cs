@@ -7,7 +7,7 @@ namespace BarbieFashionDesigner
 {
     public class BFDConstants
     {
-        public static bool isTestingMode = true;
+        public static bool isTestingMode = false;
         public static bool isFreeUser;
 
         #region Variables
