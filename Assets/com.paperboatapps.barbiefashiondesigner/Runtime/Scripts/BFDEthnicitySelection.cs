@@ -100,6 +100,10 @@ namespace BarbieFashionDesigner
 
         public void LoadScene_BackToHome()
         {
+#if !KIDDOPIA
+            //StartCoroutine(LoadScene(BFDConstants.Scene_Home, .5f));
+#elif KIDDOPIA
+
             Event_GameExited();
 
             BFDScreenBlocker.instance.ActivateScreenBlocker(true);
@@ -125,11 +129,6 @@ namespace BarbieFashionDesigner
 
             }
 
-
-
-#if !KIDDOPIA
-            StartCoroutine(LoadScene(BFDConstants.Scene_Home, .5f));
-#elif KIDDOPIA
             StartCoroutine(ExitGame_Main());
 #endif
         }
