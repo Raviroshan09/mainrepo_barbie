@@ -46,6 +46,8 @@ namespace BarbieFashionDesigner
         //Tutorial 1
         public void ShowTutorial_ClickOnTops()
         {
+            if (BFDConstants.isFreeUser) return;
+
             bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnTop);
             if (!isShown)
             {
@@ -57,6 +59,8 @@ namespace BarbieFashionDesigner
         //Tutorial 2
         public void ShowTutorial_ClickOnColorPellet(RectTransform targetUI)
         {
+            if (BFDConstants.isFreeUser) return;
+
             bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnColorPellet);
             if (!isShown)
             {
@@ -74,6 +78,8 @@ namespace BarbieFashionDesigner
         //Tutorial 3
         public void ShowTutorial_ClickOnPattern(RectTransform targetUI)
         {
+            if (BFDConstants.isFreeUser) return;
+
             bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnPattern);
             if (!isShown)
             {
@@ -92,6 +98,8 @@ namespace BarbieFashionDesigner
         //Tutorial 4
         public void ShowTutorial_ChangeBG()
         {
+            if (BFDConstants.isFreeUser) return;
+
             bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio);
             if (!isShown)
             {
@@ -109,6 +117,8 @@ namespace BarbieFashionDesigner
         //Tutorial 6
         public void ShowTutorial_ClickOnRandomOutfit()
         {
+            if (BFDConstants.isFreeUser) return;
+
             if (BFDPlayerPrefManager.GetLaunchCount() < 2)
             {
                 return;

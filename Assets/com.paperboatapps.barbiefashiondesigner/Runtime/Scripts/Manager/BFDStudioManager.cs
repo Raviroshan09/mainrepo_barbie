@@ -52,8 +52,8 @@ namespace BarbieFashionDesigner
 
             if (BFDCharacter.Instance != null) BFDCharacter.Instance.GetBFDBarbieAnimation().StartPhotoStudioPoseAnimation();
 
-            //Check tutorial
-            if (BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio) == false)
+            //Check tutorial 
+            if (BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio) == false && !BFDConstants.isFreeUser)
             {
                 Invoke(nameof(ShowTutorial_ChangeBG), .5f);
             }
