@@ -16,8 +16,8 @@ MonoBehaviour:
   version: 1
   gameName: BarbieFashionDesigner
   iOSConfig:
-    DeliveryType: 1
-    Tag: barbiefashiondesigner
+    DeliveryType: 0
+    Tag: 
   googleConfig:
     DeliveryType: 3
     Tag: barbiefashiondesigner
@@ -43,3 +43,9 @@ MonoBehaviour:
     loadMode: 0
   - bundleName: bfd_halloween_free
     loadMode: 0
+  - bundleName: barbiefashiondesigner_paid
+    loadMode: 1
+  - bundleName: bfd_christmas_paid
+    loadMode: 1
+  - bundleName: bfd_halloween_paid
+    loadMode: 1
