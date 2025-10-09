@@ -41,7 +41,7 @@ namespace BarbieFashionDesigner
         {
             if (icon.activeSelf)
             {
-                icon.SetActive(false);
+                //icon.SetActive(false);
                 BFDPlayerPrefManager.SetInt(singleClickItem.ToString(), 0);
             }
         }
