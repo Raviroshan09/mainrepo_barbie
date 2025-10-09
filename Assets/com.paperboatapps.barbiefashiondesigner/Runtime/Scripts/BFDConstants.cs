@@ -221,6 +221,7 @@ namespace BarbieFashionDesigner
         {
             Debug.Log("Showing lock popup...");
             GameInfoPopup.GameInfoPopupConfig config = new GameInfoPopup.GameInfoPopupConfig();
+            config.gameNameAnalytics = gameName;
             GameInfoPopup.Create(gameName.ToLower(), config, () => { });
         }
 
