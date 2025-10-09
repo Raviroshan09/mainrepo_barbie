@@ -64,6 +64,7 @@ namespace BarbieFashionDesigner
                 sticker.SetActive(true);
 
                 bool isStickerLocked = i >= freeStickerCount;
+                if (!BFDConstants.isFreeUser) isStickerLocked = false;
                 BFDItemLockManager.ToggleLock_Stickers(sticker, isStickerLocked);
 
                 int num = i;
