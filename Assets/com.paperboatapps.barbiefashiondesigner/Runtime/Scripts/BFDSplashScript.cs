@@ -59,9 +59,9 @@ namespace BarbieFashionDesigner
             {
                 //print("Splash ------->>>>>>>> :: " + "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower());
                 yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower() + "_free", null);
-                if (!BFDConstants.isFreeUser)
+                if (!BFDConstants.isFreeUser)//Paid user
                 {
-                    yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_paid", "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower() + "_paid", null);
+                    yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower() + "_paid", null);
                 }
             }
 
