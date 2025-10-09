@@ -29,11 +29,11 @@ namespace BarbieFashionDesigner
             {
                 Sprite crrThemeSprite = BFDClothingHandler.Instance.clothingDataSO.GetThemeSticker(BFDConstants.GetCurrentTheme());
 
-                if (BFDPlayerPrefManager.GetInt(singleClickItem.ToString(), 0) == 1 && haveEnoughCategoryItems())//Still not clicked
-                {
-                    iconSpriteRenderer.sprite = crrThemeSprite;
-                    icon.SetActive(true);
-                }
+                //if (BFDPlayerPrefManager.GetInt(singleClickItem.ToString(), 0) == 0) return;//Not Clicked yet
+                if (!haveEnoughCategoryItems()) return;//No items in this category for this theme
+
+                iconSpriteRenderer.sprite = crrThemeSprite;
+                icon.SetActive(true);
             }
         }
 
