@@ -58,7 +58,7 @@ namespace BarbieFashionDesigner
             else
             {
                 yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", BFDConstants.gameName.ToLower() + "_free", null);
-                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_paid", BFDConstants.gameName.ToLower() + "_paid", OnAssetBundleLoaded);
+                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", BFDConstants.gameName.ToLower() + "_paid", OnAssetBundleLoaded);
             }
         }
 
