@@ -22,8 +22,9 @@ namespace BarbieFashionDesigner
 
         [Header("Body Type Scene")]
         public bool isBodyTypeScene = false;
-        public float bodyTypeCameraSize_iPad = 21f;
-        public float bodyTypeCameraSize_iPhone = 35f;
+        public Transform pointA, pointB;
+        public Camera cam;
+        public float padding = 0f;
 
         private void OnEnable()
         {
@@ -35,7 +36,7 @@ namespace BarbieFashionDesigner
             }
             else if (isBodyTypeScene)
             {
-                SetupCamera_InBodyType();
+                SetCameraFOV_orthographic();
             }
             if (canChangeChildObj)
             {
@@ -75,19 +76,7 @@ namespace BarbieFashionDesigner
             }
         }
 
-        void SetupCamera_InBodyType()
-        {
-            Camera cam = GetComponent<Camera>();
-            if (isMobile)
-            {
-                cam.orthographicSize = bodyTypeCameraSize_iPhone; // Adjust for mobile
-            }
-            else
-            {
-                cam.orthographicSize = bodyTypeCameraSize_iPad; // Adjust for iPad or larger screens
-            }
 
-        }
 
         void SetEthnicityPanel_GridLayout()
         {
@@ -101,6 +90,43 @@ namespace BarbieFashionDesigner
                 }
 
             }
+        }
+        void SetCameraFOV_orthographic()
+        {
+            if (!cam || !pointA || !pointB || !cam.orthographic)
+                return;
+
+            // Get the horizontal distance between points
+            float width = Mathf.Abs(pointA.position.x - pointB.position.x);
+
+            // Compute the required orthographic size to fit horizontally
+            float orthoSize = (width * 0.5f) / cam.aspect;
+
+            // Add optional padding
+            orthoSize += padding;
+
+            cam.orthographicSize = orthoSize;
+        }
+        void SetCameraFOV_perspective()
+        {
+            if (!cam || !pointA || !pointB) return;
+
+            // Average z position of both points (assumes both are in front of camera)
+            float z = (pointA.position.z + pointB.position.z) * 0.5f;
+            float cameraZ = cam.transform.position.z;
+            float d = z - cameraZ; // depth in front of camera
+
+            // Horizontal span between points
+            float halfWidth = Mathf.Abs(pointA.position.x - pointB.position.x) * 0.5f;
+
+            // Horizontal FOV (radians)
+            float fovH = Mathf.Atan(halfWidth / d) * 2f;
+
+            // Convert to vertical FOV for Unity
+            float aspect = cam.aspect;
+            float fovV = Mathf.Atan(Mathf.Tan(fovH / 2f) / aspect) * 2f;
+
+            cam.fieldOfView = fovV * Mathf.Rad2Deg;
         }
     }
 }

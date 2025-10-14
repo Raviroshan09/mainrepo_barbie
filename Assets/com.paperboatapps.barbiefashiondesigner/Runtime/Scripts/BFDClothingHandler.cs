@@ -25,8 +25,9 @@ namespace BarbieFashionDesigner
 
         //public Character character;
         [Header("Scene Values")]
-        [SerializeField] private float camSize_iPad = 5.0f;
-        [SerializeField] private float camSize_iPhone = 8f;
+        public Transform pointA, pointB;
+        public Camera cam;
+
         [Space]
         [SerializeField] private float camY_iPad = 0;
         [SerializeField] private float camY_iPhone = -0.75f;
@@ -419,7 +420,8 @@ namespace BarbieFashionDesigner
                 camPos_iPhone.y = camY_iPhone;
                 BFDCameraScript.Instance.transform.position = camPos_iPhone;
 
-                BFDCameraScript.Instance.SetZoom_Instant(camSize_iPhone);
+                float size = SetCameraFOV_orthographic();
+                BFDCameraScript.Instance.SetZoom_Instant(size);
             }
             else
             {
@@ -427,7 +429,8 @@ namespace BarbieFashionDesigner
                 camPos_iPad.y = camY_iPad;
                 BFDCameraScript.Instance.transform.position = camPos_iPad;
 
-                BFDCameraScript.Instance.SetZoom_Instant(camSize_iPad);
+                float size = SetCameraFOV_orthographic();
+                BFDCameraScript.Instance.SetZoom_Instant(size);
             }
 
             BFDCameraScript.Instance.SetOG_Values();
@@ -469,6 +472,23 @@ namespace BarbieFashionDesigner
             {
                 icon.SetThemeIconTempVisiblity(x);
             }
+        }
+
+        float SetCameraFOV_orthographic()
+        {
+            if (!cam || !pointA || !pointB || !cam.orthographic)
+                return 7.19f;
+
+            // Get the horizontal distance between points
+            float width = Mathf.Abs(pointA.position.x - pointB.position.x);
+
+            // Compute the required orthographic size to fit horizontally
+            float orthoSize = (width * 0.5f) / cam.aspect;
+
+            print("Calculated ortho size: " + orthoSize);
+
+
+            return orthoSize;
         }
     }
 }
