@@ -22,7 +22,9 @@ namespace BarbieFashionDesigner
 
         void Start()
         {
+#if UNITY_EDITOR
             Application.targetFrameRate = 60;
+#endif
             Time.timeScale = 1f;
             foreach (var renderer in allRenderer)
             {

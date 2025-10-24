@@ -31,7 +31,9 @@ namespace BarbieFashionDesigner
 
         void Start()
         {
+#if UNITY_EDITOR
             Application.targetFrameRate = 60;
+#endif
             UpdateCharacter(0);
 
             Invoke(nameof(PlayCurrentAnimation), .1f);

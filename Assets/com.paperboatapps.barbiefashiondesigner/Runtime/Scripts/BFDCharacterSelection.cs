@@ -34,8 +34,8 @@ namespace BarbieFashionDesigner
             {
                 BFDConstants.CURRENT_ETHNICITY = testEthnicity;
             }
-#endif
             Application.targetFrameRate = 60;
+#endif
             if (Instance == null)
             {
                 Instance = this;

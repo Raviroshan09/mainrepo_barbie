@@ -17,7 +17,9 @@ namespace BarbieFashionDesigner
 
         void Awake()
         {
+#if UNITY_EDITOR
             Application.targetFrameRate = 60;
+#endif
             if (Instance == null)
             {
                 Instance = this;
