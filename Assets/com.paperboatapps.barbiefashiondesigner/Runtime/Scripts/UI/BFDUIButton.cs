@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace BarbieFashionDesigner
 {
-    public class BFDUIButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+    public class BFDUIButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
     {
         Button mButton;
         public BFDUIButtonSO buttonSO;
@@ -31,10 +31,6 @@ namespace BarbieFashionDesigner
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (showLockPopupOnClick)
-            {
-                BFDConstants.ShowLockPopup();
-            }
             if (canPlayClickSound) BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.buttonClick);
             if (canAnimate) AnimateScale(buttonSO.pointerUpScale, buttonSO.pointerDownScale, buttonSO.pointerDownDuration, buttonSO.pointerDownCurve);
         }
@@ -81,8 +77,13 @@ namespace BarbieFashionDesigner
             this.canPlayClickSound = canPlayClickSound;
         }
 
-
-
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (showLockPopupOnClick)
+            {
+                BFDConstants.ShowLockPopup();
+            }
+        }
     }
 
 }
