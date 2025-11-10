@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using DG.Tweening;
+using UnityEngine.UI;
 
 namespace BarbieFashionDesigner
 {
@@ -11,10 +12,13 @@ namespace BarbieFashionDesigner
     {
         public int myIndex;
         public int pointerDownID;
+        public string myPath;
 
         private BFDUILongPressController longPressController;
         public RectTransform rectTransform;
         public GameObject deleteBtn;
+
+        public bool isImageLoaded = false;
 
 
         void Awake()
@@ -28,8 +32,6 @@ namespace BarbieFashionDesigner
             myIndex = transform.GetSiblingIndex();
             this.longPressController = longPressController;
         }
-
-
 
         public void OnPointerDown(PointerEventData eventData)
         {
@@ -66,5 +68,22 @@ namespace BarbieFashionDesigner
         {
             longPressController.DeleteTheItem_DirectClick(this);
         }
+
+        public void LoadImage()
+        {
+            if (!isImageLoaded)
+            {
+                Sprite sprite = BFDImageProvider.Instance.GetSprite_FromPath(myPath); //GetSprite_FromPath(imagePaths[i]);
+                if (sprite != null)
+                {
+                    transform.GetComponent<Image>().sprite = sprite;
+                    transform.GetChild(0).GetComponent<Image>().sprite = sprite;//actaull sprite is inside ,had to add some offset
+                    transform.name = sprite.name;
+                    isImageLoaded = true;
+                }
+            }
+        }
+
+
     }
 }
