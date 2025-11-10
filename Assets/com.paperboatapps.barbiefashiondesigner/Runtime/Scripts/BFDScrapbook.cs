@@ -24,7 +24,6 @@ namespace BarbieFashionDesigner
         [SerializeField] private GameObject dottedBoxUI;
 
         [Space]
-        [SerializeField] private int pictureCount_Loaded;
         [SerializeField] private int pictureCount_NeedsToLoad;
         [SerializeField] private int dottedBoxCount = 10;
 
@@ -76,8 +75,7 @@ namespace BarbieFashionDesigner
             //BFDImageProvider.Instance.LoadImagePaths();
 
 
-            pictureCount_Loaded = BFDImageProvider.Instance.initialPictureCount;
-            pictureCount_NeedsToLoad = pictureCount_Loaded;
+            pictureCount_NeedsToLoad = BFDImageProvider.Instance.initialPictureCount;
 
 
             //ClearContentUI();
@@ -102,6 +100,9 @@ namespace BarbieFashionDesigner
             {
                 // Create a new UI object for each image
                 GameObject uiObject = Instantiate(pictureUI, content);
+                BFDUILongPressItem longPressItem = uiObject.GetComponent<BFDUILongPressItem>();
+                longPressItem.myPath = BFDImageProvider.Instance.GetImagePath(i);
+
                 uiObject.SetActive(true);
                 uiObject.transform.SetSiblingIndex(i);
                 if (playPopupAnimAll || i == 0) uiObject.GetComponent<Animation>().Play();
@@ -110,13 +111,7 @@ namespace BarbieFashionDesigner
 
                 if (i < BFDImageProvider.Instance.initialPictureCount)
                 {
-                    Sprite sprite = BFDImageProvider.Instance.GetSprite(i); //GetSprite_FromPath(imagePaths[i]);
-                    if (sprite != null)
-                    {
-                        uiObject.GetComponent<Image>().sprite = sprite;
-                        uiObject.transform.GetChild(0).GetComponent<Image>().sprite = sprite;//actaull sprite is inside ,had to add some offset
-                        uiObject.name = sprite.name;
-                    }
+                    longPressItem.LoadImage();
                 }
             }
             playPopupAnimAll = true;//it should be true always, except coming from studio
@@ -221,7 +216,7 @@ namespace BarbieFashionDesigner
             //As a image is deleted, we need to load the next image
             //SpawnDottedBox(1);
             ShowRequiredDottedBox();
-            LoadImage_Inc_OnDel();
+            LoadPictures_Incremental();
         }
 
         public void ScrollValueChange()
@@ -242,23 +237,14 @@ namespace BarbieFashionDesigner
         //Lazy loading of images
         public void LoadPictures_Incremental()
         {
-            if (pictureCount_NeedsToLoad > pictureCount_Loaded)
+            for (int i = 0; i < pictureCount_NeedsToLoad; i++)
             {
-                for (int i = pictureCount_Loaded; i < pictureCount_NeedsToLoad; i++)
-                {
-                    //print("Loading image: " + i);
-                    Sprite sprite = BFDImageProvider.Instance.GetSprite_FromPath(i); //GetSprite_FromPath(imagePaths[i]);
-                    if (sprite != null)
-                    {
-                        GameObject uiObject = content.GetChild(i).gameObject;
-                        uiObject.GetComponent<Image>().sprite = sprite;
-                        uiObject.transform.GetChild(0).GetComponent<Image>().sprite = sprite;//actaull sprite is inside ,had to add some offset
+                GameObject uiObject = content.GetChild(i).gameObject;
+                BFDUILongPressItem longPressItem = uiObject.GetComponent<BFDUILongPressItem>();
+                if (longPressItem.isImageLoaded) continue;
 
-
-                        uiObject.name = sprite.name;
-                    }
-                }
-                pictureCount_Loaded = pictureCount_NeedsToLoad;
+                //print("Loading image: " + i);
+                longPressItem.LoadImage();
             }
         }
 
@@ -294,15 +280,6 @@ namespace BarbieFashionDesigner
             StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, 0.7f));
         }
 
-        void LoadImage_Inc_OnDel()
-        {
-            pictureCount_Loaded -= 1;
-            int totalImages = BFDImageProvider.Instance.totalPicturesCount;
-            if (totalImages > pictureCount_Loaded)
-            {
-                LoadPictures_Incremental();
-            }
-        }
 
         IEnumerator BlockScreenAndCloseCurtains()
         {

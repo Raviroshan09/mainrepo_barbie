@@ -286,6 +286,11 @@ namespace BarbieFashionDesigner
             if (initialPictureCount < initialPictureCount_Actual) initialPictureCount += 1;
         }
 
+        public string GetImagePath(int index)
+        {
+            return m_sprites_path[index];
+        }
+
 
     }
 }
