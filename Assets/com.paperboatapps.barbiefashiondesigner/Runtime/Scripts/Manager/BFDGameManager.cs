@@ -60,9 +60,9 @@ namespace BarbieFashionDesigner
 
         IEnumerator Start()
         {
-            if (BFDPlayerPrefManager.GetLaunchCount() >= 2 && !BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnRandomOutfit))
+            if (BFDPlayerPrefManager.GetLaunchCount() >= 2 && !BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnRandomOutfit) && !BFDConstants.isFreeUser)
             {
-                Invoke(nameof(ShowTutorial_ClickOnRandomOutfit), 1f);
+                Invoke(nameof(ShowTutorial_ClickOnRandomOutfit), .5f);
             }
             else
             {
