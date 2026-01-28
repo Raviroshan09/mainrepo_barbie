@@ -114,6 +114,10 @@ namespace BarbieFashionDesigner
             {
                 BFDConstants.SetCurrentLanguage("pt-BR");//Portuguese
             }
+            else if (num == 7)
+            {
+                BFDConstants.SetCurrentLanguage("ar");//Arabic
+            }
             else
             {
                 BFDConstants.SetCurrentLanguage("en");//English

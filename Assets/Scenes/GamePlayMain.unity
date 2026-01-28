@@ -2560,6 +2560,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7290382136140726016, guid: a0912552f2fe34ad09c85e6a9b9a312f, type: 3}
+      propertyPath: categoryItem
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7290382136140726016, guid: a0912552f2fe34ad09c85e6a9b9a312f, type: 3}
       propertyPath: isCategoryItem
       value: 1
       objectReference: {fileID: 0}
@@ -8137,10 +8141,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0e4ed68f57cd4337b0ceda9ca692908, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  camSize_iPad: 5
-  camSize_iPhone: 7.19
-  camSize_androidTab: 5.9
-  camSize_android: 9
   pointA: {fileID: 344441178}
   pointB: {fileID: 40191202}
   cam: {fileID: 714795681}
