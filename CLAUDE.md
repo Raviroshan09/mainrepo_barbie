@@ -28,7 +28,7 @@ Assets/com.paperboatapps.barbiefashiondesigner/
     ├── Manager/                     Core singleton managers
     ├── SO/                          ScriptableObject data definitions
     │   ├── Cloths/                  Per-item-type SOs (Top, Bottom, Jacket, Shoes, Hat, Glasses)
-    │   └── Patterns/                Pattern SOs (TopPattern, PantsPattern)
+    │   └── Patterns/                Pattern SOs (BFDTopPattern_SO, BFDPantsPattern_SO)
     ├── UI/                          UI button behavior, long-press controllers
     ├── Testing/                     Dev/debug scripts (not shipped tests)
     └── Others/                      Utility scripts
@@ -38,24 +38,42 @@ Editor tools are in `Assets/Editor/` (not in the asmdef — they compile separat
 
 ## Architecture
 
-**Singleton Managers** — All core systems use `Instance { get; private set; }` with `DontDestroyOnLoad`:
+**Singleton Managers** — Most core systems use singleton pattern with `DontDestroyOnLoad`, though implementations vary:
+
+*Manager/ subdirectory (UI/Game/Studio systems):*
 - `BFDGameManager` — Game init, character spawning, particle effects
 - `BFDUIManager` — UI panel management, button pooling for items/patterns
-- `BFDClothingHandler` — Customization logic, item selection, camera zoom coordination
-- `BFDCharacter` — Character data persistence across scenes
 - `BFDStudioManager` — Photo studio capture, background management
-- `BFDStickersManager` — Sticker palette in studio mode
+- `BFDStickersManager` — Sticker palette in studio mode (singleton, but **no** `DontDestroyOnLoad`)
+- `BFDPlayerPrefManager` — Static utility class for PlayerPrefs access (not a singleton)
+
+*Runtime/Scripts/ root (Peripheral/utility systems):*
+- `BFDClothingHandler` — Customization logic, item selection, camera zoom coordination
+- `BFDCharacter` — Character data persistence; applies `DontDestroyOnLoad` to parent holder (non-standard pattern)
 - `BFDVOManager` — Voice-over with per-locale bundle loading
 - `BFDSoundManager` — SFX playback
-- `BFDImageProvider` — Scrapbook image file I/O (persistentDataPath)
+- `BFDImageProvider` — Scrapbook image file I/O (persistentDataPath); uses public static field instead of property
 - `BFDItemLockManager` — Free/paid item gating
+- `BFDTutorialManager` — Tutorial overlay system and step progression
+- `BFDEventManager` — Event/messaging system
 
 **ScriptableObject Hierarchy** — Data-driven wearable system:
 - `BFDWearableBaseSO` (abstract base) → `BFDTop_SO`, `BFDBottom_SO`, `BFDJacket_SO`, `BFDShoes_SO`, `BFDHat_SO`, `BFDGlasses_SO`
-- Each wearable SO contains `ClothLayerData[]` for multi-layer rendering (highlight, shadow, pattern, base)
+- Each wearable SO contains `ClothLayerData[]` for multi-layer rendering (highlight, shadow, basePattern, baseShape)
+- **Pattern SOs** (Tops & Bottoms only): `BFDTopPattern_SO`, `BFDPantsPattern_SO` — Hats, Glasses, Shoes, Jackets do not have pattern variants
 - `BFDClothingDataSO` aggregates items per theme via `SerializedDictionary<CustomizableItemsEnum, BFDWearableBaseSO[]>`
 - `BFDGameDataSO` — Character profiles per ethnicity/body type with prefab references
 - `BFDBarbieProfileSO` — Sprite library assets for ethnicity switching
+
+**Singleton Pattern Variations:**
+- **Standard** (most managers): `public static T Instance { get; private set; }` with `DontDestroyOnLoad(gameObject)` in Awake
+- **Parent Holder** (BFDCharacter): Applies `DontDestroyOnLoad` to a parent GameObject instead of self (unique pattern for character persistence)
+- **Static Utility** (BFDPlayerPrefManager): Plain static class with no Instance property; accessed directly via static methods
+- **Field-based** (BFDImageProvider): Uses public static field instead of property
+
+**Conditional Compilation:**
+- `#if KIDDOPIA` — Kiddopia-specific features (monetization, analytics, pblib integrations)
+- `#if UNITY_EDITOR` — Editor-only tools and debugging features
 
 **Constants & Enums** (`BFDConstants.cs`):
 - `Ethnicity` — American, African, Indian, Asian
@@ -72,7 +90,12 @@ Editor tools are in `Assets/Editor/` (not in the asmdef — they compile separat
 Home → BarbieFashionDesigner (splash/bundle loading) → Ethnicity → BodyType → GamePlayMain ↔ Studio → ScrapBook
 ```
 
-Seven scenes in build settings. `GamePlayMain` is the core dress-up scene. `Studio` handles photo capture. `ScrapBook` displays saved images.
+**Production scenes** (7 in build settings):
+- `Home`, `BarbieFashionDesigner` (splash), `Ethnicity`, `BodyType`, `GamePlayMain` (core dress-up), `Studio` (photo capture), `ScrapBook` (saved images)
+
+**Additional scenes** (in Assets/Scenes/ for testing/development):
+- Test scenes: `AnimationShowcase`, `PsbTesting`, `PatternShowcase`, `AnimationRecord`
+- Demo/deprecated: `GamePlaySelection`, `Demo`, `GamePlayMain Radial` (in Extra/ subdirectory)
 
 ## Asset Bundle System
 
@@ -107,9 +130,20 @@ All Kiddopia packages are sourced from private GitHub repos via SSH git URLs.
 
 ## Editor Tools (Assets/Editor/)
 
-- `ExecuteSetBundleNameWindow` — Bulk-assign bundle names to wearable SOs
+**Content Pipeline:**
+- `ExecuteSetBundleNameWindow` (**Tools > Execute Set Bundle Name**) — Bulk-assign bundle names to wearable SOs
 - `WearableThumbnailAssigner` — Auto-assign thumbnail sprites to SOs
 - `WearablePathSaver` — Save asset paths to SOs for bundle loading
-- `SceneSwitcher` — Quick scene navigation during development
 - `BFDTopSOEditor`, `BFDBottomSOEditor`, `BFDJacketSOEditor` — Custom inspectors for wearable SOs
 - `BFDSortingLayerEditor` — Sorting layer inspector
+
+**Asset Management:**
+- `VOAudioRenamerWindow` — Batch rename voice-over audio files
+- `FileNameReplacer` — Search-replace file names in bulk
+- `RenameFilesEditor` — Rename files with batch operations
+- `TopKeywordRenamer` — Update top-level asset keywords
+- `FindObjectsBySortingLayer` — Query objects by sorting layer
+
+**Utilities:**
+- `SceneSwitcher` — Quick scene navigation during development
+- `ScriptableObjectLocationPing` — Locate ScriptableObject assets in project
