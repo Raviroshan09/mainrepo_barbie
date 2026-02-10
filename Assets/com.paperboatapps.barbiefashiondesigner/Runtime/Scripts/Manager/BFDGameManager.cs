@@ -8,15 +8,18 @@ namespace BarbieFashionDesigner
 {
     public class BFDGameManager : MonoBehaviour
     {
+        [System.Obsolete("Phase 6: Use [Inject] BFDGameManager via VContainer. Instance retained for dynamic prefab components (BFDCloth, BFDSpriteMask, BFDSortingLayer).")]
         public static BFDGameManager Instance { get; private set; }
 
         [Inject] private BFDPopupBarbie _popupBarbie;
-#pragma warning disable CS0612 // Suppress obsolete warning for fallback
+        [Inject] private BFDTutorialManager _tutorialManager;
+#pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
         [Inject] private IBFDVOService _voService;
 
         private IBFDVOService VOService => _voService ?? (IBFDVOService)BFDVOManager.instance;
-#pragma warning restore CS0612
         private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
+        private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
+#pragma warning restore CS0612
 
         public BFDSortingOrderConfig sortingOrderConfig;
         public BFDGameDataSO gameDataSO;
@@ -54,6 +57,7 @@ namespace BarbieFashionDesigner
             if (reporter != null) reporter.SetActive(BFDConstants.isTestingMode);
 #endif  
 
+#pragma warning disable CS0612 // Singleton self-assignment
             if (Instance == null)
             {
                 Instance = this;
@@ -62,6 +66,7 @@ namespace BarbieFashionDesigner
             {
                 Destroy(gameObject);
             }
+#pragma warning restore CS0612
 
             // VFX event subscriptions
             BFDGameEvents.OnRandomOutfitVFXRequested += Play_RandomOutfitChangeEffect;
@@ -136,7 +141,7 @@ namespace BarbieFashionDesigner
 
         void ShowTutorial_ClickOnTop()
         {
-            BFDTutorialManager.Instance.ShowTutorial_ClickOnTops();
+            TutorialManager.ShowTutorial_ClickOnTops();
         }
         void ShowTutorial_ClickOnRandomOutfit()
         {
@@ -144,7 +149,7 @@ namespace BarbieFashionDesigner
         }
         IEnumerator ShowTutorial_ClickOnRandomOutfit_Ienum()
         {
-            BFDTutorialManager.Instance.ShowTutorial_ClickOnRandomOutfit();
+            TutorialManager.ShowTutorial_ClickOnRandomOutfit();
             float voLength = VOService.Get_VoiceOver_Length(VO_Enum.OooLetsTrySomethingFunTapTap, 0);
 
             string anim = "dialouge/lipsync";

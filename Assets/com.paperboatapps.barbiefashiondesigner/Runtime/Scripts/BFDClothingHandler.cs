@@ -12,11 +12,17 @@ using VContainer;
 
 namespace BarbieFashionDesigner
 {
-    public class BFDClothingHandler : MonoBehaviour
+    public class BFDClothingHandler : MonoBehaviour, IBFDClothingHandler
     {
         [Inject] private BFDPopupBarbie _popupBarbie;
+        [Inject] private BFDCameraScript _cameraScript;
+        [Inject] private BFDUIManager _uiManager;
 
         private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
+#pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
+        private BFDCameraScript CameraScript => _cameraScript != null ? _cameraScript : BFDCameraScript.Instance;
+        private BFDUIManager UIManager => _uiManager != null ? _uiManager : BFDUIManager.Instance;
+#pragma warning restore CS0612
 
         [Serializable]
         public struct zoomOffset
@@ -25,8 +31,12 @@ namespace BarbieFashionDesigner
             public float zoomOffsetY;
         }
 
+        [System.Obsolete("Phase 6: Use [Inject] IBFDClothingHandler via VContainer. Instance retained for clothingDataSO access and BFDCharacter/dynamic components.")]
         public static BFDClothingHandler Instance { get; private set; }
 
+        // IBFDClothingHandler explicit property implementations
+        bool IBFDClothingHandler.IsCustomizing => isCustomizing;
+        BFDConstants.CustomizableItemsEnum IBFDClothingHandler.CurrentItemEnum => crrItemEnum;
 
         //public Character character;
         [Header("Scene Values")]
@@ -60,12 +70,14 @@ namespace BarbieFashionDesigner
 
 
 
+#pragma warning disable CS0612 // Singleton self-assignment
         void Awake()
         {
             if (Instance == null)
             {
                 Instance = this;
             }
+#pragma warning restore CS0612
             SetupCameraZoom_Initial();
 
         }
@@ -124,7 +136,7 @@ namespace BarbieFashionDesigner
 
                 itemPos.y += itemZoom_Dict[itemsEnum].zoomOffsetY;
 
-                BFDCameraScript.Instance.ZoomCamera(itemPos, zoomValue, BFDGameConfig.Instance.Timing.cameraZoomDuration);
+                CameraScript.ZoomCamera(itemPos, zoomValue, BFDGameConfig.Instance.Timing.cameraZoomDuration);
             }
             else
                 Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict'");
@@ -145,7 +157,7 @@ namespace BarbieFashionDesigner
 
             //UI Setup
             print("ShowCustomizePanel");
-            BFDUIManager.Instance.ShowCustomizePanel(crrItemList_Cloth.ToArray(), crrItemList_Pattern.ToArray(), itemsEnum);
+            UIManager.ShowCustomizePanel(crrItemList_Cloth.ToArray(), crrItemList_Pattern.ToArray(), itemsEnum);
         }
 
         public void BackToCategory()
@@ -153,7 +165,7 @@ namespace BarbieFashionDesigner
             isCustomizing = false;
 
             //Reset Camera
-            BFDCameraScript.Instance.ResetCam(BFDGameConfig.Instance.Timing.cameraZoomDuration);
+            CameraScript.ResetCam(BFDGameConfig.Instance.Timing.cameraZoomDuration);
 
             //Save the customization ...
 
@@ -170,9 +182,9 @@ namespace BarbieFashionDesigner
             }
 
             BFDConstants.CustomizableItemsEnum nextItemEnum = (BFDConstants.CustomizableItemsEnum)crrItemIndex;
-            if (BFDUIManager.Instance.ShouldBreakNextLoop(nextItemEnum))
+            if (UIManager.ShouldBreakNextLoop(nextItemEnum))
             {
-                BFDUIManager.Instance.BackToCategory();
+                UIManager.BackToCategory();
             }
             else
             {
@@ -422,24 +434,24 @@ namespace BarbieFashionDesigner
             //Setting up camera zoom values
             if (DeviceInfo.IsPhone)
             {
-                Vector3 camPos_iPhone = BFDCameraScript.Instance.transform.position;
+                Vector3 camPos_iPhone = CameraScript.transform.position;
                 camPos_iPhone.y = camY_iPhone;
-                BFDCameraScript.Instance.transform.position = camPos_iPhone;
+                CameraScript.transform.position = camPos_iPhone;
 
                 float size = SetCameraFOV_orthographic();
-                BFDCameraScript.Instance.SetZoom_Instant(size);
+                CameraScript.SetZoom_Instant(size);
             }
             else
             {
-                Vector3 camPos_iPad = BFDCameraScript.Instance.transform.position;
+                Vector3 camPos_iPad = CameraScript.transform.position;
                 camPos_iPad.y = camY_iPad;
-                BFDCameraScript.Instance.transform.position = camPos_iPad;
+                CameraScript.transform.position = camPos_iPad;
 
                 float size = SetCameraFOV_orthographic();
-                BFDCameraScript.Instance.SetZoom_Instant(size);
+                CameraScript.SetZoom_Instant(size);
             }
 
-            BFDCameraScript.Instance.SetOG_Values();
+            CameraScript.SetOG_Values();
         }
 
         void UpdateZoomInfo_Dict()

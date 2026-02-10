@@ -12,17 +12,22 @@ namespace BarbieFashionDesigner
 {
     public class BFDStudioManager : MonoBehaviour
     {
+        [System.Obsolete("Phase 6: Use [Inject] BFDStudioManager via VContainer. Instance retained for fallback only.")]
         public static BFDStudioManager Instance { get; private set; }
 
         [Inject] private BFDScreenBlocker _screenBlocker;
         [Inject] private BFDCurtains _curtains;
         [Inject] private IBFDImageService _imageService;
         [Inject] private BFDStickersManager _stickersManager;
+        [Inject] private BFDTutorialManager _tutorialManager;
 
         private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
         private IBFDImageService ImageService => _imageService ?? (IBFDImageService)BFDImageProvider.Instance;
         private BFDStickersManager StickersManager => _stickersManager != null ? _stickersManager : BFDStickersManager.Instance;
+#pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
+        private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
+#pragma warning restore CS0612
 
         public SpriteRenderer background;
         public Sprite[] backgroundSprites;
@@ -45,6 +50,7 @@ namespace BarbieFashionDesigner
 
         public static bool isStickerModeOn = false;
 
+#pragma warning disable CS0612 // Singleton self-assignment
         void Awake()
         {
             if (Instance == null)
@@ -52,6 +58,7 @@ namespace BarbieFashionDesigner
                 Instance = this;
             }
         }
+#pragma warning restore CS0612
 
         void Start()
         {
@@ -84,7 +91,7 @@ namespace BarbieFashionDesigner
 
         void ShowTutorial_ChangeBG()
         {
-            BFDTutorialManager.Instance.ShowTutorial_ChangeBG();
+            TutorialManager.ShowTutorial_ChangeBG();
             StartCoroutine(PlayClickClickClick(BFDGameConfig.Instance.Timing.playClickAfterWait));
         }
         IEnumerator PlayClickClickClick(float waitTime)

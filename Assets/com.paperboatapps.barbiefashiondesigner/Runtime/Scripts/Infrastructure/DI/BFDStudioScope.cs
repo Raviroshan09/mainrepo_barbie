@@ -8,6 +8,7 @@ namespace BarbieFashionDesigner
     /// Scene-lifetime VContainer scope for the Studio scene.
     /// Registers:
     ///   - BFDStickersManager, BFDScreenBlocker, BFDCurtains
+    ///   - BFDStudioManager, BFDTutorialManager
     ///
     /// Inherits from BFDProjectScope via runtime parent resolution.
     ///
@@ -32,6 +33,10 @@ namespace BarbieFashionDesigner
             builder.RegisterComponentInHierarchy<BFDStickersManager>();
             builder.RegisterComponentInHierarchy<BFDScreenBlocker>();
             builder.RegisterComponentInHierarchy<BFDCurtains>();
+
+            // Phase 6: Studio scene singletons
+            builder.RegisterComponentInHierarchy<BFDStudioManager>();
+            builder.RegisterComponentInHierarchy<BFDTutorialManager>();
         }
     }
 }

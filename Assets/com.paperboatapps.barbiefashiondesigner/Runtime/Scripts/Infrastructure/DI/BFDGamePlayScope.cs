@@ -8,6 +8,8 @@ namespace BarbieFashionDesigner
     /// Scene-lifetime VContainer scope for the GamePlayMain scene.
     /// Registers scene-specific components:
     ///   - BFDScreenBlocker, BFDCurtains, BFDPopupBarbie
+    ///   - BFDGameManager, BFDUIManager, BFDClothingHandler (as IBFDClothingHandler)
+    ///   - BFDTutorialManager, BFDCameraScript
     ///
     /// Inherits from BFDProjectScope via runtime parent resolution.
     ///
@@ -32,6 +34,13 @@ namespace BarbieFashionDesigner
             builder.RegisterComponentInHierarchy<BFDScreenBlocker>();
             builder.RegisterComponentInHierarchy<BFDCurtains>();
             builder.RegisterComponentInHierarchy<BFDPopupBarbie>();
+
+            // Phase 6: Game logic singletons
+            builder.RegisterComponentInHierarchy<BFDGameManager>();
+            builder.RegisterComponentInHierarchy<BFDUIManager>();
+            builder.RegisterComponentInHierarchy<BFDClothingHandler>().As<IBFDClothingHandler>();
+            builder.RegisterComponentInHierarchy<BFDTutorialManager>();
+            builder.RegisterComponentInHierarchy<BFDCameraScript>();
         }
     }
 }

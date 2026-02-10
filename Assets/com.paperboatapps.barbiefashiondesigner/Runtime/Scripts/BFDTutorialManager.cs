@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using VContainer;
 
 namespace BarbieFashionDesigner
 {
@@ -20,7 +21,14 @@ namespace BarbieFashionDesigner
 
     public class BFDTutorialManager : MonoBehaviour
     {
+        [System.Obsolete("Phase 6: Use [Inject] BFDTutorialManager via VContainer. Instance retained for fallback only.")]
         public static BFDTutorialManager Instance { get; private set; }
+
+        [Inject] private BFDStudioManager _studioManager;
+
+#pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
+        private BFDStudioManager StudioManager => _studioManager != null ? _studioManager : BFDStudioManager.Instance;
+#pragma warning restore CS0612
 
         [SerializedDictionary("Tut Enum", "Tut Obj")]
         public SerializedDictionary<TutorialType, BFDTutorial_Identity> tutorialDictionary;
@@ -30,12 +38,14 @@ namespace BarbieFashionDesigner
         public static int patternPelletTutorialIndex = 4;
 
 
+#pragma warning disable CS0612 // Singleton self-assignment
         void Awake()
         {
             if (Instance == null)
             {
                 Instance = this;
             }
+#pragma warning restore CS0612
 
             // Gameplay event subscriptions for tutorial triggers
             BFDGameEvents.OnCustomizationOpened += HandleCustomizationOpened;
@@ -137,7 +147,7 @@ namespace BarbieFashionDesigner
             {
                 BFDPlayerPrefManager.Set_IsTutorialShown_True(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio);
 
-                BFDStudioManager.Instance.bgSwapButtonAnim.Play();
+                StudioManager.bgSwapButtonAnim.Play();
 
                 ShowTutorial(TutorialType.ClickOnChangeBGInStudio);
                 BFDGameEvents.RaiseVO(VO_Enum.HmmLetsChangeTheBGPickNewOne);

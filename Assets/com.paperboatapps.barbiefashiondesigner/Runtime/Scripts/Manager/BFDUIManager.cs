@@ -11,13 +11,22 @@ namespace BarbieFashionDesigner
 {
     public class BFDUIManager : MonoBehaviour
     {
+        [System.Obsolete("Phase 6: Use [Inject] BFDUIManager via VContainer. Instance retained for BFDCharacter and testing fallback.")]
         public static BFDUIManager Instance { get; private set; }
 
         [Inject] private BFDScreenBlocker _screenBlocker;
         [Inject] private BFDCurtains _curtains;
+        [Inject] private BFDTutorialManager _tutorialManager;
+        [Inject] private BFDCameraScript _cameraScript;
+        [Inject] private IBFDClothingHandler _clothingHandler;
 
         private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
+#pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
+        private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
+        private BFDCameraScript CameraScript => _cameraScript != null ? _cameraScript : BFDCameraScript.Instance;
+        private IBFDClothingHandler ClothingHandler => _clothingHandler ?? (IBFDClothingHandler)BFDClothingHandler.Instance;
+#pragma warning restore CS0612
 
         [Header("Panels")]
         [SerializeField] private GameObject categoryPanel;
@@ -63,12 +72,14 @@ namespace BarbieFashionDesigner
         private GameObject randomOutfitButton_Category;
 
 
+#pragma warning disable CS0612 // Singleton self-assignment
         void Awake()
         {
             if (Instance == null)
             {
                 Instance = this;
             }
+#pragma warning restore CS0612
 
             categoryPanel.SetActive(true);
             customizePanel.SetActive(false);
@@ -123,10 +134,10 @@ namespace BarbieFashionDesigner
         //Final Method
         void Customize_Item(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
-            if (BFDClothingHandler.Instance.isCustomizing) return;
+            if (ClothingHandler.IsCustomizing) return;
 
             itemEnum_loopBreak = itemsEnum;
-            BFDClothingHandler.Instance.Customize_ItemFn(itemsEnum);
+            ClothingHandler.Customize_ItemFn(itemsEnum);
         }
 
         public bool ShouldBreakNextLoop(BFDConstants.CustomizableItemsEnum itemsEnum)
@@ -140,7 +151,7 @@ namespace BarbieFashionDesigner
 
         public void Customize_NextItem()
         {
-            BFDClothingHandler.Instance.Customize_NextItem();
+            ClothingHandler.Customize_NextItem();
         }
 
         #endregion
@@ -293,7 +304,7 @@ namespace BarbieFashionDesigner
                     }
                 }
             }
-            BFDClothingHandler.Instance.CustomizationScreenOpened();//Will play the idle animation
+            ClothingHandler.CustomizationScreenOpened();//Will play the idle animation
             BFDGameEvents.RaiseCustomizationOpened(itemsEnum);
 
             AnimateClothAndPatternScrollBarFn();
@@ -321,7 +332,7 @@ namespace BarbieFashionDesigner
 
             int pelletIndex = BFDTutorialManager.colorPelletTutorialIndex;
             RectTransform targetColorPellet = patterBtn_List[pelletIndex].GetComponent<RectTransform>();
-            BFDTutorialManager.Instance.ShowTutorial_ClickOnColorPellet(targetColorPellet);
+            TutorialManager.ShowTutorial_ClickOnColorPellet(targetColorPellet);
         }
 
         IEnumerator ShowPatternPelleteTutorial()
@@ -331,26 +342,26 @@ namespace BarbieFashionDesigner
 
             int pelletIndex = BFDTutorialManager.patternPelletTutorialIndex;
             RectTransform targetPatternPellet = patterBtn_List[pelletIndex].GetComponent<RectTransform>();
-            BFDTutorialManager.Instance.ShowTutorial_ClickOnPattern(targetPatternPellet);
+            TutorialManager.ShowTutorial_ClickOnPattern(targetPatternPellet);
         }
 
         public void SelectPattern(int id)
         {
-            BFDClothingHandler.Instance.SelectPattern(id);
+            ClothingHandler.SelectPattern(id);
         }
         public void RemovePattern()
         {
-            BFDClothingHandler.Instance.RemovePattern();
+            ClothingHandler.RemovePattern();
         }
 
 
         public void SelectCloth(int id)
         {
-            BFDClothingHandler.Instance.SelectCloth(id);
+            ClothingHandler.SelectCloth(id);
         }
         public void RemoveCloth()
         {
-            BFDClothingHandler.Instance.RemoveCloth();
+            ClothingHandler.RemoveCloth();
         }
 
 
@@ -360,14 +371,14 @@ namespace BarbieFashionDesigner
 
             ShowCategoryPanel();
 
-            BFDClothingHandler.Instance.BackToCategory();
+            ClothingHandler.BackToCategory();
 
-            BFDClothingHandler.Instance.CustomizationScreenClosed(currentCustomizationItem);
+            ClothingHandler.CustomizationScreenClosed(currentCustomizationItem);
         }
         public void ResetCustomization()
         {
             ShowCategoryPanel();
-            BFDCameraScript.Instance.ResetCam(BFDGameConfig.Instance.Timing.cameraZoomDuration);
+            CameraScript.ResetCam(BFDGameConfig.Instance.Timing.cameraZoomDuration);
 
             //Reset the customization ...
 
@@ -375,12 +386,12 @@ namespace BarbieFashionDesigner
 
         public void RandomCostume()
         {
-            BFDClothingHandler.Instance.WearRandomCloths();
+            ClothingHandler.WearRandomCloths();
 
         }
         public void RandomCostume_Individual()
         {
-            BFDClothingHandler.Instance.WearRandomCloth_Individual();
+            ClothingHandler.WearRandomCloth_Individual();
         }
 
         public void Open_StudioMode()

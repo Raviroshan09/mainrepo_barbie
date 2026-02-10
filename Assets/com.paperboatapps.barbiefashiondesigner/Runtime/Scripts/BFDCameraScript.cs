@@ -7,6 +7,7 @@ namespace BarbieFashionDesigner
 {
     public class BFDCameraScript : MonoBehaviour
     {
+        [System.Obsolete("Phase 6: Use [Inject] BFDCameraScript via VContainer. Instance retained for fallback only.")]
         public static BFDCameraScript Instance { get; private set; }
 
         private Camera mCam;
@@ -14,6 +15,7 @@ namespace BarbieFashionDesigner
         private Vector3 ogPosition;
         private float ogSize;
 
+#pragma warning disable CS0612 // Singleton self-assignment
         void Awake()
         {
             if (Instance == null)
@@ -23,6 +25,7 @@ namespace BarbieFashionDesigner
             mCam = GetComponent<Camera>();
             SetOG_Values();
         }
+#pragma warning restore CS0612
 
         public void SetOG_Values()
         {
