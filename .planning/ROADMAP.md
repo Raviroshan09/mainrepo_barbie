@@ -32,11 +32,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. BFDClothingHandler.WearRandomCloths tests verify probability distribution is statistically consistent with documented values (hat 80%, glasses 80%, jacket 60%, themeMix 40%)
   4. BFDItemLockManager tests verify lock toggle and free/paid gating behave correctly for both item types
   5. BFDImageProvider tests verify image path generation, deletion tracking, and default image detection produce correct results
-**Plans**: TBD
+**Plans**: 2/2 planned
 
 Plans:
-- [ ] 01-01: Test infrastructure setup and BFDPlayerPrefManager + BFDConstants tests
-- [ ] 01-02: BFDClothingHandler, BFDItemLockManager, and BFDImageProvider tests
+- [x] 01-01: Test infrastructure setup and BFDPlayerPrefManager + BFDConstants tests
+- [x] 01-02: BFDClothingHandler, BFDItemLockManager, and BFDImageProvider tests
 
 ### Phase 2: Audio Decoupling via Events
 **Goal**: All audio playback flows through a centralized event system so sound/VO managers have zero direct callers and can be replaced or extended without modifying consumer code
@@ -49,12 +49,12 @@ Plans:
   3. Every voice-over plays correctly across all 7 scenes: customize panel VO, encouragement VO, tutorial VO, scrapbook VO
   4. BFDSoundManager and BFDVOManager each have OnDestroy methods that unsubscribe from all events (no leaked subscriptions)
   5. Unit tests from Phase 1 still pass with zero failures
-**Plans**: TBD
+**Plans**: 3/3 planned
 
 Plans:
-- [ ] 02-01: Define audio events in BFDGameEvents and wire BFDSoundManager/BFDVOManager subscriptions
-- [ ] 02-02: Replace all ~60 SFX direct calls with event firing across ~10 consumer files
-- [ ] 02-03: Replace all ~25 VO direct calls with event firing across ~6 consumer files
+- [x] 02-01: Define audio events in BFDGameEvents and wire BFDSoundManager/BFDVOManager subscriptions
+- [x] 02-02: Replace all ~60 SFX direct calls with event firing across ~10 consumer files
+- [x] 02-03: Replace all ~25 VO direct calls with event firing across ~6 consumer files
 
 ### Phase 3: Persistence Migration
 **Goal**: All player data persists in a JSON file instead of PlayerPrefs, with seamless migration of existing data on upgrade, so the persistence layer is testable, inspectable, and AI-agent-friendly
@@ -67,12 +67,12 @@ Plans:
   3. Tutorial flags persist correctly: tutorials show on first launch, do not repeat on second launch
   4. Launch count, theme selection, and scrapbook photo deletion flags all persist correctly across app relaunches
   5. All Phase 1 unit tests still pass; new persistence tests verify JSON read/write/migration round-trip
-**Plans**: TBD
+**Plans**: 3/3 planned
 
 Plans:
-- [ ] 03-01: Implement BFDJsonPersistence and data migration logic
-- [ ] 03-02: Redirect BFDPlayerPrefManager internals and fix raw PlayerPrefs.DeleteAll() calls
-- [ ] 03-03: Persistence verification and unit test updates
+- [x] 03-01: Redirect BFDPlayerPrefManager internals from PBPlayerPrefs to BFDJsonPersistence with migration
+- [x] 03-02: Replace raw PlayerPrefs.DeleteAll() with BFDPlayerPrefManager.DeleteAll()
+- [x] 03-03: Update unit tests for JSON backend with migration and DeleteAll tests
 
 ### Phase 4: VFX & Tutorial Decoupling + Config Externalization
 **Goal**: Particle effects and tutorials respond to gameplay events instead of direct manager calls, and all hardcoded timing/probability/pool-size values live in JSON config files editable at runtime
@@ -85,12 +85,12 @@ Plans:
   3. Modifying curtainCloseDelay in bfd_timing_config.json to 2.0 produces observably slower curtain transitions; reverting to 0.7 restores original timing
   4. Modifying hatChance in bfd_gameplay_config.json to 0.0 causes random outfit to never include a hat; reverting to 0.8 restores original behavior
   5. All Phase 1 unit tests still pass; BFDTutorialManager and BFDGameManager have OnDestroy methods that unsubscribe from all gameplay events
-**Plans**: TBD
+**Plans**: 3/3 planned
 
 Plans:
-- [ ] 04-01: Define VFX and tutorial events in BFDGameEvents; wire subscriber managers
-- [ ] 04-02: Replace VFX and tutorial direct calls with event firing
-- [ ] 04-03: Implement BFDGameConfig with JSON loading and replace all hardcoded values
+- [x] 04-01: Wire VFX and tutorial event subscribers in BFDGameManager and BFDTutorialManager
+- [x] 04-02: Replace VFX and tutorial direct calls with event firing, add gameplay events
+- [x] 04-03: Externalize all hardcoded timing/probability/pool values to BFDGameConfig JSON
 
 ### Phase 5: VContainer Scopes + Low-to-Mid Dependency Singletons
 **Goal**: VContainer lifetime scopes are wired up across all scenes, and low-to-mid dependency singletons are migrated to DI injection, proving the DI infrastructure works end-to-end before tackling high-risk managers
@@ -130,9 +130,9 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|---------------|--------|-----------|
-| 1. Unit Tests for Critical Paths | 0/2 | Not started | - |
-| 2. Audio Decoupling via Events | 0/3 | Not started | - |
-| 3. Persistence Migration | 0/3 | Not started | - |
-| 4. VFX & Tutorial Decoupling + Config Externalization | 0/3 | Not started | - |
+| 1. Unit Tests for Critical Paths | 2/2 | Complete | Phase 1 |
+| 2. Audio Decoupling via Events | 3/3 | Complete | Phase 2 |
+| 3. Persistence Migration | 3/3 | Complete | Phase 3 |
+| 4. VFX & Tutorial Decoupling + Config Externalization | 3/3 | Complete | Phase 4 |
 | 5. VContainer Scopes + Low-to-Mid Singletons | 0/4 | Not started | - |
 | 6. VContainer DI Migration - Game Logic Singletons | 0/TBD | Not started | - |
