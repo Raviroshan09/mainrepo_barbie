@@ -103,13 +103,13 @@ Plans:
   3. BFDScreenBlocker, BFDCurtains, BFDPopupBarbie, BFDImageProvider, BFDStickersManager, and BFDItemLockManager are accessible via [Inject] on their consumers (dual-access pattern maintained during migration)
   4. BFDSoundManager and BFDVOManager Instance properties are removed and all remaining references use VContainer injection — audio plays correctly across all 7 scenes
   5. Scene reload stress test (GamePlayMain to Studio 10 times) produces zero null refs, zero memory growth, and zero console errors
-**Plans**: TBD
+**Plans**: 4/4 planned
 
 Plans:
-- [ ] 05-01: Create VContainer LifetimeScopes (BFDProjectScope, BFDGamePlayScope, BFDStudioScope, BFDScrapbookScope)
-- [ ] 05-02: Migrate low-dependency singletons (BFDScreenBlocker, BFDCurtains, BFDPopupBarbie)
-- [ ] 05-03: Migrate data/utility singletons (BFDImageProvider, BFDStickersManager, BFDItemLockManager)
-- [ ] 05-04: Remove BFDSoundManager and BFDVOManager Instance properties; switch to injection
+- [x] 05-01: Wire VContainer LifetimeScopes with service registrations
+- [x] 05-02: Migrate BFDScreenBlocker, BFDCurtains, BFDPopupBarbie to DI injection
+- [x] 05-03: Migrate BFDImageProvider and BFDStickersManager to DI injection
+- [x] 05-04: Inject IBFDVOService into consumers, mark Instance properties obsolete
 
 ### Phase 6: VContainer DI Migration - Game Logic Singletons
 **Goal**: The remaining heavy game logic singletons are migrated to VContainer injection, completing the DI architecture so AI agents can add new modules by implementing interfaces and registering with VContainer
@@ -134,5 +134,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 2. Audio Decoupling via Events | 3/3 | Complete | Phase 2 |
 | 3. Persistence Migration | 3/3 | Complete | Phase 3 |
 | 4. VFX & Tutorial Decoupling + Config Externalization | 3/3 | Complete | Phase 4 |
-| 5. VContainer Scopes + Low-to-Mid Singletons | 0/4 | Not started | - |
+| 5. VContainer Scopes + Low-to-Mid Singletons | 4/4 | Complete | Phase 5 |
 | 6. VContainer DI Migration - Game Logic Singletons | 0/TBD | Not started | - |
