@@ -82,7 +82,7 @@ namespace BarbieFashionDesigner
             LoadPictures_Initial();
             SetInnerChildOffset(0);
 
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.KeepStylingToCreateYourVeryOwnLookBook);
+            BFDGameEvents.RaiseVO(VO_Enum.KeepStylingToCreateYourVeryOwnLookBook);
 
         }
 

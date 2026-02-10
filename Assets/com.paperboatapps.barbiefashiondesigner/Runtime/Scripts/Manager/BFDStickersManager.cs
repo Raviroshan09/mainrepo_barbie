@@ -75,7 +75,7 @@ namespace BarbieFashionDesigner
         {
             BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.stickerClick);
 
-            BFDVOManager.instance.PlayRandomEncouragementVO_NonFrequent();
+            BFDGameEvents.RaiseEncouragementVO();
 
             if (MovementEnum != null) StopCoroutine(MovementEnum);
 

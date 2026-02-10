@@ -178,7 +178,7 @@ namespace BarbieFashionDesigner
 
         public void SelectPattern(int index)
         {
-            BFDVOManager.instance.PlayRandomEncouragementVO_NonFrequent();
+            BFDGameEvents.RaiseEncouragementVO();
             BFDCharacter.Instance.WearPattern(crrItemEnum, crrItemList_Pattern[index]);
         }
         public void RemovePattern()
@@ -188,7 +188,7 @@ namespace BarbieFashionDesigner
 
         public void SelectCloth(int index)
         {
-            BFDVOManager.instance.PlayRandomEncouragementVO_NonFrequent();
+            BFDGameEvents.RaiseEncouragementVO();
             BFDCharacter.Instance.WearCloths(crrItemEnum, crrItemList_Cloth[index]);
         }
         public void RemoveCloth()

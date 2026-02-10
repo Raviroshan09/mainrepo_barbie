@@ -84,7 +84,7 @@ namespace BarbieFashionDesigner
                 ct += Time.deltaTime;
                 if (ct > waitTime)
                 {
-                    BFDVOManager.instance.Play_VoiceOver(VO_Enum.AndClickClickClick);
+                    BFDGameEvents.RaiseVO(VO_Enum.AndClickClickClick);
                     yield break;
                 }
                 yield return null;
@@ -96,7 +96,7 @@ namespace BarbieFashionDesigner
         void PopupBarbie_IntroDialogue()
         {
             //BFDPopupBarbie.Instance.PlayPopupAnimation(VO_Enum.AndClickClickClick, false);//no popup barbie in the scene
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.AndClickClickClick);
+            BFDGameEvents.RaiseVO(VO_Enum.AndClickClickClick);
         }
 
 
@@ -123,7 +123,7 @@ namespace BarbieFashionDesigner
             BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.cameraShutter);
 
             isStickerModeOn = true;
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.TimeToAddStickers);
+            BFDGameEvents.RaiseVO(VO_Enum.TimeToAddStickers);
             StartCoroutine(ClickPictureCoroutine());
 
 
@@ -152,7 +152,7 @@ namespace BarbieFashionDesigner
                 if (ct > waitTime)
                 {
                     BFDPlayerPrefManager.Set_IsTutorialShown_True(BFDPlayerPrefManager.pref_DontForgotToSave_Studio);
-                    BFDVOManager.instance.Play_VoiceOver(VO_Enum.DontForgetToSaveYourNewLook);
+                    BFDGameEvents.RaiseVO(VO_Enum.DontForgetToSaveYourNewLook);
                     saveButtonAnim.Play();
                     yield break;
                 }

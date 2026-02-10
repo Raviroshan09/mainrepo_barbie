@@ -89,7 +89,7 @@ namespace BarbieFashionDesigner
             ShowSplashTitle();
 
             BFDVOManager.instance.LoadAll_AudioClips();
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.BarbieFashionDesigner);//Intro
+            BFDGameEvents.RaiseVO(VO_Enum.BarbieFashionDesigner);//Intro
 
             StartCoroutine(LoadGameScene());
         }
