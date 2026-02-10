@@ -2050,6 +2050,54 @@ MonoBehaviour:
   canAnimate: 1
   canPlayClickSound: 0
   showLockPopupOnClick: 0
+--- !u!1 &337860344
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 337860346}
+  - component: {fileID: 337860345}
+  m_Layer: 0
+  m_Name: BFDGamePlayScope
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &337860345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 337860344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c033f6facc47470c9f0e4c6994fca74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parentReference:
+    TypeName: 
+  autoRun: 1
+  autoInjectGameObjects: []
+--- !u!4 &337860346
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 337860344}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &341910136
 GameObject:
   m_ObjectHideFlags: 0
@@ -8137,10 +8185,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0e4ed68f57cd4337b0ceda9ca692908, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  camSize_iPad: 5
-  camSize_iPhone: 7.19
-  camSize_androidTab: 5.9
-  camSize_android: 9
   pointA: {fileID: 344441178}
   pointB: {fileID: 40191202}
   cam: {fileID: 714795681}
@@ -9832,3 +9876,4 @@ SceneRoots:
   - {fileID: 4706399391573252242}
   - {fileID: 1088097078}
   - {fileID: 2002370180}
+  - {fileID: 337860346}

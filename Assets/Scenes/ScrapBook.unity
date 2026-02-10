@@ -212,6 +212,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66acb42d4377c4c1fbc64fa9706e8b02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  canWork: 1
   longPressState: 0
   longPressDuration: 0.2
   longPressThreshold: 0.1
@@ -517,7 +518,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
+  canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!114 &202068296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -724,6 +727,54 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ea6b9b0d0897451796343c03ff8b802, type: 3}
+--- !u!1 &434358256
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 434358258}
+  - component: {fileID: 434358257}
+  m_Layer: 0
+  m_Name: BFDScrapbookScope
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &434358257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434358256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7bd405f4e84b47549d708c68fbe8554, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parentReference:
+    TypeName: 
+  autoRun: 1
+  autoInjectGameObjects: []
+--- !u!4 &434358258
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434358256}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &455476864
 GameObject:
   m_ObjectHideFlags: 0
@@ -870,7 +921,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
+  canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!1 &527280750
 GameObject:
   m_ObjectHideFlags: 0
@@ -1942,7 +1995,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
+  canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!114 &1313728825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2054,8 +2109,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   myIndex: 0
   pointerDownID: 0
+  myPath: 
   rectTransform: {fileID: 1332428181}
   deleteBtn: {fileID: 202068290}
+  isImageLoaded: 0
 --- !u!114 &1332428183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2156,7 +2213,6 @@ MonoBehaviour:
   pictureUI: {fileID: 1332428180}
   noImageUI: {fileID: 1372520752}
   dottedBoxUI: {fileID: 342464478}
-  pictureCount_Loaded: 0
   pictureCount_NeedsToLoad: 0
   dottedBoxCount: 10
   imagePlacementData:
@@ -2168,6 +2224,7 @@ MonoBehaviour:
     rotOffset: {x: 0, y: 0, z: -1.15}
   - posOffset: {x: 0, y: 0}
     rotOffset: {x: 0, y: 0, z: 3}
+  canWork_ClickToDeleteMechnanism: 1
   isDeleteBtnActive: 0
   deleteRemoveButton: {fileID: 747899364}
 --- !u!4 &1347162431
@@ -2881,7 +2938,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
+  canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!114 &2040084962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2950,3 +3009,4 @@ SceneRoots:
   - {fileID: 2023004780}
   - {fileID: 415712071}
   - {fileID: 1674781339}
+  - {fileID: 434358258}
