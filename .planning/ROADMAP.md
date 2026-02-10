@@ -12,12 +12,12 @@ This roadmap delivers a 6-phase architectural refactoring of the Barbie Fashion 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Unit Tests for Critical Paths** - Capture current behavior in automated tests before any refactoring touches it
-- [ ] **Phase 2: Audio Decoupling via Events** - Route all sound and voice-over through events instead of direct singleton calls
-- [ ] **Phase 3: Persistence Migration** - Replace PlayerPrefs with JSON file persistence including data migration
-- [ ] **Phase 4: VFX & Tutorial Decoupling + Config Externalization** - Decouple particle effects and tutorials via events; move hardcoded values to JSON configs
-- [ ] **Phase 5: VContainer Scopes + Low-to-Mid Dependency Singletons** - Wire up DI lifetime scopes and migrate singletons with fewer dependencies
-- [ ] **Phase 6: VContainer DI Migration - Game Logic Singletons** - Migrate heavy game logic singletons to VContainer injection
+- [x] **Phase 1: Unit Tests for Critical Paths** - Capture current behavior in automated tests before any refactoring touches it
+- [x] **Phase 2: Audio Decoupling via Events** - Route all sound and voice-over through events instead of direct singleton calls
+- [x] **Phase 3: Persistence Migration** - Replace PlayerPrefs with JSON file persistence including data migration
+- [x] **Phase 4: VFX & Tutorial Decoupling + Config Externalization** - Decouple particle effects and tutorials via events; move hardcoded values to JSON configs
+- [x] **Phase 5: VContainer Scopes + Low-to-Mid Dependency Singletons** - Wire up DI lifetime scopes and migrate singletons with fewer dependencies
+- [x] **Phase 6: VContainer DI Migration - Game Logic Singletons** - Migrate heavy game logic singletons to VContainer injection
 
 ## Phase Details
 
@@ -122,6 +122,13 @@ Plans:
   3. BFDCameraScript and BFDUIManager work via injection — camera zooms on item category selection and UI panels show/hide correctly
   4. BFDClothingHandler keeps its Instance pattern but is accessible via IBFDClothingHandler interface for all injected consumers
   5. Character matrix tested: all 4 ethnicities x 4 body types with full equip cycle (Hat, Glasses, Top, Jacket, Bottom, Shoes + patterns + colors) produce identical results to pre-refactoring behavior
+**Plans**: 4/4 planned
+
+Plans:
+- [x] 06-01: Register game logic singletons in scopes, BFDClothingHandler implements IBFDClothingHandler
+- [x] 06-02: Inject BFDTutorialManager, BFDCameraScript, BFDStudioManager into consumers
+- [x] 06-03: Inject IBFDClothingHandler and BFDUIManager into consumers
+- [x] 06-04: Mark game logic singleton Instance properties [Obsolete], final cleanup
 
 ## Progress
 
@@ -135,4 +142,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 3. Persistence Migration | 3/3 | Complete | Phase 3 |
 | 4. VFX & Tutorial Decoupling + Config Externalization | 3/3 | Complete | Phase 4 |
 | 5. VContainer Scopes + Low-to-Mid Singletons | 4/4 | Complete | Phase 5 |
-| 6. VContainer DI Migration - Game Logic Singletons | 0/TBD | Not started | - |
+| 6. VContainer DI Migration - Game Logic Singletons | 4/4 | Complete | Phase 6 |
