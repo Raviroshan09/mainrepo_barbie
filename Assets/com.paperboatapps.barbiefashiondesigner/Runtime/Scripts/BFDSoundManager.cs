@@ -44,12 +44,18 @@ namespace BarbieFashionDesigner
             {
                 Instance = this;
                 DontDestroyOnLoad(gameObject);
+                BFDGameEvents.OnSFXRequested += PlaySFX;
             }
             else
             {
                 Destroy(gameObject);
             }
             audioSource = GetComponent<AudioSource>();
+        }
+
+        private void OnDestroy()
+        {
+            BFDGameEvents.OnSFXRequested -= PlaySFX;
         }
 
         public void PlaySFX(AudioClip clip)
