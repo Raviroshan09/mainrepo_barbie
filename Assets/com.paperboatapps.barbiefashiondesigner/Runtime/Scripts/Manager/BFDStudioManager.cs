@@ -16,9 +16,13 @@ namespace BarbieFashionDesigner
 
         [Inject] private BFDScreenBlocker _screenBlocker;
         [Inject] private BFDCurtains _curtains;
+        [Inject] private IBFDImageService _imageService;
+        [Inject] private BFDStickersManager _stickersManager;
 
         private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
+        private IBFDImageService ImageService => _imageService ?? (IBFDImageService)BFDImageProvider.Instance;
+        private BFDStickersManager StickersManager => _stickersManager != null ? _stickersManager : BFDStickersManager.Instance;
 
         public SpriteRenderer background;
         public Sprite[] backgroundSprites;
@@ -198,7 +202,7 @@ namespace BarbieFashionDesigner
         IEnumerator SavePictureCoroutine()
         {
 
-            BFDStickersManager.Instance.PictureClickSetup();
+            StickersManager.PictureClickSetup();
             yield return StartCoroutine(CaptureUI());
 
             // yield return new WaitForSeconds(.1f);
@@ -240,7 +244,7 @@ namespace BarbieFashionDesigner
             Debug.Log("Saved to: " + path);
 
             // Add image to BFDImageProvider
-            BFDImageProvider.Instance.AddImage(imageName + ".png", path, tex);
+            ImageService.AddImage(imageName + ".png", path, tex);
         }
 
 

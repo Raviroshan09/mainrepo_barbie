@@ -5,11 +5,16 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using DG.Tweening;
 using UnityEngine.UI;
+using VContainer;
 
 namespace BarbieFashionDesigner
 {
     public class BFDUILongPressItem : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
+        [Inject] private IBFDImageService _imageService;
+
+        private IBFDImageService ImageService => _imageService ?? (IBFDImageService)BFDImageProvider.Instance;
+
         public int myIndex;
         public int pointerDownID;
         public string myPath;
@@ -73,7 +78,7 @@ namespace BarbieFashionDesigner
         {
             if (!isImageLoaded)
             {
-                Sprite sprite = BFDImageProvider.Instance.GetSprite_FromPath(myPath); //GetSprite_FromPath(imagePaths[i]);
+                Sprite sprite = ImageService.GetSprite_FromPath(myPath); //GetSprite_FromPath(imagePaths[i]);
                 if (sprite != null)
                 {
                     transform.GetComponent<Image>().sprite = sprite;

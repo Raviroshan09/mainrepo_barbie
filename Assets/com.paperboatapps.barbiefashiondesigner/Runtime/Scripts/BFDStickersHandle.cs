@@ -4,11 +4,16 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using DG.Tweening;
+using VContainer;
 
 namespace BarbieFashionDesigner
 {
     public class BFDStickersHandle : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
+        [Inject] private BFDStickersManager _stickersManager;
+
+        private BFDStickersManager StickersManager => _stickersManager != null ? _stickersManager : BFDStickersManager.Instance;
+
         public BFDStickers sticker;//<<-- Reference to the active sticker
         PointerEventData stickerEventData;
 
@@ -357,8 +362,8 @@ namespace BarbieFashionDesigner
 
         public bool IsHandleInFrame()
         {
-            RectTransform polaroidRect = BFDStickersManager.Instance.GetPictureContainer();
-            if (BFDStickersManager.Instance.IsCenterPointInside(mRect, polaroidRect))
+            RectTransform polaroidRect = StickersManager.GetPictureContainer();
+            if (StickersManager.IsCenterPointInside(mRect, polaroidRect))
             {
                 return true;
             }
