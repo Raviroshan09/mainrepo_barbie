@@ -6,6 +6,10 @@ namespace BarbieFashionDesigner
     /// Abstraction for scrapbook image I/O.
     /// Implemented by BFDImageProvider. Provides image loading, saving,
     /// and deletion tracking for the scrapbook feature.
+    ///
+    /// NOTE: BFDImageProvider currently uses public fields (totalPicturesCount,
+    /// initialPictureCount). When implementing this interface in Phase 5,
+    /// convert those fields to properties or use explicit interface implementation.
     /// </summary>
     public interface IBFDImageService
     {
