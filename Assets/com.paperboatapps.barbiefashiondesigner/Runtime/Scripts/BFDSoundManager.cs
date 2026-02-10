@@ -6,7 +6,9 @@ namespace BarbieFashionDesigner
 {
     public class BFDSoundManager : MonoBehaviour, IBFDSoundService
     {
-        [System.Obsolete("Phase 5: Use IBFDSoundService via DI for playback methods. Instance retained for AudioClip field access only.")]
+        // Note: Instance is intentionally NOT [Obsolete] — 23+ consumer files access AudioClip fields
+        // (e.g., BFDSoundManager.Instance.buttonClick) for BFDGameEvents.RaiseSFX(). Use IBFDSoundService
+        // via DI for playback methods (PlaySFX, PlayLoop, Stop, Pause, Resume).
         public static BFDSoundManager Instance;
 
         private AudioSource audioSource;
@@ -39,7 +41,6 @@ namespace BarbieFashionDesigner
 
 
 
-#pragma warning disable CS0612 // Suppress obsolete warning for internal instance management
         private void Awake()
         {
             if (Instance == null)
@@ -60,7 +61,6 @@ namespace BarbieFashionDesigner
             if (Instance == this)
                 BFDGameEvents.OnSFXRequested -= PlaySFX;
         }
-#pragma warning restore CS0612
 
         public void PlaySFX(AudioClip clip)
         {

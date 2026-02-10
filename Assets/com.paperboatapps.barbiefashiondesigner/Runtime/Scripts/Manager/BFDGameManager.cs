@@ -61,24 +61,29 @@ namespace BarbieFashionDesigner
             if (Instance == null)
             {
                 Instance = this;
+
+                // VFX event subscriptions (inside singleton guard to prevent duplicate subscription)
+                BFDGameEvents.OnRandomOutfitVFXRequested += Play_RandomOutfitChangeEffect;
+                BFDGameEvents.OnObjectPoofVFXRequested += Play_ObjectPoofEffect;
+                BFDGameEvents.OnCustomizationCompleteVFXRequested += Play_CustomizationCompleteEffect;
             }
             else
             {
                 Destroy(gameObject);
             }
 #pragma warning restore CS0612
-
-            // VFX event subscriptions
-            BFDGameEvents.OnRandomOutfitVFXRequested += Play_RandomOutfitChangeEffect;
-            BFDGameEvents.OnObjectPoofVFXRequested += Play_ObjectPoofEffect;
-            BFDGameEvents.OnCustomizationCompleteVFXRequested += Play_CustomizationCompleteEffect;
         }
 
         void OnDestroy()
         {
-            BFDGameEvents.OnRandomOutfitVFXRequested -= Play_RandomOutfitChangeEffect;
-            BFDGameEvents.OnObjectPoofVFXRequested -= Play_ObjectPoofEffect;
-            BFDGameEvents.OnCustomizationCompleteVFXRequested -= Play_CustomizationCompleteEffect;
+#pragma warning disable CS0612
+            if (Instance == this)
+            {
+                BFDGameEvents.OnRandomOutfitVFXRequested -= Play_RandomOutfitChangeEffect;
+                BFDGameEvents.OnObjectPoofVFXRequested -= Play_ObjectPoofEffect;
+                BFDGameEvents.OnCustomizationCompleteVFXRequested -= Play_CustomizationCompleteEffect;
+            }
+#pragma warning restore CS0612
         }
 
 

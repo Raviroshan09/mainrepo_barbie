@@ -87,7 +87,7 @@ namespace BarbieFashionDesigner
             yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.ethnicitySelectWait);//Button animation
             Curtains.CloseCurtains();
 
-            StartCoroutine(LoadScene(BFDConstants.Scene_BodyType, .7f));
+            StartCoroutine(LoadScene(BFDConstants.Scene_BodyType, BFDGameConfig.Instance.Timing.curtainCloseDelay));
 
         }
 
