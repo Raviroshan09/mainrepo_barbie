@@ -186,6 +186,9 @@ namespace BarbieFashionDesigner
         {
             EnsureInitialized();
             _persistence.DeleteAll();
+            // Re-set migrated flag so next app launch doesn't re-migrate
+            // old PlayerPrefs data back into the cleared JSON store
+            _persistence.SetMigrated();
         }
 
 
