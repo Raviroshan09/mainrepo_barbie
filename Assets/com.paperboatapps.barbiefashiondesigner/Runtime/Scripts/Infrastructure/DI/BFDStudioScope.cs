@@ -23,7 +23,7 @@ namespace BarbieFashionDesigner
             var projectScope = FindObjectOfType<BFDProjectScope>();
             if (projectScope != null)
             {
-                Parent = projectScope;
+                parentReference.Object = projectScope;
             }
             base.Awake();
         }

@@ -5,7 +5,9 @@ using System.Runtime.CompilerServices;
 using pblib;
 using UnityEngine;
 
+#if UNITY_EDITOR
 [assembly: InternalsVisibleTo("BFD.Tests.Editor")]
+#endif
 
 namespace BarbieFashionDesigner
 {
