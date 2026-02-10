@@ -11,6 +11,7 @@ namespace BarbieFashionDesigner
 {
     public class BFDUIManager : MonoBehaviour
     {
+        [System.Obsolete("Phase 6: Use [Inject] BFDUIManager via VContainer. Instance retained for BFDCharacter and testing fallback.")]
         public static BFDUIManager Instance { get; private set; }
 
         [Inject] private BFDScreenBlocker _screenBlocker;
@@ -21,9 +22,11 @@ namespace BarbieFashionDesigner
 
         private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
+#pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
         private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
         private BFDCameraScript CameraScript => _cameraScript != null ? _cameraScript : BFDCameraScript.Instance;
         private IBFDClothingHandler ClothingHandler => _clothingHandler ?? (IBFDClothingHandler)BFDClothingHandler.Instance;
+#pragma warning restore CS0612
 
         [Header("Panels")]
         [SerializeField] private GameObject categoryPanel;
@@ -69,12 +72,14 @@ namespace BarbieFashionDesigner
         private GameObject randomOutfitButton_Category;
 
 
+#pragma warning disable CS0612 // Singleton self-assignment
         void Awake()
         {
             if (Instance == null)
             {
                 Instance = this;
             }
+#pragma warning restore CS0612
 
             categoryPanel.SetActive(true);
             customizePanel.SetActive(false);

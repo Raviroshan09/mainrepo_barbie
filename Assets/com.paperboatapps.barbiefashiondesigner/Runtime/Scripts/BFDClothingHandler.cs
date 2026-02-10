@@ -19,8 +19,10 @@ namespace BarbieFashionDesigner
         [Inject] private BFDUIManager _uiManager;
 
         private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
+#pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
         private BFDCameraScript CameraScript => _cameraScript != null ? _cameraScript : BFDCameraScript.Instance;
         private BFDUIManager UIManager => _uiManager != null ? _uiManager : BFDUIManager.Instance;
+#pragma warning restore CS0612
 
         [Serializable]
         public struct zoomOffset
@@ -29,6 +31,7 @@ namespace BarbieFashionDesigner
             public float zoomOffsetY;
         }
 
+        [System.Obsolete("Phase 6: Use [Inject] IBFDClothingHandler via VContainer. Instance retained for clothingDataSO access and BFDCharacter/dynamic components.")]
         public static BFDClothingHandler Instance { get; private set; }
 
         // IBFDClothingHandler explicit property implementations
@@ -67,12 +70,14 @@ namespace BarbieFashionDesigner
 
 
 
+#pragma warning disable CS0612 // Singleton self-assignment
         void Awake()
         {
             if (Instance == null)
             {
                 Instance = this;
             }
+#pragma warning restore CS0612
             SetupCameraZoom_Initial();
 
         }

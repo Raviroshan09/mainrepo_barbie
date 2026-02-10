@@ -12,6 +12,7 @@ namespace BarbieFashionDesigner
 {
     public class BFDStudioManager : MonoBehaviour
     {
+        [System.Obsolete("Phase 6: Use [Inject] BFDStudioManager via VContainer. Instance retained for fallback only.")]
         public static BFDStudioManager Instance { get; private set; }
 
         [Inject] private BFDScreenBlocker _screenBlocker;
@@ -24,7 +25,9 @@ namespace BarbieFashionDesigner
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
         private IBFDImageService ImageService => _imageService ?? (IBFDImageService)BFDImageProvider.Instance;
         private BFDStickersManager StickersManager => _stickersManager != null ? _stickersManager : BFDStickersManager.Instance;
+#pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
         private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
+#pragma warning restore CS0612
 
         public SpriteRenderer background;
         public Sprite[] backgroundSprites;
@@ -47,6 +50,7 @@ namespace BarbieFashionDesigner
 
         public static bool isStickerModeOn = false;
 
+#pragma warning disable CS0612 // Singleton self-assignment
         void Awake()
         {
             if (Instance == null)
@@ -54,6 +58,7 @@ namespace BarbieFashionDesigner
                 Instance = this;
             }
         }
+#pragma warning restore CS0612
 
         void Start()
         {
