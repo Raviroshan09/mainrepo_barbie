@@ -12,7 +12,7 @@ using VContainer;
 
 namespace BarbieFashionDesigner
 {
-    public class BFDClothingHandler : MonoBehaviour
+    public class BFDClothingHandler : MonoBehaviour, IBFDClothingHandler
     {
         [Inject] private BFDPopupBarbie _popupBarbie;
 
@@ -27,6 +27,9 @@ namespace BarbieFashionDesigner
 
         public static BFDClothingHandler Instance { get; private set; }
 
+        // IBFDClothingHandler explicit property implementations
+        bool IBFDClothingHandler.IsCustomizing => isCustomizing;
+        BFDConstants.CustomizableItemsEnum IBFDClothingHandler.CurrentItemEnum => crrItemEnum;
 
         //public Character character;
         [Header("Scene Values")]
