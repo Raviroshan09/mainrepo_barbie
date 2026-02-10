@@ -54,6 +54,17 @@ namespace BarbieFashionDesigner
                 Destroy(gameObject);
             }
 
+            // VFX event subscriptions
+            BFDGameEvents.OnRandomOutfitVFXRequested += Play_RandomOutfitChangeEffect;
+            BFDGameEvents.OnObjectPoofVFXRequested += Play_ObjectPoofEffect;
+            BFDGameEvents.OnCustomizationCompleteVFXRequested += Play_CustomizationCompleteEffect;
+        }
+
+        void OnDestroy()
+        {
+            BFDGameEvents.OnRandomOutfitVFXRequested -= Play_RandomOutfitChangeEffect;
+            BFDGameEvents.OnObjectPoofVFXRequested -= Play_ObjectPoofEffect;
+            BFDGameEvents.OnCustomizationCompleteVFXRequested -= Play_CustomizationCompleteEffect;
         }
 
 
@@ -62,12 +73,12 @@ namespace BarbieFashionDesigner
         {
             if (BFDPlayerPrefManager.GetLaunchCount() >= 2 && !BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnRandomOutfit) && !BFDConstants.isFreeUser)
             {
-                Invoke(nameof(ShowTutorial_ClickOnRandomOutfit), .5f);
+                Invoke(nameof(ShowTutorial_ClickOnRandomOutfit), BFDGameConfig.Instance.Timing.tutorialShowDelay);
             }
             else
             {
-                Invoke(nameof(PopupBarbie_IntroDialogue), 0.5f);
-                Invoke(nameof(ShowTutorial_ClickOnTop), 1f);
+                Invoke(nameof(PopupBarbie_IntroDialogue), BFDGameConfig.Instance.Timing.popupBarbieDelay);
+                Invoke(nameof(ShowTutorial_ClickOnTop), BFDGameConfig.Instance.Timing.tutorialShowDelay * 2f);
             }
 
 
@@ -136,7 +147,7 @@ namespace BarbieFashionDesigner
         }
 
 
-        public void Play_RandomOutfitChangeEffect()
+        private void Play_RandomOutfitChangeEffect()
         {
             GameObject eff2 = Instantiate(randomOutfitChangeEffect2);
             eff2.SetActive(true);
@@ -149,9 +160,9 @@ namespace BarbieFashionDesigner
 
             }
         }
-        public void Play_ObjectPoofEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
+        private void Play_ObjectPoofEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
         {
-            if (Time.timeSinceLevelLoad < .5f) return;
+            if (Time.timeSinceLevelLoad < BFDGameConfig.Instance.Timing.timeSinceLevelLoadGuard) return;
             if (BFDClothingHandler.wearingRandomOutfit) return;
             if (objectRemoveEffect != null)
             {
@@ -168,7 +179,7 @@ namespace BarbieFashionDesigner
 
             }
         }
-        public void Play_CustomizationCompleteEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
+        private void Play_CustomizationCompleteEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
         {
             if (!BFDCharacter.Instance.IsNewItemEquipped(item)) return;
 

@@ -63,6 +63,8 @@ namespace BarbieFashionDesigner
 
         void Start()
         {
+            dottedBoxCount = BFDGameConfig.Instance.Gameplay.scrapbook.dottedBoxCount;
+
             if (BFDCharacter.Instance != null)
             {
                 BFDCharacter.Instance.DestroyCharacter();
@@ -277,14 +279,14 @@ namespace BarbieFashionDesigner
         {
             DeleteBtnReleased();
             StartCoroutine(BlockScreenAndCloseCurtains());
-            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, 0.7f));
+            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, BFDGameConfig.Instance.Timing.curtainCloseDelay));
         }
 
 
         IEnumerator BlockScreenAndCloseCurtains()
         {
             BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            yield return new WaitForSeconds(0.2f);//Button animation
+            yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.screenBlockerWait);//Button animation
             BFDCurtains.Instance.CloseCurtains();
         }
         IEnumerator LoadScene(string sceneName, float delay = 0)

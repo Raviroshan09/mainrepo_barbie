@@ -36,6 +36,38 @@ namespace BarbieFashionDesigner
             {
                 Instance = this;
             }
+
+            // Gameplay event subscriptions for tutorial triggers
+            BFDGameEvents.OnCustomizationOpened += HandleCustomizationOpened;
+            BFDGameEvents.OnStudioEntered += HandleStudioEntered;
+            BFDGameEvents.OnRandomOutfitUsed += HandleRandomOutfitUsed;
+        }
+
+        void OnDestroy()
+        {
+            BFDGameEvents.OnCustomizationOpened -= HandleCustomizationOpened;
+            BFDGameEvents.OnStudioEntered -= HandleStudioEntered;
+            BFDGameEvents.OnRandomOutfitUsed -= HandleRandomOutfitUsed;
+        }
+
+        // Called via event when customization panel opens for an item
+        void HandleCustomizationOpened(BFDConstants.CustomizableItemsEnum item)
+        {
+            // Tutorial logic is still driven by BFDUIManager via ShowCustomizePanel
+            // which calls ShowColorPelleteTutorial/ShowPatternPelleteTutorial directly.
+            // This handler is for future use / extensibility.
+        }
+
+        void HandleStudioEntered()
+        {
+            // Studio tutorial is driven by BFDStudioManager.Start() via Invoke chains.
+            // This handler is for future use / extensibility.
+        }
+
+        void HandleRandomOutfitUsed()
+        {
+            // Random outfit tutorial is driven by BFDGameManager.Start() via Invoke chains.
+            // This handler is for future use / extensibility.
         }
 
         void Start()

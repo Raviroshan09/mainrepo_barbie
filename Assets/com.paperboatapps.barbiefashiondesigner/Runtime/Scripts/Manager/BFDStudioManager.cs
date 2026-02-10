@@ -55,11 +55,11 @@ namespace BarbieFashionDesigner
             //Check tutorial 
             if (BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio) == false && !BFDConstants.isFreeUser)
             {
-                Invoke(nameof(ShowTutorial_ChangeBG), .5f);
+                Invoke(nameof(ShowTutorial_ChangeBG), BFDGameConfig.Instance.Timing.tutorialShowDelay);
             }
             else
             {
-                Invoke(nameof(PopupBarbie_IntroDialogue), 0.5f);
+                Invoke(nameof(PopupBarbie_IntroDialogue), BFDGameConfig.Instance.Timing.popupBarbieDelay);
             }
         }
 
@@ -74,7 +74,7 @@ namespace BarbieFashionDesigner
         void ShowTutorial_ChangeBG()
         {
             BFDTutorialManager.Instance.ShowTutorial_ChangeBG();
-            StartCoroutine(PlayClickClickClick(5f));
+            StartCoroutine(PlayClickClickClick(BFDGameConfig.Instance.Timing.playClickAfterWait));
         }
         IEnumerator PlayClickClickClick(float waitTime)
         {
@@ -104,7 +104,7 @@ namespace BarbieFashionDesigner
         public void BackToEditing()
         {
             StartCoroutine(BlockScreenAndCloseCurtains());
-            StartCoroutine(LoadScene(BFDConstants.Scene_GamePlayMain, 0.7f));
+            StartCoroutine(LoadScene(BFDConstants.Scene_GamePlayMain, BFDGameConfig.Instance.Timing.curtainCloseDelay));
         }
 
         int backgroundIndex = 0;
@@ -118,7 +118,7 @@ namespace BarbieFashionDesigner
 
         public void ClickPicture()
         {
-            if (Time.timeSinceLevelLoad < .6f) return;//Curtain animation time
+            if (Time.timeSinceLevelLoad < BFDGameConfig.Instance.Timing.clickPictureMinTime) return;//Curtain animation time
 
             BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.cameraShutter);
 
@@ -144,7 +144,7 @@ namespace BarbieFashionDesigner
         IEnumerator WaitAndShow_DontForgotToSaveIEnum;
         IEnumerator WaitAndShow_DontForgotToSave()
         {
-            float waitTime = 7f;
+            float waitTime = BFDGameConfig.Instance.Timing.dontForgetSaveWait;
             float ct = 0;
             while (ct < waitTime + 1 && isStickerModeOn)
             {
@@ -165,7 +165,7 @@ namespace BarbieFashionDesigner
 
             if (BFDCharacter.Instance) BFDCharacter.Instance.PauseCharacterAnimation(true);
             flashAnim.Play();
-            yield return new WaitForSeconds(.1f);
+            yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.flashWait);
 
             clickPicturePanel.SetActive(false);
             addStickerPanel.SetActive(true);
@@ -197,7 +197,7 @@ namespace BarbieFashionDesigner
             // yield return new WaitForSeconds(.1f);
 
             StartCoroutine(BlockScreenAndCloseCurtains());
-            StartCoroutine(LoadScene(BFDConstants.Scene_ScrapBook, 0.7f));
+            StartCoroutine(LoadScene(BFDConstants.Scene_ScrapBook, BFDGameConfig.Instance.Timing.curtainCloseDelay));
         }
 
         //Saving 
@@ -240,7 +240,7 @@ namespace BarbieFashionDesigner
         IEnumerator BlockScreenAndCloseCurtains()
         {
             BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            yield return new WaitForSeconds(0.2f);//Button animation
+            yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.screenBlockerWait);//Button animation
             BFDCurtains.Instance.CloseCurtains();
         }
         IEnumerator LoadScene(string sceneName, float delay = 0)

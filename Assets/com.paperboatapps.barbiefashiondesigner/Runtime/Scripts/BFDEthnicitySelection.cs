@@ -13,8 +13,6 @@ namespace BarbieFashionDesigner
         [SerializeField] private Animator[] barbiesAnim;
         [SerializeField] private GameObject[] selection_Particles;
 
-        public float waitTime = 0.7f;
-
         void Awake()
         {
 #if UNITY_EDITOR
@@ -40,8 +38,8 @@ namespace BarbieFashionDesigner
                 BFDCharacter.Instance.DestroyCharacter();
                 BFDCharacter.Instance = null;
             }
-            Invoke(nameof(PlayIdleAnimationWithOffset), 0.1f);
-            Invoke(nameof(PopupBarbieWelcome), 0.5f);
+            Invoke(nameof(PlayIdleAnimationWithOffset), BFDGameConfig.Instance.Timing.idleAnimOffset);
+            Invoke(nameof(PopupBarbieWelcome), BFDGameConfig.Instance.Timing.popupBarbieDelay);
         }
         void PopupBarbieWelcome()
         {
@@ -77,7 +75,7 @@ namespace BarbieFashionDesigner
 
             Event_SubGameSelected(BFDConstants.CURRENT_ETHNICITY.ToString());
 
-            yield return new WaitForSeconds(waitTime);//Button animation
+            yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.ethnicitySelectWait);//Button animation
             BFDCurtains.Instance.CloseCurtains();
 
             StartCoroutine(LoadScene(BFDConstants.Scene_BodyType, .7f));
@@ -93,9 +91,9 @@ namespace BarbieFashionDesigner
         IEnumerator LoadScene_ScrapbookCoroutine()
         {
             BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            yield return new WaitForSeconds(0.2f);//Button animation
+            yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.screenBlockerWait);//Button animation
             BFDCurtains.Instance.CloseCurtains();
-            StartCoroutine(LoadScene(BFDConstants.Scene_ScrapBook, .5f));//.5sec for curtains to close
+            StartCoroutine(LoadScene(BFDConstants.Scene_ScrapBook, BFDGameConfig.Instance.Timing.exitGameCurtainWait));//wait for curtains to close
         }
 
 
@@ -138,7 +136,7 @@ namespace BarbieFashionDesigner
 
         IEnumerator ExitGame_Main()
         {
-            yield return new WaitForSeconds(.5f);//close curtains
+            yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.exitGameCurtainWait);//close curtains
 
             PBAssetBundleManager._Instance.UnloadAllBundlesForGame("BarbieFashionDesigner");
             PBSceneManager.Instance.PopSceneWithTransition();

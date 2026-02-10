@@ -378,7 +378,7 @@ namespace BarbieFashionDesigner
                 return; // No hat to remove
             }
 
-            BFDGameManager.Instance.Play_ObjectPoofEffect(BFDCharacter.Instance.GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum.Hat), BFDConstants.CustomizableItemsEnum.Hat);
+            BFDGameEvents.RaiseObjectPoofVFX(GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum.Hat), BFDConstants.CustomizableItemsEnum.Hat);
 
             hat_sr.sprite = null;
             hat_sr.enabled = false;
@@ -430,7 +430,7 @@ namespace BarbieFashionDesigner
             {
                 return; // No glasses to remove
             }
-            BFDGameManager.Instance.Play_ObjectPoofEffect(BFDCharacter.Instance.GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum.Glasses), BFDConstants.CustomizableItemsEnum.Glasses);
+            BFDGameEvents.RaiseObjectPoofVFX(GetItems_PivotPosition(BFDConstants.CustomizableItemsEnum.Glasses), BFDConstants.CustomizableItemsEnum.Glasses);
 
             glasses_sr.sprite = null;
             glasses_sr.enabled = false;
