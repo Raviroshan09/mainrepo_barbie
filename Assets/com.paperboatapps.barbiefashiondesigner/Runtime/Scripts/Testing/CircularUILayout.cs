@@ -5,6 +5,7 @@ using System.Collections;
 using UnityEngine.SceneManagement;
 using BarbieFashionDesigner;
 
+#pragma warning disable CS0612 // Testing script — not migrated to DI
 public class CircularUILayout : MonoBehaviour
 {
     [Header("UI Elements Setup")]

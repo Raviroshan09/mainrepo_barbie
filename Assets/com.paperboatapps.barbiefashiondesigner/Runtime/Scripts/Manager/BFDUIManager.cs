@@ -234,7 +234,9 @@ namespace BarbieFashionDesigner
                             if (bFDWearableBaseSO.theme != BFDConstants.ThemesEnum.Default)
                             {
                                 sticker.SetActive(true);
+#pragma warning disable CS0612 // clothingDataSO not on IBFDClothingHandler — direct Instance access required
                                 sticker.GetComponent<Image>().sprite = BFDClothingHandler.Instance.clothingDataSO.GetThemeSticker(bFDWearableBaseSO.theme);
+#pragma warning restore CS0612
                             }
                             else
                             {
@@ -286,7 +288,9 @@ namespace BarbieFashionDesigner
                             if (bFDWearableBaseSO.theme != BFDConstants.ThemesEnum.Default)
                             {
                                 sticker.SetActive(true);
+#pragma warning disable CS0612 // clothingDataSO not on IBFDClothingHandler — direct Instance access required
                                 sticker.GetComponent<Image>().sprite = BFDClothingHandler.Instance.clothingDataSO.GetThemeSticker(bFDWearableBaseSO.theme);
+#pragma warning restore CS0612
                             }
                             else
                             {

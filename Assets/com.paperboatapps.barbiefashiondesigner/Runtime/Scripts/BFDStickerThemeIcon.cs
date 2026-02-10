@@ -56,7 +56,9 @@ namespace BarbieFashionDesigner
             {
                 int themeIndex = (int)BFDConstants.GetCurrentTheme();
                 //Get the clothing data where theme is matched
+#pragma warning disable CS0612 // clothingDataSO not on IBFDClothingHandler — direct Instance access required
                 ClothingData themeData = BFDClothingHandler.Instance.clothingDataSO.clothingData.Where(x => x.theme == BFDConstants.GetCurrentTheme()).FirstOrDefault();
+#pragma warning restore CS0612
 
                 int itemCount = themeData.items[categoryItem].Length;
                 return itemCount > 0;

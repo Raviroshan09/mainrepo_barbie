@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.U2D.Animation;
 
+#pragma warning disable CS0612 // BFDCharacter deferred to FW-01 — Instance access intentional until DI migration
 namespace BarbieFashionDesigner
 {
     public class BFDCharacter : MonoBehaviour
