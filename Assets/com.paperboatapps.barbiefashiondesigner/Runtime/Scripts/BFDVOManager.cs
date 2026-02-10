@@ -85,9 +85,12 @@ namespace BarbieFashionDesigner
 
         private void OnDestroy()
         {
-            BFDGameEvents.OnVORequested -= Play_VoiceOver;
-            BFDGameEvents.OnEncouragementVORequested -= PlayRandomEncouragementVO_NonFrequent;
-            BFDGameEvents.OnEncouragementVOAlwaysRequested -= PlayRandomEncouragementVO;
+            if (instance == this)
+            {
+                BFDGameEvents.OnVORequested -= Play_VoiceOver;
+                BFDGameEvents.OnEncouragementVORequested -= PlayRandomEncouragementVO_NonFrequent;
+                BFDGameEvents.OnEncouragementVOAlwaysRequested -= PlayRandomEncouragementVO;
+            }
         }
 
 #if UNITY_EDITOR

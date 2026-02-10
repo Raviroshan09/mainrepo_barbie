@@ -55,7 +55,8 @@ namespace BarbieFashionDesigner
 
         private void OnDestroy()
         {
-            BFDGameEvents.OnSFXRequested -= PlaySFX;
+            if (Instance == this)
+                BFDGameEvents.OnSFXRequested -= PlaySFX;
         }
 
         public void PlaySFX(AudioClip clip)
