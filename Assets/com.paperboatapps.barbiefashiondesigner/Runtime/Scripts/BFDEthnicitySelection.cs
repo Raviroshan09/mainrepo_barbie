@@ -3,12 +3,21 @@ using System.Collections.Generic;
 using pblib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using VContainer;
 
 namespace BarbieFashionDesigner
 {
     public class BFDEthnicitySelection : MonoBehaviour
     {
         public static BFDEthnicitySelection Instance { get; private set; }
+
+        [Inject] private BFDScreenBlocker _screenBlocker;
+        [Inject] private BFDCurtains _curtains;
+        [Inject] private BFDPopupBarbie _popupBarbie;
+
+        private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
+        private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
+        private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
 
         [SerializeField] private Animator[] barbiesAnim;
         [SerializeField] private GameObject[] selection_Particles;
@@ -43,7 +52,7 @@ namespace BarbieFashionDesigner
         }
         void PopupBarbieWelcome()
         {
-            BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.WelcomeToBFDPickYourFavorite, false);
+            PopupBarbie.PlayPopupAnimation_WithAudio(VO_Enum.WelcomeToBFDPickYourFavorite, false);
         }
         void PlayIdleAnimationWithOffset()
         {
@@ -67,16 +76,16 @@ namespace BarbieFashionDesigner
 
         IEnumerator SelectEthnicity_IEnum(int index)
         {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            ScreenBlocker.ActivateScreenBlocker(true);
 
-            BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.GreatChoice, false);
+            PopupBarbie.PlayPopupAnimation_WithAudio(VO_Enum.GreatChoice, false);
 
             BFDConstants.CURRENT_ETHNICITY = (BFDConstants.Ethnicity)index;
 
             Event_SubGameSelected(BFDConstants.CURRENT_ETHNICITY.ToString());
 
             yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.ethnicitySelectWait);//Button animation
-            BFDCurtains.Instance.CloseCurtains();
+            Curtains.CloseCurtains();
 
             StartCoroutine(LoadScene(BFDConstants.Scene_BodyType, .7f));
 
@@ -90,9 +99,9 @@ namespace BarbieFashionDesigner
         }
         IEnumerator LoadScene_ScrapbookCoroutine()
         {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            ScreenBlocker.ActivateScreenBlocker(true);
             yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.screenBlockerWait);//Button animation
-            BFDCurtains.Instance.CloseCurtains();
+            Curtains.CloseCurtains();
             StartCoroutine(LoadScene(BFDConstants.Scene_ScrapBook, BFDGameConfig.Instance.Timing.exitGameCurtainWait));//wait for curtains to close
         }
 
@@ -106,10 +115,11 @@ namespace BarbieFashionDesigner
 
             Event_GameExited();
 
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            ScreenBlocker.ActivateScreenBlocker(true);
 
-            BFDCurtains.Instance.CloseCurtains();
+            Curtains.CloseCurtains();
 
+#pragma warning disable CS0612 // Kiddopia exit cleanup — must access Instance directly
             if (BFDVOManager.instance != null)
             {
                 Destroy(BFDVOManager.instance.gameObject);
@@ -128,6 +138,7 @@ namespace BarbieFashionDesigner
                 BFDImageProvider.Instance = null;
 
             }
+#pragma warning restore CS0612
 
             StartCoroutine(ExitGame_Main());
 #endif

@@ -6,12 +6,23 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using VContainer;
 
 namespace BarbieFashionDesigner
 {
     public class BFDStudioManager : MonoBehaviour
     {
         public static BFDStudioManager Instance { get; private set; }
+
+        [Inject] private BFDScreenBlocker _screenBlocker;
+        [Inject] private BFDCurtains _curtains;
+        [Inject] private IBFDImageService _imageService;
+        [Inject] private BFDStickersManager _stickersManager;
+
+        private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
+        private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
+        private IBFDImageService ImageService => _imageService ?? (IBFDImageService)BFDImageProvider.Instance;
+        private BFDStickersManager StickersManager => _stickersManager != null ? _stickersManager : BFDStickersManager.Instance;
 
         public SpriteRenderer background;
         public Sprite[] backgroundSprites;
@@ -191,7 +202,7 @@ namespace BarbieFashionDesigner
         IEnumerator SavePictureCoroutine()
         {
 
-            BFDStickersManager.Instance.PictureClickSetup();
+            StickersManager.PictureClickSetup();
             yield return StartCoroutine(CaptureUI());
 
             // yield return new WaitForSeconds(.1f);
@@ -233,15 +244,15 @@ namespace BarbieFashionDesigner
             Debug.Log("Saved to: " + path);
 
             // Add image to BFDImageProvider
-            BFDImageProvider.Instance.AddImage(imageName + ".png", path, tex);
+            ImageService.AddImage(imageName + ".png", path, tex);
         }
 
 
         IEnumerator BlockScreenAndCloseCurtains()
         {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            ScreenBlocker.ActivateScreenBlocker(true);
             yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.screenBlockerWait);//Button animation
-            BFDCurtains.Instance.CloseCurtains();
+            Curtains.CloseCurtains();
         }
         IEnumerator LoadScene(string sceneName, float delay = 0)
         {

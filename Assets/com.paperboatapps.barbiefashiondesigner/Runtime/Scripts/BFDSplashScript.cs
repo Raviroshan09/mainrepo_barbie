@@ -7,12 +7,19 @@ using pblib;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
+using VContainer;
 
 
 namespace BarbieFashionDesigner
 {
     public class BFDSplashScript : MonoBehaviour
     {
+#pragma warning disable CS0612 // Suppress obsolete warning for fallback
+        [Inject] private IBFDVOService _voService;
+
+        private IBFDVOService VOService => _voService ?? (IBFDVOService)BFDVOManager.instance;
+#pragma warning restore CS0612
+
         [SerializedDictionary("Language code", "GameObject from scene")]
         [SerializeField] SerializedDictionary<BFDConstants.CustomLocale, GameObject> localisedSplashTitleList;
 
@@ -88,7 +95,7 @@ namespace BarbieFashionDesigner
 
             ShowSplashTitle();
 
-            BFDVOManager.instance.LoadAll_AudioClips();
+            VOService.LoadAll_AudioClips();
             BFDGameEvents.RaiseVO(VO_Enum.BarbieFashionDesigner);//Intro
 
             StartCoroutine(LoadGameScene());

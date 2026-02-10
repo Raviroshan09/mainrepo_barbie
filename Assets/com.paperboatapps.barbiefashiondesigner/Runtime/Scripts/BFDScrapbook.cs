@@ -6,12 +6,21 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DG.Tweening;
+using VContainer;
 
 namespace BarbieFashionDesigner
 {
     public class BFDScrapbook : MonoBehaviour
     {
         public static BFDScrapbook Instance;
+
+        [Inject] private BFDScreenBlocker _screenBlocker;
+        [Inject] private BFDCurtains _curtains;
+        [Inject] private IBFDImageService _imageService;
+
+        private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
+        private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
+        private IBFDImageService ImageService => _imageService ?? (IBFDImageService)BFDImageProvider.Instance;
         [SerializeField] private BFDUILongPressController longPressController;
 
         ScrollRect scrollRect;
@@ -77,7 +86,7 @@ namespace BarbieFashionDesigner
             //BFDImageProvider.Instance.LoadImagePaths();
 
 
-            pictureCount_NeedsToLoad = BFDImageProvider.Instance.initialPictureCount;
+            pictureCount_NeedsToLoad = ImageService.InitialPictureCount;
 
 
             //ClearContentUI();
@@ -98,12 +107,12 @@ namespace BarbieFashionDesigner
             // else
             //     noImageUI.SetActive(false);
             imagePlacementIndex = 0;
-            for (int i = 0; i < BFDImageProvider.Instance.totalPicturesCount; i++)
+            for (int i = 0; i < ImageService.TotalPicturesCount; i++)
             {
                 // Create a new UI object for each image
                 GameObject uiObject = Instantiate(pictureUI, content);
                 BFDUILongPressItem longPressItem = uiObject.GetComponent<BFDUILongPressItem>();
-                longPressItem.myPath = BFDImageProvider.Instance.GetImagePath(i);
+                longPressItem.myPath = ImageService.GetImagePath(i);
 
                 uiObject.SetActive(true);
                 uiObject.transform.SetSiblingIndex(i);
@@ -111,7 +120,7 @@ namespace BarbieFashionDesigner
 
                 //DeleteDottedBox(1);
 
-                if (i < BFDImageProvider.Instance.initialPictureCount)
+                if (i < ImageService.InitialPictureCount)
                 {
                     longPressItem.LoadImage();
                 }
@@ -141,7 +150,7 @@ namespace BarbieFashionDesigner
         }
         void ShowRequiredDottedBox()
         {
-            int imageToActivate = dottedBoxCount - BFDImageProvider.Instance.totalPicturesCount;
+            int imageToActivate = dottedBoxCount - ImageService.TotalPicturesCount;
             if (imageToActivate <= 0) return;
 
             for (int i = 0; i < dottedBoxCount; i++)
@@ -209,7 +218,7 @@ namespace BarbieFashionDesigner
 
             //Mark default image as deleted- if it is a default image
             string fileNameWithoutExt = Path.GetFileNameWithoutExtension(fileName);
-            if (BFDImageProvider.Instance.CheckIfDefaultImage(fileNameWithoutExt))
+            if (ImageService.CheckIfDefaultImage(fileNameWithoutExt))
             {
                 print("Marking default image as deleted: " + fileNameWithoutExt);
                 BFDPlayerPrefManager.SetDefaultImageAsDeleted(fileNameWithoutExt);
@@ -252,9 +261,9 @@ namespace BarbieFashionDesigner
 
         int GetLastVisibleImages_Count(float scrollYNormalized)
         {
-            int totalImages = BFDImageProvider.Instance.totalPicturesCount;
+            int totalImages = ImageService.TotalPicturesCount;
             int finalImagesToShow = (int)(scrollYNormalized * totalImages);
-            finalImagesToShow += BFDImageProvider.Instance.initialPictureCount;
+            finalImagesToShow += ImageService.InitialPictureCount;
             if (finalImagesToShow > totalImages)
             {
                 finalImagesToShow = totalImages;
@@ -285,9 +294,9 @@ namespace BarbieFashionDesigner
 
         IEnumerator BlockScreenAndCloseCurtains()
         {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            ScreenBlocker.ActivateScreenBlocker(true);
             yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.screenBlockerWait);//Button animation
-            BFDCurtains.Instance.CloseCurtains();
+            Curtains.CloseCurtains();
         }
         IEnumerator LoadScene(string sceneName, float delay = 0)
         {

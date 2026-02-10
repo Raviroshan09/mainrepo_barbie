@@ -4,12 +4,19 @@ using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using Spine.Unity;
 using UnityEngine;
+using VContainer;
 
 namespace BarbieFashionDesigner
 {
     public class BFDPopupBarbie : MonoBehaviour
     {
         public static BFDPopupBarbie Instance { get; private set; }
+
+#pragma warning disable CS0612 // Suppress obsolete warning for fallback
+        [Inject] private IBFDVOService _voService;
+
+        private IBFDVOService VOService => _voService ?? (IBFDVOService)BFDVOManager.instance;
+#pragma warning restore CS0612
 
         public SkeletonGraphic skeleton;
 
@@ -45,8 +52,8 @@ namespace BarbieFashionDesigner
 
         public void PlayPopupAnimation_WithAudio(VO_Enum voEnum, bool loop)//Animation with Audio
         {
-            int randomVOIndex = BFDVOManager.instance.Get_Random_VoiceOver_Index(voEnum);//Every voEnum have multiple audio variations
-            float voLength = BFDVOManager.instance.Get_VoiceOver_Length(voEnum, randomVOIndex);
+            int randomVOIndex = VOService.Get_Random_VoiceOver_Index(voEnum);//Every voEnum have multiple audio variations
+            float voLength = VOService.Get_VoiceOver_Length(voEnum, randomVOIndex);
             BFDGameEvents.RaiseVO(voEnum, randomVOIndex);
 
             string animClipName = animEnumDict[voEnum];
@@ -107,7 +114,7 @@ namespace BarbieFashionDesigner
 
         public void PlayEncouragementVO()
         {
-            VO_Enum encouragement = BFDVOManager.instance.Get_Random_Encouragement_VO();
+            VO_Enum encouragement = VOService.Get_Random_Encouragement_VO();
             PlayPopupAnimation_WithAudio(encouragement, false);
 
         }

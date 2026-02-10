@@ -1,3 +1,4 @@
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -5,28 +6,32 @@ namespace BarbieFashionDesigner
 {
     /// <summary>
     /// Scene-lifetime VContainer scope for the GamePlayMain scene.
-    /// Registers scene-specific managers that are created/destroyed with the scene:
-    ///   - BFDGameManager
-    ///   - BFDUIManager
-    ///   - BFDCameraScript
-    ///   - BFDTutorialManager
-    ///   - BFDClothingHandler (as interface, keeps singleton)
+    /// Registers scene-specific components:
+    ///   - BFDScreenBlocker, BFDCurtains, BFDPopupBarbie
     ///
-    /// This scope inherits from BFDProjectScope (set via Inspector parent reference).
+    /// Inherits from BFDProjectScope via runtime parent resolution.
     ///
-    /// NOTE: Phase 0 — registrations are empty placeholders.
-    /// Actual bindings will be added in Phases 5-6.
+    /// IMPORTANT (Unity Editor manual step):
+    /// Create a BFDGamePlayScope GameObject in the GamePlayMain scene
+    /// and add this component.
     /// </summary>
     public class BFDGamePlayScope : LifetimeScope
     {
+        protected override void Awake()
+        {
+            var projectScope = FindObjectOfType<BFDProjectScope>();
+            if (projectScope != null)
+            {
+                Parent = projectScope;
+            }
+            base.Awake();
+        }
+
         protected override void Configure(IContainerBuilder builder)
         {
-            // Phase 0: Infrastructure only (no runtime registrations yet)
-            // Phase 5-6 will add:
-            // builder.RegisterComponentInHierarchy<BFDGameManager>();
-            // builder.RegisterComponentInHierarchy<BFDUIManager>();
-            // builder.RegisterComponentInHierarchy<BFDCameraScript>();
-            // builder.RegisterComponentInHierarchy<BFDTutorialManager>();
+            builder.RegisterComponentInHierarchy<BFDScreenBlocker>();
+            builder.RegisterComponentInHierarchy<BFDCurtains>();
+            builder.RegisterComponentInHierarchy<BFDPopupBarbie>();
         }
     }
 }

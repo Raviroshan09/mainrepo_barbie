@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using VContainer;
 
 
 namespace BarbieFashionDesigner
@@ -10,6 +11,14 @@ namespace BarbieFashionDesigner
     public class BFDCharacterSelection : MonoBehaviour
     {
         public static BFDCharacterSelection Instance { get; private set; }
+
+        [Inject] private BFDScreenBlocker _screenBlocker;
+        [Inject] private BFDCurtains _curtains;
+        [Inject] private BFDPopupBarbie _popupBarbie;
+
+        private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
+        private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
+        private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
 
         [SerializeField] private Animator[] barbieAnimators;
         [SerializeField] private float[] animChangeTime;
@@ -57,7 +66,7 @@ namespace BarbieFashionDesigner
 
         void PopupBarbie_IntroDialogue()
         {
-            BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.WhomeDoYouWantToStyleChooseOne, false);
+            PopupBarbie.PlayPopupAnimation_WithAudio(VO_Enum.WhomeDoYouWantToStyleChooseOne, false);
         }
 
         public void LoadScene_Ethnicity()//Back to Ethnicity selection scene from body type selection
@@ -75,11 +84,11 @@ namespace BarbieFashionDesigner
 
             PlaySelectionParticles(index);
             BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.bodyTypeSelected);
-            BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.GoodJob, false);
+            PopupBarbie.PlayPopupAnimation_WithAudio(VO_Enum.GoodJob, false);
 
             BFDConstants.CURRENT_BODY_TYPE = (BFDConstants.BodyType)index;
 
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            ScreenBlocker.ActivateScreenBlocker(true);
             StartCoroutine(BarbieClicked(index));
         }
 
@@ -94,7 +103,7 @@ namespace BarbieFashionDesigner
             // float animLength = GetAnimLength(selection_Animation, barbieIndex);
             // print("Animation Length: " + barbieIndex + " || " + animLength);
             // yield return new WaitForSeconds(animLength);
-            BFDCurtains.Instance.CloseCurtains();
+            Curtains.CloseCurtains();
             StartCoroutine(LoadScene(BFDConstants.Scene_GamePlayMain, BFDGameConfig.Instance.Timing.curtainCloseDelay));
         }
 
@@ -156,9 +165,9 @@ namespace BarbieFashionDesigner
 
         IEnumerator BlockScreenAndCloseCurtains()
         {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            ScreenBlocker.ActivateScreenBlocker(true);
             yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.screenBlockerWait);//Button animation
-            BFDCurtains.Instance.CloseCurtains();
+            Curtains.CloseCurtains();
         }
 
         IEnumerator LoadScene(string sceneName, float delay = 0)

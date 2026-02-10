@@ -2,12 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
+using VContainer;
 
 namespace BarbieFashionDesigner
 {
     public class BFDGameManager : MonoBehaviour
     {
         public static BFDGameManager Instance { get; private set; }
+
+        [Inject] private BFDPopupBarbie _popupBarbie;
+#pragma warning disable CS0612 // Suppress obsolete warning for fallback
+        [Inject] private IBFDVOService _voService;
+
+        private IBFDVOService VOService => _voService ?? (IBFDVOService)BFDVOManager.instance;
+#pragma warning restore CS0612
+        private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
 
         public BFDSortingOrderConfig sortingOrderConfig;
         public BFDGameDataSO gameDataSO;
@@ -122,7 +131,7 @@ namespace BarbieFashionDesigner
 
         void PopupBarbie_IntroDialogue()
         {
-            BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.WowSoManyCuteOptionsTakeYourPick, false);
+            PopupBarbie.PlayPopupAnimation_WithAudio(VO_Enum.WowSoManyCuteOptionsTakeYourPick, false);
         }
 
         void ShowTutorial_ClickOnTop()
@@ -136,14 +145,14 @@ namespace BarbieFashionDesigner
         IEnumerator ShowTutorial_ClickOnRandomOutfit_Ienum()
         {
             BFDTutorialManager.Instance.ShowTutorial_ClickOnRandomOutfit();
-            float voLength = BFDVOManager.instance.Get_VoiceOver_Length(VO_Enum.OooLetsTrySomethingFunTapTap, 0);
+            float voLength = VOService.Get_VoiceOver_Length(VO_Enum.OooLetsTrySomethingFunTapTap, 0);
 
             string anim = "dialouge/lipsync";
-            float animLen = BFDPopupBarbie.Instance.GetAnimationLength(anim);
-            BFDPopupBarbie.Instance.PlayAnimation_String(anim, true);
+            float animLen = PopupBarbie.GetAnimationLength(anim);
+            PopupBarbie.PlayAnimation_String(anim, true);
 
             yield return new WaitForSeconds(voLength);
-            BFDPopupBarbie.Instance.PlayAnimation_String("HomeScreen/Idle", true);
+            PopupBarbie.PlayAnimation_String("HomeScreen/Idle", true);
         }
 
 
