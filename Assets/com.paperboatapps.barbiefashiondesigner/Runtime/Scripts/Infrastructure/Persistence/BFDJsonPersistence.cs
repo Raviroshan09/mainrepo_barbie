@@ -104,6 +104,12 @@ namespace BarbieFashionDesigner
 
             try
             {
+                // JsonUtility.ToJson does NOT call ISerializationCallbackReceiver.OnBeforeSerialize,
+                // so we must manually sync the parallel key/value lists before serializing.
+                _data.intValues.OnBeforeSerialize();
+                _data.stringValues.OnBeforeSerialize();
+                _data.floatValues.OnBeforeSerialize();
+
                 string json = JsonUtility.ToJson(_data, true);
                 File.WriteAllText(_filePath, json);
                 _dirty = false;
@@ -122,6 +128,12 @@ namespace BarbieFashionDesigner
                 {
                     string json = File.ReadAllText(_filePath);
                     _data = JsonUtility.FromJson<BFDSaveData>(json) ?? new BFDSaveData();
+
+                    // JsonUtility.FromJson does NOT call ISerializationCallbackReceiver.OnAfterDeserialize,
+                    // so we must manually populate the Dictionary base from the deserialized key/value lists.
+                    _data.intValues.OnAfterDeserialize();
+                    _data.stringValues.OnAfterDeserialize();
+                    _data.floatValues.OnAfterDeserialize();
                 }
                 catch (Exception e)
                 {
