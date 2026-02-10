@@ -183,6 +183,29 @@ namespace BarbieFashionDesigner.Tests
             Assert.AreEqual(0f, BFDPlayerPrefManager.GetFloat("floatKey", 0f), 0.001f);
         }
 
+        [Test]
+        public void DeleteAll_DoesNotReMigrateOnRestart()
+        {
+            // Pre-populate PlayerPrefs with data (simulating pre-migration build)
+            string fullKey = BFDConstants.prefPrefix + BFDPlayerPrefManager.pref_LaunchCount;
+            PlayerPrefs.SetInt(fullKey, 10);
+            PlayerPrefs.Save();
+
+            // First access triggers migration — launch count = 10
+            Assert.AreEqual(10, BFDPlayerPrefManager.GetLaunchCount());
+
+            // User erases game data
+            BFDPlayerPrefManager.DeleteAll();
+            Assert.AreEqual(0, BFDPlayerPrefManager.GetLaunchCount());
+
+            // Simulate app restart — reset static instance, reload from JSON
+            BFDPlayerPrefManager.ResetForTesting();
+
+            // Should NOT re-migrate from PlayerPrefs (which still has 10)
+            Assert.AreEqual(0, BFDPlayerPrefManager.GetLaunchCount(),
+                "After DeleteAll + restart, data should stay cleared, not re-migrated from PlayerPrefs");
+        }
+
         #endregion
 
         #region Theme Item Click Prefs Tests
