@@ -149,7 +149,7 @@ namespace BarbieFashionDesigner
         }
         public void EraseGameData()
         {
-            PlayerPrefs.DeleteAll();
+            BFDPlayerPrefManager.DeleteAll();
             Debug.Log("Game data erased.");
         }
 
