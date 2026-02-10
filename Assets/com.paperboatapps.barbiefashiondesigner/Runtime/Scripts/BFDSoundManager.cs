@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BarbieFashionDesigner
 {
-    public class BFDSoundManager : MonoBehaviour
+    public class BFDSoundManager : MonoBehaviour, IBFDSoundService
     {
         public static BFDSoundManager Instance;
 

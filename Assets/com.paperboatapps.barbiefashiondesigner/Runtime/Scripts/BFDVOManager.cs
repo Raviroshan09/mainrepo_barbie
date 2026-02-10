@@ -42,7 +42,7 @@ namespace BarbieFashionDesigner
         WowSoManyCuteOptionsTakeYourPick
     }
 
-    public class BFDVOManager : MonoBehaviour
+    public class BFDVOManager : MonoBehaviour, IBFDVOService
     {
 
         public static BFDVOManager instance;

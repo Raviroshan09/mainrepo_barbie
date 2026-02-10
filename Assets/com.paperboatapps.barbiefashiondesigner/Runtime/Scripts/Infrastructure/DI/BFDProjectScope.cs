@@ -1,3 +1,4 @@
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -6,30 +7,35 @@ namespace BarbieFashionDesigner
     /// <summary>
     /// Project-lifetime VContainer scope (DontDestroyOnLoad).
     /// Registers services that persist across all scenes:
-    ///   - Audio (BFDSoundManager, BFDVOManager)
-    ///   - Persistence (BFDJsonPersistence)
-    ///   - Image I/O (BFDImageProvider)
-    ///   - Game Config (BFDGameConfig)
+    ///   - Audio (BFDSoundManager as IBFDSoundService)
+    ///   - Voice-over (BFDVOManager as IBFDVOService)
+    ///   - Persistence (BFDJsonPersistence as IBFDPersistenceService)
+    ///   - Image I/O (BFDImageProvider as IBFDImageService)
     ///
-    /// Attach this MonoBehaviour to a GameObject in the first scene.
-    /// Scene-specific scopes (BFDGamePlayScope, BFDStudioScope, etc.)
-    /// should set this as their parent scope.
+    /// Attach this MonoBehaviour to a GameObject in the Splash scene.
+    /// Scene-specific scopes use code-based parent resolution to inherit
+    /// from this scope at runtime.
     ///
-    /// NOTE: Phase 0 — registrations are empty placeholders.
-    /// Actual bindings will be added in Phase 5 when singletons
-    /// are migrated to DI.
+    /// IMPORTANT (Unity Editor manual step):
+    /// Wire the serialized references (soundManager, voManager, imageProvider)
+    /// to the corresponding GameObjects in the scene Inspector.
     /// </summary>
     public class BFDProjectScope : LifetimeScope
     {
+        [SerializeField] private BFDSoundManager soundManager;
+        [SerializeField] private BFDVOManager voManager;
+        [SerializeField] private BFDImageProvider imageProvider;
+
         protected override void Configure(IContainerBuilder builder)
         {
-            // Phase 0: Infrastructure only (no runtime registrations yet)
-            // Phase 5+ will add:
-            // builder.Register<BFDGameConfig>(Lifetime.Singleton);
-            // builder.Register<IBFDPersistenceService, BFDJsonPersistence>(Lifetime.Singleton);
-            // builder.RegisterComponentInHierarchy<BFDSoundManager>().As<IBFDSoundService>();
-            // builder.RegisterComponentInHierarchy<BFDVOManager>().As<IBFDVOService>();
-            // builder.RegisterComponentInHierarchy<BFDImageProvider>().As<IBFDImageService>();
+            // Pure C# services (not MonoBehaviours)
+            builder.Register<BFDJsonPersistence>(Lifetime.Singleton).As<IBFDPersistenceService>();
+
+            // DDO MonoBehaviour services — registered via serialized references
+            // (these are separate DDO GameObjects, so RegisterComponentInHierarchy won't find them)
+            builder.RegisterComponent(soundManager).As<IBFDSoundService>();
+            builder.RegisterComponent(voManager).As<IBFDVOService>();
+            builder.RegisterComponent(imageProvider).As<IBFDImageService>();
         }
     }
 }

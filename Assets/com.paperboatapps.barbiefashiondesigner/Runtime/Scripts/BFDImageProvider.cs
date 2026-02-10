@@ -11,7 +11,7 @@ using UnityEngine.Video;
 
 namespace BarbieFashionDesigner
 {
-    public class BFDImageProvider : MonoBehaviour
+    public class BFDImageProvider : MonoBehaviour, IBFDImageService
     {
         public static BFDImageProvider Instance;
 
@@ -45,6 +45,10 @@ namespace BarbieFashionDesigner
         [Space]
         [SerializeField]
         private Texture2D[] defaultPictures;
+
+        // IBFDImageService explicit property implementations
+        int IBFDImageService.TotalPicturesCount => totalPicturesCount;
+        int IBFDImageService.InitialPictureCount => initialPictureCount;
 
         private void Awake()
         {

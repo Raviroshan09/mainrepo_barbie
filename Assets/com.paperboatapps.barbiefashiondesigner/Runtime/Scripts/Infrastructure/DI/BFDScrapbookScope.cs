@@ -1,3 +1,4 @@
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -6,20 +7,30 @@ namespace BarbieFashionDesigner
     /// <summary>
     /// Scene-lifetime VContainer scope for the ScrapBook scene.
     /// Registers:
-    ///   - BFDScrapbook
+    ///   - BFDScreenBlocker, BFDCurtains
     ///
-    /// This scope inherits from BFDProjectScope (set via Inspector parent reference).
+    /// Inherits from BFDProjectScope via runtime parent resolution.
     ///
-    /// NOTE: Phase 0 — registrations are empty placeholders.
-    /// Actual bindings will be added in Phases 5-6.
+    /// IMPORTANT (Unity Editor manual step):
+    /// Create a BFDScrapbookScope GameObject in the ScrapBook scene
+    /// and add this component.
     /// </summary>
     public class BFDScrapbookScope : LifetimeScope
     {
+        protected override void Awake()
+        {
+            var projectScope = FindObjectOfType<BFDProjectScope>();
+            if (projectScope != null)
+            {
+                Parent = projectScope;
+            }
+            base.Awake();
+        }
+
         protected override void Configure(IContainerBuilder builder)
         {
-            // Phase 0: Infrastructure only (no runtime registrations yet)
-            // Phase 5-6 will add:
-            // builder.RegisterComponentInHierarchy<BFDScrapbook>();
+            builder.RegisterComponentInHierarchy<BFDScreenBlocker>();
+            builder.RegisterComponentInHierarchy<BFDCurtains>();
         }
     }
 }

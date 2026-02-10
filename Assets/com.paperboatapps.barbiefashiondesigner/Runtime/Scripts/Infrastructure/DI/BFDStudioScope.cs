@@ -1,3 +1,4 @@
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -6,22 +7,31 @@ namespace BarbieFashionDesigner
     /// <summary>
     /// Scene-lifetime VContainer scope for the Studio scene.
     /// Registers:
-    ///   - BFDStudioManager
-    ///   - BFDStickersManager
+    ///   - BFDStickersManager, BFDScreenBlocker, BFDCurtains
     ///
-    /// This scope inherits from BFDProjectScope (set via Inspector parent reference).
+    /// Inherits from BFDProjectScope via runtime parent resolution.
     ///
-    /// NOTE: Phase 0 — registrations are empty placeholders.
-    /// Actual bindings will be added in Phases 5-6.
+    /// IMPORTANT (Unity Editor manual step):
+    /// Create a BFDStudioScope GameObject in the Studio scene
+    /// and add this component.
     /// </summary>
     public class BFDStudioScope : LifetimeScope
     {
+        protected override void Awake()
+        {
+            var projectScope = FindObjectOfType<BFDProjectScope>();
+            if (projectScope != null)
+            {
+                Parent = projectScope;
+            }
+            base.Awake();
+        }
+
         protected override void Configure(IContainerBuilder builder)
         {
-            // Phase 0: Infrastructure only (no runtime registrations yet)
-            // Phase 5-6 will add:
-            // builder.RegisterComponentInHierarchy<BFDStudioManager>();
-            // builder.RegisterComponentInHierarchy<BFDStickersManager>();
+            builder.RegisterComponentInHierarchy<BFDStickersManager>();
+            builder.RegisterComponentInHierarchy<BFDScreenBlocker>();
+            builder.RegisterComponentInHierarchy<BFDCurtains>();
         }
     }
 }
