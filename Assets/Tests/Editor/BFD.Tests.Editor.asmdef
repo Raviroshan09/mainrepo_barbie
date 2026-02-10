@@ -2,7 +2,9 @@
     "name": "BFD.Tests.Editor",
     "rootNamespace": "BarbieFashionDesigner.Tests",
     "references": [
-        "BarbieFashionDesigner"
+        "BarbieFashionDesigner",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
     ],
     "includePlatforms": [
         "Editor"
