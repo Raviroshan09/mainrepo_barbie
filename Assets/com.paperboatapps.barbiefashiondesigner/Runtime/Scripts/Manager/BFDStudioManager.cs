@@ -84,7 +84,7 @@ namespace BarbieFashionDesigner
                 ct += Time.deltaTime;
                 if (ct > waitTime)
                 {
-                    BFDVOManager.instance.Play_VoiceOver(VO_Enum.AndClickClickClick);
+                    BFDGameEvents.RaiseVO(VO_Enum.AndClickClickClick);
                     yield break;
                 }
                 yield return null;
@@ -96,7 +96,7 @@ namespace BarbieFashionDesigner
         void PopupBarbie_IntroDialogue()
         {
             //BFDPopupBarbie.Instance.PlayPopupAnimation(VO_Enum.AndClickClickClick, false);//no popup barbie in the scene
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.AndClickClickClick);
+            BFDGameEvents.RaiseVO(VO_Enum.AndClickClickClick);
         }
 
 
@@ -110,7 +110,7 @@ namespace BarbieFashionDesigner
         int backgroundIndex = 0;
         public void ChangeBackground()
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.bgSwitch);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.bgSwitch);
 
             backgroundIndex = (backgroundIndex + 1) % backgroundSprites.Length;
             background.sprite = backgroundSprites[backgroundIndex];
@@ -120,10 +120,10 @@ namespace BarbieFashionDesigner
         {
             if (Time.timeSinceLevelLoad < .6f) return;//Curtain animation time
 
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.cameraShutter);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.cameraShutter);
 
             isStickerModeOn = true;
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.TimeToAddStickers);
+            BFDGameEvents.RaiseVO(VO_Enum.TimeToAddStickers);
             StartCoroutine(ClickPictureCoroutine());
 
 
@@ -152,7 +152,7 @@ namespace BarbieFashionDesigner
                 if (ct > waitTime)
                 {
                     BFDPlayerPrefManager.Set_IsTutorialShown_True(BFDPlayerPrefManager.pref_DontForgotToSave_Studio);
-                    BFDVOManager.instance.Play_VoiceOver(VO_Enum.DontForgetToSaveYourNewLook);
+                    BFDGameEvents.RaiseVO(VO_Enum.DontForgetToSaveYourNewLook);
                     saveButtonAnim.Play();
                     yield break;
                 }

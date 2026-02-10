@@ -73,9 +73,9 @@ namespace BarbieFashionDesigner
         }
         public void AddSticker_OnPolaroid(Sprite sprite)
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.stickerClick);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.stickerClick);
 
-            BFDVOManager.instance.PlayRandomEncouragementVO_NonFrequent();
+            BFDGameEvents.RaiseEncouragementVO();
 
             if (MovementEnum != null) StopCoroutine(MovementEnum);
 

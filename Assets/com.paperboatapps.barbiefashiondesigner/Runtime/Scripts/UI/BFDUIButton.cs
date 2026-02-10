@@ -31,7 +31,7 @@ namespace BarbieFashionDesigner
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (canPlayClickSound) BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.buttonClick);
+            if (canPlayClickSound) BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.buttonClick);
             if (canAnimate) AnimateScale(buttonSO.pointerUpScale, buttonSO.pointerDownScale, buttonSO.pointerDownDuration, buttonSO.pointerDownCurve);
         }
 

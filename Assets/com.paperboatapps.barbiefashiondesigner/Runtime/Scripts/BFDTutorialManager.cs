@@ -71,7 +71,7 @@ namespace BarbieFashionDesigner
                 tutorial_Identity.SetTargetObject(targetUI.gameObject);
 
                 ShowTutorial(TutorialType.ClickOnColorPellet);
-                BFDVOManager.instance.Play_VoiceOver(VO_Enum.NowPickTheColorYouLikeMost);
+                BFDGameEvents.RaiseVO(VO_Enum.NowPickTheColorYouLikeMost);
             }
         }
 
@@ -90,7 +90,7 @@ namespace BarbieFashionDesigner
                 tutorial_Identity.SetTargetObject(targetUI.gameObject);
 
                 ShowTutorial(TutorialType.ClickOnPattern);
-                BFDVOManager.instance.Play_VoiceOver(VO_Enum.PlayWithPatternsPickTheCutest);
+                BFDGameEvents.RaiseVO(VO_Enum.PlayWithPatternsPickTheCutest);
             }
         }
 
@@ -108,7 +108,7 @@ namespace BarbieFashionDesigner
                 BFDStudioManager.Instance.bgSwapButtonAnim.Play();
 
                 ShowTutorial(TutorialType.ClickOnChangeBGInStudio);
-                BFDVOManager.instance.Play_VoiceOver(VO_Enum.HmmLetsChangeTheBGPickNewOne);
+                BFDGameEvents.RaiseVO(VO_Enum.HmmLetsChangeTheBGPickNewOne);
             }
         }
 
@@ -128,7 +128,7 @@ namespace BarbieFashionDesigner
             {
                 BFDPlayerPrefManager.Set_IsTutorialShown_True(BFDPlayerPrefManager.pref_ClickOnRandomOutfit);
                 ShowTutorial(TutorialType.ClickOnRandomOutfit);
-                BFDVOManager.instance.Play_VoiceOver(VO_Enum.OooLetsTrySomethingFunTapTap);
+                BFDGameEvents.RaiseVO(VO_Enum.OooLetsTrySomethingFunTapTap);
             }
         }
 

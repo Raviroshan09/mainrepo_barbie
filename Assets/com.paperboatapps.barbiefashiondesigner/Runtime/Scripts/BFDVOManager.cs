@@ -76,6 +76,21 @@ namespace BarbieFashionDesigner
             // Initialize the voiceClips dictionary
             voiceClips = new SerializedDictionary<VO_Enum, AudioClip[]>();
             lastEncouragement = Random.Range(0, 4);
+
+            // Subscribe to audio events
+            BFDGameEvents.OnVORequested += Play_VoiceOver;
+            BFDGameEvents.OnEncouragementVORequested += PlayRandomEncouragementVO_NonFrequent;
+            BFDGameEvents.OnEncouragementVOAlwaysRequested += PlayRandomEncouragementVO;
+        }
+
+        private void OnDestroy()
+        {
+            if (instance == this)
+            {
+                BFDGameEvents.OnVORequested -= Play_VoiceOver;
+                BFDGameEvents.OnEncouragementVORequested -= PlayRandomEncouragementVO_NonFrequent;
+                BFDGameEvents.OnEncouragementVOAlwaysRequested -= PlayRandomEncouragementVO;
+            }
         }
 
 #if UNITY_EDITOR

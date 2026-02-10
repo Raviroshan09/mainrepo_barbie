@@ -47,7 +47,7 @@ namespace BarbieFashionDesigner
         {
             int randomVOIndex = BFDVOManager.instance.Get_Random_VoiceOver_Index(voEnum);//Every voEnum have multiple audio variations
             float voLength = BFDVOManager.instance.Get_VoiceOver_Length(voEnum, randomVOIndex);
-            BFDVOManager.instance.Play_VoiceOver(voEnum, randomVOIndex);
+            BFDGameEvents.RaiseVO(voEnum, randomVOIndex);
 
             string animClipName = animEnumDict[voEnum];
             float animLength = GetAnimationLength(animClipName);

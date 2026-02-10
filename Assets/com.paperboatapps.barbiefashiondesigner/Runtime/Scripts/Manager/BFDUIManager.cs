@@ -80,33 +80,33 @@ namespace BarbieFashionDesigner
 
         public void Customize_Hat()
         {
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Headwear);
+            BFDGameEvents.RaiseVO(VO_Enum.Headwear);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Hat);
         }
         public void Customize_Glasses()
         {
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Eyewear);
+            BFDGameEvents.RaiseVO(VO_Enum.Eyewear);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Glasses);
         }
         public void Customize_Top()
         {
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Tops);
+            BFDGameEvents.RaiseVO(VO_Enum.Tops);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Top);
         }
         public void Customize_Jacket()
         {
             print("Customize_Jacket");
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Jackets);
+            BFDGameEvents.RaiseVO(VO_Enum.Jackets);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Jacket);
         }
         public void Customize_Pants()
         {
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Bottoms);
+            BFDGameEvents.RaiseVO(VO_Enum.Bottoms);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Bottom);
         }
         public void Customize_Shoes()
         {
-            BFDVOManager.instance.Play_VoiceOver(VO_Enum.Footwear);
+            BFDGameEvents.RaiseVO(VO_Enum.Footwear);
             Customize_Item(BFDConstants.CustomizableItemsEnum.Shoes);
         }
 
@@ -300,7 +300,7 @@ namespace BarbieFashionDesigner
                 StartCoroutine(ShowPatternPelleteTutorial());
             }
 
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.selectionScreenSlideIn);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.selectionScreenSlideIn);
 
         }
 
@@ -344,7 +344,7 @@ namespace BarbieFashionDesigner
 
         public void BackToCategory()
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.zoomOut);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.zoomOut);
 
             ShowCategoryPanel();
 
