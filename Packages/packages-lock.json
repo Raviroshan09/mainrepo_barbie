@@ -7,6 +7,15 @@
       "dependencies": {},
       "hash": "b148945f9bec92c6fb9c258b9805dae82736fe88"
     },
+    "com.coplaydev.unity-mcp": {
+      "version": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.0.2"
+      },
+      "hash": "286d0c6df1b8987820e2bce7c9281957c6c9e35f"
+    },
     "com.esotericsoftware.spine.spine-unity": {
       "version": "git@github.com:Kiddopia/unity_packages.git?path=/Assets/Spine",
       "depth": 0,
@@ -408,11 +417,11 @@
       "url": "https://packages.unity.com"
     },
     "jp.hadashikick.vcontainer": {
-      "version": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.16.7",
+      "version": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.17.0",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "b021dfa5593dc9ffbb0a30dd43dfcc4f13f3d381"
+      "hash": "177dbda557fd652ce7f5d1647a3621653e094373"
     },
     "com.unity.modules.ai": {
       "version": "1.0.0",
