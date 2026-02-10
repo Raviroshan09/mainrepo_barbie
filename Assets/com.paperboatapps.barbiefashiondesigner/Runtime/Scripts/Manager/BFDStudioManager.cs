@@ -110,7 +110,7 @@ namespace BarbieFashionDesigner
         int backgroundIndex = 0;
         public void ChangeBackground()
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.bgSwitch);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.bgSwitch);
 
             backgroundIndex = (backgroundIndex + 1) % backgroundSprites.Length;
             background.sprite = backgroundSprites[backgroundIndex];
@@ -120,7 +120,7 @@ namespace BarbieFashionDesigner
         {
             if (Time.timeSinceLevelLoad < .6f) return;//Curtain animation time
 
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.cameraShutter);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.cameraShutter);
 
             isStickerModeOn = true;
             BFDVOManager.instance.Play_VoiceOver(VO_Enum.TimeToAddStickers);

@@ -61,7 +61,7 @@ namespace BarbieFashionDesigner
         //<---------------------------------------
         public void SelectEthnicity(int index)
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.barbieTileClick);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.barbieTileClick);
 
             selection_Particles[index].SetActive(true);
             StartCoroutine(SelectEthnicity_IEnum(index));

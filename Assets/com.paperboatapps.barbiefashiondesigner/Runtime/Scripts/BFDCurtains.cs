@@ -24,13 +24,13 @@ namespace BarbieFashionDesigner
 
         public void OpenCurtains()
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.curtainOpen);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.curtainOpen);
 
             curtainsSkeleton.AnimationState.SetAnimation(0, "open", false);
         }
         public void CloseCurtains()
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.curtainClose);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.curtainClose);
             curtainsSkeleton.AnimationState.SetAnimation(0, "close", false);
         }
     }

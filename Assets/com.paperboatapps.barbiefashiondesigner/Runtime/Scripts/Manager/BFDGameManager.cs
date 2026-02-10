@@ -145,7 +145,7 @@ namespace BarbieFashionDesigner
             if (randomOutfitChangeEffect != null)
             {
                 randomOutfitChangeEffect.Play();
-                BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.randomButton);
+                BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.randomButton);
 
             }
         }
@@ -164,7 +164,7 @@ namespace BarbieFashionDesigner
 
 
                 objectRemoveEffect.Play();
-                BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.puffAnimation);
+                BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.puffAnimation);
 
             }
         }
@@ -186,7 +186,7 @@ namespace BarbieFashionDesigner
                     }
 
                     customizationCompleteEffect.Play();
-                    BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.particleAnimation);
+                    BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.particleAnimation);
                 }
             }
 

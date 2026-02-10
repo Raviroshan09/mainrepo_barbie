@@ -300,7 +300,7 @@ namespace BarbieFashionDesigner
                 StartCoroutine(ShowPatternPelleteTutorial());
             }
 
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.selectionScreenSlideIn);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.selectionScreenSlideIn);
 
         }
 
@@ -344,7 +344,7 @@ namespace BarbieFashionDesigner
 
         public void BackToCategory()
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.zoomOut);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.zoomOut);
 
             ShowCategoryPanel();
 

@@ -334,7 +334,7 @@ namespace BarbieFashionDesigner
 
             isNewHatEquipped = true;
 
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.hatSwitch);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.hatSwitch);
 
             bfdBarbieAnimation.PlayTopBounceAnimation();
             BFDHat_SO hatSO = itemSO as BFDHat_SO;
@@ -403,7 +403,7 @@ namespace BarbieFashionDesigner
 
             isNewGlassesEquipped = true;
 
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.sunglassesSwitch);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.sunglassesSwitch);
 
             bfdBarbieAnimation.PlayTopBounceAnimation();
 
@@ -456,7 +456,7 @@ namespace BarbieFashionDesigner
 
             //bfdBarbieAnimation.PlayShoeBounceAnimation();
 
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.shoesSwitch);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.shoesSwitch);
 
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultShoe(false); // Ensure African hair bun is hidden when wearing a top
 
@@ -528,7 +528,7 @@ namespace BarbieFashionDesigner
 
             bfdBarbieAnimation.PlayTopBounceAnimation();
 
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.topSwitch);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.topSwitch);
 
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultTop(false); // Ensure African hair bun is hidden when wearing a top
 
@@ -639,7 +639,7 @@ namespace BarbieFashionDesigner
 
             bfdBarbieAnimation.PlayTopBounceAnimation();
 
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.bottomSwitch);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.bottomSwitch);
 
             characterBody.GetComponent<BFDBarbieAppearance>().AlterDefaultBottom(false); // Ensure African hair bun is hidden when wearing a top
 
@@ -744,7 +744,7 @@ namespace BarbieFashionDesigner
 
             bfdBarbieAnimation.PlayTopBounceAnimation();
 
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.jacketSwitch);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.jacketSwitch);
 
             crrJacket_SO = (BFDJacket_SO)itemSO;
 
@@ -778,7 +778,7 @@ namespace BarbieFashionDesigner
 
         public void WearPattern(BFDConstants.CustomizableItemsEnum itemEnum, ScriptableObject itemSO)
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.colorSwitch);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.colorSwitch);
 
             print("Wearing pattern for item enum: " + itemEnum);
             switch (itemEnum)

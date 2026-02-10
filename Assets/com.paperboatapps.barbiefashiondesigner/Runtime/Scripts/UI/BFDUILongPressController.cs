@@ -395,7 +395,7 @@ namespace BarbieFashionDesigner
         /// </summary>
         void DeleteTheItem()
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.photoDelete);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.photoDelete);
 
             canDelete = false;
 
@@ -416,7 +416,7 @@ namespace BarbieFashionDesigner
         }
         public void DeleteTheItem_DirectClick(BFDUILongPressItem longPressItem)
         {
-            BFDSoundManager.Instance.PlaySFX(BFDSoundManager.Instance.photoDelete);
+            BFDGameEvents.RaiseSFX(BFDSoundManager.Instance.photoDelete);
 
             targetRect = longPressItem.rectTransform;
 
