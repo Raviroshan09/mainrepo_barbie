@@ -18,11 +18,13 @@ namespace BarbieFashionDesigner
         [Inject] private BFDCurtains _curtains;
         [Inject] private IBFDImageService _imageService;
         [Inject] private BFDStickersManager _stickersManager;
+        [Inject] private BFDTutorialManager _tutorialManager;
 
         private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
         private IBFDImageService ImageService => _imageService ?? (IBFDImageService)BFDImageProvider.Instance;
         private BFDStickersManager StickersManager => _stickersManager != null ? _stickersManager : BFDStickersManager.Instance;
+        private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
 
         public SpriteRenderer background;
         public Sprite[] backgroundSprites;
@@ -84,7 +86,7 @@ namespace BarbieFashionDesigner
 
         void ShowTutorial_ChangeBG()
         {
-            BFDTutorialManager.Instance.ShowTutorial_ChangeBG();
+            TutorialManager.ShowTutorial_ChangeBG();
             StartCoroutine(PlayClickClickClick(BFDGameConfig.Instance.Timing.playClickAfterWait));
         }
         IEnumerator PlayClickClickClick(float waitTime)

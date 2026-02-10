@@ -15,9 +15,13 @@ namespace BarbieFashionDesigner
 
         [Inject] private BFDScreenBlocker _screenBlocker;
         [Inject] private BFDCurtains _curtains;
+        [Inject] private BFDTutorialManager _tutorialManager;
+        [Inject] private BFDCameraScript _cameraScript;
 
         private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
+        private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
+        private BFDCameraScript CameraScript => _cameraScript != null ? _cameraScript : BFDCameraScript.Instance;
 
         [Header("Panels")]
         [SerializeField] private GameObject categoryPanel;
@@ -321,7 +325,7 @@ namespace BarbieFashionDesigner
 
             int pelletIndex = BFDTutorialManager.colorPelletTutorialIndex;
             RectTransform targetColorPellet = patterBtn_List[pelletIndex].GetComponent<RectTransform>();
-            BFDTutorialManager.Instance.ShowTutorial_ClickOnColorPellet(targetColorPellet);
+            TutorialManager.ShowTutorial_ClickOnColorPellet(targetColorPellet);
         }
 
         IEnumerator ShowPatternPelleteTutorial()
@@ -331,7 +335,7 @@ namespace BarbieFashionDesigner
 
             int pelletIndex = BFDTutorialManager.patternPelletTutorialIndex;
             RectTransform targetPatternPellet = patterBtn_List[pelletIndex].GetComponent<RectTransform>();
-            BFDTutorialManager.Instance.ShowTutorial_ClickOnPattern(targetPatternPellet);
+            TutorialManager.ShowTutorial_ClickOnPattern(targetPatternPellet);
         }
 
         public void SelectPattern(int id)
@@ -367,7 +371,7 @@ namespace BarbieFashionDesigner
         public void ResetCustomization()
         {
             ShowCategoryPanel();
-            BFDCameraScript.Instance.ResetCam(BFDGameConfig.Instance.Timing.cameraZoomDuration);
+            CameraScript.ResetCam(BFDGameConfig.Instance.Timing.cameraZoomDuration);
 
             //Reset the customization ...
 

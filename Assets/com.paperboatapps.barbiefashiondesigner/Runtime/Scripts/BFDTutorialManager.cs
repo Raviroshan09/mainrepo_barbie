@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using VContainer;
 
 namespace BarbieFashionDesigner
 {
@@ -21,6 +22,10 @@ namespace BarbieFashionDesigner
     public class BFDTutorialManager : MonoBehaviour
     {
         public static BFDTutorialManager Instance { get; private set; }
+
+        [Inject] private BFDStudioManager _studioManager;
+
+        private BFDStudioManager StudioManager => _studioManager != null ? _studioManager : BFDStudioManager.Instance;
 
         [SerializedDictionary("Tut Enum", "Tut Obj")]
         public SerializedDictionary<TutorialType, BFDTutorial_Identity> tutorialDictionary;
@@ -137,7 +142,7 @@ namespace BarbieFashionDesigner
             {
                 BFDPlayerPrefManager.Set_IsTutorialShown_True(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio);
 
-                BFDStudioManager.Instance.bgSwapButtonAnim.Play();
+                StudioManager.bgSwapButtonAnim.Play();
 
                 ShowTutorial(TutorialType.ClickOnChangeBGInStudio);
                 BFDGameEvents.RaiseVO(VO_Enum.HmmLetsChangeTheBGPickNewOne);
