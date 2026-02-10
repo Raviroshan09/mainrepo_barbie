@@ -52,7 +52,7 @@ namespace BarbieFashionDesigner
                     StartCoroutine(PlayBarbieAnimation(i));
             }
 
-            Invoke(nameof(PopupBarbie_IntroDialogue), 0.5f);
+            Invoke(nameof(PopupBarbie_IntroDialogue), BFDGameConfig.Instance.Timing.popupBarbieDelay);
         }
 
         void PopupBarbie_IntroDialogue()
@@ -64,7 +64,7 @@ namespace BarbieFashionDesigner
         {
             BFDEthnicitySelection.callSubGameExitEvent = true;
             StartCoroutine(BlockScreenAndCloseCurtains());
-            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, .7f));
+            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, BFDGameConfig.Instance.Timing.curtainCloseDelay));
         }
 
         //<---------------------------------------
@@ -88,14 +88,14 @@ namespace BarbieFashionDesigner
             canPlayAnimation = false;
             barbieAnimators[barbieIndex].CrossFadeInFixedTime(selection_Animation, 0.2f);
 
-            yield return new WaitForSeconds(1.5f);//waiting for barbie animation to finish
+            yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.bodyTypeSelectAnimWait);//waiting for barbie animation to finish
 
             //Get animation length
             // float animLength = GetAnimLength(selection_Animation, barbieIndex);
             // print("Animation Length: " + barbieIndex + " || " + animLength);
             // yield return new WaitForSeconds(animLength);
             BFDCurtains.Instance.CloseCurtains();
-            StartCoroutine(LoadScene(BFDConstants.Scene_GamePlayMain, .7f));
+            StartCoroutine(LoadScene(BFDConstants.Scene_GamePlayMain, BFDGameConfig.Instance.Timing.curtainCloseDelay));
         }
 
         IEnumerator PlayBarbieAnimation(int index)
@@ -157,7 +157,7 @@ namespace BarbieFashionDesigner
         IEnumerator BlockScreenAndCloseCurtains()
         {
             BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            yield return new WaitForSeconds(0.2f);//Button animation
+            yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.screenBlockerWait);//Button animation
             BFDCurtains.Instance.CloseCurtains();
         }
 

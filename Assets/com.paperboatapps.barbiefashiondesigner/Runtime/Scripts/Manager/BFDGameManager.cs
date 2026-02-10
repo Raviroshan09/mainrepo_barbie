@@ -73,12 +73,12 @@ namespace BarbieFashionDesigner
         {
             if (BFDPlayerPrefManager.GetLaunchCount() >= 2 && !BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnRandomOutfit) && !BFDConstants.isFreeUser)
             {
-                Invoke(nameof(ShowTutorial_ClickOnRandomOutfit), .5f);
+                Invoke(nameof(ShowTutorial_ClickOnRandomOutfit), BFDGameConfig.Instance.Timing.tutorialShowDelay);
             }
             else
             {
-                Invoke(nameof(PopupBarbie_IntroDialogue), 0.5f);
-                Invoke(nameof(ShowTutorial_ClickOnTop), 1f);
+                Invoke(nameof(PopupBarbie_IntroDialogue), BFDGameConfig.Instance.Timing.popupBarbieDelay);
+                Invoke(nameof(ShowTutorial_ClickOnTop), BFDGameConfig.Instance.Timing.tutorialShowDelay * 2f);
             }
 
 
@@ -162,7 +162,7 @@ namespace BarbieFashionDesigner
         }
         private void Play_ObjectPoofEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
         {
-            if (Time.timeSinceLevelLoad < .5f) return;
+            if (Time.timeSinceLevelLoad < BFDGameConfig.Instance.Timing.timeSinceLevelLoadGuard) return;
             if (BFDClothingHandler.wearingRandomOutfit) return;
             if (objectRemoveEffect != null)
             {

@@ -67,6 +67,8 @@ namespace BarbieFashionDesigner
             customizePanel.SetActive(false);
             BarbiePopupPanel.SetActive(true);
 
+            patternPoolSize = BFDGameConfig.Instance.Gameplay.uiPools.patternButtons;
+            clothPoolSize = BFDGameConfig.Instance.Gameplay.uiPools.clothButtons;
             SetupPool();
         }
         void Start()
@@ -305,8 +307,9 @@ namespace BarbieFashionDesigner
 
         }
 
-        IEnumerator ShowColorPelleteTutorial(float waitTime = .5f)
+        IEnumerator ShowColorPelleteTutorial()
         {
+            float waitTime = BFDGameConfig.Instance.Timing.colorPelletTutorialWait;
             yield return new WaitForSeconds(waitTime);
 
             int pelletIndex = BFDTutorialManager.colorPelletTutorialIndex;
@@ -314,8 +317,9 @@ namespace BarbieFashionDesigner
             BFDTutorialManager.Instance.ShowTutorial_ClickOnColorPellet(targetColorPellet);
         }
 
-        IEnumerator ShowPatternPelleteTutorial(float waitTime = .75f)
+        IEnumerator ShowPatternPelleteTutorial()
         {
+            float waitTime = BFDGameConfig.Instance.Timing.tutorialPatternWait;
             yield return new WaitForSeconds(waitTime);
 
             int pelletIndex = BFDTutorialManager.patternPelletTutorialIndex;
@@ -356,7 +360,7 @@ namespace BarbieFashionDesigner
         public void ResetCustomization()
         {
             ShowCategoryPanel();
-            BFDCameraScript.Instance.ResetCam(0.5f);
+            BFDCameraScript.Instance.ResetCam(BFDGameConfig.Instance.Timing.cameraZoomDuration);
 
             //Reset the customization ...
 
@@ -377,13 +381,13 @@ namespace BarbieFashionDesigner
             BFDGameEvents.RaiseStudioEntered();
             //Show the studio mode panel...
             StartCoroutine(BlockScreenAndCloseCurtains());
-            StartCoroutine(LoadScene(BFDConstants.Scene_Studio, .7f));
+            StartCoroutine(LoadScene(BFDConstants.Scene_Studio, BFDGameConfig.Instance.Timing.curtainCloseDelay));
 
         }
         public void BackToHome()
         {
             StartCoroutine(BlockScreenAndCloseCurtains());
-            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, .7f));
+            StartCoroutine(LoadScene(BFDConstants.Scene_Ethnicity, BFDGameConfig.Instance.Timing.curtainCloseDelay));
         }
 
 
@@ -436,7 +440,7 @@ namespace BarbieFashionDesigner
         IEnumerator BlockScreenAndCloseCurtains()
         {
             BFDScreenBlocker.instance.ActivateScreenBlocker(true);
-            yield return new WaitForSeconds(0.2f);//Button animation
+            yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.screenBlockerWait);//Button animation
             BFDCurtains.Instance.CloseCurtains();
         }
 
@@ -463,7 +467,7 @@ namespace BarbieFashionDesigner
         {
             //StartCoroutine(ScrollBackAnim_ClothIEnum());
             clothScrollView.GetComponent<BFDScrollBackAnimation>().AnimateScrollBar();
-            yield return new WaitForSeconds(0.05f);
+            yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.scrollAnimDelay);
             // StartCoroutine(ScrollBackAnim_PatternIEnum());
             patternScrollView.GetComponent<BFDScrollBackAnimation>().AnimateScrollBar();
         }

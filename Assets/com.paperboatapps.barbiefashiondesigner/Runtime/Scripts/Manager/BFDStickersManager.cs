@@ -44,6 +44,7 @@ namespace BarbieFashionDesigner
         }
         void Start()
         {
+            freeStickerCount = BFDGameConfig.Instance.Gameplay.stickers.freeCount;
             stickerRectTransform = stickerHandle.GetComponent<RectTransform>();
             SetupStickers_BottomPanel();
         }

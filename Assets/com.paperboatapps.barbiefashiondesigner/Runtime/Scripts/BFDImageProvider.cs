@@ -57,6 +57,7 @@ namespace BarbieFashionDesigner
             {
                 Destroy(gameObject);
             }
+            initialPictureCount = BFDGameConfig.Instance.Gameplay.scrapbook.initialPictureCount;
             initialPictureCount_Actual = initialPictureCount;
             SetupImageProvider();
         }

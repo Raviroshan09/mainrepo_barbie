@@ -19,7 +19,7 @@ namespace BarbieFashionDesigner
         void OnEnable()
         {
             curtainsSkeleton.gameObject.SetActive(true);
-            Invoke(nameof(OpenCurtains), 0.2f);
+            Invoke(nameof(OpenCurtains), BFDGameConfig.Instance.Timing.curtainOpenDelay);
         }
 
         public void OpenCurtains()
