@@ -83,5 +83,32 @@ namespace BarbieFashionDesigner
         public static event Action<BFDConstants.CustomizableItemsEnum> OnItemRemoved;
         public static void RaiseItemRemoved(BFDConstants.CustomizableItemsEnum item)
             => OnItemRemoved?.Invoke(item);
+
+        // ──────────────────────────────────────────────
+        // Cleanup
+        // ──────────────────────────────────────────────
+
+        /// <summary>
+        /// Resets all static events to null. Called automatically on domain reload
+        /// via [RuntimeInitializeOnLoadMethod] to prevent stale subscriptions
+        /// when "Enter Play Mode Settings" has domain reload disabled.
+        /// </summary>
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetAll()
+        {
+            OnSFXRequested = null;
+            OnVORequested = null;
+            OnEncouragementVORequested = null;
+            OnEncouragementVOAlwaysRequested = null;
+            OnRandomOutfitVFXRequested = null;
+            OnObjectPoofVFXRequested = null;
+            OnCustomizationCompleteVFXRequested = null;
+            OnCustomizationOpened = null;
+            OnCustomizationClosed = null;
+            OnStudioEntered = null;
+            OnRandomOutfitUsed = null;
+            OnItemEquipped = null;
+            OnItemRemoved = null;
+        }
     }
 }
