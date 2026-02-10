@@ -27,7 +27,9 @@ namespace BarbieFashionDesigner
 
             if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default)
             {
+#pragma warning disable CS0612 // clothingDataSO not on IBFDClothingHandler — direct Instance access required
                 Sprite crrThemeSprite = BFDClothingHandler.Instance.clothingDataSO.GetThemeSticker(BFDConstants.GetCurrentTheme());
+#pragma warning restore CS0612
 
                 //if (BFDPlayerPrefManager.GetInt(singleClickItem.ToString(), 0) == 0) return;//Not Clicked yet
                 if (!haveEnoughCategoryItems()) return;//No items in this category for this theme

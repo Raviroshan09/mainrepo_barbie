@@ -221,10 +221,12 @@ namespace BarbieFashionDesigner
 #endif
             {
                 // Use GameManager at runtime
+#pragma warning disable CS0612 // Dynamic prefab component — VContainer cannot inject here
                 if (BFDGameManager.Instance != null && BFDGameManager.Instance.sortingOrderConfig != null)
                 {
                     return BFDGameManager.Instance.sortingOrderConfig.sortingOrder_toBodyPart_Dict;
                 }
+#pragma warning restore CS0612
                 else
                 {
                     return null;
