@@ -158,7 +158,7 @@ namespace BarbieFashionDesigner
         }
         public void ClearPlayerPrefsAndRelaunchScene()
         {
-            PlayerPrefs.DeleteAll();
+            BFDPlayerPrefManager.DeleteAll();
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
