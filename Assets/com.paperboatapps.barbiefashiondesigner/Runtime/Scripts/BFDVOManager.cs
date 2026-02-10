@@ -45,6 +45,7 @@ namespace BarbieFashionDesigner
     public class BFDVOManager : MonoBehaviour, IBFDVOService
     {
 
+        [System.Obsolete("Phase 5: Use IBFDVOService via DI. Instance retained for BFDEthnicitySelection exit cleanup only.")]
         public static BFDVOManager instance;
 
         [SerializedDictionary("VO Language", "Bundle Name")]
@@ -55,6 +56,7 @@ namespace BarbieFashionDesigner
 
         AudioSource audioSource;
 
+#pragma warning disable CS0612 // Suppress obsolete warning for internal instance management
         void Awake()
         {
             if (instance == null)
@@ -92,6 +94,7 @@ namespace BarbieFashionDesigner
                 BFDGameEvents.OnEncouragementVOAlwaysRequested -= PlayRandomEncouragementVO;
             }
         }
+#pragma warning restore CS0612
 
 #if UNITY_EDITOR
         void Update()

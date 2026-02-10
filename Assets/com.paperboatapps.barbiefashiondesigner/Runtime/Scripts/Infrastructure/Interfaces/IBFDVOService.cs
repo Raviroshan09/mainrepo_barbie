@@ -12,5 +12,7 @@ namespace BarbieFashionDesigner
         float Get_VoiceOver_Length(VO_Enum voType, int index = 0);
         void PlayRandomEncouragementVO();
         void PlayRandomEncouragementVO_NonFrequent();
+        VO_Enum Get_Random_Encouragement_VO();
+        void LoadAll_AudioClips();
     }
 }

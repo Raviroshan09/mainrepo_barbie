@@ -119,6 +119,7 @@ namespace BarbieFashionDesigner
 
             Curtains.CloseCurtains();
 
+#pragma warning disable CS0612 // Kiddopia exit cleanup — must access Instance directly
             if (BFDVOManager.instance != null)
             {
                 Destroy(BFDVOManager.instance.gameObject);
@@ -137,6 +138,7 @@ namespace BarbieFashionDesigner
                 BFDImageProvider.Instance = null;
 
             }
+#pragma warning restore CS0612
 
             StartCoroutine(ExitGame_Main());
 #endif

@@ -11,7 +11,11 @@ namespace BarbieFashionDesigner
         public static BFDGameManager Instance { get; private set; }
 
         [Inject] private BFDPopupBarbie _popupBarbie;
+#pragma warning disable CS0612 // Suppress obsolete warning for fallback
+        [Inject] private IBFDVOService _voService;
 
+        private IBFDVOService VOService => _voService ?? (IBFDVOService)BFDVOManager.instance;
+#pragma warning restore CS0612
         private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
 
         public BFDSortingOrderConfig sortingOrderConfig;
@@ -141,7 +145,7 @@ namespace BarbieFashionDesigner
         IEnumerator ShowTutorial_ClickOnRandomOutfit_Ienum()
         {
             BFDTutorialManager.Instance.ShowTutorial_ClickOnRandomOutfit();
-            float voLength = BFDVOManager.instance.Get_VoiceOver_Length(VO_Enum.OooLetsTrySomethingFunTapTap, 0);
+            float voLength = VOService.Get_VoiceOver_Length(VO_Enum.OooLetsTrySomethingFunTapTap, 0);
 
             string anim = "dialouge/lipsync";
             float animLen = PopupBarbie.GetAnimationLength(anim);
