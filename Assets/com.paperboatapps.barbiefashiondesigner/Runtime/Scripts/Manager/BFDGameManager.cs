@@ -2,12 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
+using VContainer;
 
 namespace BarbieFashionDesigner
 {
     public class BFDGameManager : MonoBehaviour
     {
         public static BFDGameManager Instance { get; private set; }
+
+        [Inject] private BFDPopupBarbie _popupBarbie;
+
+        private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
 
         public BFDSortingOrderConfig sortingOrderConfig;
         public BFDGameDataSO gameDataSO;
@@ -122,7 +127,7 @@ namespace BarbieFashionDesigner
 
         void PopupBarbie_IntroDialogue()
         {
-            BFDPopupBarbie.Instance.PlayPopupAnimation_WithAudio(VO_Enum.WowSoManyCuteOptionsTakeYourPick, false);
+            PopupBarbie.PlayPopupAnimation_WithAudio(VO_Enum.WowSoManyCuteOptionsTakeYourPick, false);
         }
 
         void ShowTutorial_ClickOnTop()
@@ -139,11 +144,11 @@ namespace BarbieFashionDesigner
             float voLength = BFDVOManager.instance.Get_VoiceOver_Length(VO_Enum.OooLetsTrySomethingFunTapTap, 0);
 
             string anim = "dialouge/lipsync";
-            float animLen = BFDPopupBarbie.Instance.GetAnimationLength(anim);
-            BFDPopupBarbie.Instance.PlayAnimation_String(anim, true);
+            float animLen = PopupBarbie.GetAnimationLength(anim);
+            PopupBarbie.PlayAnimation_String(anim, true);
 
             yield return new WaitForSeconds(voLength);
-            BFDPopupBarbie.Instance.PlayAnimation_String("HomeScreen/Idle", true);
+            PopupBarbie.PlayAnimation_String("HomeScreen/Idle", true);
         }
 
 

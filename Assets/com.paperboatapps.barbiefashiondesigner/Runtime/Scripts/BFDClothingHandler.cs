@@ -7,12 +7,17 @@ using System;
 using System.Linq;
 using pblib;
 using JetBrains.Annotations;
+using VContainer;
 
 
 namespace BarbieFashionDesigner
 {
     public class BFDClothingHandler : MonoBehaviour
     {
+        [Inject] private BFDPopupBarbie _popupBarbie;
+
+        private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
+
         [Serializable]
         public struct zoomOffset
         {
@@ -464,7 +469,7 @@ namespace BarbieFashionDesigner
             BFDGameEvents.RaiseCustomizationClosed(itemsEnum);
 
             BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
-            BFDPopupBarbie.Instance.PopupBarbie_CustomizationScreenClosed(itemsEnum);
+            PopupBarbie.PopupBarbie_CustomizationScreenClosed(itemsEnum);
             ChangeThemeIconVisibility(true);
         }
 

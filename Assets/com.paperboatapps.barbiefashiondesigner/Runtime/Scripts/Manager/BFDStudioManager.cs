@@ -6,12 +6,19 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using VContainer;
 
 namespace BarbieFashionDesigner
 {
     public class BFDStudioManager : MonoBehaviour
     {
         public static BFDStudioManager Instance { get; private set; }
+
+        [Inject] private BFDScreenBlocker _screenBlocker;
+        [Inject] private BFDCurtains _curtains;
+
+        private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
+        private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
 
         public SpriteRenderer background;
         public Sprite[] backgroundSprites;
@@ -239,9 +246,9 @@ namespace BarbieFashionDesigner
 
         IEnumerator BlockScreenAndCloseCurtains()
         {
-            BFDScreenBlocker.instance.ActivateScreenBlocker(true);
+            ScreenBlocker.ActivateScreenBlocker(true);
             yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.screenBlockerWait);//Button animation
-            BFDCurtains.Instance.CloseCurtains();
+            Curtains.CloseCurtains();
         }
         IEnumerator LoadScene(string sceneName, float delay = 0)
         {
