@@ -225,7 +225,8 @@ namespace BarbieFashionDesigner
 
             print("Theme: Decided :-" + (BFDConstants.ThemesEnum)themeIndex);
 
-            BFDGameManager.Instance.Play_RandomOutfitChangeEffect();
+            BFDGameEvents.RaiseRandomOutfitVFX();
+            BFDGameEvents.RaiseRandomOutfitUsed();
 
             //Hat
             if (UnityEngine.Random.value < .8f)
@@ -459,7 +460,8 @@ namespace BarbieFashionDesigner
         }
         public void CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
-            BFDGameManager.Instance.Play_CustomizationCompleteEffect(BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum), itemsEnum);
+            BFDGameEvents.RaiseCustomizationCompleteVFX(BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum), itemsEnum);
+            BFDGameEvents.RaiseCustomizationClosed(itemsEnum);
 
             BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
             BFDPopupBarbie.Instance.PopupBarbie_CustomizationScreenClosed(itemsEnum);

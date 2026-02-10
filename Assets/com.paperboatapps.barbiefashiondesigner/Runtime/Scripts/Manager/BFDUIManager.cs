@@ -285,6 +285,7 @@ namespace BarbieFashionDesigner
                 }
             }
             BFDClothingHandler.Instance.CustomizationScreenOpened();//Will play the idle animation
+            BFDGameEvents.RaiseCustomizationOpened(itemsEnum);
 
             AnimateClothAndPatternScrollBarFn();
 
@@ -373,6 +374,7 @@ namespace BarbieFashionDesigner
 
         public void Open_StudioMode()
         {
+            BFDGameEvents.RaiseStudioEntered();
             //Show the studio mode panel...
             StartCoroutine(BlockScreenAndCloseCurtains());
             StartCoroutine(LoadScene(BFDConstants.Scene_Studio, .7f));
