@@ -25,21 +25,47 @@ namespace BarbieFashionDesigner
 
         private T LoadConfig<T>(string fileName) where T : class
         {
+            string json = null;
+
+            // Try StreamingAssets first (works in Editor and standalone builds)
             string path = Path.Combine(Application.streamingAssetsPath, fileName);
-            if (!File.Exists(path))
+            if (!path.Contains("://") && File.Exists(path))
             {
-                Debug.Log($"[BFDGameConfig] Config file not found: {path}. Using defaults.");
+                try
+                {
+                    json = File.ReadAllText(path);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"[BFDGameConfig] StreamingAssets read failed for {fileName}: {e.Message}");
+                }
+            }
+
+            // Fallback to Resources (works on Android where StreamingAssets are inside APK)
+            if (json == null)
+            {
+                string resourceName = Path.GetFileNameWithoutExtension(fileName);
+                TextAsset textAsset = Resources.Load<TextAsset>(resourceName);
+                if (textAsset != null)
+                {
+                    json = textAsset.text;
+                    Resources.UnloadAsset(textAsset);
+                }
+            }
+
+            if (json == null)
+            {
+                Debug.Log($"[BFDGameConfig] Config file not found: {fileName}. Using defaults.");
                 return null;
             }
 
             try
             {
-                string json = File.ReadAllText(path);
                 return JsonUtility.FromJson<T>(json);
             }
             catch (Exception e)
             {
-                Debug.LogError($"[BFDGameConfig] Failed to load config {fileName}: {e.Message}");
+                Debug.LogError($"[BFDGameConfig] Failed to parse config {fileName}: {e.Message}");
                 return null;
             }
         }
