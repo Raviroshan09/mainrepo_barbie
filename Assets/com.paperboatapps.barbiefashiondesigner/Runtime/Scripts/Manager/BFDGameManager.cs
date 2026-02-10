@@ -54,6 +54,17 @@ namespace BarbieFashionDesigner
                 Destroy(gameObject);
             }
 
+            // VFX event subscriptions
+            BFDGameEvents.OnRandomOutfitVFXRequested += Play_RandomOutfitChangeEffect;
+            BFDGameEvents.OnObjectPoofVFXRequested += Play_ObjectPoofEffect;
+            BFDGameEvents.OnCustomizationCompleteVFXRequested += Play_CustomizationCompleteEffect;
+        }
+
+        void OnDestroy()
+        {
+            BFDGameEvents.OnRandomOutfitVFXRequested -= Play_RandomOutfitChangeEffect;
+            BFDGameEvents.OnObjectPoofVFXRequested -= Play_ObjectPoofEffect;
+            BFDGameEvents.OnCustomizationCompleteVFXRequested -= Play_CustomizationCompleteEffect;
         }
 
 
@@ -136,7 +147,7 @@ namespace BarbieFashionDesigner
         }
 
 
-        public void Play_RandomOutfitChangeEffect()
+        private void Play_RandomOutfitChangeEffect()
         {
             GameObject eff2 = Instantiate(randomOutfitChangeEffect2);
             eff2.SetActive(true);
@@ -149,7 +160,7 @@ namespace BarbieFashionDesigner
 
             }
         }
-        public void Play_ObjectPoofEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
+        private void Play_ObjectPoofEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
         {
             if (Time.timeSinceLevelLoad < .5f) return;
             if (BFDClothingHandler.wearingRandomOutfit) return;
@@ -168,7 +179,7 @@ namespace BarbieFashionDesigner
 
             }
         }
-        public void Play_CustomizationCompleteEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
+        private void Play_CustomizationCompleteEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
         {
             if (!BFDCharacter.Instance.IsNewItemEquipped(item)) return;
 
