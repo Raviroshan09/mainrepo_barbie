@@ -17,11 +17,13 @@ namespace BarbieFashionDesigner
         [Inject] private BFDCurtains _curtains;
         [Inject] private BFDTutorialManager _tutorialManager;
         [Inject] private BFDCameraScript _cameraScript;
+        [Inject] private IBFDClothingHandler _clothingHandler;
 
         private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
         private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
         private BFDCameraScript CameraScript => _cameraScript != null ? _cameraScript : BFDCameraScript.Instance;
+        private IBFDClothingHandler ClothingHandler => _clothingHandler ?? (IBFDClothingHandler)BFDClothingHandler.Instance;
 
         [Header("Panels")]
         [SerializeField] private GameObject categoryPanel;
@@ -127,10 +129,10 @@ namespace BarbieFashionDesigner
         //Final Method
         void Customize_Item(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
-            if (BFDClothingHandler.Instance.isCustomizing) return;
+            if (ClothingHandler.IsCustomizing) return;
 
             itemEnum_loopBreak = itemsEnum;
-            BFDClothingHandler.Instance.Customize_ItemFn(itemsEnum);
+            ClothingHandler.Customize_ItemFn(itemsEnum);
         }
 
         public bool ShouldBreakNextLoop(BFDConstants.CustomizableItemsEnum itemsEnum)
@@ -144,7 +146,7 @@ namespace BarbieFashionDesigner
 
         public void Customize_NextItem()
         {
-            BFDClothingHandler.Instance.Customize_NextItem();
+            ClothingHandler.Customize_NextItem();
         }
 
         #endregion
@@ -297,7 +299,7 @@ namespace BarbieFashionDesigner
                     }
                 }
             }
-            BFDClothingHandler.Instance.CustomizationScreenOpened();//Will play the idle animation
+            ClothingHandler.CustomizationScreenOpened();//Will play the idle animation
             BFDGameEvents.RaiseCustomizationOpened(itemsEnum);
 
             AnimateClothAndPatternScrollBarFn();
@@ -340,21 +342,21 @@ namespace BarbieFashionDesigner
 
         public void SelectPattern(int id)
         {
-            BFDClothingHandler.Instance.SelectPattern(id);
+            ClothingHandler.SelectPattern(id);
         }
         public void RemovePattern()
         {
-            BFDClothingHandler.Instance.RemovePattern();
+            ClothingHandler.RemovePattern();
         }
 
 
         public void SelectCloth(int id)
         {
-            BFDClothingHandler.Instance.SelectCloth(id);
+            ClothingHandler.SelectCloth(id);
         }
         public void RemoveCloth()
         {
-            BFDClothingHandler.Instance.RemoveCloth();
+            ClothingHandler.RemoveCloth();
         }
 
 
@@ -364,9 +366,9 @@ namespace BarbieFashionDesigner
 
             ShowCategoryPanel();
 
-            BFDClothingHandler.Instance.BackToCategory();
+            ClothingHandler.BackToCategory();
 
-            BFDClothingHandler.Instance.CustomizationScreenClosed(currentCustomizationItem);
+            ClothingHandler.CustomizationScreenClosed(currentCustomizationItem);
         }
         public void ResetCustomization()
         {
@@ -379,12 +381,12 @@ namespace BarbieFashionDesigner
 
         public void RandomCostume()
         {
-            BFDClothingHandler.Instance.WearRandomCloths();
+            ClothingHandler.WearRandomCloths();
 
         }
         public void RandomCostume_Individual()
         {
-            BFDClothingHandler.Instance.WearRandomCloth_Individual();
+            ClothingHandler.WearRandomCloth_Individual();
         }
 
         public void Open_StudioMode()

@@ -16,9 +16,11 @@ namespace BarbieFashionDesigner
     {
         [Inject] private BFDPopupBarbie _popupBarbie;
         [Inject] private BFDCameraScript _cameraScript;
+        [Inject] private BFDUIManager _uiManager;
 
         private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
         private BFDCameraScript CameraScript => _cameraScript != null ? _cameraScript : BFDCameraScript.Instance;
+        private BFDUIManager UIManager => _uiManager != null ? _uiManager : BFDUIManager.Instance;
 
         [Serializable]
         public struct zoomOffset
@@ -150,7 +152,7 @@ namespace BarbieFashionDesigner
 
             //UI Setup
             print("ShowCustomizePanel");
-            BFDUIManager.Instance.ShowCustomizePanel(crrItemList_Cloth.ToArray(), crrItemList_Pattern.ToArray(), itemsEnum);
+            UIManager.ShowCustomizePanel(crrItemList_Cloth.ToArray(), crrItemList_Pattern.ToArray(), itemsEnum);
         }
 
         public void BackToCategory()
@@ -175,9 +177,9 @@ namespace BarbieFashionDesigner
             }
 
             BFDConstants.CustomizableItemsEnum nextItemEnum = (BFDConstants.CustomizableItemsEnum)crrItemIndex;
-            if (BFDUIManager.Instance.ShouldBreakNextLoop(nextItemEnum))
+            if (UIManager.ShouldBreakNextLoop(nextItemEnum))
             {
-                BFDUIManager.Instance.BackToCategory();
+                UIManager.BackToCategory();
             }
             else
             {
