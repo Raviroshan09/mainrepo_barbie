@@ -14,6 +14,8 @@ namespace BarbieFashionDesigner
         [Inject] private BFDPopupBarbie _popupBarbie;
         [Inject] private BFDTutorialManager _tutorialManager;
         [Inject] private IBFDGameState _gameState;
+        [Inject] private IObjectResolver _resolver;
+        [Inject] private BFDCharacterProvider _characterProvider;
 #pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
         [Inject] private IBFDVOService _voService;
 
@@ -115,19 +117,30 @@ namespace BarbieFashionDesigner
             yield return null;
 
 
+            GameObject player;
             if (GameState.CurrentBodyType == BFDConstants.BodyType.Curvy)
             {
                 print("Spawning Curvy Barbie");
-                GameObject player = Instantiate(gameDataSO.barbie_Curvy, playerHolder);
-                player.transform.localPosition = Vector3.zero;
-                player.transform.localScale = Vector3.one;
+                player = Instantiate(gameDataSO.barbie_Curvy, playerHolder);
             }
             else
             {
                 print("Spawning Original Barbie");
-                GameObject player = Instantiate(gameDataSO.barbie_Original, playerHolder);
-                player.transform.localPosition = Vector3.zero;
-                player.transform.localScale = Vector3.one;
+                player = Instantiate(gameDataSO.barbie_Original, playerHolder);
+            }
+            player.transform.localPosition = Vector3.zero;
+            player.transform.localScale = Vector3.one;
+
+            // Inject DI dependencies into the dynamically spawned character
+            if (_resolver != null)
+            {
+                _resolver.InjectGameObject(player);
+            }
+            // BFDCharacter.Awake() has already run — call Initialize() to dress with initial clothing
+            if (BFDCharacter.Instance != null)
+            {
+                BFDCharacter.Instance.Initialize();
+                _characterProvider?.SetCharacter(BFDCharacter.Instance);
             }
         }
 
@@ -204,7 +217,8 @@ namespace BarbieFashionDesigner
         }
         private void Play_CustomizationCompleteEffect(Vector3 position, BFDConstants.CustomizableItemsEnum item)
         {
-            if (!BFDCharacter.Instance.IsNewItemEquipped(item)) return;
+            var character = _characterProvider?.Character ?? (IBFDCharacter)BFDCharacter.Instance;
+            if (character == null || !character.IsNewItemEquipped(item)) return;
 
             if (customizationParticles.TryGetValue(item, out ParticleSystem customizationCompleteEffect))
             {

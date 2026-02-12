@@ -235,7 +235,7 @@ namespace BarbieFashionDesigner
             {
                 for (int i = 0; i < barbiePhotoStudioPoseAnimation.Count; i++)
                 {
-                    if (BFDCharacter.Instance.isLongFrock)
+                    if (GetComponentInParent<BFDCharacter>()?.isLongFrock == true)
                     {
                         String animName = barbiePhotoStudioPoseAnimation[i];
                         if (!animName.Contains("original_pose0") && !animName.Contains("curvy_pose0") && !animName.Contains("curvy_pose1"))

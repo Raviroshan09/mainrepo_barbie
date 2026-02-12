@@ -38,7 +38,7 @@ namespace BarbieFashionDesigner
             // Phase 6: Game logic singletons
             builder.RegisterComponentInHierarchy<BFDGameManager>();
             builder.RegisterComponentInHierarchy<BFDUIManager>();
-            builder.RegisterComponentInHierarchy<BFDClothingHandler>().As<IBFDClothingHandler>();
+            builder.RegisterComponentInHierarchy<BFDClothingHandler>().As<IBFDClothingHandler>().As<IBFDClothingData>();
             builder.RegisterComponentInHierarchy<BFDTutorialManager>();
             builder.RegisterComponentInHierarchy<BFDCameraScript>();
         }

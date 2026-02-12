@@ -17,6 +17,7 @@ namespace BarbieFashionDesigner
         [Inject] private BFDScreenBlocker _screenBlocker;
         [Inject] private BFDCurtains _curtains;
         [Inject] private IBFDImageService _imageService;
+        [Inject] private BFDCharacterProvider _characterProvider;
 
         private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
@@ -74,11 +75,14 @@ namespace BarbieFashionDesigner
         {
             dottedBoxCount = BFDGameConfig.Instance.Gameplay.scrapbook.dottedBoxCount;
 
+#pragma warning disable CS0612 // Cleanup character via both DI provider and Instance fallback
             if (BFDCharacter.Instance != null)
             {
                 BFDCharacter.Instance.DestroyCharacter();
                 BFDCharacter.Instance = null;
             }
+            _characterProvider?.ClearCharacter();
+#pragma warning restore CS0612
 
             SpawnDottedBox(dottedBoxCount);
 

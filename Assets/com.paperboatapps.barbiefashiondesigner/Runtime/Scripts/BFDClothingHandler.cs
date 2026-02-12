@@ -12,18 +12,20 @@ using VContainer;
 
 namespace BarbieFashionDesigner
 {
-    public class BFDClothingHandler : MonoBehaviour, IBFDClothingHandler
+    public class BFDClothingHandler : MonoBehaviour, IBFDClothingHandler, IBFDClothingData
     {
         [Inject] private BFDPopupBarbie _popupBarbie;
         [Inject] private BFDCameraScript _cameraScript;
         [Inject] private BFDUIManager _uiManager;
         [Inject] private IBFDGameState _gameState;
+        [Inject] private BFDCharacterProvider _characterProvider;
 
         private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
 #pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
         private BFDCameraScript CameraScript => _cameraScript != null ? _cameraScript : BFDCameraScript.Instance;
         private BFDUIManager UIManager => _uiManager != null ? _uiManager : BFDUIManager.Instance;
         private IBFDGameState GameState => _gameState ?? BFDGameState.Instance;
+        private IBFDCharacter Character => _characterProvider?.Character ?? (IBFDCharacter)BFDCharacter.Instance;
 #pragma warning restore CS0612
 
         [Serializable]
@@ -100,8 +102,9 @@ namespace BarbieFashionDesigner
             //PBAssetBundleManager._Instance.PrintAllBundles();
             //clothingDataSO.PopulateAllThemeAssets();
 
-            if (BFDCharacter.Instance != null)
-                BFDCharacter.Instance.GetBFDBarbieAnimation().StartGameplayAnimation();
+            var character = Character;
+            if (character != null)
+                character.GetBFDBarbieAnimation().StartGameplayAnimation();
             else
                 Debug.Log("XXXXXXX.  BFDCharacter Instance is null in BFDClothingHandler");
             UpdateZoomInfo_Dict();
@@ -131,7 +134,7 @@ namespace BarbieFashionDesigner
             isCustomizing = true;
 
             //Camera Zoom to body part
-            Vector2 itemPos = BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum);
+            Vector2 itemPos = Character.GetItems_PivotPosition(itemsEnum);
             if (itemZoom_Dict.ContainsKey(itemsEnum))
             {
                 float zoomValue = itemZoom_Dict[itemsEnum].zoomValue;
@@ -198,21 +201,21 @@ namespace BarbieFashionDesigner
         public void SelectPattern(int index)
         {
             BFDGameEvents.RaiseEncouragementVO();
-            BFDCharacter.Instance.WearPattern(crrItemEnum, crrItemList_Pattern[index]);
+            Character.WearPattern(crrItemEnum, crrItemList_Pattern[index]);
         }
         public void RemovePattern()
         {
-            BFDCharacter.Instance.RemovePattern(crrItemEnum);
+            Character.RemovePattern(crrItemEnum);
         }
 
         public void SelectCloth(int index)
         {
             BFDGameEvents.RaiseEncouragementVO();
-            BFDCharacter.Instance.WearCloths(crrItemEnum, crrItemList_Cloth[index]);
+            Character.WearCloths(crrItemEnum, crrItemList_Cloth[index]);
         }
         public void RemoveCloth()
         {
-            BFDCharacter.Instance.RemoveCloths(crrItemEnum);
+            Character.RemoveCloths(crrItemEnum);
         }
 
         public static bool wearingRandomOutfit = false;
@@ -251,11 +254,11 @@ namespace BarbieFashionDesigner
             if (UnityEngine.Random.value < BFDGameConfig.Instance.Gameplay.randomOutfit.hatChance)
             {
                 ScriptableObject hat_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Hat, themeIndex);
-                BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Hat, hat_SO);
+                Character.WearCloths(BFDConstants.CustomizableItemsEnum.Hat, hat_SO);
             }
             else
             {
-                BFDCharacter.Instance.RemoveCloths(BFDConstants.CustomizableItemsEnum.Hat);
+                Character.RemoveCloths(BFDConstants.CustomizableItemsEnum.Hat);
             }
 
 
@@ -263,53 +266,53 @@ namespace BarbieFashionDesigner
             if (UnityEngine.Random.value < BFDGameConfig.Instance.Gameplay.randomOutfit.glassesChance)
             {
                 ScriptableObject glasses_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Glasses, themeIndex);
-                BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Glasses, glasses_SO);
+                Character.WearCloths(BFDConstants.CustomizableItemsEnum.Glasses, glasses_SO);
             }
             else
             {
-                BFDCharacter.Instance.RemoveCloths(BFDConstants.CustomizableItemsEnum.Glasses);
+                Character.RemoveCloths(BFDConstants.CustomizableItemsEnum.Glasses);
             }
 
 
             //Top
             ScriptableObject top_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Top, themeIndex);
             if (top_SO == null) print("Theme: Top not found");
-            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Top, top_SO);
+            Character.WearCloths(BFDConstants.CustomizableItemsEnum.Top, top_SO);
 
             //Jacket
             if (UnityEngine.Random.value < BFDGameConfig.Instance.Gameplay.randomOutfit.jacketChance)
             {
                 ScriptableObject jacket_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Jacket, themeIndex);
-                BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Jacket, jacket_SO);
+                Character.WearCloths(BFDConstants.CustomizableItemsEnum.Jacket, jacket_SO);
             }
             else
             {
-                BFDCharacter.Instance.RemoveCloths(BFDConstants.CustomizableItemsEnum.Jacket);
+                Character.RemoveCloths(BFDConstants.CustomizableItemsEnum.Jacket);
             }
 
 
             //Bottom
             ScriptableObject bottom_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Bottom, themeIndex);
             if (bottom_SO == null) print("Theme: Bottom not found");
-            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Bottom, bottom_SO);
+            Character.WearCloths(BFDConstants.CustomizableItemsEnum.Bottom, bottom_SO);
 
             //Shoes
             ScriptableObject shoes_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Shoes, themeIndex);
-            BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Shoes, shoes_SO);
+            Character.WearCloths(BFDConstants.CustomizableItemsEnum.Shoes, shoes_SO);
 
             //Patterns Top
             ScriptableObject topPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Top, themeIndex);
-            BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Top, topPatternSo);
+            Character.WearPattern(BFDConstants.CustomizableItemsEnum.Top, topPatternSo);
 
             //Patterns Bottom
             ScriptableObject bottomPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Bottom, themeIndex);
-            BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Bottom, bottomPatternSo);
+            Character.WearPattern(BFDConstants.CustomizableItemsEnum.Bottom, bottomPatternSo);
 
 
             print("Theme: End::::::::::");
 
 
-            BFDCharacter.Instance.GetBFDBarbieAnimation().RandomDressEquipped();
+            Character.GetBFDBarbieAnimation().RandomDressEquipped();
         }
 
         public void WearRandomCloth_Individual()
@@ -318,37 +321,37 @@ namespace BarbieFashionDesigner
             {
                 case BFDConstants.CustomizableItemsEnum.Hat:
                     ScriptableObject hat_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Hat);
-                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Hat, hat_SO);
+                    Character.WearCloths(BFDConstants.CustomizableItemsEnum.Hat, hat_SO);
                     break;
                 case BFDConstants.CustomizableItemsEnum.Glasses:
                     ScriptableObject glasses_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Glasses);
-                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Glasses, glasses_SO);
+                    Character.WearCloths(BFDConstants.CustomizableItemsEnum.Glasses, glasses_SO);
                     break;
                 case BFDConstants.CustomizableItemsEnum.Top:
 
                     ScriptableObject top_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Top);
-                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Top, top_SO);
+                    Character.WearCloths(BFDConstants.CustomizableItemsEnum.Top, top_SO);
 
                     ScriptableObject topPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Top);
-                    BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Top, topPatternSo);
+                    Character.WearPattern(BFDConstants.CustomizableItemsEnum.Top, topPatternSo);
 
                     break;
                 case BFDConstants.CustomizableItemsEnum.Jacket:
                     ScriptableObject jacket_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Jacket);
-                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Jacket, jacket_SO);
+                    Character.WearCloths(BFDConstants.CustomizableItemsEnum.Jacket, jacket_SO);
                     break;
                 case BFDConstants.CustomizableItemsEnum.Bottom:
 
                     ScriptableObject bottom_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Bottom);
-                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Bottom, bottom_SO);
+                    Character.WearCloths(BFDConstants.CustomizableItemsEnum.Bottom, bottom_SO);
 
                     ScriptableObject bottomPatternSo = GetRandomSO_Patterns(BFDConstants.CustomizableItemsEnum.Bottom);
-                    BFDCharacter.Instance.WearPattern(BFDConstants.CustomizableItemsEnum.Bottom, bottomPatternSo);
+                    Character.WearPattern(BFDConstants.CustomizableItemsEnum.Bottom, bottomPatternSo);
 
                     break;
                 case BFDConstants.CustomizableItemsEnum.Shoes:
                     ScriptableObject shoes_SO = GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum.Shoes);
-                    BFDCharacter.Instance.WearCloths(BFDConstants.CustomizableItemsEnum.Shoes, shoes_SO);
+                    Character.WearCloths(BFDConstants.CustomizableItemsEnum.Shoes, shoes_SO);
                     break;
                 default:
                     break;
@@ -473,16 +476,16 @@ namespace BarbieFashionDesigner
 
         public void CustomizationScreenOpened()
         {
-            BFDCharacter.Instance.SetNewItemEquippedFalse();//No new item equipped as of now!!
-            BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenOpened();
+            Character.SetNewItemEquippedFalse();//No new item equipped as of now!!
+            Character.GetBFDBarbieAnimation().CustomizationScreenOpened();
             ChangeThemeIconVisibility(false);
         }
         public void CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
-            BFDGameEvents.RaiseCustomizationCompleteVFX(BFDCharacter.Instance.GetItems_PivotPosition(itemsEnum), itemsEnum);
+            BFDGameEvents.RaiseCustomizationCompleteVFX(Character.GetItems_PivotPosition(itemsEnum), itemsEnum);
             BFDGameEvents.RaiseCustomizationClosed(itemsEnum);
 
-            BFDCharacter.Instance.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
+            Character.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
             PopupBarbie.PopupBarbie_CustomizationScreenClosed(itemsEnum);
             ChangeThemeIconVisibility(true);
         }
@@ -511,5 +514,56 @@ namespace BarbieFashionDesigner
 
             return orthoSize;
         }
+
+        #region IBFDClothingData
+
+        Vector2 IBFDClothingData.GetLayerOffset(BFDConstants.BodyLayerType layerType, BFDConstants.CustomizableItemsEnum itemType, BFDConstants.BodyType bodyType)
+        {
+            if (bodyType == BFDConstants.BodyType.Curvy)
+            {
+                if (itemType == BFDConstants.CustomizableItemsEnum.Top)
+                    return clothingDataSO.topOffset_Dict_Curvy[layerType];
+                else if (itemType == BFDConstants.CustomizableItemsEnum.Bottom)
+                    return clothingDataSO.bottomOffset_Dict_Curvy[layerType];
+                else if (itemType == BFDConstants.CustomizableItemsEnum.Jacket)
+                    return clothingDataSO.jacketOffset_Dict_Curvy[layerType];
+            }
+            else
+            {
+                if (itemType == BFDConstants.CustomizableItemsEnum.Top)
+                    return clothingDataSO.topOffset_Dict_Original[layerType];
+                else if (itemType == BFDConstants.CustomizableItemsEnum.Bottom)
+                    return clothingDataSO.bottomOffset_Dict_Original[layerType];
+                else if (itemType == BFDConstants.CustomizableItemsEnum.Jacket)
+                    return clothingDataSO.jacketOffset_Dict_Original[layerType];
+            }
+            return Vector2.zero;
+        }
+
+        Vector2 IBFDClothingData.GetLayerOffsetRuntimePattern(BFDConstants.BodyLayerType layerType)
+        {
+            if (clothingDataSO.runtime_PatterOffset_Dict.TryGetValue(layerType, out Vector2 offset))
+                return offset;
+            return Vector2.zero;
+        }
+
+        Vector2 IBFDClothingData.GetReferenceDimension(BFDConstants.BodyType bodyType)
+        {
+            if (bodyType == BFDConstants.BodyType.Curvy)
+                return clothingDataSO.referenceDimension_Curvy;
+            return clothingDataSO.referenceDimension_Original;
+        }
+
+        (Texture mask, Vector2 offset) IBFDClothingData.GetTopMaskAndOffset()
+        {
+            return clothingDataSO.GetTopMaskAndOffset();
+        }
+
+        BFDWearableBaseSO[] IBFDClothingData.GetItems(int themeIndex, BFDConstants.CustomizableItemsEnum itemType)
+        {
+            return clothingDataSO.clothingData[themeIndex].items[itemType];
+        }
+
+        #endregion
     }
 }

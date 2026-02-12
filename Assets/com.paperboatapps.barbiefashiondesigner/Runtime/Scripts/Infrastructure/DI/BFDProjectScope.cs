@@ -32,6 +32,7 @@ namespace BarbieFashionDesigner
             // Pure C# services (not MonoBehaviours)
             builder.Register<BFDJsonPersistence>(Lifetime.Singleton).As<IBFDPersistenceService>();
             builder.Register<BFDGameState>(Lifetime.Singleton).As<IBFDGameState>();
+            builder.Register<BFDCharacterProvider>(Lifetime.Singleton);
 
             // DDO MonoBehaviour services — registered via serialized references
             // (these are separate DDO GameObjects, so RegisterComponentInHierarchy won't find them)

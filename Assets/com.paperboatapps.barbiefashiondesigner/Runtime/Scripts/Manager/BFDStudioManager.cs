@@ -21,6 +21,7 @@ namespace BarbieFashionDesigner
         [Inject] private BFDStickersManager _stickersManager;
         [Inject] private BFDTutorialManager _tutorialManager;
         [Inject] private IBFDGameState _gameState;
+        [Inject] private BFDCharacterProvider _characterProvider;
 
         private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
@@ -29,6 +30,7 @@ namespace BarbieFashionDesigner
 #pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
         private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
         private IBFDGameState GameState => _gameState ?? BFDGameState.Instance;
+        private IBFDCharacter Character => _characterProvider?.Character ?? (IBFDCharacter)BFDCharacter.Instance;
 #pragma warning restore CS0612
 
         public SpriteRenderer background;
@@ -70,7 +72,8 @@ namespace BarbieFashionDesigner
             BFDItemLockManager.ToggleLock_ChangeBG(bgSwapButtonAnim.gameObject, GameState.IsFreeUser);
 
 
-            if (BFDCharacter.Instance != null) BFDCharacter.Instance.GetBFDBarbieAnimation().StartPhotoStudioPoseAnimation();
+            var character = Character;
+            if (character != null) character.GetBFDBarbieAnimation().StartPhotoStudioPoseAnimation();
 
             //Check tutorial 
             if (BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio) == false && !GameState.IsFreeUser)
@@ -183,7 +186,8 @@ namespace BarbieFashionDesigner
         IEnumerator ClickPictureCoroutine()
         {
 
-            if (BFDCharacter.Instance) BFDCharacter.Instance.PauseCharacterAnimation(true);
+            var character = Character;
+            if (character != null) character.PauseCharacterAnimation(true);
             flashAnim.Play();
             yield return new WaitForSeconds(BFDGameConfig.Instance.Timing.flashWait);
 
@@ -194,7 +198,7 @@ namespace BarbieFashionDesigner
         public void ClickPictureAgain()
         {
             isStickerModeOn = false;
-            BFDCharacter.Instance.PauseCharacterAnimation(false);
+            Character?.PauseCharacterAnimation(false);
 
             clickPicturePanel.SetActive(true);
             addStickerPanel.SetActive(false);

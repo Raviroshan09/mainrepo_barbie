@@ -7,13 +7,21 @@ using pblib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.U2D.Animation;
+using VContainer;
 
-#pragma warning disable CS0612 // BFDCharacter deferred to FW-01 — Instance access intentional until DI migration
+#pragma warning disable CS0612 // BFDCharacter — Instance access retained for dual-access fallback
 namespace BarbieFashionDesigner
 {
-    public class BFDCharacter : MonoBehaviour
+    public class BFDCharacter : MonoBehaviour, IBFDCharacter
     {
+        [System.Obsolete("FW-1: Use [Inject] BFDCharacterProvider. Instance retained for fallback only.")]
         public static BFDCharacter Instance { get; set; }
+
+        [Inject] private IBFDClothingData _clothingData;
+        [Inject] private IBFDGameState _gameState;
+
+        private IBFDClothingData ClothingData => _clothingData ?? (IBFDClothingData)BFDClothingHandler.Instance;
+        private IBFDGameState GameState => _gameState ?? BFDGameState.Instance;
 
         public BFDGameDataSO gameDataSO;
 
@@ -64,6 +72,7 @@ namespace BarbieFashionDesigner
         BarbiePlacementData studioPlacementData;
 
         public bool isLongFrock = false;
+        bool IBFDCharacter.IsLongFrock => isLongFrock;
 
         void Awake()
         {
@@ -82,11 +91,11 @@ namespace BarbieFashionDesigner
             SetPlacementData();
 
             // if (characterBody != null) Destroy(characterBody.gameObject);
-            // if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Original)
+            // if (GameState.CurrentBodyType == BFDConstants.BodyType.Original)
             // {
             //     characterBody = Instantiate(gameDataSO.barbie_Original, transform).GetComponent<BFDCharacterBody>();
             // }
-            // else if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Curvy)
+            // else if (GameState.CurrentBodyType == BFDConstants.BodyType.Curvy)
             // {
             //     characterBody = Instantiate(gameDataSO.barbie_Curvy, transform).GetComponent<BFDCharacterBody>();
             // }
@@ -116,20 +125,30 @@ namespace BarbieFashionDesigner
 
         void Start()
         {
+            // Fallback for non-DI code paths (e.g. editor testing without scopes)
+            if (_clothingData == null) Initialize();
+        }
+
+        /// <summary>
+        /// Called by BFDGameManager after InjectGameObject() to dress the character
+        /// with initial clothing. Uses injected IBFDClothingData instead of
+        /// BFDClothingHandler.Instance.clothingDataSO.
+        /// </summary>
+        public void Initialize()
+        {
             RemoveHat();
             RemoveGlasses();
             RemoveShoes();
 
             Attach_Accessories();
 
-
-            ScriptableObject firstTop = BFDClothingHandler.Instance.clothingDataSO.clothingData[0].items[BFDConstants.CustomizableItemsEnum.Top][0];
+            ScriptableObject firstTop = ClothingData.GetItems(0, BFDConstants.CustomizableItemsEnum.Top)[0];
             WearCloths(BFDConstants.CustomizableItemsEnum.Top, firstTop);
 
-            ScriptableObject firstBottom = BFDClothingHandler.Instance.clothingDataSO.clothingData[0].items[BFDConstants.CustomizableItemsEnum.Bottom][0];
+            ScriptableObject firstBottom = ClothingData.GetItems(0, BFDConstants.CustomizableItemsEnum.Bottom)[0];
             WearCloths(BFDConstants.CustomizableItemsEnum.Bottom, firstBottom);
 
-            ScriptableObject firstShoe = BFDClothingHandler.Instance.clothingDataSO.clothingData[0].items[BFDConstants.CustomizableItemsEnum.Shoes][0];
+            ScriptableObject firstShoe = ClothingData.GetItems(0, BFDConstants.CustomizableItemsEnum.Shoes)[0];
             WearCloths(BFDConstants.CustomizableItemsEnum.Shoes, firstShoe);
         }
 
@@ -543,7 +562,7 @@ namespace BarbieFashionDesigner
                 BFDUIManager.Instance.AlterPatternPallet(false);
 
 
-            Setup_Cloth(ref crrTopHolder, topsHolder, topSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Top);
+            Setup_Cloth(ref crrTopHolder, topsHolder, topSO.GetClothData(GameState.CurrentBodyType), BFDConstants.CustomizableItemsEnum.Top);
 
             //bodyMask.SetActive(crrTop_SO.IsBodyMaskRequired());
             AlterBodyMask(crrTop_SO.IsBodyMaskRequired());
@@ -592,15 +611,15 @@ namespace BarbieFashionDesigner
             }
             else
             {
-                for (int i = 0; i < jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE).Count; i++)
+                for (int i = 0; i < jacketSO.GetClothData(GameState.CurrentBodyType).Count; i++)
                 {
-                    if (jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE)[i].layerType == BFDConstants.BodyLayerType.torso) continue;
+                    if (jacketSO.GetClothData(GameState.CurrentBodyType)[i].layerType == BFDConstants.BodyLayerType.torso) continue;
 
                     //Check base shape texture
-                    BFDConstants.BodyLayerType layerType = jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE)[i].layerType;
+                    BFDConstants.BodyLayerType layerType = jacketSO.GetClothData(GameState.CurrentBodyType)[i].layerType;
                     List<GameObject> layerObjs = crrTopHolder.GetComponent<SO_Filler>().GetObjectListFrom_AllChildList(layerType);
 
-                    if (jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE)[i].baseShapeTexture != null)
+                    if (jacketSO.GetClothData(GameState.CurrentBodyType)[i].baseShapeTexture != null)
                     {
                         for (int j = 0; j < layerObjs.Count; j++)
                         {
@@ -654,7 +673,7 @@ namespace BarbieFashionDesigner
                 BFDUIManager.Instance.AlterPatternPallet(false);
 
 
-            Setup_Cloth(ref crrBottomHolder, bottomsHolder, bottomSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Bottom);
+            Setup_Cloth(ref crrBottomHolder, bottomsHolder, bottomSO.GetClothData(GameState.CurrentBodyType), BFDConstants.CustomizableItemsEnum.Bottom);
             isLongFrock = bottomSO.isLongFrock;
 
             bool hasFrockElement = CheckIfFrockElement(bottomSO);
@@ -700,9 +719,9 @@ namespace BarbieFashionDesigner
         bool CheckIfFrockElement(BFDBottom_SO bottomSO)
         {
             bool hasFrockElement = false;
-            for (int i = 0; i < bottomSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE).Count; i++)
+            for (int i = 0; i < bottomSO.GetClothData(GameState.CurrentBodyType).Count; i++)
             {
-                if (bottomSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE)[i].layerType == BFDConstants.BodyLayerType.frock)
+                if (bottomSO.GetClothData(GameState.CurrentBodyType)[i].layerType == BFDConstants.BodyLayerType.frock)
                 {
                     hasFrockElement = true;
                     break;
@@ -750,7 +769,7 @@ namespace BarbieFashionDesigner
             crrJacket_SO = (BFDJacket_SO)itemSO;
 
             BFDJacket_SO jacketSO = itemSO as BFDJacket_SO;
-            Setup_Cloth(ref crrJacketHolder, jacketsHolder, jacketSO.GetClothData(BFDConstants.CURRENT_BODY_TYPE), BFDConstants.CustomizableItemsEnum.Jacket);
+            Setup_Cloth(ref crrJacketHolder, jacketsHolder, jacketSO.GetClothData(GameState.CurrentBodyType), BFDConstants.CustomizableItemsEnum.Jacket);
 
             AlterTopMask(jacketSO.IsTopMaskRequired());
             HideTopArmsIfJacketOnTop(jacketSO);
@@ -1144,14 +1163,14 @@ namespace BarbieFashionDesigner
             crrClothHolder.name = clothHolder.name + "_Instance";
             crrClothHolder.SetActive(true);
 
-            Vector2 referenceDimension = GetCloth_ReferenceDimension(BFDConstants.CURRENT_BODY_TYPE);
+            Vector2 referenceDimension = GetCloth_ReferenceDimension(GameState.CurrentBodyType);
             int sortingOrderOffset = 1;
 
             for (int i = 0; i < clothData.Count; i++)
             {
                 ClothLayerData layerData = clothData[i];
 
-                Vector2 layerOffset = GetLayerOffset(layerData, itemType, BFDConstants.CURRENT_BODY_TYPE);
+                Vector2 layerOffset = GetLayerOffset(layerData, itemType, GameState.CurrentBodyType);
 
 
                 GameObject ogObj = crrSOFiller.GetObjectFrom_Dictonary(layerData.layerType);
@@ -1247,60 +1266,15 @@ namespace BarbieFashionDesigner
 
         Vector2 GetLayerOffset(ClothLayerData layerData, BFDConstants.CustomizableItemsEnum itemType, BFDConstants.BodyType bodyType)
         {
-            BFDConstants.BodyLayerType layerType = layerData.layerType;
-
-            if (bodyType == BFDConstants.BodyType.Curvy)
-            {
-                if (itemType == BFDConstants.CustomizableItemsEnum.Top)
-                {
-                    return BFDClothingHandler.Instance.clothingDataSO.topOffset_Dict_Curvy[layerType];
-                }
-                else if (itemType == BFDConstants.CustomizableItemsEnum.Bottom)
-                {
-                    return BFDClothingHandler.Instance.clothingDataSO.bottomOffset_Dict_Curvy[layerType];
-                }
-                else if (itemType == BFDConstants.CustomizableItemsEnum.Jacket)
-                {
-                    return BFDClothingHandler.Instance.clothingDataSO.jacketOffset_Dict_Curvy[layerType];
-                }
-            }
-            else//Original is default
-            {
-                if (itemType == BFDConstants.CustomizableItemsEnum.Top)
-                {
-                    return BFDClothingHandler.Instance.clothingDataSO.topOffset_Dict_Original[layerType];
-                }
-                else if (itemType == BFDConstants.CustomizableItemsEnum.Bottom)
-                {
-                    return BFDClothingHandler.Instance.clothingDataSO.bottomOffset_Dict_Original[layerType];
-                }
-                else if (itemType == BFDConstants.CustomizableItemsEnum.Jacket)
-                {
-                    return BFDClothingHandler.Instance.clothingDataSO.jacketOffset_Dict_Original[layerType];
-                }
-            }
-
-
-            return Vector2.zero;
+            return ClothingData.GetLayerOffset(layerData.layerType, itemType, bodyType);
         }
         Vector2 GetLayerOffset_RuntimePattern(BFDConstants.BodyLayerType layerData)
         {
-            if (BFDClothingHandler.Instance.clothingDataSO.runtime_PatterOffset_Dict.TryGetValue(layerData, out Vector2 offset))
-            {
-                return offset;
-            }
-            return Vector2.zero;
+            return ClothingData.GetLayerOffsetRuntimePattern(layerData);
         }
         Vector2 GetCloth_ReferenceDimension(BFDConstants.BodyType bodyType)
         {
-            if (bodyType == BFDConstants.BodyType.Curvy)
-            {
-                return BFDClothingHandler.Instance.clothingDataSO.referenceDimension_Curvy;
-            }
-            else
-            {
-                return BFDClothingHandler.Instance.clothingDataSO.referenceDimension_Original;
-            }
+            return ClothingData.GetReferenceDimension(bodyType);
         }
 
 
@@ -1384,7 +1358,7 @@ namespace BarbieFashionDesigner
             Vector2 offset;
             if (isActive)
             {
-                (mask, offset) = BFDClothingHandler.Instance.clothingDataSO.GetTopMaskAndOffset();//original or curvy
+                (mask, offset) = ClothingData.GetTopMaskAndOffset();
             }
             else
             {
