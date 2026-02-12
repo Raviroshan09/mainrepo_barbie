@@ -14,7 +14,7 @@ Unity **2022.3.67f2** (LTS). Open the project with this exact version or a compa
 
 - Open in Unity Editor and use **File > Build Settings** for iOS/Android builds
 - No CI/CD pipeline or command-line build scripts exist in this repo
-- No automated test suite exists (test framework is included but no tests are written)
+- Unit tests exist at `Assets/Tests/Editor/` covering critical systems (BFDPlayerPrefManager, BFDClothingHandler, BFDItemLockManager, BFDImageProvider, BFDConstants, BFDGameState, BFDCharacterProvider, BFDJsonPersistence)
 - Asset bundles are managed via the custom editor tool **Tools > Execute Set Bundle Name** (`Assets/Editor/ExecuteSetBundleNameWindow.cs`)
 
 ## Code Location & Structure
@@ -45,7 +45,7 @@ Editor tools are in `Assets/Editor/` (not in the asmdef — they compile separat
 - `BFDUIManager` — UI panel management, button pooling for items/patterns
 - `BFDStudioManager` — Photo studio capture, background management
 - `BFDStickersManager` — Sticker palette in studio mode (singleton, but **no** `DontDestroyOnLoad`)
-- `BFDPlayerPrefManager` — Static utility class for PlayerPrefs access (not a singleton)
+- `BFDPlayerPrefManager` — Static utility class for JSON persistence access via BFDJsonPersistence (migrated from PlayerPrefs to `bfd_save.json`)
 
 *Runtime/Scripts/ root (Peripheral/utility systems):*
 - `BFDClothingHandler` — Customization logic, item selection, camera zoom coordination
@@ -56,6 +56,27 @@ Editor tools are in `Assets/Editor/` (not in the asmdef — they compile separat
 - `BFDItemLockManager` — Free/paid item gating
 - `BFDTutorialManager` — Tutorial overlay system and step progression
 - `BFDEventManager` — Event/messaging system
+
+**VContainer DI Architecture (feature/ai-compatible branch):**
+
+All managers have been migrated to VContainer 1.17.0 dependency injection while retaining singleton fallbacks for backward compatibility.
+
+*DI Scopes:*
+- `BFDProjectScope` (DontDestroyOnLoad) — BFDSoundManager, BFDVOManager, BFDImageProvider, BFDJsonPersistence, BFDGameState, BFDCharacterProvider
+- `BFDGamePlayScope` — BFDGameManager, BFDUIManager, BFDClothingHandler, BFDCameraScript, BFDTutorialManager, BFDPopupBarbie
+- `BFDStudioScope` — BFDStudioManager, BFDStickersManager
+- `BFDScrapbookScope` — BFDScreenBlocker, BFDCurtains
+
+*Infrastructure (`Runtime/Scripts/Infrastructure/`):*
+- `DI/` — VContainer LifetimeScope classes + BFDCharacterProvider
+- `Interfaces/` — IBFDSoundService, IBFDVOService, IBFDPersistenceService, IBFDVFXService, IBFDTutorialService, IBFDImageService, IBFDClothingHandler, IBFDClothingData, IBFDCharacter, IBFDGameState
+- `Events/` — BFDGameEvents.cs (static C# events for audio, VFX, gameplay decoupling)
+- `State/` — BFDGameState.cs (injectable facade for BFDConstants static state)
+- `Config/` — BFDGameConfig.cs (loads timing/gameplay config from StreamingAssets JSON)
+- `Persistence/` — BFDJsonPersistence.cs (deferred save to `bfd_save.json`)
+
+*Dual-Access Pattern:*
+All migrated managers use `_injected != null ? _injected : T.Instance` fallback to support scenes without VContainer scopes (Ethnicity, BodyType). Instance properties are marked `[Obsolete]` on 7 managers (BFDGameManager, BFDUIManager, BFDStudioManager, BFDTutorialManager, BFDCameraScript, BFDClothingHandler, BFDCharacter). BFDSoundManager.Instance intentionally NOT obsolete (23+ consumers access AudioClip fields).
 
 **ScriptableObject Hierarchy** — Data-driven wearable system:
 - `BFDWearableBaseSO` (abstract base) → `BFDTop_SO`, `BFDBottom_SO`, `BFDJacket_SO`, `BFDShoes_SO`, `BFDHat_SO`, `BFDGlasses_SO`
@@ -117,6 +138,7 @@ Home → BarbieFashionDesigner (splash/bundle loading) → Ethnicity → BodyTyp
 | `com.kiddopia.particleimage` | Custom particle rendering |
 | `com.unity.localization` (1.5.4) | Localization framework |
 | `com.unity.2d.animation` | Sprite Library for ethnicity sprite swapping |
+| `jp.hadashikick.vcontainer` | VContainer 1.17.0 — Dependency injection framework |
 
 All Kiddopia packages are sourced from private GitHub repos via SSH git URLs.
 
@@ -124,8 +146,9 @@ All Kiddopia packages are sourced from private GitHub repos via SSH git URLs.
 
 - **Namespace**: All game code uses `BarbieFashionDesigner`
 - **Prefix**: All classes prefixed with `BFD` (e.g., `BFDGameManager`, `BFDClothingHandler`)
-- **PlayerPrefs**: All keys prefixed with `BarbieFashionDesigner_` via `BFDPlayerPrefManager` (wraps pblib's `PBPlayerPrefs`)
+- **PlayerPrefs**: All keys prefixed with `BarbieFashionDesigner_` via `BFDPlayerPrefManager` (backed by BFDJsonPersistence; migrated from pblib's `PBPlayerPrefs`)
 - **Persistence**: Scrapbook images stored at `Application.persistentDataPath/BarbieFashionDesigner_Scrapbook/`
+- **Deferred Save**: `bfd_save.json` at `Application.persistentDataPath/` — SetInt/SetString/SetFloat update in-memory only; flushed on app pause/quit/destroy and at checkpoint moments (see `.planning/DEFERRED_SAVE_PLAN.md`)
 - **Free/Paid**: `BFDConstants.isFreeUser` gates content; `BFDItemLockManager` manages lock UI; `GameInfoPopup` (pblib) shows monetization prompt
 
 ## Editor Tools (Assets/Editor/)
@@ -136,6 +159,7 @@ All Kiddopia packages are sourced from private GitHub repos via SSH git URLs.
 - `WearablePathSaver` — Save asset paths to SOs for bundle loading
 - `BFDTopSOEditor`, `BFDBottomSOEditor`, `BFDJacketSOEditor` — Custom inspectors for wearable SOs
 - `BFDSortingLayerEditor` — Sorting layer inspector
+- `AIContentPipeline/` (5 files) (**Tools > AI Content Pipeline**) — Hat MVP: PSD layer extraction → BFDHat_SO generation → BFDClothingDataSO registration. Requires ImageMagick CLI.
 
 **Asset Management:**
 - `VOAudioRenamerWindow` — Batch rename voice-over audio files

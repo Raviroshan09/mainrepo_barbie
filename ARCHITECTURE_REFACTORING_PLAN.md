@@ -411,13 +411,39 @@ Each branch is created from `feature/ai-compatible` and merges back into `featur
 
 ---
 
-## Future Work (Deferred)
+## Unity-Specific Gotchas Discovered During Implementation
+
+### Interface Null Check on Destroyed MonoBehaviour
+`IBFDCharacter ch != null` returns TRUE for destroyed Unity objects. Must cast: `ch is UnityEngine.Object obj && obj != null`. Applied in BFDClothingHandler.Character property.
+
+### OnApplicationQuit in Editor
+May not fire reliably on DDO objects when stopping Play mode. BFDProjectScope uses OnDestroy as safety net for flush.
+
+### Destroy() is Deferred
+`Destroy(go)` doesn't execute until end of frame. BFDGameManager.Start() clears static Instance refs BEFORE calling Destroy to prevent stale references.
+
+---
+
+## Future Work Status
 
 ### FW-1: Migrate BFDCharacter + BFDClothingHandler to VContainer DI
-**Risk:** HIGH — circular dependency with 80+ cross-references, non-standard parent DDO pattern
+**Status:** COMPLETE (implemented on `feature/ai-compatible-fw1-character-di`)
+**Commits:** `4dd8a2d8`, `1fbd197a`, `68392b43`
+**Implementation:**
+- BFDCharacter implements IBFDCharacter
+- BFDClothingHandler implements IBFDClothingData (clothing data provider)
+- BFDCharacterProvider singleton manages current character instance
+- Instance properties marked [Obsolete] but retained for dual-access fallback
+- Character lifecycle: set by BFDGameManager after spawn, cleared before destroy
 
 ### FW-2: Migrate BFDConstants Static State to Injectable BFDGameState
-**Risk:** HIGH — 20+ files across all 7 scenes read static fields, inter-scene data bus
+**Status:** PARTIAL (facade added, consumers not migrated)
+**Commits:** `d1a1ddd6`, `14f5f384`
+**Implementation:**
+- IBFDGameState interface created with 7 properties mirroring BFDConstants static fields
+- BFDGameState singleton implements IBFDGameState, delegates to BFDConstants
+- Registered in BFDProjectScope
+- No consumers migrated yet — all code still accesses BFDConstants directly
 
 ### FW-3: Centralize Scene Transitions
-**Risk:** MEDIUM-HIGH — pixel-precise curtain timing (Spine animations with specific delays)
+**Status:** NOT STARTED (deferred)
