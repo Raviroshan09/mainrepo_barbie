@@ -113,6 +113,12 @@ namespace BarbieFashionDesigner
             print("Deleting all child objects of player holder");
             _characterProvider?.ClearCharacter(); // Clear before destroy to prevent stale references
 #pragma warning disable CS0612
+            // Destroy existing DDO character if it survived from a previous session
+            // (its parentHolder lives in DDO root, not under playerHolder)
+            if (BFDCharacter.Instance != null)
+            {
+                BFDCharacter.Instance.DestroyCharacter();
+            }
             BFDCharacter.Instance = null; // Clear static singleton before destroy to prevent stale access via fallback
 #pragma warning restore CS0612
             foreach (Transform child in playerHolder)

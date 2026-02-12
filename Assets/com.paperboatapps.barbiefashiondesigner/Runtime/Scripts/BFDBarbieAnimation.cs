@@ -204,6 +204,9 @@ namespace BarbieFashionDesigner
 
         int GetRandomIndex(int totalCount, ref int lastIndex)
         {
+            if (totalCount <= 0) return -1;
+            if (totalCount == 1) { lastIndex = 0; return 0; }
+
             List<int> availableIndex = new List<int>();
             for (int i = 0; i < totalCount; i++)
             {
@@ -249,6 +252,8 @@ namespace BarbieFashionDesigner
                     }
                 }
             }
+
+            if (barbiePhotoStudioPoseAnimation_Actual.Count == 0) yield break;
 
             while (true)
             {
