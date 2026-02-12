@@ -16,7 +16,7 @@ namespace BarbieFashionDesigner
     {
         [Inject] private BFDPopupBarbie _popupBarbie;
         [Inject] private BFDCameraScript _cameraScript;
-        [Inject] private BFDUIManager _uiManager;
+        private BFDUIManager _uiManager; // No [Inject]: circular dep with BFDUIManager → IBFDClothingHandler
         [Inject] private IBFDGameState _gameState;
         [Inject] private BFDCharacterProvider _characterProvider;
 

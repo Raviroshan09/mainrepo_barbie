@@ -24,7 +24,7 @@ namespace BarbieFashionDesigner
         [System.Obsolete("Phase 6: Use [Inject] BFDTutorialManager via VContainer. Instance retained for fallback only.")]
         public static BFDTutorialManager Instance { get; private set; }
 
-        [Inject] private BFDStudioManager _studioManager;
+        private BFDStudioManager _studioManager; // No [Inject]: BFDStudioManager only in StudioScope, TutorialManager is cross-scope
         [Inject] private IBFDGameState _gameState;
 
 #pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback

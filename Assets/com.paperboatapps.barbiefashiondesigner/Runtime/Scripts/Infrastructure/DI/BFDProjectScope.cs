@@ -27,6 +27,12 @@ namespace BarbieFashionDesigner
         [SerializeField] private BFDVOManager voManager;
         [SerializeField] private BFDImageProvider imageProvider;
 
+        protected override void Awake()
+        {
+            DontDestroyOnLoad(gameObject);
+            base.Awake();
+        }
+
         protected override void Configure(IContainerBuilder builder)
         {
             // Pure C# services (not MonoBehaviours)
