@@ -1,3 +1,10 @@
+> **HISTORICAL SNAPSHOT (pre-refactoring)**
+> This document describes the architecture before the AI-ready refactoring (Phases 0-6).
+> For current architecture after VContainer migration, see:
+> - `ARCHITECTURE_REFACTORING_PLAN.md` (what was changed)
+> - `CLAUDE.md` (current state)
+> - `.planning/ROADMAP.md` (phase execution history)
+
 # Architecture
 
 **Analysis Date:** 2026-02-06

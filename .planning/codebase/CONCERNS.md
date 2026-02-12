@@ -1,3 +1,5 @@
+> **POST-REFACTORING UPDATE (2026-02-12):** Phases 0-6 complete. Most concerns below addressed via VContainer DI + event system. Original analysis retained for historical context.
+
 # Codebase Concerns
 
 **Analysis Date:** 2026-02-06

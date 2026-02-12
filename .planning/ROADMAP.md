@@ -143,3 +143,14 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 4. VFX & Tutorial Decoupling + Config Externalization | 3/3 | Complete | Phase 4 |
 | 5. VContainer Scopes + Low-to-Mid Singletons | 4/4 | Complete | Phase 5 |
 | 6. VContainer DI Migration - Game Logic Singletons | 4/4 | Complete | Phase 6 |
+
+## Post-Phase-6 Future Work
+
+| Work Item | Status | Branch | Completed |
+|-----------|--------|--------|-----------|
+| FW-1: BFDCharacter + BFDClothingHandler DI Migration | Complete | feature/ai-compatible-fw1-character-di | 2026-02-12 |
+| FW-2: IBFDGameState Facade (interface + impl) | Complete | feature/ai-compatible-fw1-character-di | 2026-02-12 |
+| FW-2: Migrate BFDConstants consumers to IBFDGameState | Not Started | — | — |
+| FW-3: Centralize Scene Transitions | Not Started | — | — |
+| Deferred Save System (bfd_save.json) | Complete | feature/ai-compatible-fw1-character-di | 2026-02-12 |
+| Ethnicity/BodyType VContainer Scopes | Not Started | — | — |
