@@ -97,6 +97,10 @@ namespace BarbieFashionDesigner
             }
 
 
+            // Flush all launch-time prefs to disk in one batch
+            // (launch count, theme index, theme click prefs)
+            BFDPlayerPrefManager.FlushToDisk();
+
             ShowSplashTitle();
 
             VOService.LoadAll_AudioClips();

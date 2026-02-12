@@ -45,6 +45,7 @@ namespace BarbieFashionDesigner
             {
                 //icon.SetActive(false);
                 BFDPlayerPrefManager.SetInt(singleClickItem.ToString(), 0);
+                BFDPlayerPrefManager.FlushToDisk(); // Checkpoint: icon dismissal
             }
         }
 
