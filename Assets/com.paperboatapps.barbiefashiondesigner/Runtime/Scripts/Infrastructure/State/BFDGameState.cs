@@ -16,9 +16,10 @@ namespace BarbieFashionDesigner
     {
         /// <summary>
         /// Static accessor for dual-access pattern fallback.
-        /// Set by VContainer via constructor; null before ProjectScope builds.
+        /// Eagerly created so it's available before VContainer resolves IBFDGameState.
+        /// This is safe because BFDGameState is a pure facade over BFDConstants static fields.
         /// </summary>
-        public static BFDGameState Instance { get; private set; }
+        public static BFDGameState Instance { get; private set; } = new BFDGameState();
 
         public BFDGameState()
         {
