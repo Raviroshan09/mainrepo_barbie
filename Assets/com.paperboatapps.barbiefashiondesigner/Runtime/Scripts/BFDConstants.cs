@@ -115,7 +115,9 @@ namespace BarbieFashionDesigner
             German,
             French,
             Japanese,
-            Spanish
+            Spanish,
+            Portuguese,
+            Arabic
         }
 
 
@@ -173,6 +175,12 @@ namespace BarbieFashionDesigner
                     break;
                 case "es":
                     currentLocale = CustomLocale.Spanish;
+                    break;
+                case "pt-BR":
+                    currentLocale = CustomLocale.Portuguese;
+                    break;
+                case "ar":
+                    currentLocale = CustomLocale.Arabic;
                     break;
                 default:
                     currentLocale = CustomLocale.English;

@@ -277,7 +277,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
+  canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!114 &62903913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -428,8 +430,10 @@ MonoBehaviour:
   obj_iPad: {fileID: 1636446360}
   obj_iPhone: {fileID: 1677416934}
   isBodyTypeScene: 0
-  bodyTypeCameraSize_iPad: 21
-  bodyTypeCameraSize_iPhone: 35
+  pointA: {fileID: 0}
+  pointB: {fileID: 0}
+  cam: {fileID: 0}
+  padding: 0
 --- !u!21 &144147214
 Material:
   serializedVersion: 8
@@ -701,7 +705,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -872,7 +876,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
+  canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!1 &405485711
 GameObject:
   m_ObjectHideFlags: 0
@@ -1923,7 +1929,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
+  canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!114 &657077399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2116,7 +2124,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
+  canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!114 &684026104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2351,7 +2361,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &740499695
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2384,7 +2394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2975,7 +2985,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
+  canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!1 &1216632654
 GameObject:
   m_ObjectHideFlags: 0
@@ -3461,7 +3473,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonSO: {fileID: 11400000, guid: 0edee227067fc4c9985956f729a5a9fc, type: 2}
+  canAnimate: 1
   canPlayClickSound: 1
+  showLockPopupOnClick: 0
 --- !u!114 &1402672557
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3570,7 +3584,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1507661492
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3603,7 +3617,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4808,7 +4822,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5446,7 +5460,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1996931809471734303, guid: 9a104fdc7a96c46fdafab517c07c9004, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -20.000122
+      value: -20
       objectReference: {fileID: 0}
     - target: {fileID: 1996931809471734303, guid: 9a104fdc7a96c46fdafab517c07c9004, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
