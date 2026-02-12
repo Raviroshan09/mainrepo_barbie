@@ -17,11 +17,13 @@ namespace BarbieFashionDesigner
         [Inject] private BFDPopupBarbie _popupBarbie;
         [Inject] private BFDCameraScript _cameraScript;
         [Inject] private BFDUIManager _uiManager;
+        [Inject] private IBFDGameState _gameState;
 
         private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
 #pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
         private BFDCameraScript CameraScript => _cameraScript != null ? _cameraScript : BFDCameraScript.Instance;
         private BFDUIManager UIManager => _uiManager != null ? _uiManager : BFDUIManager.Instance;
+        private IBFDGameState GameState => _gameState ?? BFDGameState.Instance;
 #pragma warning restore CS0612
 
         [Serializable]
@@ -118,7 +120,7 @@ namespace BarbieFashionDesigner
 
             // TextMeshPro charName = BFDCharacter.Instance.gameObject.transform.Find("Text3D").GetComponent<TextMeshPro>();
             // charName.text = BFDConstants.CURRENT_ETHNICITY.ToString() + "\n" +
-            //     BFDConstants.CURRENT_BODY_TYPE.ToString();
+            //     GameState.CurrentBodyType.ToString();
 
             //Now i have to spawn respective barbie character...
         }
@@ -148,12 +150,12 @@ namespace BarbieFashionDesigner
 
 
             //Checking theme content
-            if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default)
+            if (GameState.CurrentTheme != BFDConstants.ThemesEnum.Default)
             {
-                AddThemeContent(itemsEnum, BFDConstants.GetCurrentTheme(), BFDConstants.CURRENT_BODY_TYPE);//ex: Glasses, Halloween, Curvy
+                AddThemeContent(itemsEnum, GameState.CurrentTheme, GameState.CurrentBodyType);//ex: Glasses, Halloween, Curvy
             }
             //Adding default items
-            AddThemeContent(itemsEnum, BFDConstants.ThemesEnum.Default, BFDConstants.CURRENT_BODY_TYPE);
+            AddThemeContent(itemsEnum, BFDConstants.ThemesEnum.Default, GameState.CurrentBodyType);
 
             //UI Setup
             print("ShowCustomizePanel");
@@ -218,7 +220,7 @@ namespace BarbieFashionDesigner
 
         int GetRandomOutfitThemeIndex()
         {
-            bool allowMixAndMatch = clothingDataSO.clothingData.Where(x => x.theme == BFDConstants.GetCurrentTheme()).FirstOrDefault().allowMixAndMatch;
+            bool allowMixAndMatch = clothingDataSO.clothingData.Where(x => x.theme == GameState.CurrentTheme).FirstOrDefault().allowMixAndMatch;
 
             if (allowMixAndMatch)
             {
@@ -226,9 +228,9 @@ namespace BarbieFashionDesigner
             }
 
             int randomThemeIndex = 0;//Default theme
-            if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default && UnityEngine.Random.value < BFDGameConfig.Instance.Gameplay.randomOutfit.themeMixChance)
+            if (GameState.CurrentTheme != BFDConstants.ThemesEnum.Default && UnityEngine.Random.value < BFDGameConfig.Instance.Gameplay.randomOutfit.themeMixChance)
             {
-                randomThemeIndex = (int)BFDConstants.GetCurrentTheme();
+                randomThemeIndex = (int)GameState.CurrentTheme;
             }
             return randomThemeIndex;
         }
@@ -387,7 +389,7 @@ namespace BarbieFashionDesigner
                 }
             }
             else
-                Debug.Log($"No patterns found for {itemsEnum} in theme {BFDConstants.GetCurrentLanguage()}");
+                Debug.Log($"No patterns found for {itemsEnum} in theme {GameState.CurrentLocale}");
         }
 
         ScriptableObject GetRandomSO_Cloths(BFDConstants.CustomizableItemsEnum itemEnum, int themeIndex = -1)//-1 means random theme index
@@ -395,9 +397,9 @@ namespace BarbieFashionDesigner
             if (themeIndex == -1)
             {
                 themeIndex = 0;
-                if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default && UnityEngine.Random.value < BFDGameConfig.Instance.Gameplay.randomOutfit.themeMixChance)
+                if (GameState.CurrentTheme != BFDConstants.ThemesEnum.Default && UnityEngine.Random.value < BFDGameConfig.Instance.Gameplay.randomOutfit.themeMixChance)
                 {
-                    themeIndex = (int)BFDConstants.GetCurrentTheme();
+                    themeIndex = (int)GameState.CurrentTheme;
                 }
             }
 
@@ -413,11 +415,11 @@ namespace BarbieFashionDesigner
             if (themeIndex == -1)
             {
                 themeIndex = 0;
-                if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default && UnityEngine.Random.value < BFDGameConfig.Instance.Gameplay.randomOutfit.themeMixChance)
+                if (GameState.CurrentTheme != BFDConstants.ThemesEnum.Default && UnityEngine.Random.value < BFDGameConfig.Instance.Gameplay.randomOutfit.themeMixChance)
                 {
                     if (clothingDataSO.clothingData[themeIndex].itemsPattern[itemEnum].Length > 0)//theme should have enough patterns, as some themes do not have patterns
                     {
-                        themeIndex = (int)BFDConstants.GetCurrentTheme();
+                        themeIndex = (int)GameState.CurrentTheme;
                     }
                 }
             }

@@ -13,12 +13,14 @@ namespace BarbieFashionDesigner
 
         [Inject] private BFDPopupBarbie _popupBarbie;
         [Inject] private BFDTutorialManager _tutorialManager;
+        [Inject] private IBFDGameState _gameState;
 #pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
         [Inject] private IBFDVOService _voService;
 
         private IBFDVOService VOService => _voService ?? (IBFDVOService)BFDVOManager.instance;
         private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
         private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
+        private IBFDGameState GameState => _gameState ?? BFDGameState.Instance;
 #pragma warning restore CS0612
 
         public BFDSortingOrderConfig sortingOrderConfig;
@@ -42,6 +44,7 @@ namespace BarbieFashionDesigner
 
         void Awake()
         {
+#pragma warning disable CS0612 // Awake runs before VContainer injection — direct BFDConstants access required
 #if UNITY_EDITOR
             if (BFDConstants.isTestingMode)
             {
@@ -55,7 +58,8 @@ namespace BarbieFashionDesigner
             if(reporter!=null)Destroy(reporter);
 #elif !KIDDOPIA
             if (reporter != null) reporter.SetActive(BFDConstants.isTestingMode);
-#endif  
+#endif
+#pragma warning restore CS0612
 
 #pragma warning disable CS0612 // Singleton self-assignment
             if (Instance == null)
@@ -90,7 +94,7 @@ namespace BarbieFashionDesigner
 
         IEnumerator Start()
         {
-            if (BFDPlayerPrefManager.GetLaunchCount() >= 2 && !BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnRandomOutfit) && !BFDConstants.isFreeUser)
+            if (BFDPlayerPrefManager.GetLaunchCount() >= 2 && !BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnRandomOutfit) && !GameState.IsFreeUser)
             {
                 Invoke(nameof(ShowTutorial_ClickOnRandomOutfit), BFDGameConfig.Instance.Timing.tutorialShowDelay);
             }
@@ -111,7 +115,7 @@ namespace BarbieFashionDesigner
             yield return null;
 
 
-            if (BFDConstants.CURRENT_BODY_TYPE == BFDConstants.BodyType.Curvy)
+            if (GameState.CurrentBodyType == BFDConstants.BodyType.Curvy)
             {
                 print("Spawning Curvy Barbie");
                 GameObject player = Instantiate(gameDataSO.barbie_Curvy, playerHolder);

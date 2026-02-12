@@ -20,6 +20,7 @@ namespace BarbieFashionDesigner
         [Inject] private IBFDImageService _imageService;
         [Inject] private BFDStickersManager _stickersManager;
         [Inject] private BFDTutorialManager _tutorialManager;
+        [Inject] private IBFDGameState _gameState;
 
         private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
@@ -27,6 +28,7 @@ namespace BarbieFashionDesigner
         private BFDStickersManager StickersManager => _stickersManager != null ? _stickersManager : BFDStickersManager.Instance;
 #pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
         private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
+        private IBFDGameState GameState => _gameState ?? BFDGameState.Instance;
 #pragma warning restore CS0612
 
         public SpriteRenderer background;
@@ -65,13 +67,13 @@ namespace BarbieFashionDesigner
             clickPicturePanel.SetActive(true);
             addStickerPanel.SetActive(false);
 
-            BFDItemLockManager.ToggleLock_ChangeBG(bgSwapButtonAnim.gameObject, BFDConstants.isFreeUser);
+            BFDItemLockManager.ToggleLock_ChangeBG(bgSwapButtonAnim.gameObject, GameState.IsFreeUser);
 
 
             if (BFDCharacter.Instance != null) BFDCharacter.Instance.GetBFDBarbieAnimation().StartPhotoStudioPoseAnimation();
 
             //Check tutorial 
-            if (BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio) == false && !BFDConstants.isFreeUser)
+            if (BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio) == false && !GameState.IsFreeUser)
             {
                 Invoke(nameof(ShowTutorial_ChangeBG), BFDGameConfig.Instance.Timing.tutorialShowDelay);
             }

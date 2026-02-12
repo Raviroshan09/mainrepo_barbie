@@ -25,9 +25,11 @@ namespace BarbieFashionDesigner
         public static BFDTutorialManager Instance { get; private set; }
 
         [Inject] private BFDStudioManager _studioManager;
+        [Inject] private IBFDGameState _gameState;
 
 #pragma warning disable CS0612 // Suppress obsolete warning for dual-access fallback
         private BFDStudioManager StudioManager => _studioManager != null ? _studioManager : BFDStudioManager.Instance;
+        private IBFDGameState GameState => _gameState ?? BFDGameState.Instance;
 #pragma warning restore CS0612
 
         [SerializedDictionary("Tut Enum", "Tut Obj")]
@@ -88,7 +90,7 @@ namespace BarbieFashionDesigner
         //Tutorial 1
         public void ShowTutorial_ClickOnTops()
         {
-            if (BFDConstants.isFreeUser) return;
+            if (GameState.IsFreeUser) return;
 
             bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnTop);
             if (!isShown)
@@ -101,7 +103,7 @@ namespace BarbieFashionDesigner
         //Tutorial 2
         public void ShowTutorial_ClickOnColorPellet(RectTransform targetUI)
         {
-            if (BFDConstants.isFreeUser) return;
+            if (GameState.IsFreeUser) return;
 
             bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnColorPellet);
             if (!isShown)
@@ -120,7 +122,7 @@ namespace BarbieFashionDesigner
         //Tutorial 3
         public void ShowTutorial_ClickOnPattern(RectTransform targetUI)
         {
-            if (BFDConstants.isFreeUser) return;
+            if (GameState.IsFreeUser) return;
 
             bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnPattern);
             if (!isShown)
@@ -140,7 +142,7 @@ namespace BarbieFashionDesigner
         //Tutorial 4
         public void ShowTutorial_ChangeBG()
         {
-            if (BFDConstants.isFreeUser) return;
+            if (GameState.IsFreeUser) return;
 
             bool isShown = BFDPlayerPrefManager.Get_IsTutorialShown(BFDPlayerPrefManager.pref_ClickOnChangeBGInStudio);
             if (!isShown)
@@ -159,7 +161,7 @@ namespace BarbieFashionDesigner
         //Tutorial 6
         public void ShowTutorial_ClickOnRandomOutfit()
         {
-            if (BFDConstants.isFreeUser) return;
+            if (GameState.IsFreeUser) return;
 
             if (BFDPlayerPrefManager.GetLaunchCount() < 2)
             {

@@ -16,8 +16,10 @@ namespace BarbieFashionDesigner
     {
 #pragma warning disable CS0612 // Suppress obsolete warning for fallback
         [Inject] private IBFDVOService _voService;
+        [Inject] private IBFDGameState _gameState;
 
         private IBFDVOService VOService => _voService ?? (IBFDVOService)BFDVOManager.instance;
+        private IBFDGameState GameState => _gameState ?? BFDGameState.Instance;
 #pragma warning restore CS0612
 
         [SerializedDictionary("Language code", "GameObject from scene")]
@@ -33,9 +35,11 @@ namespace BarbieFashionDesigner
         {
             Time.timeScale = 1f;
 
+#pragma warning disable CS0612 // Awake runs before VContainer injection
 #if !UNITY_EDITOR
             BFDConstants.isTestingMode = false;
 #endif
+#pragma warning restore CS0612
             BFDPlayerPrefManager.IncrementLaunchCount();
         }
 
@@ -43,7 +47,7 @@ namespace BarbieFashionDesigner
         IEnumerator Start()
         {
 #if KIDDOPIA
-            BFDConstants.isFreeUser = !User.Instance.IsMember;
+            GameState.IsFreeUser = !User.Instance.IsMember;
 
             //Get Theme from Kiddopia
             string crrTheme = ThemeManager.GetCurrentTheme();
@@ -52,7 +56,7 @@ namespace BarbieFashionDesigner
             //Get Language from Kiddopia
             string lCode = PBLocalizationManager.Instance.GetCurrentLanguageCODE();
             SetLanguageInGame(lCode);
-           
+
             HandleMusic();
 #else
             Application.targetFrameRate = 60;
@@ -62,23 +66,23 @@ namespace BarbieFashionDesigner
             //Setting Theme and language is done using 'Home' Scene
 
             //Load Theme Bundle
-            if ((int)BFDConstants.GetCurrentTheme() != 0)
+            if ((int)GameState.CurrentTheme != 0)
             {
-                //print("Splash ------->>>>>>>> :: " + "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower());
-                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower() + "_free", null);
-                if (!BFDConstants.isFreeUser)//Paid user
+                //print("Splash ------->>>>>>>> :: " + "bfd_" + GameState.CurrentTheme.ToString().ToLower());
+                yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", "bfd_" + GameState.CurrentTheme.ToString().ToLower() + "_free", null);
+                if (!GameState.IsFreeUser)//Paid user
                 {
-                    yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", "bfd_" + BFDConstants.GetCurrentTheme().ToString().ToLower() + "_paid", null);
+                    yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", "bfd_" + GameState.CurrentTheme.ToString().ToLower() + "_paid", null);
                 }
             }
 
             //Load Language Bundle
-            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio", null);
-            //Debug.Log("Language bundle loaded" + "bfd_" + BFDConstants.GetCurrentLanguage().ToString().ToLower() + "_audio");
+            yield return ContentManager.Instance.LoadBundle(BFDConstants.gameName.ToLower() + "_free", "bfd_" + GameState.CurrentLocale.ToString().ToLower() + "_audio", null);
+            //Debug.Log("Language bundle loaded" + "bfd_" + GameState.CurrentLocale.ToString().ToLower() + "_audio");
 
 
-            //Check theme items 
-            BFDConstants.ThemesEnum crrThemeEnum = BFDConstants.GetCurrentTheme();
+            //Check theme items
+            BFDConstants.ThemesEnum crrThemeEnum = GameState.CurrentTheme;
             int crrThemeIndex = (int)crrThemeEnum;
             if (true)//crrThemeIndex != 0)
             {
@@ -119,12 +123,12 @@ namespace BarbieFashionDesigner
 
         void SetThemeInGame(string _theme)
         {
-            BFDConstants.SetCurrentTheme(_theme);
+            GameState.SetCurrentTheme(_theme);
         }
 
         void SetLanguageInGame(string code)
         {
-            BFDConstants.SetCurrentLanguage(code);
+            GameState.SetCurrentLanguage(code);
         }
 
         void HandleMusic()
@@ -144,13 +148,13 @@ namespace BarbieFashionDesigner
 
         void ShowSplashTitle()
         {
-            if (localisedSplashTitleList.TryGetValue(BFDConstants.GetCurrentLanguage(), out GameObject localisedSplashTitle))
+            if (localisedSplashTitleList.TryGetValue(GameState.CurrentLocale, out GameObject localisedSplashTitle))
             {
                 localisedSplashTitle.SetActive(true);
             }
             else
             {
-                Debug.LogError("Localised splash title not found for language code: " + BFDConstants.GetCurrentLanguage());
+                Debug.LogError("Localised splash title not found for language code: " + GameState.CurrentLocale);
             }
         }
 

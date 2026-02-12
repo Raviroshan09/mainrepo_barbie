@@ -9,7 +9,9 @@ namespace BarbieFashionDesigner
 {
     public class BFDConstants
     {
+        [System.Obsolete("FW-2: Use IBFDGameState.IsTestingMode via injection.")]
         public static bool isTestingMode = false;
+        [System.Obsolete("FW-2: Use IBFDGameState.IsFreeUser via injection.")]
         public static bool isFreeUser = true;
 
         #region Variables
@@ -18,7 +20,9 @@ namespace BarbieFashionDesigner
         public static string ScrapbookFolder = "BarbieFashionDesigner_Scrapbook";//Prefix for all the scrapbook images, to avoid conflicts with other games
         internal static readonly string BaseAppName = "BarbieFashionDesigner";
 
+        [System.Obsolete("FW-2: Use IBFDGameState.CurrentEthnicity via injection.")]
         public static Ethnicity CURRENT_ETHNICITY;
+        [System.Obsolete("FW-2: Use IBFDGameState.CurrentBodyType via injection.")]
         public static BodyType CURRENT_BODY_TYPE;
 
         private static ThemesEnum currentTheme = ThemesEnum.Default; // Default theme
@@ -146,6 +150,7 @@ namespace BarbieFashionDesigner
 
         #endregion
 
+        [System.Obsolete("FW-2: Use IBFDGameState.SetCurrentLanguage() via injection.")]
         public static void SetCurrentLanguage(string languageCode)
         {
             currentLocaleCode = languageCode;
@@ -174,15 +179,18 @@ namespace BarbieFashionDesigner
                     break;
             }
         }
+        [System.Obsolete("FW-2: Use IBFDGameState.CurrentLocale via injection.")]
         public static CustomLocale GetCurrentLanguage()
         {
             return currentLocale;
         }
+        [System.Obsolete("FW-2: Use IBFDGameState.CurrentLocaleCode via injection.")]
         public static string GetCurrentLanguageCode()
         {
             return currentLocaleCode;
         }
 
+        [System.Obsolete("FW-2: Use IBFDGameState.SetCurrentTheme() via injection.")]
         public static void SetCurrentTheme(string theme)
         {
             if (theme == "default")
@@ -202,6 +210,7 @@ namespace BarbieFashionDesigner
             else if (theme == "backtoschool")
                 currentTheme = ThemesEnum.BackToSchool;
         }
+        [System.Obsolete("FW-2: Use IBFDGameState.CurrentTheme via injection.")]
         public static ThemesEnum GetCurrentTheme()
         {
             return currentTheme;

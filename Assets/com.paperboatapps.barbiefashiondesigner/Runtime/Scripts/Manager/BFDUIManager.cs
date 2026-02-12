@@ -19,6 +19,7 @@ namespace BarbieFashionDesigner
         [Inject] private BFDTutorialManager _tutorialManager;
         [Inject] private BFDCameraScript _cameraScript;
         [Inject] private IBFDClothingHandler _clothingHandler;
+        [Inject] private IBFDGameState _gameState;
 
         private BFDScreenBlocker ScreenBlocker => _screenBlocker != null ? _screenBlocker : BFDScreenBlocker.instance;
         private BFDCurtains Curtains => _curtains != null ? _curtains : BFDCurtains.Instance;
@@ -26,6 +27,7 @@ namespace BarbieFashionDesigner
         private BFDTutorialManager TutorialManager => _tutorialManager != null ? _tutorialManager : BFDTutorialManager.Instance;
         private BFDCameraScript CameraScript => _cameraScript != null ? _cameraScript : BFDCameraScript.Instance;
         private IBFDClothingHandler ClothingHandler => _clothingHandler ?? (IBFDClothingHandler)BFDClothingHandler.Instance;
+        private IBFDGameState GameState => _gameState ?? BFDGameState.Instance;
 #pragma warning restore CS0612
 
         [Header("Panels")]
@@ -91,8 +93,8 @@ namespace BarbieFashionDesigner
         }
         void Start()
         {
-            BFDItemLockManager.ToggleLock_RandomOutfit(randomOutfitButton_Main, BFDConstants.isFreeUser);
-            BFDItemLockManager.ToggleLock_RandomOutfit_Category(randomOutfitButton_Category, BFDConstants.isFreeUser);
+            BFDItemLockManager.ToggleLock_RandomOutfit(randomOutfitButton_Main, GameState.IsFreeUser);
+            BFDItemLockManager.ToggleLock_RandomOutfit_Category(randomOutfitButton_Category, GameState.IsFreeUser);
 
         }
 
@@ -181,7 +183,7 @@ namespace BarbieFashionDesigner
             //Auto hide pattern pellte if theme is ON and item is Top or bottom
             if (itemsEnum == BFDConstants.CustomizableItemsEnum.Top || itemsEnum == BFDConstants.CustomizableItemsEnum.Bottom)
             {
-                if (BFDConstants.GetCurrentTheme() != BFDConstants.ThemesEnum.Default)
+                if (GameState.CurrentTheme != BFDConstants.ThemesEnum.Default)
                 {
                     //AlterPatternPallet(false);
                     showingPatternPallet = false;
@@ -219,7 +221,7 @@ namespace BarbieFashionDesigner
                         bool isLocked = IsItemLocked(crrClothSO);
 
                         //Temp
-                        if (BFDConstants.isFreeUser) isLocked = OverrideTheLockLogic(isLocked);
+                        if (GameState.IsFreeUser) isLocked = OverrideTheLockLogic(isLocked);
 
                         BFDItemLockManager.ToggleLock_Cloths(clothBtn_List[i].gameObject, isLocked);
 
@@ -525,7 +527,7 @@ namespace BarbieFashionDesigner
 
         bool IsItemLocked(BFDWearableBaseSO bFDWearableBaseSO)
         {
-            if (BFDConstants.isFreeUser)
+            if (GameState.IsFreeUser)
             {
                 if (bFDWearableBaseSO.itemType == BFDConstants.ItemType.Free)
                 {

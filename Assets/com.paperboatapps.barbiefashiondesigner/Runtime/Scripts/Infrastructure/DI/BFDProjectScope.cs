@@ -11,6 +11,7 @@ namespace BarbieFashionDesigner
     ///   - Voice-over (BFDVOManager as IBFDVOService)
     ///   - Persistence (BFDJsonPersistence as IBFDPersistenceService)
     ///   - Image I/O (BFDImageProvider as IBFDImageService)
+    ///   - Game state (BFDGameState as IBFDGameState)
     ///
     /// Attach this MonoBehaviour to a GameObject in the Splash scene.
     /// Scene-specific scopes use code-based parent resolution to inherit
@@ -30,6 +31,7 @@ namespace BarbieFashionDesigner
         {
             // Pure C# services (not MonoBehaviours)
             builder.Register<BFDJsonPersistence>(Lifetime.Singleton).As<IBFDPersistenceService>();
+            builder.Register<BFDGameState>(Lifetime.Singleton).As<IBFDGameState>();
 
             // DDO MonoBehaviour services — registered via serialized references
             // (these are separate DDO GameObjects, so RegisterComponentInHierarchy won't find them)
