@@ -154,8 +154,9 @@ namespace BarbieFashionDesigner.Tests
                 File.Delete(_tempFilePath);
 
             _persistence.SetInt("trigger_save", 1);
+            _persistence.Save();
 
-            Assert.IsTrue(File.Exists(_tempFilePath), "JSON file should exist on disk after SetInt (which calls Save)");
+            Assert.IsTrue(File.Exists(_tempFilePath), "JSON file should exist on disk after explicit Save()");
         }
 
         [Test]
@@ -164,6 +165,7 @@ namespace BarbieFashionDesigner.Tests
             _persistence.SetInt("persistedInt", 123);
             _persistence.SetString("persistedStr", "hello");
             _persistence.SetFloat("persistedFloat", 9.81f);
+            _persistence.Save();
 
             // Create a NEW instance pointing to the same temp file
             var reloaded = new BFDJsonPersistence();

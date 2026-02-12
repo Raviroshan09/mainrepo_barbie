@@ -46,5 +46,23 @@ namespace BarbieFashionDesigner
             builder.RegisterComponent(voManager).As<IBFDVOService>();
             builder.RegisterComponent(imageProvider).As<IBFDImageService>();
         }
+
+        private void OnApplicationPause(bool pauseStatus)
+        {
+            if (pauseStatus)
+            {
+                BFDPlayerPrefManager.FlushToDisk();
+            }
+        }
+
+        private void OnApplicationQuit()
+        {
+            BFDPlayerPrefManager.FlushToDisk();
+        }
+
+        private void OnDestroy()
+        {
+            BFDPlayerPrefManager.FlushToDisk();
+        }
     }
 }

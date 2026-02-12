@@ -146,9 +146,10 @@ namespace BarbieFashionDesigner.Tests
         public void SetInt_WritesToJsonFile()
         {
             BFDPlayerPrefManager.SetInt("myKey", 1);
+            BFDPlayerPrefManager.FlushToDisk();
             // Data should be in JSON file, not PlayerPrefs
             string jsonPath = Path.Combine(Application.persistentDataPath, "bfd_save.json");
-            Assert.IsTrue(File.Exists(jsonPath), "bfd_save.json should exist after SetInt");
+            Assert.IsTrue(File.Exists(jsonPath), "bfd_save.json should exist after FlushToDisk");
         }
 
         [Test]
@@ -156,6 +157,7 @@ namespace BarbieFashionDesigner.Tests
         {
             BFDPlayerPrefManager.SetInt("persistKey", 77);
             BFDPlayerPrefManager.SetString("persistStr", "world");
+            BFDPlayerPrefManager.FlushToDisk();
 
             // Reset the static instance to simulate app restart
             BFDPlayerPrefManager.ResetForTesting();

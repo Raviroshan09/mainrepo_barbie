@@ -33,7 +33,6 @@ namespace BarbieFashionDesigner
         {
             _data.intValues[key] = value;
             _dirty = true;
-            Save();
         }
 
         public int GetInt(string key, int defaultValue = 0)
@@ -47,7 +46,6 @@ namespace BarbieFashionDesigner
         {
             _data.stringValues[key] = value;
             _dirty = true;
-            Save();
         }
 
         public string GetString(string key, string defaultValue = "")
@@ -61,7 +59,6 @@ namespace BarbieFashionDesigner
         {
             _data.floatValues[key] = value;
             _dirty = true;
-            Save();
         }
 
         public float GetFloat(string key, float defaultValue = 0f)
@@ -87,7 +84,6 @@ namespace BarbieFashionDesigner
             if (removed)
             {
                 _dirty = true;
-                Save();
             }
         }
 

@@ -154,6 +154,7 @@ namespace BarbieFashionDesigner
         {
             EnsureInitialized();
             _persistence.SetInt(BFDConstants.prefPrefix + key, 1);
+            _persistence.Save(); // Checkpoint: tutorial flags should survive crashes
         }
 
 
@@ -180,6 +181,7 @@ namespace BarbieFashionDesigner
         public static void SetDefaultImageAsDeleted(string imageName)
         {
             SetInt(pref_IsDefaultImageDeleted + imageName, 1);
+            FlushToDisk(); // Checkpoint: image deletion should survive crashes
         }
 
 
@@ -208,6 +210,17 @@ namespace BarbieFashionDesigner
                 BFDConstants.SingleClickPref item = (BFDConstants.SingleClickPref)i;
                 SetInt(item.ToString(), 1);//1 means not clicked yet
             }
+        }
+
+        /// <summary>
+        /// Flushes any pending in-memory changes to disk.
+        /// Called by lifecycle hooks (OnApplicationPause, OnApplicationQuit)
+        /// to ensure data is persisted at logical boundaries.
+        /// </summary>
+        public static void FlushToDisk()
+        {
+            EnsureInitialized();
+            _persistence.Save();
         }
 
         /// <summary>
