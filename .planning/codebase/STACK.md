@@ -1,125 +1,102 @@
 # Technology Stack
 
-**Analysis Date:** 2026-02-06
+**Analysis Date:** 2026-02-12
 
 ## Languages
 
 **Primary:**
-- C# (latest .NET framework) - Game scripts, managers, UI controllers
-- YAML - Asset serialization (Unity .asset files, build settings)
+- C# (Unity scripting) - All game logic, managers, UI, and systems
+- ShaderLab - Unity shaders for graphics rendering
 
-**Tertiary:**
-- GLSL/ShaderLab - Shader graphs (com.unity.shadergraph)
+**Secondary:**
+- JSON - Configuration files (`StreamingAssets/bfd_timing_config.json`, `bfd_gameplay_config.json`) and persistence (`persistentDataPath/bfd_save.json`)
 
 ## Runtime
 
 **Environment:**
-- Unity 2022.3.67f2 (LTS - Required)
-- Targets: iOS (Apple) and Android (Google Play)
+- Unity 2022.3.67f2 (LTS)
+- .NET Framework 4.x equivalent (Unity scripting backend)
 
-**Platform Details:**
-- Default screen orientation: Portrait (targetDevice: 2)
-- Supports both 32-bit display and standard bit depth
-- Multi-threaded rendering (m_MTRendering: 1)
-- 60 FPS target frame rate
+**Package Manager:**
+- Unity Package Manager (manifest.json)
+- Lockfile: `Packages/packages-lock.json` (present)
+
+**Platform Targets:**
+- iOS 12.0+ (primary - bundle ID: `com.kiddopia.barbiefashiondesigner`)
+- Android API 22+ (minimum SDK)
 
 ## Frameworks
 
 **Core:**
-- Unity 2022.3 (Full feature set with 2D, UI, Animation, Scripting)
-- DOTween (com.paperboatapps.dotween) - UI and camera animations
+- Unity 2D Feature Set 2.0.1 - 2D animation, sprite management, tilemap
+- VContainer 1.17.0 (jp.hadashikick.vcontainer) - Dependency injection framework with scoped lifetimes
 
-**Graphics & Animation:**
-- Spine (com.esotericsoftware.spine.spine-unity) - Skeletal animation for popup Barbie character
-- Unity 2D Animation (com.unity.2d.animation) - Sprite Library system for ethnicity-based sprite swapping
-- ParticleImage (com.kiddopia.particleimage) - Custom particle rendering for effects
+**Testing:**
+- Unity Test Framework 1.1.33 - Editor-mode unit tests
+- NUnit 1.0.6 - Assertion library for test cases
 
-**UI & Localization:**
-- Unity UI (com.unity.ugui) - Button controls, panels, layouts
-- TextMesh Pro (com.unity.textmeshpro 3.0.9) - Advanced text rendering
-- Unity Localization (com.unity.localization 1.5.4) - Multi-language support (English, Chinese, German, French, Japanese, Spanish)
-
-**Data Serialization:**
-- SerializedDictionary (ayellowpaper.serialized-dictionary) - Inspector-friendly dictionary support for ScriptableObject data
-
-**Scene Management & Asset Bundles:**
-- Unity Asset Bundle System (com.unity.modules.assetbundle) - Content delivery
-- Asset Bundle Browser (com.unity.assetbundlebrowser) - Editor tool for bundle management
-
-**Development Tools:**
-- Unity Recorder (com.unity.recorder 4.0.3) - Recording playback
-- IDE Support: Rider (3.0.37), Visual Studio (2.0.22), VS Code (1.2.5)
-
-**Testing Infrastructure (not actively used):**
-- Unity Test Framework (com.unity.test-framework 1.1.33) - Framework available but no tests written
+**Build/Dev:**
+- Unity Recorder 4.0.3 - Gameplay recording for development
+- Unity Asset Bundle Browser (git@github.com:Unity-Technologies/AssetBundles-Browser.git) - Asset bundle management and debugging
+- Unity Collab Proxy 2.9.3 - Version control integration
 
 ## Key Dependencies
 
-**Critical - Kiddopia Proprietary:**
-- `com.paperboatapps.pblib` (git@github.com:Kiddopia/pblib_unity_src.git) - Core framework providing:
-  - PBSceneManager - Scene management via stacks
-  - PBAssetBundleManager - Asset bundle loading with streaming support
-  - PBLocalizationManager - Language code detection
-  - PBPlayerPrefs - Wrapped PlayerPrefs with key prefixing
-  - PBLogger - Logging utility
-  - User/ThemeManager - User membership and theme detection
-  - Analytics integration
-  - GameInfoPopup - Monetization UI prompts
+**Critical:**
+- `com.paperboatapps.pblib` (git@github.com:Kiddopia/pblib_unity_src.git) - Kiddopia internal framework for scene management (`PBSceneManager`), asset bundle loading (`PBAssetBundleManager`), analytics (`PBAnalytics`), logging (`PBLogger`)
+- `jp.hadashikick.vcontainer` 1.17.0 - DI container for service registration and injection across scopes (ProjectScope, GamePlayScope, StudioScope, ScrapbookScope)
+- `com.unity.localization` 1.5.4 - Multi-locale support (English, Chinese, German, French, Japanese, Spanish) with Addressables backend
 
-**Animation & Rendering:**
-- `com.esotericsoftware.spine.spine-unity` - Spine runtime (SkeletonGraphic component for popup character)
-- `com.kiddopia.particleimage` - Custom particle system for effect rendering
+**Infrastructure:**
+- `com.paperboatapps.dotween` (git@github.com:Kiddopia/unity_packages.git) - Camera animations, UI tweens, scene transitions
+- `com.esotericsoftware.spine.spine-unity` (git@github.com:Kiddopia/unity_packages.git) - Skeletal animation for popup Barbie character
+- `ayellowpaper.serialized-dictionary` (git@github.com:Kiddopia/SerializedDictionary.git) - Inspector-friendly dictionaries for ScriptableObject data (`BFDClothingDataSO`)
+- `com.kiddopia.particleimage` (git@github.com:Kiddopia/unity_packages.git) - Custom particle system for VFX effects
+- `com.unity.2d.animation` 9.2.1 - Sprite Library for ethnicity-based character sprite swapping
+- `com.unity.textmeshpro` 3.0.9 - Advanced text rendering
+- `com.unity.addressables` 1.27.0 - Addressable asset system (used by localization)
 
-**UI Enhancement:**
-- `com.paperboatapps.dotween` - Animation tweening (DOTween wrapper)
-- `ayellowpaper.serialized-dictionary` - SerializedDictionary<K,V> for inspector editing
+**Development:**
+- `com.coplaydev.unity-mcp` (https://github.com/CoplayDev/unity-mcp.git) - Unity MCP integration (development/AI tooling)
+- `com.unity.nuget.newtonsoft-json` 3.2.1 - JSON serialization (transitive dependency via localization/MCP)
 
-**Developer Tools:**
-- `com.unity.assetbundlebrowser` - Editor-only bundle inspection and organization
+**Editor Tools:**
+- ImageMagick CLI (`/usr/local/bin/magick` or `/opt/homebrew/bin/magick`) - Required for AI Content Pipeline PSD layer extraction
 
 ## Configuration
 
 **Environment:**
-- Unity Version: Hardcoded at 2022.3.67f2 (LTS)
-- Build Profiles: iOS (Apple) and Android (Google Play) configured in ProjectSettings
-- Portrait orientation locked with specific rotation preferences
-- AudioMixer configured for music volume control (key: "music_volume")
+- No .env files or external environment configuration
+- Conditional compilation: `#if KIDDOPIA` for Kiddopia-specific features (monetization, analytics)
+- Free vs. paid user state: `BFDConstants.isFreeUser` (runtime boolean, no env var)
 
-**Conditional Compilation:**
-- `#if KIDDOPIA` - Kiddopia integration (user membership, theme system, localization from parent app)
-- `#if UNITY_EDITOR` - Testing mode and debug features
-- `#if !KIDDOPIA` - Standalone mode (testing without Kiddopia framework)
+**Build:**
+- Assembly definitions: `Assets/com.paperboatapps.barbiefashiondesigner/BarbieFashionDesigner.asmdef` (main game), `Assets/Tests/Editor/BFD.Tests.Editor.asmdef` (unit tests)
+- Build settings: `ProjectSettings/EditorBuildSettings.asset` (7 production scenes)
+- Asset bundles: Configured via custom editor tool **Tools > Execute Set Bundle Name** (`Assets/Editor/ExecuteSetBundleNameWindow.cs`)
 
-**Build Configuration Files:**
-- `ProjectSettings/ProjectSettings.asset` - Player settings (orientation, build targets, splash screen)
-- `Assets/com.paperboatapps.barbiefashiondesigner/BarbieFashionDesigner.asmdef` - Assembly definition (namespace: "BarbieFashionDesigner")
+**Game Configuration:**
+- `Assets/StreamingAssets/bfd_timing_config.json` - Animation delays, wait times, duration values
+- `Assets/StreamingAssets/bfd_gameplay_config.json` - Probabilities (random outfit chances), pool sizes (UI button pools), gameplay counts
+- Loaded once at startup via `BFDGameConfig.Instance` with Resources fallback for Android APK
+
+**Persistence:**
+- `Application.persistentDataPath/bfd_save.json` - Player preferences (deferred save pattern via `BFDJsonPersistence`)
+- `Application.persistentDataPath/BarbieFashionDesigner_Scrapbook/` - Scrapbook photos (PNG files via `File.WriteAllBytes`)
 
 ## Platform Requirements
 
 **Development:**
-- Unity Editor 2022.3.x (patch version flexibility)
-- Minimum 4GB RAM recommended
-- IDE: Rider, Visual Studio, or VS Code compatible
+- Unity 2022.3.67f2 (exact version required)
+- macOS, Windows, or Linux with Unity Editor
+- Git with SSH access to Kiddopia private repos (github.com:Kiddopia/*)
+- ImageMagick CLI (for AI content pipeline - optional, Hat MVP only)
 
 **Production:**
-- iOS 11+ (Apple App Store)
-- Android 5.0+ (Google Play)
-- 500MB+ free storage for asset bundle downloads
-- Mobile device with GPU support for Spine skeletal animation
-
-## Asset Delivery
-
-**Asset Bundle Strategy:**
-- Base bundle: `barbiefashiondesigner` (free default items) - Loaded from StreamingAssets
-- Theme bundles: `bfd_[theme]_free`, `bfd_[theme]_paid` - Theme-specific clothing items
-- Audio bundles: `bfd_[locale]_audio` - Per-language voice-over clips (English, Chinese, German, French, Japanese, Spanish)
-- Paid bundle: `barbiefashiondesigner_paid` - Premium-only items
-
-**Loading Pattern:**
-- Synchronous base bundle load via PBAssetBundleManager from StreamingAssets at splash screen
-- Asynchronous theme and audio bundles via ContentManager
-- Lazy-loading of wearable textures from bundles via `BFDWearableBaseSO.LoadAssetsFromPath()`
+- iOS 12.0+ (Xcode build for App Store)
+- Android API 22+ (APK/AAB build)
+- No server-side dependencies (standalone mobile app)
 
 ---
 
-*Stack analysis: 2026-02-06*
+*Stack analysis: 2026-02-12*

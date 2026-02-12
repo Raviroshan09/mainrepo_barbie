@@ -1,178 +1,126 @@
 # External Integrations
 
-**Analysis Date:** 2026-02-06
+**Analysis Date:** 2026-02-12
 
 ## APIs & External Services
 
-**Kiddopia Parent App Integration:**
-- User membership/subscription status via `User.Instance.IsMember` - Determines free vs paid content access
-- Theme management via `ThemeManager.GetCurrentTheme()` - Returns active seasonal theme (Default, Halloween, Christmas, Easter, Candy, Summer, USIndependance, BackToSchool)
-- Language detection via `PBLocalizationManager.Instance.GetCurrentLanguageCODE()` - Returns locale code (en, zh, de, fr, ja, es)
-- Analytics tracking via pblib framework
-- Monetization prompts via `GameInfoPopup` (pblib) - Triggered when locked items accessed by free users
+**Analytics & Telemetry (pblib):**
+- `PBAnalytics` - Kiddopia internal analytics service
+  - SDK/Client: `com.paperboatapps.pblib` (private GitHub package)
+  - Events tracked: `GAME_SELECTED_EVENT`, `GAME_EXITED_EVENT`, `SUB_GAME_SELECTED_EVENT`, `SUB_GAME_EXITED_EVENT`
+  - Conditional: Only when `PBAnalytics.Instance != null` (Kiddopia builds)
+  - Implementation: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDEthnicitySelection.cs` (ethnicity selection tracking)
 
-**Implementation Files:**
-- Conditional compilation: `#if KIDDOPIA` blocks in `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDSplashScript.cs` (lines 38-52)
-- User state cached in `BFDConstants.isFreeUser` (set at splash screen)
-- Theme and language cached in `BFDConstants` static variables
+**Logging:**
+- `PBLogger` - Kiddopia internal logging service
+  - Client: `com.paperboatapps.pblib`
+  - Usage: Asset bundle load status, scene transitions (`BFDAssetBundleLoader.cs`)
+
+**Scene Management:**
+- `PBSceneManager` - Kiddopia internal scene loading service
+  - Client: `com.paperboatapps.pblib`
+  - Methods: `Push()`, `PopSceneWithTransition()`, `ReplaceScene()`
+  - Implementation: Wraps Unity scene loading with transitions and stack management
+
+**Player Preferences (legacy):**
+- `PBPlayerPrefs` - Kiddopia wrapper around Unity PlayerPrefs
+  - Client: `com.paperboatapps.pblib`
+  - Status: Legacy (migrated to `BFDJsonPersistence` in Phase 3, only one usage remains in `BFDSplashScript.cs:141` for music setting check)
 
 ## Data Storage
 
 **Databases:**
-- None (no backend database)
-
-**Local Storage:**
-- PlayerPrefs via `BFDPlayerPrefManager` wrapper
-  - Prefix: `BarbieFashionDesigner_` (enforced through wrapper)
-  - Stores: Player launch count, character selections, last theme index, theme item new-flag states
-  - Location: OS-standard PlayerPrefs storage (Android SharedPreferences, iOS UserDefaults)
-  - Key locations: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDPlayerPrefManager.cs`
+- None (no SQL/NoSQL databases)
 
 **File Storage:**
-- Scrapbook images stored locally on device
-  - Path: `Application.persistentDataPath/BarbieFashionDesigner_Scrapbook/`
-  - Format: PNG/JPG texture files
-  - Handler: `BFDImageProvider` (singleton)
-  - File I/O: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDImageProvider.cs`
-  - Features: Lazy-loading of images on scroll, initial load limit configurable (default 10)
-
-**Asset Bundle Storage:**
-- StreamingAssets location for bundled content
-  - Path: `Assets/StreamingAssets/`
-  - Bundles: Theme-specific clothing assets, audio clips, fonts
-  - Loading method: PBAssetBundleManager from StreamingAssets (synchronous base bundle, async theme/audio)
-
-**Fonts:**
-- Platform-specific fonts stored in StreamingAssets
-  - iOS fonts: `Assets/StreamingAssets/Fonts/iOS/fonts/`
-  - Android fonts: `Assets/StreamingAssets/Fonts/Android/`
+- Local filesystem only (`Application.persistentDataPath`)
+  - Persistence: `bfd_save.json` (300 bytes, player preferences)
+  - Scrapbook: `BarbieFashionDesigner_Scrapbook/*.png` (user-captured photos)
+- StreamingAssets (read-only, bundled with app)
+  - Asset bundles: `barbiefashiondesigner`, `bfd_[theme]_free`, `bfd_[theme]_paid`
+  - Config JSON: `bfd_timing_config.json`, `bfd_gameplay_config.json`
 
 **Caching:**
-- None persistent (in-memory only during gameplay)
-- Asset bundles cached by Unity's AssetBundleManager (memory-based)
+- Unity asset bundle cache (managed by `PBAssetBundleManager`)
+- Resources cache (for config JSON fallback on Android)
 
 ## Authentication & Identity
 
 **Auth Provider:**
-- Kiddopia (parent app) - Child account system
-- No direct auth; relies on parent app session
+- None (single-player offline app, no user accounts)
 
-**Implementation:**
-- Membership determined by `User.Instance.IsMember` at splash screen (`BFDSplashScript`)
-- Free user flag: `BFDConstants.isFreeUser` boolean
-- No login/logout flow (handled by parent app)
-- Content gating via `BFDItemLockManager` - UI state managed by item lock status
+**Monetization:**
+- In-app purchase gating via `BFDConstants.isFreeUser` boolean
+  - UI: `GameInfoPopup` (pblib) shows monetization prompt when locked items clicked
+  - Lock state: `BFDItemLockManager.ToggleLock_*()` methods gate UI buttons
+  - Content: `BFDWearableBaseSO.itemType` (Free/Paid enum)
 
 ## Monitoring & Observability
 
 **Error Tracking:**
-- Not detected (no Sentry, Crashlytics, or similar)
+- None (no crash reporting service like Sentry/Crashlytics integrated)
 
 **Logs:**
-- `PBLogger.log()` from pblib - Logs to debug console
-- Usage: Asset bundle loading status, scene transitions, bundle load failures
-- Examples in `BFDAssetBundleLoader.cs` line 16, `BFDSplashScript.cs` throughout
-
-**Debug Features:**
-- Testing mode flag: `BFDConstants.isTestingMode`
-- Debug character spawning via test ethnicity/body type override in `BFDGameManager` (editor-only)
-- Reporter GameObject for debug output (disabled in KIDDOPIA builds, shown if testing enabled)
+- Unity debug logs (`Debug.Log`, `Debug.LogError`, `Debug.LogWarning`)
+- `PBLogger.log()` for pblib-integrated logging (Kiddopia builds only)
 
 ## CI/CD & Deployment
 
 **Hosting:**
-- Apple App Store (iOS)
-- Google Play Store (Android)
-- No documented automated deployment pipeline
+- Apple App Store (iOS distribution)
+- Google Play Store (Android distribution - pending bundle ID finalization)
 
 **CI Pipeline:**
-- Not detected (no GitHub Actions, Jenkins, or build scripts)
-
-**Build Process:**
-- Manual via Unity Editor: File > Build Settings
-- Custom editor tool: `Assets/Editor/ExecuteSetBundleNameWindow.cs` - Bulk-assigns bundle names to wearable SOs before build
-- Asset bundle generation: Via Editor tools or Unity's built-in bundle builder
+- None (manual builds via Unity Editor **File > Build Settings**)
 
 ## Environment Configuration
 
-**Required Variables (PlayerPrefs):**
-- `BarbieFashionDesigner_LaunchCount` - Incremented each session
-- `BarbieFashionDesigner_pref_lastThemeIndex` - Tracks theme for new item detection
-- Theme-specific item click prefs (auto-generated per theme)
+**Required env vars:**
+- None (no environment variables used)
 
-**Secrets Location:**
-- No secrets required (free-to-play game, no API keys needed)
-- Membership determined by parent app runtime state, not configuration
-
-**Build Configuration:**
-- Asset bundle names: Assigned via editor tool `ExecuteSetBundleNameWindow` before build
-- Wearable SO paths: Saved via `WearablePathSaver` editor tool
-- Thumbnails: Auto-assigned via `WearableThumbnailAssigner` editor tool
-
-## Asset Bundle Configuration
-
-**Bundle System:**
-- Framework: Unity AssetBundleManager (com.unity.modules.assetbundle)
-- Loader: PBAssetBundleManager from pblib
-- Content delivery coordinator: ContentManager (pblib/ContentDelivery)
-
-**Bundle Names & Organization:**
-
-| Bundle Name | Contents | Load Trigger | Type |
-|-------------|----------|--------------|------|
-| `barbiefashiondesigner` | Free default clothing items (all ethnicities/body types) | Splash scene (synchronous) | Base |
-| `bfd_default_free` | Default theme free items | Home scene (async) | Theme |
-| `bfd_halloween_free` | Halloween theme free items | On theme selection | Theme |
-| `bfd_halloween_paid` | Halloween theme paid items | On theme selection (if user paid) | Theme |
-| `bfd_christmas_free` | Christmas theme free items | On theme selection | Theme |
-| `bfd_christmas_paid` | Christmas theme paid items | On theme selection (if user paid) | Theme |
-| `bfd_easter_free` | Easter theme free items | On theme selection | Theme |
-| `bfd_easter_paid` | Easter theme paid items | On theme selection (if user paid) | Theme |
-| `bfd_candy_free` | Candy theme free items | On theme selection | Theme |
-| `bfd_candy_paid` | Candy theme paid items | On theme selection (if user paid) | Theme |
-| `bfd_summer_free` | Summer theme free items | On theme selection | Theme |
-| `bfd_summer_paid` | Summer theme paid items | On theme selection (if user paid) | Theme |
-| `bfd_usindependance_free` | US Independence theme free items | On theme selection | Theme |
-| `bfd_usindependance_paid` | US Independence theme paid items | On theme selection (if user paid) | Theme |
-| `bfd_backtoschool_free` | Back to School theme free items | On theme selection | Theme |
-| `bfd_backtoschool_paid` | Back to School theme paid items | On theme selection (if user paid) | Theme |
-| `barbiefashiondesigner_paid` | Global paid-only items (all themes) | First time free user tries paid item | Paid |
-| `bfd_english_audio` | Voice-over clips (English) | Splash scene (async) | Audio |
-| `bfd_chinese_audio` | Voice-over clips (Chinese) | On language selection | Audio |
-| `bfd_german_audio` | Voice-over clips (German) | On language selection | Audio |
-| `bfd_french_audio` | Voice-over clips (French) | On language selection | Audio |
-| `bfd_japanese_audio` | Voice-over clips (Japanese) | On language selection | Audio |
-| `bfd_spanish_audio` | Voice-over clips (Spanish) | On language selection | Audio |
-| `Fonts` | Platform-specific fonts (iOS/Android) | Home scene | Utility |
-
-**Lazy Loading Pattern:**
-- Wearable textures loaded on-demand from bundles when SO accessed
-- Method: `BFDWearableBaseSO.LoadAssetsFromPath()`
-- For clothing items (Top, Bottom, Jacket, Shoes, Hat, Glasses): Each SO contains 4 texture layers (highlight, shadow, pattern, base)
-- Path structure: Asset paths stored in SO and resolved at runtime via `LoadAssetAtPath()`
-
-**Bundle Assignment Process:**
-- Editor tool: `Assets/Editor/ExecuteSetBundleNameWindow.cs` bulk-assigns bundle names to wearables before build
-- Method: `SetBundleName()` in each wearable SO (e.g., `BFDBottom_SO.SetBundleName()` line 201+)
-- Logic: Theme + item type → bundle name (e.g., Halloween + Free → `bfd_halloween_free`)
-
-**Loading Code Patterns:**
-- Base bundle: `PBAssetBundleManager._Instance.LoadBundleFromStreamingAsset()` (`BFDAssetBundleLoader.cs`)
-- Theme/Audio bundles: `ContentManager.Instance.LoadBundle()` with callback (`BFDSplashScript.cs` lines 61, 64, 69)
-- Voice bundles: Loaded in `BFDVOManager.LoadAll_AudioClips()` after bundle load completes
+**Secrets location:**
+- No secrets (offline single-player app)
+- App Store/Play Store signing certificates managed outside codebase
 
 ## Webhooks & Callbacks
 
 **Incoming:**
-- None detected
+- None
 
 **Outgoing:**
-- None detected
+- None
 
-**Event System (Internal):**
-- `BFDEventManager` - Custom event dispatcher for in-game events (character customization, item selection, UI state changes)
-- Usage: Decouples managers from direct dependencies
+## Asset Bundle System (Internal)
+
+**Asset Bundle Provider:**
+- `PBAssetBundleManager` (pblib internal service)
+  - Load path: `Application.streamingAssetsPath` (bundled with app)
+  - Bundles: Base (`barbiefashiondesigner`), theme bundles (`bfd_halloween_free`, `bfd_christmas_paid`, etc.)
+  - Lazy loading: Wearable textures loaded on-demand via `BFDWearableBaseSO.LoadAssetsFromPath()`
+  - Implementation: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDAssetBundleLoader.cs`
+
+## Localization System (Internal)
+
+**Localization Provider:**
+- Unity Localization Package 1.5.4 with Addressables backend
+  - Supported locales: English, Chinese, German, French, Japanese, Spanish (`BFDConstants.CustomLocale` enum)
+  - Voice-over bundles: Per-locale asset bundles loaded by `BFDVOManager`
+  - String tables: Managed via Unity Localization editor workflow
+
+## Platform Services (Conditional)
+
+**Kiddopia Platform Integration:**
+- Conditional compilation: `#if KIDDOPIA` gates pblib features
+  - Analytics events (PBAnalytics)
+  - Scene management (PBSceneManager)
+  - Asset bundle loading (PBAssetBundleManager)
+  - Monetization prompts (GameInfoPopup)
+- Standalone builds: These services are no-op or replaced with Unity native equivalents
+
+**Unity Services:**
+- Unity Analytics (module enabled but not actively used - `com.unity.modules.unityanalytics`)
+- Unity Notifications (Android/iOS push notifications - `com.unity.mobile.notifications` 2.4.2, not currently used)
 
 ---
 
-*Integration audit: 2026-02-06*
+*Integration audit: 2026-02-12*
