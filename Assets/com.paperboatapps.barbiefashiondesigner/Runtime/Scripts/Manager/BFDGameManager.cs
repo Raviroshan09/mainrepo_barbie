@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 using VContainer;
+using VContainer.Unity;
 
 namespace BarbieFashionDesigner
 {
