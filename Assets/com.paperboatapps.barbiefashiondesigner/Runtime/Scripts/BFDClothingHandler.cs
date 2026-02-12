@@ -25,7 +25,25 @@ namespace BarbieFashionDesigner
         private BFDCameraScript CameraScript => _cameraScript != null ? _cameraScript : BFDCameraScript.Instance;
         private BFDUIManager UIManager => _uiManager != null ? _uiManager : BFDUIManager.Instance;
         private IBFDGameState GameState => _gameState ?? BFDGameState.Instance;
-        private IBFDCharacter Character => _characterProvider?.Character ?? (IBFDCharacter)BFDCharacter.Instance;
+        private IBFDCharacter Character
+        {
+            get
+            {
+                // Check provider first (DI path)
+                var ch = _characterProvider?.Character;
+                if (ch != null && ch is UnityEngine.Object obj && obj != null)
+                    return ch;
+
+                // Fallback to static singleton
+#pragma warning disable CS0612
+                var instance = BFDCharacter.Instance;
+#pragma warning restore CS0612
+                if (instance != null) // Unity's == null catches destroyed objects
+                    return instance;
+
+                return null;
+            }
+        }
 #pragma warning restore CS0612
 
         [Serializable]
@@ -102,11 +120,14 @@ namespace BarbieFashionDesigner
             //PBAssetBundleManager._Instance.PrintAllBundles();
             //clothingDataSO.PopulateAllThemeAssets();
 
+            // Character is spawned asynchronously by BFDGameManager.Start() (coroutine).
+            // It may not be ready yet — BFDGameManager destroys old children, yields a frame,
+            // then instantiates the new character. Guard against the gap.
             var character = Character;
             if (character != null)
                 character.GetBFDBarbieAnimation().StartGameplayAnimation();
             else
-                Debug.Log("XXXXXXX.  BFDCharacter Instance is null in BFDClothingHandler");
+                Debug.Log("BFDClothingHandler.Start: Character not ready yet, animation will start after spawn.");
             UpdateZoomInfo_Dict();
             CustomizationBegin();
         }
@@ -131,10 +152,18 @@ namespace BarbieFashionDesigner
         public void Customize_ItemFn(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
             print("Customize_ItemFn: ClothingHandler" + itemsEnum);
+
+            var character = Character;
+            if (character == null)
+            {
+                Debug.LogWarning("Customize_ItemFn: Character not ready yet, ignoring.");
+                return;
+            }
+
             isCustomizing = true;
 
             //Camera Zoom to body part
-            Vector2 itemPos = Character.GetItems_PivotPosition(itemsEnum);
+            Vector2 itemPos = character.GetItems_PivotPosition(itemsEnum);
             if (itemZoom_Dict.ContainsKey(itemsEnum))
             {
                 float zoomValue = itemZoom_Dict[itemsEnum].zoomValue;
@@ -476,16 +505,20 @@ namespace BarbieFashionDesigner
 
         public void CustomizationScreenOpened()
         {
-            Character.SetNewItemEquippedFalse();//No new item equipped as of now!!
-            Character.GetBFDBarbieAnimation().CustomizationScreenOpened();
+            var character = Character;
+            if (character == null) return;
+            character.SetNewItemEquippedFalse();//No new item equipped as of now!!
+            character.GetBFDBarbieAnimation().CustomizationScreenOpened();
             ChangeThemeIconVisibility(false);
         }
         public void CustomizationScreenClosed(BFDConstants.CustomizableItemsEnum itemsEnum)
         {
-            BFDGameEvents.RaiseCustomizationCompleteVFX(Character.GetItems_PivotPosition(itemsEnum), itemsEnum);
+            var character = Character;
+            if (character == null) return;
+            BFDGameEvents.RaiseCustomizationCompleteVFX(character.GetItems_PivotPosition(itemsEnum), itemsEnum);
             BFDGameEvents.RaiseCustomizationClosed(itemsEnum);
 
-            Character.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
+            character.GetBFDBarbieAnimation().CustomizationScreenClosed(itemsEnum);
             PopupBarbie.PopupBarbie_CustomizationScreenClosed(itemsEnum);
             ChangeThemeIconVisibility(true);
         }

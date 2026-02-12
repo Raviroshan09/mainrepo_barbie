@@ -111,6 +111,10 @@ namespace BarbieFashionDesigner
 
             //delete all child of player holder
             print("Deleting all child objects of player holder");
+            _characterProvider?.ClearCharacter(); // Clear before destroy to prevent stale references
+#pragma warning disable CS0612
+            BFDCharacter.Instance = null; // Clear static singleton before destroy to prevent stale access via fallback
+#pragma warning restore CS0612
             foreach (Transform child in playerHolder)
             {
                 Destroy(child.gameObject);
