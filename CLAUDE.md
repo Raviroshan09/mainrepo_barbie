@@ -40,14 +40,14 @@ Editor tools are in `Assets/Editor/` (not in the asmdef — they compile separat
 
 **Singleton Managers** — Most core systems use singleton pattern with `DontDestroyOnLoad`, though implementations vary:
 
-*Manager/ subdirectory (UI/Game/Studio systems):*
+*Manager/ subdirectory:*
 - `BFDGameManager` — Game init, character spawning, particle effects
 - `BFDUIManager` — UI panel management, button pooling for items/patterns
 - `BFDStudioManager` — Photo studio capture, background management
 - `BFDStickersManager` — Sticker palette in studio mode (singleton, but **no** `DontDestroyOnLoad`)
 - `BFDPlayerPrefManager` — Static utility class for JSON persistence access via BFDJsonPersistence (migrated from PlayerPrefs to `bfd_save.json`)
 
-*Runtime/Scripts/ root (Peripheral/utility systems):*
+*Runtime/Scripts/ root:*
 - `BFDClothingHandler` — Customization logic, item selection, camera zoom coordination
 - `BFDCharacter` — Character data persistence; applies `DontDestroyOnLoad` to parent holder (non-standard pattern)
 - `BFDVOManager` — Voice-over with per-locale bundle loading
@@ -63,9 +63,9 @@ All managers have been migrated to VContainer 1.17.0 dependency injection while 
 
 *DI Scopes:*
 - `BFDProjectScope` (DontDestroyOnLoad) — BFDSoundManager, BFDVOManager, BFDImageProvider, BFDJsonPersistence, BFDGameState, BFDCharacterProvider
-- `BFDGamePlayScope` — BFDGameManager, BFDUIManager, BFDClothingHandler, BFDCameraScript, BFDTutorialManager, BFDPopupBarbie
+- `BFDGamePlayScope` — BFDScreenBlocker, BFDCurtains, BFDPopupBarbie, BFDGameManager, BFDUIManager, BFDClothingHandler, BFDCameraScript, BFDTutorialManager
 - `BFDStudioScope` — BFDStudioManager, BFDStickersManager
-- `BFDScrapbookScope` — BFDScreenBlocker, BFDCurtains
+- `BFDScrapbookScope` — BFDScreenBlocker, BFDCurtains (scrapbook scene context)
 
 *Infrastructure (`Runtime/Scripts/Infrastructure/`):*
 - `DI/` — VContainer LifetimeScope classes + BFDCharacterProvider
@@ -76,7 +76,13 @@ All managers have been migrated to VContainer 1.17.0 dependency injection while 
 - `Persistence/` — BFDJsonPersistence.cs (deferred save to `bfd_save.json`)
 
 *Dual-Access Pattern:*
-All migrated managers use `_injected != null ? _injected : T.Instance` fallback to support scenes without VContainer scopes (Ethnicity, BodyType). Instance properties are marked `[Obsolete]` on 7 managers (BFDGameManager, BFDUIManager, BFDStudioManager, BFDTutorialManager, BFDCameraScript, BFDClothingHandler, BFDCharacter). BFDSoundManager.Instance intentionally NOT obsolete (23+ consumers access AudioClip fields).
+All migrated managers use `_injected != null ? _injected : T.Instance` fallback to support scenes without VContainer scopes (Ethnicity, BodyType). Instance properties are marked `[Obsolete]` on 8 managers (BFDGameManager, BFDUIManager, BFDStudioManager, BFDTutorialManager, BFDCameraScript, BFDClothingHandler, BFDCharacter, BFDVOManager). BFDSoundManager.Instance intentionally NOT obsolete (23+ consumer files access AudioClip fields).
+
+*Known DI Gaps:*
+- Ethnicity/BodyType scenes have NO VContainer scope — `[Inject]` fields remain null, dual-access fallback to Instance works because these scenes only access project-lifetime DDO singletons
+- Interface null check gotcha: `IBFDCharacter ch != null` returns TRUE for destroyed MonoBehaviours — must cast: `ch is UnityEngine.Object obj && obj != null`
+- Dual-instance persistence: BFDPlayerPrefManager owns a static `_persistence` (BFDJsonPersistence); VContainer registers a SEPARATE BFDJsonPersistence singleton. Only the static one holds data. Lifecycle hooks in BFDProjectScope flush the static one via `BFDPlayerPrefManager.FlushToDisk()`
+- Editor gotcha: `OnApplicationQuit()` may not fire reliably on DDO objects when stopping Play mode — `OnDestroy()` serves as safety net for persistence flush
 
 **ScriptableObject Hierarchy** — Data-driven wearable system:
 - `BFDWearableBaseSO` (abstract base) → `BFDTop_SO`, `BFDBottom_SO`, `BFDJacket_SO`, `BFDShoes_SO`, `BFDHat_SO`, `BFDGlasses_SO`
@@ -101,7 +107,7 @@ All migrated managers use `_injected != null ? _injected : T.Instance` fallback 
 - `BodyType` — Curvy, Original, Tall, Petite
 - `CustomizableItemsEnum` — Hat, Glasses, Top, Jacket, Bottom, Shoes
 - `ThemesEnum` — Default, Halloween, Christmas, Easter, Candy, Summer, USIndependance, BackToSchool
-- `CustomLocale` — English, Chinese, German, French, Japanese, Spanish
+- `CustomLocale` — English, Chinese, German, French, Japanese, Spanish, Portuguese, Arabic
 - `ItemType` — Free, Paid
 - Scene name constants: `Scene_Home`, `Scene_Splash`, `Scene_Ethnicity`, `Scene_BodyType`, `Scene_GamePlayMain`, `Scene_Studio`, `Scene_ScrapBook`
 
@@ -148,7 +154,7 @@ All Kiddopia packages are sourced from private GitHub repos via SSH git URLs.
 - **Prefix**: All classes prefixed with `BFD` (e.g., `BFDGameManager`, `BFDClothingHandler`)
 - **PlayerPrefs**: All keys prefixed with `BarbieFashionDesigner_` via `BFDPlayerPrefManager` (backed by BFDJsonPersistence; migrated from pblib's `PBPlayerPrefs`)
 - **Persistence**: Scrapbook images stored at `Application.persistentDataPath/BarbieFashionDesigner_Scrapbook/`
-- **Deferred Save**: `bfd_save.json` at `Application.persistentDataPath/` — SetInt/SetString/SetFloat update in-memory only; flushed on app pause/quit/destroy and at checkpoint moments (see `.planning/DEFERRED_SAVE_PLAN.md`)
+- **Deferred Save**: `bfd_save.json` at `Application.persistentDataPath/` — SetInt/SetString/SetFloat update in-memory only; flushed on app pause/quit/destroy and at checkpoint moments
 - **Free/Paid**: `BFDConstants.isFreeUser` gates content; `BFDItemLockManager` manages lock UI; `GameInfoPopup` (pblib) shows monetization prompt
 
 ## Editor Tools (Assets/Editor/)
