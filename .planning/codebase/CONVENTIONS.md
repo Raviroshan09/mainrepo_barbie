@@ -1,71 +1,152 @@
 # Coding Conventions
 
-**Analysis Date:** 2026-02-12
+**Analysis Date:** 2026-02-13
 
 ## Naming Patterns
 
 **Files:**
-- All C# scripts use `BFD` prefix followed by PascalCase: `BFDGameManager.cs`, `BFDClothingHandler.cs`, `BFDPlayerPrefManager.cs`
-- ScriptableObject suffixes: `*_SO.cs` (e.g., `BFDTop_SO.cs`, `BFDWearableBaseSO.cs`)
-- Interface prefix: `IBFD*` (e.g., `IBFDSoundService.cs`, `IBFDClothingHandler.cs`)
-- Test files: `BFD*Tests.cs` (e.g., `BFDPlayerPrefManagerTests.cs`) in `Assets/Tests/Editor/`
-- Manager files in: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/`
-- Editor tools in `Assets/Editor/` with no BFD prefix required (separate assembly)
-
-**Classes:**
-- Prefix all classes with `BFD`: `BFDGameManager`, `BFDUIManager`, `BFDClothingHandler`
-- Interfaces: `IBFDSoundService`, `IBFDPersistenceService`, `IBFDGameState`
-- ScriptableObjects: `BFDWearableBaseSO`, `BFDTop_SO`, `BFDClothingDataSO`
-- Static utility classes: `BFDPlayerPrefManager`, `BFDConstants`, `BFDItemLockManager`, `BFDGameEvents`
+- C# classes: `BFD` prefix + PascalCase (e.g., `BFDGameManager.cs`, `BFDClothingHandler.cs`)
+- ScriptableObjects: `BFD` prefix + descriptor + `_SO` suffix (e.g., `BFDWearableBaseSO.cs`, `BFDTop_SO.cs`, `BFDTopPattern_SO.cs`)
+- Editor tools: descriptive PascalCase (e.g., `ExecuteSetBundleNameWindow.cs`, `WearableThumbnailAssigner.cs`)
+- Interfaces: `IBFD` prefix + service/behavior name (e.g., `IBFDSoundService`, `IBFDClothingHandler`, `IBFDGameState`)
+- Tests: class name + `Tests` suffix (e.g., `BFDPlayerPrefManagerTests.cs`, `BFDClothingHandlerTests.cs`)
 
 **Functions:**
-- Public methods: PascalCase (`SetupCharacter()`, `WearRandomCloths()`, `GetClothData()`)
-- Private methods: PascalCase (`MigrateFromPlayerPrefs()`, `EnsureInitialized()`)
-- Event handlers: PascalCase with descriptive names (`ImageDeleted()`, `Play_RandomOutfitChangeEffect()`)
-- Getter methods: `Get_PropertyName()` (e.g., `Get_Thumbnail_Sprite()`, `GetClothData()`)
-- Setter methods: `Set_PropertyName()` (e.g., `Set_IsTutorialShown_True()`)
-- Validation methods: `Is*()` or `Can*()` return bool (e.g., `IsBodyMaskRequired()`, `CanApplyComboClr()`)
-- Coroutines: suffix `_Ienum` marks coroutines in `BFDGameManager.cs` (e.g., `ShowTutorial_ClickOnRandomOutfit_Ienum()`)
+- Public methods: PascalCase (e.g., `WearRandomCloths()`, `Customize_ItemFn()`, `BackToCategory()`)
+- Private methods: PascalCase (e.g., `SetupCameraZoom_Initial()`, `UpdateZoomInfo_Dict()`, `AddThemeContent()`)
+- Unity callbacks: PascalCase (e.g., `Awake()`, `Start()`, `Update()`, `OnDestroy()`)
+- Underscores for category separation in button handlers: `Customize_Hat()`, `Customize_Glasses()`, `ToggleLock_Cloths()`
+- Private helper methods often use underscore prefix for DI-injected fields: `_popupBarbie`, `_cameraScript`
 
 **Variables:**
-- Public fields: camelCase (`isCustomizing`, `crrItemEnum`, `totalPicturesCount`)
-- Private fields: underscore prefix (`_persistence`, `_dirty`, `_uiManager`, `_injected`)
-- Serialized fields: camelCase (`defaultPictures`, `soundManager`, `voManager`)
-- Static singleton fields: PascalCase `Instance` property — EXCEPT `BFDVOManager` uses lowercase `instance`
-- Dictionary variables suffix `_Dict`: `itemZoom_Dict`, `clothData_Dict`, `themeSticker_Dict`
-- Structs for data: `public struct zoomOffset { public float zoomValue; public float zoomOffsetY; }`
-
-**Constants:**
-- UPPER_CASE or PascalCase depending on context
-  - Unity scene names: `Scene_GamePlayMain`, `Scene_Studio` (in `BFDConstants.cs`)
-  - Pref keys: `pref_ClickOnTop`, `pref_LaunchCount` (in `BFDPlayerPrefManager.cs`)
-  - General constants: `prefPrefix`, `ScrapbookFolder`, `gameName` (in `BFDConstants.cs`)
-
-**Enums:**
-- Enum type names: PascalCase (`CustomizableItemsEnum`, `ThemesEnum`, `BodyType`, `Ethnicity`)
-- Enum values: PascalCase (`American`, `African`, `Hat`, `Glasses`, `Default`, `Halloween`)
+- Public fields: camelCase (e.g., `isCustomizing`, `crrItemEnum`, `totalPicturesCount`)
+- Private fields: camelCase with `[SerializeField]` attribute (e.g., `[SerializeField] private GameObject categoryPanel`)
+- Injected fields: camelCase with underscore prefix `_` + `[Inject]` (e.g., `[Inject] private BFDPopupBarbie _popupBarbie`)
+- Constants: SCREAMING_SNAKE_CASE for static public (e.g., `CURRENT_ETHNICITY`, `CURRENT_BODY_TYPE`)
+- String constants: PascalCase with `Scene_` prefix (e.g., `Scene_Home`, `Scene_GamePlayMain`)
+- Const string prefixes: camelCase (e.g., `prefPrefix = "BarbieFashionDesigner_"`, `gameName = "BarbieFashionDesigner"`)
+- Static singleton fields: lowercase `instance` (BFDVOManager) or PascalCase `Instance` (all other managers)
 
 **Types:**
-- Serializable classes: `[Serializable] public class ClothLayerData` in `BFDWearableBaseSO.cs`
-- Serializable structs: `[Serializable] public struct zoomOffset`
+- Enums: PascalCase with `Enum` suffix (e.g., `CustomizableItemsEnum`, `SortingOrderEnum`, `ThemesEnum`, `BodyLayerType`)
+- Enum values: PascalCase (e.g., `Ethnicity.American`, `BodyType.Curvy`, `ThemesEnum.Halloween`)
+- Classes: `BFD` prefix + PascalCase (e.g., `BFDGameManager`, `BFDClothingHandler`, `BFDCharacter`)
+- Structs: camelCase for local, PascalCase if serialized (e.g., `zoomOffset` struct in `BFDClothingHandler`)
+- Interfaces: `IBFD` prefix (e.g., `IBFDSoundService`, `IBFDVOService`, `IBFDPersistenceService`)
 
 ## Code Style
 
 **Formatting:**
-- No automated formatter detected (.editorconfig, .prettierrc not present)
-- Standard Unity/C# conventions observed in codebase
-- Indentation: 4 spaces (tabs)
-- Braces: opening brace on same line for short blocks, new line for classes/methods
-- `[Header("Section Name")]` to group related fields in Inspector
+- No .editorconfig or .prettierrc in project root (only in Unity Package Cache)
+- Standard Unity/C# conventions observed
+- Opening braces on new line for methods/classes
+- 4-space indentation (inferred from code samples)
+- Single-line `if` statements without braces for simple returns or guards
+- Multi-line `if/else` with braces
 
 **Linting:**
-- No .eslintrc or similar linting config detected
-- Uses Unity-native warnings
-- Compiler warnings for `[Obsolete]` suppressed via `#pragma warning disable CS0612` during DI migration
+- No ESLint (JavaScript project tool)
+- `#pragma warning disable CS0612` used extensively to suppress obsolete API warnings during DI migration
+- `#pragma warning restore CS0612` to re-enable warnings after obsolete code sections
+- `[System.Obsolete]` attribute marks deprecated APIs with migration guidance (e.g., `"Phase 6: Use [Inject] BFDGameManager via VContainer. Instance retained for dynamic prefab components."`)
 
-**Comments:**
-- XML documentation (triple-slash `///`) used extensively for public APIs
-- Summary tags present on ~80 occurrences across 33 files (interfaces, managers, events)
+## Import Organization
+
+**Order:**
+1. System namespaces (`System`, `System.Collections`, `System.IO`, `System.Linq`, `System.Reflection`)
+2. Unity namespaces (`UnityEngine`, `UnityEngine.UI`, `UnityEngine.SceneManagement`)
+3. Third-party packages (`AYellowpaper.SerializedCollections`, `VContainer`, `TMPro`, `Spine.Unity`)
+4. Internal packages (`pblib`, `ContentDelivery`)
+5. Project namespace (`BarbieFashionDesigner` implied, rarely explicit)
+
+**Example from `BFDClothingHandler.cs`:**
+```csharp
+using System.Collections;
+using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
+using TMPro;
+using UnityEngine;
+using System;
+using System.Linq;
+using pblib;
+using JetBrains.Annotations;
+using VContainer;
+
+namespace BarbieFashionDesigner
+{
+    public class BFDClothingHandler : MonoBehaviour, IBFDClothingHandler, IBFDClothingData
+```
+
+**Path Aliases:**
+- No TypeScript-style path aliases
+- Assembly references via `.asmdef` files (`BarbieFashionDesigner.asmdef`, `BFD.Tests.Editor.asmdef`)
+
+## Error Handling
+
+**Patterns:**
+- Early returns with null checks (e.g., `if (character == null) { Debug.LogWarning("..."); return; }`)
+- Debug logging for non-critical failures: `Debug.Log()`, `Debug.LogWarning()`, `Debug.LogError()`
+- No try/catch blocks observed in core gameplay code (Unity MonoBehaviour lifecycle handles exceptions)
+- Null-coalescing for dual-access fallback pattern: `_injected ?? FallbackSingleton.Instance`
+- Unity null checks for destroyed objects: `if (obj != null)` (Unity's overloaded equality operator)
+- Interface null checks require cast to `UnityEngine.Object` (e.g., `ch is UnityEngine.Object obj && obj != null`)
+
+**Example from `BFDClothingHandler.cs`:**
+```csharp
+var character = Character;
+if (character == null)
+{
+    Debug.LogWarning("Customize_ItemFn: Character not ready yet, ignoring.");
+    return;
+}
+```
+
+**Dual-Access Pattern (VContainer migration):**
+```csharp
+[Inject] private BFDPopupBarbie _popupBarbie;
+private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;
+```
+
+## Logging
+
+**Framework:** Unity `Debug` class + `print()` shorthand
+
+**Patterns:**
+- `Debug.Log()` for informational messages (e.g., `"Customization Begin"`, `"Using iPhone zoom dictionary"`)
+- `Debug.LogWarning()` for recoverable issues (e.g., missing animation clips, unsupported enum values)
+- `Debug.LogError()` for critical failures (e.g., missing components, asset loading failures)
+- `print()` shorthand for debugging (mostly commented out in production code)
+- Commented-out `//print()` statements left in for debugging (e.g., `BFDBarbieAnimation.cs` has 10+ commented logs)
+
+**When to Log:**
+- Character spawn/destroy lifecycle events
+- Asset bundle loading
+- Missing components or null references
+- Unsupported enum/switch cases
+- Configuration errors
+
+**Example from `BFDGameManager.cs`:**
+```csharp
+print("Deleting all child objects of player holder");
+// ...
+if (GameState.CurrentBodyType == BFDConstants.BodyType.Curvy)
+{
+    print("Spawning Curvy Barbie");
+    player = Instantiate(gameDataSO.barbie_Curvy, playerHolder);
+}
+```
+
+## Comments
+
+**When to Comment:**
+- Complex logic explanations (e.g., dual-access pattern for DI migration)
+- Temporal migration notes (e.g., `#pragma warning disable CS0612 // Awake runs before VContainer injection`)
+- Asset bundle path calculations
+- Region separators (`#region Helpers`, `#region IBFDClothingData`)
+- TODO/FIXME for deferred work (minimal in codebase)
+
+**JSDoc/TSDoc:**
+- XML documentation comments (`///`) used for public APIs in infrastructure code
 - Example from `BFDGameEvents.cs`:
 ```csharp
 /// <summary>
@@ -74,49 +155,61 @@
 ///
 /// Usage pattern:
 ///   Publisher:  BFDGameEvents.RaiseSFX(clip);
-///   Subscriber: BFDGameEvents.OnSFXRequested += HandleSFX;
+///   Subscriber: BFDGameEvents.OnSFXRequested += HandleSFX;  (in Awake/OnEnable)
 /// </summary>
 ```
-- Inline comments: Double-slash `//` for logic explanations, single-line notes
-- Section markers: `#region Variables`, `#region Enums`, `#region Input Methods` organize code blocks
-- TODO/FIXME: No formal convention, but comments like `// Testing` or `// VFX event subscriptions` are common
+- Minimal XML docs in MonoBehaviour game code (self-documenting method names preferred)
+- Test methods use descriptive names instead of comments (e.g., `GetInt_DefaultValue_WhenKeyMissing()`)
 
-## Import Organization
+## Function Design
 
-**Order:**
-1. System namespaces (`System`, `System.Collections`, `System.IO`, `System.Reflection`)
-2. Unity namespaces (`UnityEngine`, `UnityEditor`)
-3. Third-party packages (`pblib`, `AYellowpaper.SerializedCollections`, `VContainer`, `VContainer.Unity`)
-4. No path aliases detected
+**Size:**
+- MonoBehaviour lifecycle methods: 10-50 lines typical
+- Complex gameplay methods (e.g., `WearRandomCloths()`) can reach 70+ lines with sequential item selection
+- Helper methods: 5-20 lines
+- Property getters with dual-access fallback: 1-3 lines
 
-**Namespace:**
-- All game code uses `namespace BarbieFashionDesigner` (defined in `BarbieFashionDesigner.asmdef`)
-- Test code uses `namespace BarbieFashionDesigner.Tests` (defined in `BFD.Tests.Editor.asmdef`)
+**Parameters:**
+- Favor enums over magic numbers (e.g., `BFDConstants.CustomizableItemsEnum itemsEnum`)
+- Boolean flags for lock/unlock state (e.g., `ToggleLock_Cloths(GameObject btn, bool isLocked)`)
+- Optional parameters with defaults (e.g., `GetRandomSO_Cloths(itemEnum, int themeIndex = -1)`)
+- ScriptableObject references for data-driven behavior (e.g., `WearCloths(itemEnum, ScriptableObject so)`)
 
-**Common imports:**
-```csharp
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using VContainer;
-using pblib;
-using AYellowpaper.SerializedCollections;
-```
+**Return Values:**
+- `void` for Unity callbacks and event handlers
+- Boolean for checks (e.g., `CheckIfDefaultImage(string imageName)`)
+- Nullable objects for optional data (e.g., `GetSprite_FromPath()` returns `Sprite` or `null`)
+- Tuples for multi-value returns (e.g., `(Texture mask, Vector2 offset) GetTopMaskAndOffset()`)
+- Property getters return non-null via fallback pattern: `Property => _injected ?? Singleton.Instance`
 
-**Assembly Definition:**
-- Single assembly: `BarbieFashionDesigner.asmdef` in `Assets/com.paperboatapps.barbiefashiondesigner/`
-- References external packages: pblib, serialized-collections, spine-unity, DOTween, VContainer
-- Test assembly: `BFD.Tests.Editor.asmdef` in `Assets/Tests/Editor/` with `rootNamespace: BarbieFashionDesigner.Tests`
+## Module Design
+
+**Exports:**
+- Public classes/interfaces in `namespace BarbieFashionDesigner`
+- Assembly boundary defined by `BarbieFashionDesigner.asmdef`
+- Test assembly references main assembly via `"references": ["BarbieFashionDesigner"]`
+
+**Barrel Files:**
+- Not used (C#/.NET concept, not relevant to Unity C#)
+- Namespace imports serve similar purpose
 
 ## Conditional Compilation
 
-**Directives:**
-- `#if KIDDOPIA` — Kiddopia-specific features (monetization, analytics). Used in 2 files: `BFDGameManager.cs`, `BFDSplashScript.cs`
-- `#if UNITY_EDITOR` — Editor-only tools, debug features. Widely used for OnValidate, SaveAssetsPath, LoadAssetsFromPath, SetBundleName
-- `#elif !KIDDOPIA` — Fallback for non-Kiddopia builds
+**Defines:**
+- `#if KIDDOPIA` — Production builds with Kiddopia SDK integration (monetization, analytics)
+- `#if UNITY_EDITOR` — Editor-only debugging features (e.g., spacebar for random outfit, debug reporter)
+- `#if !KIDDOPIA` — Standalone builds without Kiddopia backend
 
-**Pattern:**
+**Example from `BFDGameManager.cs`:**
 ```csharp
+#if UNITY_EDITOR
+    if (BFDConstants.isTestingMode)
+    {
+        BFDConstants.CURRENT_ETHNICITY = testEthnicity;
+        BFDConstants.CURRENT_BODY_TYPE = testBodyType;
+    }
+#endif
+
 #if KIDDOPIA
     if(reporter!=null)Destroy(reporter);
 #elif !KIDDOPIA
@@ -124,187 +217,47 @@ using AYellowpaper.SerializedCollections;
 #endif
 ```
 
-## Error Handling
+## VContainer DI Patterns (feature/ai-compatible branch)
 
-**Logging:**
-- Framework: Unity's `Debug.Log`, `Debug.LogError`, `Debug.LogWarning`
-- 20+ occurrences across codebase (sample):
-  - `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDBarbieAppearance.cs:157`: `Debug.LogError("Face prefab is null. Please assign a valid face prefab.");`
-  - `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDClothingHandler.cs:176`: `Debug.LogError($"Zoom value not found for {itemsEnum}, please check the 'itemZoom_Dict'");`
-  - `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDImageProvider.cs:277`: `Debug.LogError("Texture is null. Cannot add image.");`
+**Injection:**
+- Constructor injection NOT used (Unity MonoBehaviours don't support it)
+- Field injection via `[Inject]` attribute: `[Inject] private BFDPopupBarbie _popupBarbie;`
+- Underscore prefix for injected fields: `_popupBarbie`, `_cameraScript`, `_gameState`
 
-**Null Checks:**
-- Early returns for null parameters:
-```csharp
-if (texture == null)
-{
-    Debug.LogError("Texture is null. Cannot add image.");
-    return;
-}
-```
-- Null-conditional operator: `?.` used frequently (`OnSFXRequested?.Invoke(clip)`)
-- Unity null check pattern for destroyed MonoBehaviours:
-```csharp
-if (instance != null) // Unity's == null catches destroyed objects
-    return instance;
-```
+**Dual-Access Fallback:**
+- Property getter checks injected field first, falls back to singleton: `private BFDPopupBarbie PopupBarbie => _popupBarbie != null ? _popupBarbie : BFDPopupBarbie.Instance;`
+- Suppresses obsolete warnings with `#pragma warning disable CS0612` around fallback usage
 
-**Try-Catch:**
-- Used sparingly, primarily for migration logic:
-```csharp
-try
-{
-    MigrateFromPlayerPrefs();
-}
-catch (Exception e)
-{
-    Debug.LogError($"Migration failed: {e.Message}");
-    _persistence.SetMigrated(); // Prevent re-attempts
-}
-```
-
-**Unity-Specific Gotchas:**
-- Interface null checks on destroyed MonoBehaviours require casting:
-```csharp
-// WRONG: ch != null returns TRUE for destroyed objects
-// RIGHT:
-if (ch is UnityEngine.Object obj && obj != null)
-    return ch;
-```
-
-## Dependency Injection (VContainer)
-
-**Injection Pattern:**
-- `[Inject]` attribute on private fields (52 occurrences across 15 files)
-- Dual-access fallback pattern for backward compatibility:
-```csharp
-[Inject] private IBFDVOService _voService;
-private IBFDVOService VOService => _voService ?? (IBFDVOService)BFDVOManager.instance;
-```
-
-**Obsolete Singleton Migration:**
-- 7 managers marked `[Obsolete]` on `Instance` property during DI migration:
-  - `BFDGameManager`, `BFDUIManager`, `BFDStudioManager`, `BFDTutorialManager`, `BFDCameraScript`, `BFDClothingHandler`, `BFDCharacter`
-- `BFDSoundManager.Instance` intentionally NOT marked obsolete (23+ consumers access AudioClip fields)
-- Obsolete warnings suppressed with `#pragma warning disable CS0612` during transition
+**Obsolete Markers:**
+- `[System.Obsolete("Phase 6: Use [Inject] BFDGameManager via VContainer. Instance retained for dynamic prefab components.")]`
+- 8 managers marked obsolete: BFDGameManager, BFDUIManager, BFDStudioManager, BFDTutorialManager, BFDCameraScript, BFDClothingHandler, BFDCharacter, BFDVOManager
+- BFDSoundManager.Instance NOT marked obsolete (23+ AudioClip field accesses for `BFDGameEvents.RaiseSFX(clip)`)
 
 **Scopes:**
-- `BFDProjectScope` (DontDestroyOnLoad) — registers `IBFDSoundService`, `IBFDVOService`, `IBFDPersistenceService`, `IBFDImageService`, `IBFDGameState`, `BFDCharacterProvider`
-- `BFDGamePlayScope` — scene-specific gameplay managers
+- `BFDProjectScope` (DontDestroyOnLoad) — audio, persistence, config services
+- `BFDGamePlayScope` — gameplay managers (spawned in GamePlayMain scene)
 - `BFDStudioScope` — photo studio managers
-- `BFDScrapbookScope` — scrapbook-specific components
+- `BFDScrapbookScope` — scrapbook scene context
 
-**LifetimeScope Pattern:**
-```csharp
-protected override void Configure(IContainerBuilder builder)
-{
-    builder.Register<BFDJsonPersistence>(Lifetime.Singleton).As<IBFDPersistenceService>();
-    builder.RegisterComponent(soundManager).As<IBFDSoundService>();
-}
-```
+## Unity-Specific Conventions
 
-## Constants & Static State
+**Serialization:**
+- `[SerializeField]` for private fields exposed in Inspector (e.g., `[SerializeField] private GameObject categoryPanel`)
+- `[HideInInspector]` for public fields not shown in Inspector (e.g., asset paths set by editor tools)
+- `[Header("Section")]` for Inspector organization (e.g., `[Header("Particle Effects")]`)
+- `[Space]` for visual separation in Inspector
+- SerializedDictionary from `AYellowpaper.SerializedCollections` for Inspector-editable dictionaries
 
-**BFDConstants.cs:**
-- Static class holding enums and cross-scene state
-- `[System.Obsolete]` on fields being migrated to `IBFDGameState` facade (FW-2 work):
-  - `isTestingMode`, `isFreeUser`, `CURRENT_ETHNICITY`, `CURRENT_BODY_TYPE`
-- Scene name constants: `Scene_Home`, `Scene_Splash`, `Scene_Ethnicity`, etc.
-- Pref prefix: `prefPrefix = "BarbieFashionDesigner_"`
+**DontDestroyOnLoad:**
+- Applied in singleton `Awake()` for persistent managers: `DontDestroyOnLoad(gameObject);`
+- BFDCharacter applies to parent holder: `DontDestroyOnLoad(parentHolder);` (non-standard pattern)
 
-**BFDPlayerPrefManager.cs:**
-- Static class with persistence methods
-- Key constants: `pref_ClickOnTop`, `pref_LaunchCount`, etc.
-- Internal static `_persistence` field for JSON backend
-
-## Events & Messaging
-
-**BFDGameEvents.cs:**
-- Static C# events (not UnityEvents) for zero-allocation pub/sub
-- Pattern: `public static event Action<T> OnEventName;`
-- Raise methods: `public static void RaiseEventName(T param) => OnEventName?.Invoke(param);`
-- Cleanup: `[RuntimeInitializeOnLoadMethod]` to reset static events on domain reload
-- Categories: Audio (SFX, VO), VFX (particles), Gameplay (customization open/close, item equip/remove)
-
-**Subscription Pattern:**
-```csharp
-void Awake()
-{
-    if (Instance == null)
-    {
-        Instance = this;
-        BFDGameEvents.OnSFXRequested += Play_SFX;
-    }
-}
-
-void OnDestroy()
-{
-    if (Instance == this)
-    {
-        BFDGameEvents.OnSFXRequested -= Play_SFX;
-    }
-}
-```
-
-## ScriptableObject Patterns
-
-**Inheritance:**
-- Abstract base: `BFDWearableBaseSO` → concrete types: `BFDTop_SO`, `BFDBottom_SO`, `BFDJacket_SO`, `BFDShoes_SO`, `BFDHat_SO`, `BFDGlasses_SO`
-- `[CreateAssetMenu]` attribute on concrete types: `[CreateAssetMenu(fileName = "Top", menuName = "Barbie Fashion Designer/Clothing/Top")]`
-
-**Data Structure:**
-- `SerializedDictionary` from `AYellowpaper.SerializedCollections` for inspector-friendly dictionaries:
-```csharp
-public SerializedDictionary<BFDConstants.BodyType, List<ClothLayerData>> clothData_Dict;
-```
-
-**Asset Bundle Integration:**
-- `SaveAssetsPath()` — editor-only method to store asset paths in `[HideInInspector]` fields
-- `LoadAssetsFromPath()` — runtime lazy-loading from asset bundles via `PBAssetBundleManager`
-- `SetBundleName()` — bulk-assign bundle names via AssetImporter (editor-only)
-
-## Unity Lifecycle
-
-**Awake:**
-- Singleton self-assignment: `Instance = this;`
-- `DontDestroyOnLoad(gameObject)` for persistent managers
-- VContainer scope setup: `base.Awake()` in LifetimeScope classes
-- Event subscriptions (inside singleton guard to prevent duplicates)
-
-**Start:**
-- Scene-specific initialization
-- Often uses `IEnumerator Start()` coroutines for async operations (character spawning, asset loading)
-
-**OnDestroy:**
-- Event unsubscription (inside `if (Instance == this)` guard)
-- Static cleanup (e.g., `BFDPlayerPrefManager.FlushToDisk()`)
-
-**OnValidate (Editor):**
-- Guarded by `#if UNITY_EDITOR`
-- Auto-sync data across body types: `CopyOriginalDataToAll()`
-
-**OnApplicationPause/Quit:**
-- Deferred persistence flush: `BFDPlayerPrefManager.FlushToDisk()` in `BFDProjectScope.OnApplicationPause(true)` and `OnApplicationQuit()`
-
-## Special Conventions
-
-**InternalsVisibleTo:**
-- `BFDPlayerPrefManager.cs` uses `[assembly: InternalsVisibleTo("BFD.Tests.Editor")]` to expose internal methods for testing
-
-**Deferred Persistence:**
-- `BFDJsonPersistence` writes are in-memory only (set `_dirty` flag)
-- Disk flush on `OnApplicationPause(true)`, `OnApplicationQuit()`, `OnDestroy()`
-- Checkpoint flushes: `BFDPlayerPrefManager.FlushToDisk()` called at key moments (splash, tutorial complete, image delete, theme icon dismiss)
-
-**BFDVOManager Naming Anomaly:**
-- Uses lowercase `instance` instead of `Instance` for historical reasons (only manager with this pattern)
-
-**Coroutine Patterns:**
-- Invocation: `Invoke(nameof(ShowTutorial), .5f)` or `StartCoroutine(ShowTutorial_Ienum())`
-- Naming: suffix `_Ienum` for coroutine methods
-- Stored as field for cancellation: `private IEnumerator ScaleAnimationEnum;` with `StopCoroutine(ScaleAnimationEnum)`
-- Yield patterns: `yield return null`, `yield return new WaitForSeconds(voLength)`
+**Coroutines:**
+- `IEnumerator` return type for coroutines
+- `yield return null` for single-frame wait
+- `yield return new WaitForSeconds()` for timed delays
+- `StartCoroutine()` to launch, `StopCoroutine()` to cancel
 
 ---
 
-*Convention analysis: 2026-02-12*
+*Convention analysis: 2026-02-13*

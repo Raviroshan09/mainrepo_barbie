@@ -1,61 +1,49 @@
 # Testing Patterns
 
-**Analysis Date:** 2026-02-12
+**Analysis Date:** 2026-02-13
 
 ## Test Framework
 
 **Runner:**
-- NUnit 3.x (Unity Test Framework built-in)
+- Unity Test Runner (NUnit 3.5.0 framework)
 - Config: `Assets/Tests/Editor/BFD.Tests.Editor.asmdef`
 
 **Assertion Library:**
-- NUnit classic assertions: `Assert.AreEqual`, `Assert.IsTrue`, `Assert.IsNotNull`, `Assert.IsFalse`
+- NUnit `Assert` class (e.g., `Assert.AreEqual()`, `Assert.IsTrue()`, `Assert.IsNull()`)
+- Unity `LogAssert` for log verification (e.g., `LogAssert.Expect(LogType.Error, "message")`)
 
 **Run Commands:**
 ```bash
-# Unity Editor: Window > General > Test Runner
-# CLI (Unity Batch Mode):
-unity -runTests -batchmode -projectPath . -testResults results.xml
+# Unity Test Runner GUI (in Editor)
+Window > General > Test Runner
+
+# Command line (if CI/CD existed)
+unity -runTests -testPlatform EditMode -projectPath <path>
 ```
 
 ## Test File Organization
 
 **Location:**
-- Editor tests: `Assets/Tests/Editor/`
-- No PlayMode tests detected
+- Co-located in dedicated test directory: `Assets/Tests/Editor/`
+- NOT co-located with production code (separate assembly)
 
 **Naming:**
-- Test files: `BFD*Tests.cs` (e.g., `BFDPlayerPrefManagerTests.cs`, `BFDClothingHandlerTests.cs`)
-- Test classes: `[TestFixture] public class BFD*Tests`
+- Pattern: `{ClassName}Tests.cs` (e.g., `BFDPlayerPrefManagerTests.cs`, `BFDClothingHandlerTests.cs`)
+- Test class name matches file name exactly
+- Namespace: `BarbieFashionDesigner.Tests` (defined in asmdef `rootNamespace`)
 
 **Structure:**
 ```
 Assets/Tests/Editor/
-├── BFD.Tests.Editor.asmdef
-├── BFDPlayerPrefManagerTests.cs       (11k, 304 lines)
-├── BFDClothingHandlerTests.cs         (5.8k, 144 lines)
-├── BFDItemLockManagerTests.cs         (11k, 256 lines)
-├── BFDImageProviderTests.cs           (5.6k, 180 lines)
-├── BFDConstantsTests.cs               (6.1k)
-├── BFDJsonPersistenceTests.cs         (6.2k)
-├── BFDGameStateTests.cs               (4.9k)
-└── BFDCharacterProviderTests.cs       (5.5k)
-```
-
-**Assembly Definition:**
-```json
-{
-    "name": "BFD.Tests.Editor",
-    "rootNamespace": "BarbieFashionDesigner.Tests",
-    "references": [
-        "BarbieFashionDesigner",
-        "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
-    ],
-    "includePlatforms": ["Editor"],
-    "precompiledReferences": ["nunit.framework.dll"],
-    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
-}
+├── BFD.Tests.Editor.asmdef         # Test assembly definition
+├── BFDPlayerPrefManagerTests.cs    # Persistence tests (171 lines)
+├── BFDClothingHandlerTests.cs      # Statistical probability tests (144 lines)
+├── BFDItemLockManagerTests.cs      # UI lock manager tests (256 lines)
+├── BFDImageProviderTests.cs        # Image I/O tests (180 lines)
+├── BFDCharacterProviderTests.cs    # DI provider tests
+├── BFDGameStateTests.cs            # State facade tests
+├── BFDJsonPersistenceTests.cs      # JSON backend tests
+└── BFDConstantsTests.cs            # Constants/enum tests
 ```
 
 ## Test Structure
@@ -73,16 +61,18 @@ namespace BarbieFashionDesigner.Tests
         [SetUp]
         public void SetUp()
         {
+            // Reset state before each test
             BFDPlayerPrefManager.ResetForTesting();
-            PlayerPrefs.DeleteAll();
         }
 
         [TearDown]
         public void TearDown()
         {
+            // Cleanup after each test
             BFDPlayerPrefManager.ResetForTesting();
-            PlayerPrefs.DeleteAll();
         }
+
+        #region Int Tests
 
         [Test]
         public void SetInt_GetInt_RoundTrips()
@@ -90,68 +80,35 @@ namespace BarbieFashionDesigner.Tests
             BFDPlayerPrefManager.SetInt("testKey", 42);
             Assert.AreEqual(42, BFDPlayerPrefManager.GetInt("testKey"));
         }
+
+        #endregion
     }
 }
 ```
 
 **Patterns:**
-- `#region` sections organize test groups: `#region Int Tests`, `#region String Tests`, `#region Migration Tests`
-- Descriptive test names: `SetInt_GetInt_RoundTrips`, `GetInt_DefaultValue_WhenKeyMissing`, `Migration_OnlyRunsOnce`
-- One assertion per test (mostly)
-- AAA pattern (Arrange-Act-Assert) implicit in short tests
+- `[TestFixture]` attribute on test class
+- `[SetUp]` runs before each test (state reset, temp directory creation)
+- `[TearDown]` runs after each test (cleanup, file deletion)
+- `#region` blocks group related tests (e.g., `#region Int Tests`, `#region Migration Tests`)
+- Descriptive test names follow pattern: `MethodName_Scenario_ExpectedBehavior` (e.g., `GetInt_DefaultValue_WhenKeyMissing()`)
 
 ## Mocking
 
-**Framework:** Manual mocks (no Moq or NSubstitute)
+**Framework:** Reflection-based testing (no mocking library)
 
 **Patterns:**
 ```csharp
-// Manual interface implementation
-private class MockCharacter : IBFDCharacter
+// Reflection to access private fields
+private void SetDefaultPictures(Texture2D[] textures)
 {
-    public string GetName() => "MockCharacter";
-    public BFDBarbieAnimation GetBFDBarbieAnimation() => null;
-    // ... other interface members
+    FieldInfo field = typeof(BFDImageProvider).GetField("defaultPictures",
+        BindingFlags.NonPublic | BindingFlags.Instance);
+    Assert.IsNotNull(field, "defaultPictures field should exist");
+    field.SetValue(_provider, textures);
 }
 
-// Usage in test
-[Test]
-public void SetCharacter_StoresCharacter()
-{
-    var mock = new MockCharacter();
-    _provider.SetCharacter(mock);
-    Assert.AreSame(mock, _provider.Character);
-}
-```
-
-**What to Mock:**
-- Interfaces: `IBFDCharacter`, `IBFDPersistenceService`
-- Pure C# classes: `BFDCharacterProvider`, `BFDJsonPersistence`, `BFDGameState`
-
-**What NOT to Mock:**
-- MonoBehaviours: create actual GameObject instances (e.g., `BFDImageProvider`, `BFDClothingHandler`)
-- Static managers: access directly or use reflection to reset
-- ScriptableObjects: not tested in current suite
-
-## Fixtures and Factories
-
-**Test Data:**
-```csharp
-// Temporary file creation for file I/O tests
-private string CreateTempPng(string fileName)
-{
-    Texture2D tex = new Texture2D(1, 1, TextureFormat.RGBA32, false);
-    tex.SetPixel(0, 0, Color.white);
-    tex.Apply();
-    byte[] pngData = tex.EncodeToPNG();
-    Object.DestroyImmediate(tex);
-
-    string filePath = Path.Combine(_tempDir, fileName);
-    File.WriteAllBytes(filePath, pngData);
-    return filePath;
-}
-
-// GameObject hierarchy creation for UI tests
+// Manual GameObject creation for Unity components
 private GameObject CreateClothButtonHierarchy()
 {
     var parent = new GameObject("ClothButton");
@@ -168,277 +125,279 @@ private GameObject CreateClothButtonHierarchy()
 }
 ```
 
+**What to Mock:**
+- ScriptableObjects: created via `new Texture2D(1, 1)` for minimal test fixtures
+- GameObjects: manually constructed hierarchies for component testing (e.g., Button + BFDUIButton + children)
+- Private fields: set via reflection when no public setter exists
+- File I/O: use `Path.GetTempPath()` for isolated test directories
+
+**What NOT to Mock:**
+- Static utility classes (e.g., `BFDPlayerPrefManager`, `BFDItemLockManager`) — test actual implementation
+- Unity MonoBehaviour lifecycle — test within Unity Test Runner context
+- File system — use temp directories for real file operations
+
+## Fixtures and Factories
+
+**Test Data:**
+```csharp
+// Minimal valid PNG file (1x1 white pixel)
+private string CreateTempPng(string fileName)
+{
+    Texture2D tex = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+    tex.SetPixel(0, 0, Color.white);
+    tex.Apply();
+    byte[] pngData = tex.EncodeToPNG();
+    Object.DestroyImmediate(tex);
+
+    string filePath = Path.Combine(_tempDir, fileName);
+    File.WriteAllBytes(filePath, pngData);
+    return filePath;
+}
+
+// GameObject factory with Button hierarchy
+private GameObject CreateSingleChildButtonHierarchy()
+{
+    var parent = new GameObject("Button");
+    parent.AddComponent<Button>();
+    parent.AddComponent<BFDUIButton>();
+
+    var child0 = new GameObject("LockIcon");
+    child0.transform.SetParent(parent.transform);
+
+    return parent;
+}
+```
+
 **Location:**
-- Private helper methods in test classes
-- No shared test utilities or base test classes detected
+- Fixtures defined as private helper methods within test class
+- Setup logic in `[SetUp]` method (temp directories, state reset)
+- No shared fixture files (each test suite is self-contained)
 
 ## Coverage
 
-**Requirements:** None enforced
-
-**Coverage by System:**
-- ✅ `BFDPlayerPrefManager` — 11k lines, 13 tests (persistence, migration, tutorial flags, launch count)
-- ✅ `BFDJsonPersistence` — 6.2k lines (int/string/float round-trips, save/load, migration)
-- ✅ `BFDItemLockManager` — 11k lines, 14 tests (toggle lock for cloths/patterns/random outfit/stickers/changeBG)
-- ✅ `BFDImageProvider` — 5.6k lines, 8 tests (default image check, sprite loading, image add)
-- ✅ `BFDClothingHandler` — 5.8k lines, 7 tests (probability distribution, method existence via reflection)
-- ✅ `BFDConstants` — 6.1k lines (theme, locale, ethnicity, body type properties)
-- ✅ `BFDGameState` — 4.9k lines (facade delegation to BFDConstants)
-- ✅ `BFDCharacterProvider` — 5.5k lines (set/clear character, null handling)
-
-**Not Covered:**
-- UI components: `BFDUIManager`, `BFDStudioManager`, `BFDUIButton`
-- Managers: `BFDGameManager`, `BFDVOManager`, `BFDSoundManager`, `BFDTutorialManager`
-- ScriptableObjects: `BFDWearableBaseSO`, `BFDClothingDataSO`, `BFDGameDataSO`
-- Asset loading: `BFDAssetBundleLoader`, lazy texture loading
-- Animation: `BFDBarbieAnimation`, `BFDCharacterBody`
+**Requirements:** None enforced (no coverage threshold)
 
 **View Coverage:**
-No coverage reporting configured. Manual inspection only.
+- Unity Test Runner shows pass/fail only (no built-in coverage tool)
+- Manual inspection of critical paths tested:
+  - BFDPlayerPrefManager: int/string/float getters/setters, migration, DeleteAll, tutorial flags, launch count
+  - BFDClothingHandler: statistical probability distribution tests (10,000 sample runs)
+  - BFDItemLockManager: all 6 `ToggleLock_*` methods (locked/unlocked states)
+  - BFDImageProvider: file I/O, sprite loading, default image checks, AddImage
+
+**Current Coverage (8 test files, 80+ test cases):**
+- Persistence layer: ✅ BFDPlayerPrefManager, BFDJsonPersistence
+- Core gameplay: ✅ BFDClothingHandler (statistical), ✅ BFDItemLockManager
+- Image handling: ✅ BFDImageProvider
+- Infrastructure: ✅ BFDGameState, BFDCharacterProvider, BFDConstants
 
 ## Test Types
 
 **Unit Tests:**
-- Scope: Pure C# logic (persistence, state, item locking)
-- Approach: Isolated class instantiation, reflection for private field access
-- Examples: `BFDPlayerPrefManagerTests`, `BFDJsonPersistenceTests`, `BFDGameStateTests`
+- Scope: Single class or static utility method
+- Approach: Isolated testing with minimal dependencies (e.g., `BFDPlayerPrefManagerTests` tests static methods directly)
+- Example: `SetInt_GetInt_RoundTrips()` verifies round-trip int storage without touching file system (in-memory until `FlushToDisk()`)
 
 **Integration Tests:**
-- Scope: MonoBehaviour interaction with dependencies
-- Approach: Create GameObject, add component, inject test data
-- Examples: `BFDImageProviderTests` (file I/O + component lifecycle), `BFDItemLockManagerTests` (Button + BFDUIButton hierarchy)
-
-**Statistical Tests:**
-- Scope: Probability distribution validation for random outfit generation
-- Approach: Run 10,000 iterations of Random.value checks, assert distribution within ±3%
-- Example: `BFDClothingHandlerTests.RandomValue_StatisticalDistribution_HatProbability()`
+- Scope: Multiple classes interacting (e.g., BFDPlayerPrefManager → BFDJsonPersistence → File I/O)
+- Approach: Test with real Unity components (MonoBehaviour, GameObject, Texture2D)
+- Example: `SetInt_WritesToJsonFile()` tests BFDPlayerPrefManager → BFDJsonPersistence → actual file creation
+- Example: `BFDImageProviderTests.GetSprite_FromPath_ValidFile_ReturnsSprite()` tests real PNG file I/O
 
 **E2E Tests:**
-- Not used. No scene loading or full gameplay flow tests.
+- Not used (no UI automation framework)
+- Manual QA for scene-to-scene flow (Home → Ethnicity → BodyType → GamePlayMain → Studio → ScrapBook)
 
 ## Common Patterns
 
-**Round-Trip Tests:**
-```csharp
-[Test]
-public void SetInt_GetInt_RoundTrips()
-{
-    _persistence.SetInt("key", 42);
-    Assert.AreEqual(42, _persistence.GetInt("key"));
-}
-```
-
-**Default Value Tests:**
-```csharp
-[Test]
-public void GetInt_DefaultValue_WhenMissing()
-{
-    Assert.AreEqual(99, _persistence.GetInt("missing", 99));
-}
-```
-
-**State Persistence Tests:**
-```csharp
-[Test]
-public void Data_SurvivesResetAndReload()
-{
-    BFDPlayerPrefManager.SetInt("persistKey", 77);
-    BFDPlayerPrefManager.FlushToDisk();
-
-    BFDPlayerPrefManager.ResetForTesting(); // Simulate app restart
-
-    Assert.AreEqual(77, BFDPlayerPrefManager.GetInt("persistKey"));
-}
-```
-
-**Reflection-Based Testing:**
-```csharp
-// Access private fields for test setup
-private void SetDefaultPictures(Texture2D[] textures)
-{
-    FieldInfo field = typeof(BFDImageProvider).GetField("defaultPictures",
-        BindingFlags.NonPublic | BindingFlags.Instance);
-    Assert.IsNotNull(field, "defaultPictures field should exist");
-    field.SetValue(_provider, textures);
-}
-
-// Verify method existence without executing (when full execution requires scene context)
-[Test]
-public void WearRandomCloths_MandatoryItems_AlwaysSelected()
-{
-    MethodInfo method = typeof(BFDClothingHandler).GetMethod("WearRandomCloths",
-        BindingFlags.Public | BindingFlags.Instance);
-    Assert.IsNotNull(method, "WearRandomCloths method should exist");
-}
-```
-
 **Async Testing:**
-No async/await patterns. Coroutines not tested (Unity Test Framework supports `[UnityTest]` but not used).
+```csharp
+// Unity coroutines not tested in EditMode tests (PlayMode would be required)
+// Tests use synchronous Unity APIs only
+[Test]
+public void AddImage_IncrementsTotalCount()
+{
+    SetDefaultPictures(new Texture2D[0]);
+
+    int initialCount = _provider.totalPicturesCount;
+    var tex = new Texture2D(1, 1);
+    string imagePath = Path.Combine(_tempDir, "newImage.png");
+
+    _provider.AddImage("newImage", imagePath, tex);
+
+    Assert.AreEqual(initialCount + 1, _provider.totalPicturesCount);
+
+    Object.DestroyImmediate(tex);
+}
+```
 
 **Error Testing:**
 ```csharp
+// Unity LogAssert for expected error logs
 [Test]
 public void AddImage_NullTexture_ReturnsEarly()
 {
+    SetDefaultPictures(new Texture2D[0]);
+
     int initialCount = _provider.totalPicturesCount;
 
+    // Calling AddImage with null texture should log an error and return early
     LogAssert.Expect(LogType.Error, "Texture is null. Cannot add image.");
     _provider.AddImage("nullImg", "somePath", null);
 
-    Assert.AreEqual(initialCount, _provider.totalPicturesCount);
+    Assert.AreEqual(initialCount, _provider.totalPicturesCount,
+        "Total count should not change when texture is null");
 }
 ```
 
 **Statistical Testing:**
 ```csharp
+// BFDClothingHandlerTests uses large sample sizes for probability verification
 [Test]
 public void RandomValue_StatisticalDistribution_HatProbability()
 {
-    const int SAMPLE_SIZE = 10000;
-    const float TOLERANCE = 0.03f; // ±3%
-
+    // Hat: Random.value < 0.8f → 80% chance of wearing
     int trueCount = 0;
-    for (int i = 0; i < SAMPLE_SIZE; i++)
+    for (int i = 0; i < SAMPLE_SIZE; i++) // SAMPLE_SIZE = 10000
     {
         if (Random.value < 0.8f) trueCount++;
     }
 
     float ratio = (float)trueCount / SAMPLE_SIZE;
-    Assert.AreEqual(0.8f, ratio, TOLERANCE,
+    Assert.AreEqual(0.8f, ratio, TOLERANCE, // TOLERANCE = 0.03f (±3%)
         $"Hat probability should be ~80%, got {ratio * 100:F1}%");
 }
 ```
 
-## Setup/Teardown Patterns
-
-**SetUp:**
-- Reset static state: `BFDPlayerPrefManager.ResetForTesting()`
-- Clear Unity PlayerPrefs: `PlayerPrefs.DeleteAll()`
-- Create temp directories: `_tempDir = Path.Combine(Path.GetTempPath(), "BFD..." + Guid.NewGuid())`
-- Instantiate test GameObjects: `_providerGO = new GameObject("ImageProvider")`
-
-**TearDown:**
-- Destroy GameObjects: `Object.DestroyImmediate(_providerGO)`
-- Delete temp files/directories: `Directory.Delete(_tempDir, true)`
-- Clear PlayerPrefs: `PlayerPrefs.DeleteAll()`
-- Reset static persistence: `BFDPlayerPrefManager.ResetForTesting()`
-
-**Pattern:**
+**Reflection-Based Testing:**
 ```csharp
-[SetUp]
-public void SetUp()
+// When full scene setup is impractical, verify code structure via reflection
+[Test]
+public void WearRandomCloths_CodePattern_HatHasRandomGuard()
 {
-    _providerGO = new GameObject("ImageProvider");
-    _provider = _providerGO.AddComponent<BFDImageProvider>();
-    _tempDir = Path.Combine(Path.GetTempPath(), "BFDImageProviderTests_" + Guid.NewGuid().ToString("N"));
-    Directory.CreateDirectory(_tempDir);
-}
-
-[TearDown]
-public void TearDown()
-{
-    Object.DestroyImmediate(_providerGO);
-    if (Directory.Exists(_tempDir))
-        Directory.Delete(_tempDir, true);
+    MethodInfo method = typeof(BFDClothingHandler).GetMethod("WearRandomCloths",
+        BindingFlags.Public | BindingFlags.Instance);
+    Assert.IsNotNull(method, "WearRandomCloths should be a public instance method");
+    Assert.AreEqual(typeof(void), method.ReturnType, "WearRandomCloths should return void");
+    Assert.AreEqual(0, method.GetParameters().Length, "WearRandomCloths should take no parameters");
 }
 ```
 
-## Test Naming Conventions
-
-**Pattern:** `MethodName_StateUnderTest_ExpectedBehavior`
-
-**Examples:**
-- `SetInt_GetInt_RoundTrips`
-- `GetInt_DefaultValue_WhenKeyMissing`
-- `Migration_OnlyRunsOnce`
-- `ToggleLock_Cloths_Locked_SetsLockIconActive`
-- `AddImage_NullTexture_ReturnsEarly`
-- `SetCharacter_Null_ClearsCharacter`
-
-## InternalsVisibleTo Pattern
-
-**File:** `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDPlayerPrefManager.cs`
-
+**Cleanup Pattern:**
 ```csharp
-#if UNITY_EDITOR
-[assembly: InternalsVisibleTo("BFD.Tests.Editor")]
-#endif
-
-namespace BarbieFashionDesigner
+[TearDown]
+public void TearDown()
 {
-    public static class BFDPlayerPrefManager
+    // Always destroy created Unity Objects to prevent memory leaks
+    Object.DestroyImmediate(_providerGO);
+
+    // Clean up temp files/directories
+    if (Directory.Exists(_tempDir))
     {
-        // Exposes internal/private methods for testing
-        internal static void ResetForTesting()
-        {
-            _persistence = null;
-        }
+        Directory.Delete(_tempDir, true);
     }
 }
 ```
 
-Allows tests to access `ResetForTesting()` without making it public API.
+**State Reset Pattern:**
+```csharp
+[SetUp]
+public void SetUp()
+{
+    // Reset the static persistence instance so each test gets a fresh start
+    BFDPlayerPrefManager.ResetForTesting();
 
-## Testing Challenges
+    // Clean up any leftover JSON file from previous test runs
+    string jsonPath = Path.Combine(Application.persistentDataPath, "bfd_save.json");
+    if (File.Exists(jsonPath))
+        File.Delete(jsonPath);
 
-**Singleton Dependencies:**
-- Tests must reset static state between runs: `BFDPlayerPrefManager.ResetForTesting()`
-- Global state leakage requires explicit cleanup in `TearDown`
+    // Clear PlayerPrefs to ensure clean migration state
+    PlayerPrefs.DeleteAll();
+}
+```
 
-**MonoBehaviour Lifecycle:**
-- Creating GameObjects for MonoBehaviour components: `new GameObject().AddComponent<T>()`
-- Must manually call lifecycle methods (Awake not auto-invoked in EditMode tests)
-- Cleanup: `Object.DestroyImmediate(go)` required to prevent scene pollution
+**Migration Testing Pattern:**
+```csharp
+[Test]
+public void Migration_OnlyRunsOnce()
+{
+    // Pre-populate PlayerPrefs (simulating pre-migration build)
+    string fullKey = BFDConstants.prefPrefix + BFDPlayerPrefManager.pref_LaunchCount;
+    PlayerPrefs.SetInt(fullKey, 5);
+    PlayerPrefs.Save();
 
-**File I/O:**
-- Temp directories for scrapbook image tests
-- Manual file creation: `File.WriteAllBytes(path, Texture2D.EncodeToPNG())`
-- Cleanup critical to avoid test artifacts in temp directory
+    // First access triggers migration
+    BFDPlayerPrefManager.GetLaunchCount();
 
-**Unity PlayerPrefs:**
-- `PlayerPrefs.DeleteAll()` in SetUp/TearDown to ensure clean state
-- Migration tests pre-populate PlayerPrefs, then verify JSON migration
+    // Modify PlayerPrefs after migration
+    PlayerPrefs.SetInt(fullKey, 999);
+    PlayerPrefs.Save();
 
-**Reflection for Private Access:**
-- Used when full execution requires complex scene setup
-- Verifies field existence, method signatures, and internal state
+    // Reset instance (simulates app restart) — should reload from JSON, not re-migrate
+    BFDPlayerPrefManager.ResetForTesting();
+    int launchCount = BFDPlayerPrefManager.GetLaunchCount();
+    Assert.AreEqual(5, launchCount, "Should read from JSON (5), not re-migrate from PlayerPrefs (999)");
+}
+```
 
-## Where to Add New Tests
+## Test Assembly Configuration
 
-**Pure Logic (Unit):**
-- `Assets/Tests/Editor/` with pattern `BFD*Tests.cs`
-- Test static managers, facades, persistence, state
+**`Assets/Tests/Editor/BFD.Tests.Editor.asmdef`:**
+```json
+{
+    "name": "BFD.Tests.Editor",
+    "rootNamespace": "BarbieFashionDesigner.Tests",
+    "references": [
+        "BarbieFashionDesigner",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
+```
 
-**MonoBehaviour Components (Integration):**
-- Same location, but create GameObject in SetUp
-- Test lifecycle interaction, Inspector field access
+**Key Settings:**
+- `includePlatforms: ["Editor"]` — tests run in Unity Editor only (EditMode tests)
+- `references: ["BarbieFashionDesigner"]` — access to production assembly
+- `precompiledReferences: ["nunit.framework.dll"]` — NUnit framework
+- `defineConstraints: ["UNITY_INCLUDE_TESTS"]` — conditional compilation for test-only code
 
-**ScriptableObjects (Not Covered):**
-- Would require: load SOs from test resources, validate data, test LoadAssetsFromPath mocking
+## Testing Anti-Patterns to Avoid
 
-**PlayMode (Not Used):**
-- Would go in `Assets/Tests/PlayMode/` (not yet created)
-- Needed for: coroutines, animation state, scene loading, asset bundle loading
+**Singleton Dependency Hell:**
+- Problem: Tests that rely on complex singleton setup fail when singleton Instance is null
+- Solution: Tests use static utility classes directly (e.g., `BFDPlayerPrefManager` has no Instance property)
+- Solution: Tests inject public `ResetForTesting()` methods to reset static state
 
-## Manual Testing (Dev Tools)
+**Shared State Between Tests:**
+- Problem: Tests fail when run in different order due to static state pollution
+- Solution: `[SetUp]` resets ALL state (static singletons, PlayerPrefs, file system)
+- Solution: Each test creates isolated temp directories (`Path.GetTempPath() + Guid.NewGuid()`)
 
-**Location:** `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Testing/`
+**Testing Implementation Instead of Behavior:**
+- Problem: Statistical tests for `WearRandomCloths()` would require full scene setup (singletons, ScriptableObjects, character instances)
+- Solution: Test the probability distribution of `Random.value < threshold` instead of the full method
+- Solution: Use reflection to verify method signatures exist without full execution
 
-These are **NOT** automated tests. They are debug utilities:
-
-**TestScript.cs:**
-- Keyboard-driven texture/animation preview tool
-- Space: cycle textures, Arrow keys: cycle animations
-- Used in-editor for manual character validation
-
-**CircularUILayout.cs:**
-- Debug UI circular motion and inertia calculations
-- Logs velocity for motion inspection
-
-**CharacterAnimatorSequence.cs:**
-- Play character animation sequences
-- Useful for testing multi-clip animations
+**Leaking Unity Objects:**
+- Problem: Created GameObjects/Textures persist between tests, causing "Leaked X allocations" warnings
+- Solution: Always call `Object.DestroyImmediate()` in `[TearDown]` for all created Unity objects
 
 ---
 
-*Testing analysis: 2026-02-12*
+*Testing analysis: 2026-02-13*

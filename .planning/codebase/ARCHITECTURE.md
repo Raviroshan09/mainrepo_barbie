@@ -1,196 +1,161 @@
-> **HISTORICAL SNAPSHOT (pre-refactoring)**
-> This document describes the architecture before the AI-ready refactoring (Phases 0-6).
-> For current architecture after VContainer migration, see:
-> - `ARCHITECTURE_REFACTORING_PLAN.md` (what was changed)
-> - `CLAUDE.md` (current state)
-> - `.planning/ROADMAP.md` (phase execution history)
-
 # Architecture
 
-**Analysis Date:** 2026-02-06
+**Analysis Date:** 2026-02-13
 
 ## Pattern Overview
 
-**Overall:** Singleton Manager Pattern with Data-Driven ScriptableObject System
+**Overall:** Hybrid Singleton + VContainer DI
 
 **Key Characteristics:**
-- All core systems use singleton instances with `DontDestroyOnLoad` persistence across scenes
-- Data hierarchy driven by ScriptableObjects (SOs) for wearable items, game data, and configuration
-- Asset bundles for lazy-loaded content delivery (textures, themes, voice-overs)
-- Multi-layer rendering system for clothing customization with base, shadow, highlight, and pattern layers
-- Scene-based flow with managers coordinating cross-scene state
+- Dual-access pattern: VContainer injection for modern code, singleton fallbacks for legacy/dynamic components
+- Event-driven cross-system communication via `BFDGameEvents` static C# events
+- ScriptableObject-driven data architecture for wearables, characters, and game configuration
+- DontDestroyOnLoad (DDO) singleton managers persist across 7-scene flow
+- JSON-based persistence with deferred save for performance
 
 ## Layers
 
-**Managers Layer:**
-- Purpose: System orchestration and lifecycle management
-- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/`
-- Contains: Singleton managers (BFDGameManager, BFDUIManager, BFDCharacter, BFDClothingHandler, BFDStudioManager, BFDStickersManager, BFDSoundManager, BFDVOManager, BFDImageProvider, BFDItemLockManager)
-- Depends on: ScriptableObjects, pblib framework, Unity core systems
-- Used by: Scene controllers, UI components, character rendering logic
+**Presentation Layer:**
+- Purpose: UI, camera control, visual effects, tutorial overlays
+- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/UI/`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDUIManager.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDCameraScript.cs`
+- Contains: UI button components, long-press controllers, panel management, camera zoom coordination
+- Depends on: Game Logic Layer (customization state), Infrastructure Layer (events, config)
+- Used by: Unity scene hierarchies (prefab instances)
 
-**ScriptableObject Data Layer:**
-- Purpose: Define game data, clothing definitions, game configuration
+**Game Logic Layer:**
+- Purpose: Core gameplay systems, character management, customization, studio photo capture
+- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDClothingHandler.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDCharacter.cs`
+- Contains: BFDGameManager, BFDClothingHandler, BFDStudioManager, BFDCharacter, BFDStickersManager
+- Depends on: Infrastructure Layer (DI, events, persistence, state), Data Layer (ScriptableObjects)
+- Used by: Presentation Layer (UI triggers logic), VContainer scopes (injection)
+
+**Infrastructure Layer:**
+- Purpose: DI framework, event bus, persistence, configuration, cross-cutting services
+- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Infrastructure/`
+- Contains: VContainer LifetimeScopes (BFDProjectScope, BFDGamePlayScope, BFDStudioScope, BFDScrapbookScope), BFDGameEvents, BFDJsonPersistence, BFDGameConfig, interfaces (IBFDSoundService, IBFDVOService, IBFDPersistenceService, IBFDVFXService, IBFDTutorialService, IBFDImageService, IBFDClothingHandler, IBFDCharacter, IBFDGameState)
+- Depends on: External packages (VContainer, pblib)
+- Used by: All layers
+
+**Data Layer:**
+- Purpose: ScriptableObject definitions for wearables, characters, game data, patterns, colors
 - Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/SO/`
-- Contains: BFDWearableBaseSO hierarchy, BFDGameDataSO, BFDClothingDataSO, BFDBarbieProfileSO, color database
-- Depends on: Unity ScriptableObject system, AYellowpaper.SerializedCollections
-- Used by: Managers, character appearance systems
+- Contains: BFDWearableBaseSO (abstract), BFDTop_SO, BFDBottom_SO, BFDJacket_SO, BFDShoes_SO, BFDHat_SO, BFDGlasses_SO, BFDTopPattern_SO, BFDPantsPattern_SO, BFDClothingDataSO, BFDGameDataSO, BFDBarbieProfileSO
+- Depends on: BFDConstants (enums), Unity serialization
+- Used by: Game Logic Layer (runtime lookups), Editor Tools (pipeline generation)
 
-**UI Layer:**
-- Purpose: UI interaction, button pooling, long-press handling
-- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/UI/`
-- Contains: BFDUIButton, BFDUILongPressController, BFDUILongPressItem, button prefab pool management
-- Depends on: Managers layer, UI framework
-- Used by: Scene UI canvases, customization panels
-
-**Character & Rendering Layer:**
-- Purpose: Character appearance, sprite rendering, multi-layer clothing application
-- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/` (distributed)
-- Contains: BFDCharacter (main character state), BFDBarbieAppearance (sprite rendering), BFDCharacterBody (body prefab handler), BFDCloth (individual item rendering)
-- Depends on: SO layer, pblib sprite animation
-- Used by: Customization system, studio system
-
-**Scene Controllers:**
-- Purpose: Scene-specific initialization and flow
-- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/` (root level)
-- Contains: Home, BFDEthnicitySelection, BFDCharacterSelection, BFDSplashScript, BFDAssetBundleLoader, BFDScrapbook, BFDStudioManager
-- Depends on: All layers
-- Used by: Unity scene system, pblib scene manager
-
-**Utilities & Others:**
-- Purpose: Helper functions, specialized rendering, animation followers
-- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Others/`
-- Contains: BFDFrockFollower, SO_Filler, StretchSpriteToScreenWidth
-- Depends on: Character and rendering layer
-- Used by: Character and rendering systems
+**Asset Bundle Layer:**
+- Purpose: Lazy-loading of wearable textures and theme content from platform-specific bundles
+- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDAssetBundleLoader.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/ContentDelivery/`
+- Contains: Bundle loading logic, texture path resolution, theme/locale bundle management
+- Depends on: pblib (PBAssetBundleManager), ContentDelivery package
+- Used by: Data Layer (BFDWearableBaseSO.LoadAssetsFromPath())
 
 ## Data Flow
 
 **Character Customization Flow:**
 
-1. User selects Ethnicity → BFDEthnicitySelection stores choice in BFDConstants.CURRENT_ETHNICITY
-2. User selects Body Type → BFDCharacterSelection stores in BFDConstants.CURRENT_BODY_TYPE
-3. BFDGameManager.Awake() checks testing flags and initializes with selected ethnicity/body type
-4. BFDCharacter.Instantiate() queries BFDGameDataSO.GetCharacter(ethnicity, bodyType) to fetch BFDBarbieProfileSO
-5. Character prefab spawned (barbie_Original or barbie_Curvy based on body type)
-6. BFDCharacterBody attaches sprite renderers per clothing slot (hat, glasses, shoes, tops, bottoms, jackets)
-7. BFDClothingHandler manages item selection UI and zoom coordination
-8. On item selection: BFDClothingHandler queries BFDClothingDataSO for themed wearable SO array
-9. Selected wearable SO provides ClothLayerData[] for multi-layer rendering (base shape, pattern, shadow, highlight)
-10. BFDCharacter.ApplyCloth() instantiates BFDCloth GameObject with ClothLayerData applied to sprite renderers
-11. SpriteRenderer assigned appropriate sorting order via BFDConstants.SortingOrderEnum
-
-**Asset Bundle Loading Flow:**
-
-1. Game startup → BFDSplashScript checks for Kiddopia integration
-2. Home scene → calls PBAssetBundleManager to load "barbiefashiondesigner" bundle from StreamingAssets
-3. BFDWearableBaseSO.LoadAssetsFromPath() lazy-loads textures from bundle via pblib asset bundle manager
-4. Theme bundles (bfd_[theme]_free, bfd_[theme]_paid) loaded on demand when theme selected
-5. Locale-specific VO bundles loaded by BFDVOManager for voice-over playback
-
-**Photo Studio & Scrapbook Flow:**
-
-1. User transitions to Studio scene
-2. BFDStudioManager initializes with current character state
-3. User takes photo → canvas rendered to texture via RenderTexture
-4. BFDImageProvider saves texture as PNG to `Application.persistentDataPath/BarbieFashionDesigner_Scrapbook/`
-5. Scrapbook scene loads image paths from persistent storage
-6. BFDImageProvider lazy-loads images as user scrolls (initial 10, then on-demand)
+1. User taps customization category button (Hat/Glasses/Top/Jacket/Bottom/Shoes) → BFDUIManager.ShowCustomizableUI()
+2. BFDGameEvents.RaiseCustomizationOpened(itemEnum) fires → BFDTutorialManager subscribes to show first-time hints
+3. BFDClothingHandler.SetItemsInUI() queries BFDClothingDataSO for available wearables, populates UI button pool
+4. User selects item → BFDClothingHandler.OnItemClicked() → BFDCharacter.SetTop/SetBottom/SetJacket/SetHat/SetGlasses()
+5. BFDCharacter instantiates cloth GameObjects with layered sprites (highlight, shadow, basePattern, baseShape via ClothLayerData)
+6. BFDGameEvents.RaiseItemEquipped() fires → audio/VFX systems respond
+7. BFDCameraScript zooms to appropriate body part via itemZoom_Dict
+8. User closes category → BFDGameEvents.RaiseCustomizationClosed() fires, camera resets
 
 **State Management:**
+- BFDConstants holds static inter-scene data (CURRENT_ETHNICITY, CURRENT_BODY_TYPE, currentTheme, currentLocale, isFreeUser)
+- BFDGameState (injectable via IBFDGameState) provides facade over BFDConstants for DI-aware code
+- BFDCharacter instance persists via DontDestroyOnLoad on parent holder GameObject across GamePlayMain ↔ Studio transitions
+- BFDCharacterProvider (VContainer singleton) holds current IBFDCharacter reference, cleared/set by BFDGameManager on scene transitions
 
-- **Persistent State:** BFDConstants static fields (CURRENT_ETHNICITY, CURRENT_BODY_TYPE, theme, locale)
-- **Manager State:** DontDestroyOnLoad singleton managers maintain state across scene transitions
-- **Character State:** BFDCharacter singleton persists active character instance and clothing selections
-- **PlayerPrefs:** BFDPlayerPrefManager (wraps pblib) stores: launch count, item unlock state, UI preferences
+**Persistence Flow:**
+
+1. Game sets pref (BFDPlayerPrefManager.SetInt/SetString/SetFloat) → in-memory dict update + `_dirty = true`
+2. No disk I/O occurs until flush trigger:
+   - BFDProjectScope lifecycle hooks (OnApplicationPause, OnApplicationQuit, OnDestroy)
+   - Checkpoint moments (BFDSplashScript.Start batch, tutorial completion, scrapbook deletion, theme icon dismissal)
+3. BFDPlayerPrefManager.FlushToDisk() → BFDJsonPersistence.Save() writes `bfd_save.json` to persistentDataPath
 
 ## Key Abstractions
 
-**BFDWearableBaseSO Hierarchy:**
-- Purpose: Abstract base for all wearable items with common multi-layer data structure
-- Examples: `BFDTop_SO`, `BFDBottom_SO`, `BFDJacket_SO`, `BFDShoes_SO`, `BFDHat_SO`, `BFDGlasses_SO`
-- Pattern: Each subclass owns SerializedDictionary<BodyType, List<ClothLayerData>> for body-type-specific rendering
-- Bundle path stored in SO for lazy loading
+**IBFDClothingHandler / IBFDClothingData:**
+- Purpose: Decouple customization logic access from BFDClothingHandler singleton
+- Examples: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Infrastructure/Interfaces/IBFDClothingHandler.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Infrastructure/Interfaces/IBFDClothingData.cs`
+- Pattern: Dual interface (handler for behavior, data for read-only state)
 
-**ClothLayerData Structure:**
-- Purpose: Define multi-layer appearance for single wearable (base, pattern, shadow, highlight)
-- Used by: BFDTop_SO, BFDBottom_SO, BFDJacket_SO for complex rendering
-- Each layer has: texture path, color, body layer type (torso, arm, forearm, etc.)
+**IBFDCharacter:**
+- Purpose: Abstract character reference for DI injection, prevents MonoBehaviour singleton coupling
+- Examples: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Infrastructure/Interfaces/IBFDCharacter.cs`
+- Pattern: Interface over MonoBehaviour with Unity null check gotcha (must cast: `ch is UnityEngine.Object obj && obj != null`)
 
-**BFDGameDataSO:**
-- Purpose: Central game configuration containing character profiles and prefabs
-- Contains: CharacterClass[] array mapping (ethnicity, body type) → BFDBarbieProfileSO
-- Used by: BFDCharacter for character instantiation
+**BFDWearableBaseSO (abstract ScriptableObject):**
+- Purpose: Base class for all clothing items, defines multi-layer rendering via ClothLayerData[]
+- Examples: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/SO/BFDWearableBaseSO.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/SO/Cloths/BFDTop_SO.cs`
+- Pattern: Template method with virtual LoadAssetsFromPath() for lazy bundle loading
 
-**BFDClothingDataSO:**
-- Purpose: Aggregates themed wearable collections
-- Contains: ClothingData[] array per theme with SerializedDictionary<CustomizableItemsEnum, BFDWearableBaseSO[]>
-- Also holds: Offset dictionaries per body type for layer positioning
+**BFDGameEvents (static event hub):**
+- Purpose: Zero-allocation, type-safe pub/sub for audio, VFX, gameplay events
+- Examples: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Infrastructure/Events/BFDGameEvents.cs`
+- Pattern: Static C# events with Raise* helper methods, auto-reset on domain reload
 
-**BFDCharacter Singleton:**
-- Purpose: Maintain active character instance and current clothing state
-- State: crrTop_SO, crrBottom_SO, crrJacket_SO, pattern selections via SerializedDictionary
-- Coordinates: sprite swapping, texture loading, appearance updates
+**VContainer LifetimeScopes:**
+- Purpose: Hierarchical DI scopes (project-lifetime DDO, scene-lifetime)
+- Examples: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Infrastructure/DI/BFDProjectScope.cs` (DDO), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Infrastructure/DI/BFDGamePlayScope.cs` (scene)
+- Pattern: BFDProjectScope is DontDestroyOnLoad, scene scopes use `FindObjectOfType<BFDProjectScope>()` for runtime parent resolution
 
 ## Entry Points
 
-**Home Scene (`BFDConstants.Scene_Home`):**
-- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Home.cs`
-- Triggers: Application startup (after splash)
-- Responsibilities: Language/theme selection UI, fonts bundle loading, transition to Ethnicity selection
+**Splash Scene (BarbieFashionDesigner.unity):**
+- Location: `Assets/Scenes/BarbieFashionDesigner.unity`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDSplashScript.cs`
+- Triggers: App launch, BFDProjectScope.Awake() initializes DDO services
+- Responsibilities: Asset bundle loading (theme/locale/paid), migration from PlayerPrefs to JSON, language/theme setup, batch persistence flush, transition to Ethnicity scene
 
-**Splash Scene (`BFDConstants.Scene_Splash`):**
-- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDSplashScript.cs`
-- Triggers: First game launch or between scene transitions
-- Responsibilities: Check free/paid user status (Kiddopia), set theme/language, load base asset bundle, 3-second wait before Home
+**GamePlayMain Scene:**
+- Location: `Assets/Scenes/GamePlayMain.unity`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDGameManager.cs`
+- Triggers: After BodyType selection, BFDGamePlayScope.Awake() injects scene managers
+- Responsibilities: Character spawning (BFDGameManager.Start() destroys existing, instantiates new from BFDGameDataSO), UI panel initialization, tutorial orchestration, customization loop, random outfit generation, navigation to Studio
 
-**Asset Bundle Loader (`BFDAssetBundleLoader`):**
-- Location: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDAssetBundleLoader.cs`
-- Triggers: Splash scene initialization
-- Responsibilities: Load barbiefashiondesigner bundle, queue Ethnicity scene, trigger Home load
+**Studio Scene:**
+- Location: `Assets/Scenes/Studio.unity`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDStudioManager.cs`
+- Triggers: Studio button from GamePlayMain, BFDStudioScope.Awake() injects studio managers
+- Responsibilities: Photo capture (RenderTexture → PNG via BFDImageProvider), background switching, sticker overlays, save to scrapbook, return to GamePlayMain
 
-**GamePlayMain Scene (`BFDConstants.Scene_GamePlayMain`):**
-- Location: Managed via BFDClothingHandler and BFDGameManager
-- Triggers: After body type selection
-- Responsibilities: Instantiate character, initialize clothing panels, manage customization interactions
+**Ethnicity/BodyType Scenes:**
+- Location: `Assets/Scenes/Ethnicity.unity`, `Assets/Scenes/BodyType.unity`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDEthnicitySelection.cs`
+- Triggers: Scene load, NO VContainer scope (dual-access fallback only)
+- Responsibilities: Set BFDConstants.CURRENT_ETHNICITY / CURRENT_BODY_TYPE, play selection animations, transition to next scene
+
+**Scrapbook Scene:**
+- Location: `Assets/Scenes/ScrapBook.unity`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDScrapbook.cs`
+- Triggers: Scrapbook button from Home, BFDScrapbookScope.Awake() injects managers
+- Responsibilities: Load saved images from persistentDataPath, display gallery, delete images (immediate persistence flush)
 
 ## Error Handling
 
-**Strategy:** Limited error handling with logging via pblib.PBLogger
+**Strategy:** Defensive null checks with graceful degradation, dual-access fallback for missing DI, Debug.LogWarning for non-critical failures
 
 **Patterns:**
-- Asset bundle failures logged but not explicitly caught (relies on pblib error handling)
-- Missing SOs at runtime would cause NullReferenceException (no null checks before SO access)
-- PlayerPrefs failures wrapped in BFDPlayerPrefManager (pblib wrapping layer)
-- Character instantiation assumes valid BFDGameDataSO configuration (fails if profile not found)
-
-**Testing Mode:** BFDConstants.isTestingMode enables bypass of Ethnicity/BodyType selection for development
+- Dual-access: `_injected != null ? _injected : T.Instance` — if VContainer injection fails, fall back to singleton
+- Interface null check: For destroyed MonoBehaviours behind interfaces, cast before null check: `ch is UnityEngine.Object obj && obj != null`
+- Missing bundle textures: BFDWearableBaseSO.LoadAssetsFromPath() logs warning, continues with null textures (visual glitch, no crash)
+- Config file not found: BFDGameConfig returns default values, logs info message
+- Persistence migration: BFDJsonPersistence auto-migrates on first run if PlayerPrefs data exists, sets flag to prevent re-migration
 
 ## Cross-Cutting Concerns
 
-**Logging:**
-- Framework: pblib.PBLogger for system messages
-- Usage: Bundle loading status, scene transitions, launch count increment
+**Logging:** Unity Debug.Log/LogWarning/LogError, no structured logging framework
 
-**Validation:**
-- Minimal input validation (assumes well-formed SOs and scene configuration)
-- Theme/locale conversion in BFDConstants.SetCurrentTheme() and SetCurrentLanguage() validate against enum
-- Ethnicity/BodyType selection validated against BFDGameDataSO character profiles
+**Validation:** Free/paid content gating via `BFDConstants.isFreeUser` and `BFDItemLockManager.IsItemLocked()`, shows pblib GameInfoPopup for monetization
 
-**Authentication:**
-- Handled via Kiddopia integration in BFDSplashScript (checks User.Instance.IsMember for free/paid)
-- Falls back to BFDConstants.isFreeUser = true in standalone mode
-- Free/paid gating: BFDItemLockManager toggles item lock UI; GameInfoPopup (pblib) shows monetization prompt
+**Authentication:** Kiddopia User.Instance.IsMember (conditional compilation `#if KIDDOPIA`), sets `BFDGameState.IsFreeUser` at splash
 
-**Localization:**
-- Framework: Unity Localization 1.5.4 (configured but minimal usage in code)
-- Per-locale VO bundles: BFDVOManager loads locale-specific audio
-- Language dropdown in Home scene triggers SetLanguage() → BFDConstants.SetCurrentLanguage()
+**Dependency Injection:** VContainer 1.17.0 with hierarchical scopes (BFDProjectScope as DDO parent, BFDGamePlayScope/BFDStudioScope/BFDScrapbookScope as scene children)
 
-**Analytics:**
-- Kiddopia integration: GameInfoPopup.Create() passes gameName for tracking
-- pblib.PBLogger used for diagnostic logging (not formal analytics)
+**Asset Bundle Management:** PBAssetBundleManager (pblib) loads bundles from StreamingAssets, BFDWearableBaseSO lazy-loads textures via stored asset paths
+
+**Localization:** Unity Localization 1.5.4 for UI strings, custom BFDConstants.CustomLocale enum for VO bundle loading
 
 ---
 
-*Architecture analysis: 2026-02-06*
+*Architecture analysis: 2026-02-13*

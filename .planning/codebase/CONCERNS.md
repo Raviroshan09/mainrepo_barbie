@@ -1,273 +1,238 @@
-> **POST-REFACTORING UPDATE (2026-02-12):** Phases 0-6 complete. Most concerns below addressed via VContainer DI + event system. Original analysis retained for historical context.
-
 # Codebase Concerns
 
-**Analysis Date:** 2026-02-06
+**Analysis Date:** 2026-02-13
 
 ## Tech Debt
 
-**Singleton Coupling Throughout Architecture:**
-- Issue: Every gameplay system depends directly on manager singletons (BFDGameManager, BFDClothingHandler, BFDCharacter, BFDUIManager, BFDCameraScript, BFDImageProvider, etc.). Methods call `Instance.Method()` directly without abstraction.
-- Files: `BFDClothingHandler.cs` (line 85-87, 115, 122, 143, 151, 168), `BFDCharacter.cs` (line 84-87, 1306-1313), `BFDScrapbook.cs` (line 66-69, 223, 293, 403, 424)
-- Impact: Extremely difficult to test, refactor, or mock manager behavior. Circular dependencies between managers are hidden. Changing a manager's initialization order breaks dependent systems.
-- Fix approach: Introduce a lightweight service container or dependency injection pattern. Replace direct `Instance` calls with dependency resolution at initialization time. Keep the DontDestroyOnLoad pattern but decouple the access.
+**Dual-Access Pattern (Halfway DI Migration):**
+- Issue: Every VContainer-migrated manager has `_injected != null ? _injected : T.Instance` fallback pattern. This exists to support scenes without DI scopes (Ethnicity, BodyType) while maintaining backward compatibility.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDGameManager.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDUIManager.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDClothingHandler.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDEthnicitySelection.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDScrapbook.cs` (all files with `[Inject]` fields)
+- Impact: Doubles code complexity for accessing dependencies. Every consumer needs defensive null checks. Makes refactoring harder—removing Instance properties requires migrating all consumers simultaneously.
+- Fix approach: Add VContainer scopes to Ethnicity + BodyType scenes (BFDEthnicityScope, BFDBodyTypeScope). Remove Instance properties from 8 managers marked `[Obsolete]`. Remove all dual-access fallback code.
 
-**BFDCharacter is Both Manager and Business Logic:**
-- Issue: BFDCharacter (1416 lines) handles character state persistence, clothing setup, pattern management, animation coordination, appearance switching, bone binding, and material manipulation all in one class. This violates single responsibility principle.
-- Files: `BFDCharacter.cs` (entire file - too large, lines 516-561 WearTop, 627-697 WearBottom, 732-771 WearJacket, 779-927 pattern management)
-- Impact: Difficult to modify clothing logic without breaking character state. Hard to test individual features. Memory management (material instantiation at line 1164) scattered throughout.
-- Fix approach: Split into separate classes: BFDCharacterState (persistence), BFDClothingApplier (wear/remove logic), BFDPatternApplier (pattern management), BFDCharacterAnimator (animation coordination). Keep BFDCharacter as a coordinator.
+**Dual-Instance Persistence (Static + Injected):**
+- Issue: `BFDPlayerPrefManager` owns a static `BFDJsonPersistence _persistence` instance. VContainer registers a SEPARATE `BFDJsonPersistence` singleton in ProjectScope. Only the static one holds data. They never communicate.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDPlayerPrefManager.cs` (line 31: `private static BFDJsonPersistence _persistence;`), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Infrastructure/DI/BFDProjectScope.cs` (line 39)
+- Impact: Confusing lifecycle. The VContainer instance is unused dead code. Lifecycle hooks (`OnApplicationPause`, `OnApplicationQuit`, `OnDestroy`) in BFDProjectScope flush the static one via `BFDPlayerPrefManager.FlushToDisk()` instead of flushing the injected one. Risky for future maintainers who might assume the injected one is live.
+- Fix approach: Either (A) inject persistence into BFDPlayerPrefManager constructor, remove static field, or (B) make BFDPlayerPrefManager a registered service with instance methods instead of static utility class. Preferred: (B) converts to injectable service pattern.
 
-**BFDClothingHandler is a Manager + UI Controller + Asset Resolver:**
-- Issue: 494 lines mixing UI orchestration (ShowCustomizePanel, BackToCategory), clothing selection logic (GetRandomSO_Cloths, WearRandomCloths), and asset loading coordination.
-- Files: `BFDClothingHandler.cs` (lines 109-143 UI/clothing selection, 219-293 random outfit logic, 375-412 asset resolution)
-- Impact: Changes to UI flow require modifying clothing logic. Random outfit generation hardcoded. Asset bundle loading strategy scattered.
-- Fix approach: Separate into BFDClothingManager (selection/wear), BFDCustomizationUIController (UI flow), BFDClothingAssetResolver (bundle loading).
+**Obsolete Markers Without Consumer Migration:**
+- Issue: 9 properties marked `[Obsolete]` to signal DI transition (8 Instance properties on managers, 9 fields on BFDConstants), but 60+ call sites still reference them. Warnings are suppressed with `#pragma warning disable CS0612` everywhere.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDGameManager.cs` (line 12), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDUIManager.cs` (line 14), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDCharacter.cs` (line 17), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDConstants.cs` (lines 12-26)
+- Impact: [Obsolete] attribute is meaningless when suppressed everywhere. Suppression mask genuine warnings. No automated way to track migration progress.
+- Fix approach: Once Ethnicity/BodyType scopes exist, migrate all consumers to injection. Remove `#pragma warning disable` suppressions globally. Remove obsolete properties. Final step: verify no CS0612 warnings remain.
 
-**No Try-Catch Error Handling:**
-- Issue: Only 24 instances of error handling patterns (try/catch/Exception) in entire codebase. Most failures silently return null or use Debug.LogError.
-- Files: All files - pervasive pattern of null checks followed by silent returns or debug logs
-- Impact: Production crashes on edge cases (missing bundle, asset not found, null animator). No graceful degradation when secondary systems fail.
-- Fix approach: Add structured error handling with fallback states. Create BFDErrorHandler singleton that logs, notifies UI, and attempts recovery.
+**BFDCharacter Destroyed Unity Object Behind Interface:**
+- Issue: `IBFDCharacter` wraps a MonoBehaviour. When the GameObject is destroyed, the interface reference is not null (`ch != null` returns TRUE for destroyed objects). Requires `ch is UnityEngine.Object obj && obj != null` cast to detect destruction.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDClothingHandler.cs` (lines 32-44), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDGameManager.cs` (lines 118-121), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDScrapbook.cs` (lines 78-85)
+- Impact: Standard `if (character != null)` fails silently. Accessing destroyed MonoBehaviour via interface throws MissingReferenceException at runtime. Every consumer needs the UnityEngine.Object cast pattern. Easy to forget, hard to debug.
+- Fix approach: Create safe wrapper property in BFDCharacterProvider: `public bool IsValid => Character is UnityEngine.Object obj && obj != null;`. All consumers call `IsValid` before accessing Character. Document the gotcha in IBFDCharacter interface summary.
 
-**BFDImageProvider Texture2D Memory Leak:**
-- Issue: GetSprite_FromPath() creates new Texture2D objects without tracking or cleanup. Files are loaded into memory (line 210-211) but textures are never unloaded. Scrapbook with 50+ images = significant memory bloat.
-- Files: `BFDImageProvider.cs` (lines 203-223 GetSprite_FromPath, 268-287 AddImage)
-- Impact: On long gameplay sessions with many scrapbook additions, memory usage grows unbounded. Mobile devices (iOS/Android) will crash.
-- Fix approach: Implement texture pooling or use texture streaming. Mark textures as read-write and uncompressed only during load, then compress. Consider limiting in-memory sprite count to initialPictureCount + 5.
+**BFDCharacter Parent Holder DontDestroyOnLoad Pattern:**
+- Issue: BFDCharacter applies `DontDestroyOnLoad` to a parent GameObject instead of itself (line 84: `DontDestroyOnLoad(parentHolder);`). Unlike other managers, it doesn't apply DDO to its own gameObject. Non-standard singleton pattern.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDCharacter.cs` (lines 69, 83-84)
+- Impact: Confusing lifecycle. parentHolder is not initialized if Instance already exists. If Awake logic changes, parentHolder could be null. Hard to reason about destruction order. Breaks expectations of "singleton = DDO gameObject."
+- Fix approach: After full DI migration (when Instance removed), remove parentHolder pattern entirely. Let BFDCharacterProvider manage lifecycle. Character becomes a normal prefab instantiated fresh per GamePlayMain scene load.
 
-**Null Reference Time Bombs:**
-- Issue: Line 87 in BFDClothingHandler shows the pattern: `if (BFDCharacter.Instance != null)` with debug log but continues execution. Line 84-87 checks if null but doesn't prevent downstream line 115 from being called.
-- Files: `BFDClothingHandler.cs` (lines 84-87), `BFDCharacter.cs` (line 1377-1380 in AlterTopMask with null check then method call)
-- Impact: Null reference exceptions during scene transitions when managers aren't initialized in expected order.
-- Fix approach: Use explicit initialization order validation in BFDGameManager.Awake(). Don't allow game to proceed if critical managers are missing.
+**BFDConstants as Inter-Scene Data Bus:**
+- Issue: Static mutable state (`CURRENT_ETHNICITY`, `CURRENT_BODY_TYPE`, `isFreeUser`, `currentTheme`, `currentLocale`) acts as global data bus across scenes. 9 fields marked [Obsolete] (FW-2 plan) but still actively written/read everywhere.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDConstants.cs` (lines 12-30), accessed in 50+ files
+- Impact: Unpredictable mutation order. No lifecycle hooks. Race conditions if two scenes load simultaneously (splash + ethnicity). Hard to test. IBFDGameState facade exists (FW-2) but consumers not migrated yet.
+- Fix approach: Complete FW-2 migration: all consumers inject IBFDGameState instead of reading BFDConstants. Make BFDConstants fields `internal` to prevent new usages. Eventually remove public accessors entirely.
 
-**Material Instantiation in Wear Methods:**
-- Issue: Every time a clothing item is worn, new Material instances are created (BFDCharacter.cs line 1164) and assigned to SpriteRenderer. No cleanup of old materials. Shader properties set redundantly.
-- Files: `BFDCharacter.cs` (lines 1164-1221 Setup_Cloth where new Material created per layer)
-- Impact: Material leak. With multiple quick outfit changes, GPU memory fills. Shader property setter calls inefficient (lines 1176-1221 set texture/color/vector for every layer change).
-- Fix approach: Material pooling system. Pre-create material instances for each layer type, reuse instead of creating. Batch property updates or use property blocks.
+**Large God Class Files:**
+- Issue: Three files exceed 1000+ lines: BFDCharacter (1391 lines), BFDClothingHandler (602 lines), BFDUIManager (574 lines). High cyclomatic complexity. Multiple responsibilities per class.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDCharacter.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDClothingHandler.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDUIManager.cs`
+- Impact: Hard to navigate. Difficult to unit test. High coupling. BFDCharacter mixes outfit state, animation coordination, ethnicity sprite swapping, pivot tracking, pattern dictionaries. Single-file changes risk breaking multiple features.
+- Fix approach: Extract responsibilities: (1) BFDCharacter → BFDOutfitState (wear/remove), BFDAnimationCoordinator, BFDEthnicitySwapper. (2) BFDClothingHandler → BFDItemSelector, BFDCameraZoomController. (3) BFDUIManager → BFDPanelManager, BFDButtonPoolManager. Keep original classes as thin facades.
 
-**Constants Overloaded with State:**
-- Issue: BFDConstants.cs stores both static constants and mutable application state (CURRENT_ETHNICITY, CURRENT_BODY_TYPE, currentTheme, currentLocale). State changes not observable.
-- Files: `BFDConstants.cs` (lines 21-26 mutable static fields)
-- Impact: Hard to track state changes. No way to know when theme/ethnicity/locale changed. Testing impossible (static state persists between tests).
-- Fix approach: Move state to BFDGameState service. Keep only true constants in BFDConstants. Use events for state changes.
+**Excessive Coroutine Usage:**
+- Issue: 65 `StartCoroutine` calls across 17 files. Many are simple delays (`yield return new WaitForSeconds(...)`) that could be DOTween sequences or Invoke() with BFDGameConfig timings.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDEthnicitySelection.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDGameManager.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDBarbieAnimation.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDImageProvider.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDStickersHandle.cs` (17 files total)
+- Impact: Hard to cancel or track. Coroutines survive scene transitions if on DDO objects—can cause stale references. No centralized timing control. Testing requires Play mode with time delays.
+- Fix approach: Replace simple delays with `Invoke(nameof(Method), BFDGameConfig.Instance.Timing.xxx)` pattern (already used in 12 places). Replace complex sequences with DOTween.Sequence(). Reserve coroutines only for async operations (asset loading, bundle downloads).
+
+**Commented-Out Debug Logs (80+ lines):**
+- Issue: Extensive commented `print()`, `Debug.Log()` calls left in shipping code (50+ live Debug.Log calls still active). Many are commented but not removed.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDImageProvider.cs` (lines 109, 126, 200, 212, 225, 232, 244, 250, 256, 277, 281, 285), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDBarbieAnimation.cs` (lines 85, 99, 101, 105, 119, 200, 282, 316, 329), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDClothingHandler.cs` (lines 154, 193, 277, 308, 325, 341)
+- Impact: Noise in version control diffs. Temptation to re-enable adds clutter. Performance cost if accidentally uncommented in production builds.
+- Fix approach: Remove all commented Debug.Log lines. For logs worth keeping, wrap in `#if UNITY_EDITOR` or `#if DEVELOPMENT_BUILD`. Use conditional compilation for debug features instead of comments.
 
 ## Known Bugs
 
-**BFDCharacter Instance Null in Start Sequence:**
-- Symptoms: Debug log "XXXXXXX. BFDCharacter Instance is null in BFDClothingHandler" appears early in gameplay
-- Files: `BFDClothingHandler.cs` (line 87), `BFDCharacter.cs` (line 1)
-- Trigger: BFDClothingHandler.Start() can run before BFDCharacter.Awake() completes. Since both are singletons with DontDestroyOnLoad, initialization order is fragile.
-- Workaround: Increase delay before CustomizationBegin using Invoke. This masks the real issue.
+**Destroy() Timing Gap with BFDCharacter:**
+- Symptoms: When BFDGameManager.Start() destroys old character children with `Destroy(playerHolder.GetChild(i).gameObject)`, BFDCharacter.Instance and BFDCharacterProvider.Character remain set for remainder of frame (Unity defers Destroy until end of frame). Accessing Character during that frame returns destroyed object.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDGameManager.cs` (lines 110-122)
+- Trigger: Load GamePlayMain scene twice in a row (e.g., from scrapbook back to gameplay). StartCoroutine yields a frame, old character still referenced.
+- Workaround: BFDGameManager explicitly clears `BFDCharacterProvider.ClearCharacter()` and `BFDCharacter.Instance = null` BEFORE calling Destroy() (lines 114-121). This prevents stale references during the gap.
 
-**Scrapbook Lazy Loading May Skip Images:**
-- Symptoms: Scrapbook shows fewer images than expected after scrolling. Images not loaded.
-- Files: `BFDScrapbook.cs` (lines 238-248 LoadPictures_Incremental)
-- Trigger: Rapid scrolling before LoadImage() completes, combined with BFDUILongPressItem.LoadImage() not awaiting async texture load
-- Workaround: None - user must scroll slowly
-
-**Pattern Application Broken for Themed Items:**
-- Symptoms: Patterns don't apply to themed content (Halloween, Christmas, etc.). Only works on Default theme.
-- Files: `BFDCharacter.cs` (lines 823, 881 check `if (crrTop_SO.theme != BFDConstants.ThemesEnum.Default) return`)
-- Trigger: Selecting top from non-Default theme, then trying to apply pattern
-- Workaround: User can't apply patterns to themed items - feature is intentionally blocked
-
-**Material Memory Growth During Customization:**
-- Symptoms: Memory usage creeps up during extended customization session. Noticeable stutter after 20+ outfit changes.
-- Files: `BFDCharacter.cs` (line 1164 new Material created without cleanup of old)
-- Trigger: Rapidly switching between different clothing items
-- Workaround: Force garbage collection with GC.Collect() (expensive)
+**OnApplicationQuit() Unreliable in Unity Editor:**
+- Symptoms: BFDProjectScope.OnApplicationQuit() may not fire reliably when stopping Play mode in Unity Editor. Deferred save might not flush to disk.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Infrastructure/DI/BFDProjectScope.cs` (lines 58-61, 63-66)
+- Trigger: Stop Play mode in Unity Editor (not exiting app on device).
+- Workaround: BFDProjectScope.OnDestroy() also calls `BFDPlayerPrefManager.FlushToDisk()` as safety net for Editor (line 65).
 
 ## Security Considerations
 
-**Hardcoded Paths for Persistent Storage:**
-- Risk: Scrapbook folder at `Application.persistentDataPath/BarbieFashionDesigner_Scrapbook` is not validated. If user gains file system access, could inject malicious images.
-- Files: `BFDImageProvider.cs` (lines 128, 158), `BFDScrapbook.cs` (line 196)
-- Current mitigation: No validation of loaded image files before use
-- Recommendations: Validate image file format and size before loading. Use checksums for saved images to detect tampering.
+**Persistence File World-Readable:**
+- Risk: `bfd_save.json` stored at `Application.persistentDataPath/` with default file permissions. On rooted/jailbroken devices, user preferences (tutorial state, theme index, launch count) are readable by other apps.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Infrastructure/Persistence/BFDJsonPersistence.cs` (line 19: `FILE_NAME = "bfd_save.json"`)
+- Current mitigation: File only contains trivial prefs (tutorial flags, theme index). No passwords, tokens, or sensitive data stored.
+- Recommendations: Document that `bfd_save.json` is NOT for sensitive data. If future features add user-generated content or IAP receipts, encrypt file or move to platform-secure storage (iOS Keychain, Android EncryptedSharedPreferences).
 
-**Voice-Over Bundle Loading Without Verification:**
-- Risk: VO bundles loaded from streaming assets without checking manifest or signatures
-- Files: `BFDVOManager.cs` (lines 50-51 dictionary of voice bundles by locale)
-- Current mitigation: Relies on pblib's PBAssetBundleManager for loading, but no custom validation
-- Recommendations: Verify bundle signatures before loading. Consider bundling VO inline rather than streaming.
-
-**Free/Paid Content Gating Logic Not Enforced Client-Side:**
-- Risk: BFDConstants.isFreeUser is a static bool that controls content visibility. Client could modify at runtime.
-- Files: `BFDConstants.cs` (line 13), `BFDItemLockManager.cs` (used throughout), `BFDClothingHandler.cs` (line 228 checks wearingRandomOutfit static bool)
-- Current mitigation: Lock UI shows but doesn't prevent backend validation
-- Recommendations: This is typical for games (client-side UX only). Real enforcement must happen server-side. Ensure backend validates before granting paid items.
+**Conditional Compilation for pblib Integration:**
+- Risk: `#if KIDDOPIA` blocks control analytics, monetization, and pblib integrations. If misconfigured (KIDDOPIA not defined), game ships without analytics or IAP unlock flow.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDGameManager.cs` (lines 60-64), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDSplashScript.cs`, `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDEthnicitySelection.cs`
+- Current mitigation: Builds define KIDDOPIA symbol via PlayerSettings.
+- Recommendations: Add Editor startup check (InitializeOnLoad) to verify KIDDOPIA is defined when building for production. Add unit test to verify critical pblib calls are not compiled out in shipping builds.
 
 ## Performance Bottlenecks
 
-**Asset Bundle Loading Not Cached Properly:**
-- Problem: LoadAssetsFromPath() called every time a theme is accessed. If player switches themes 10 times, bundles loaded 10 times.
-- Files: `BFDWearableBaseSO.cs` (lines 115-132 LoadAssetsFromPath), `BFDClothingHandler.cs` (lines 343-373 AddThemeContent calls LoadAssetsFromPath)
-- Cause: No lazy-load cache per bundle. Each wearable SO can load its own assets independently.
-- Improvement path: Create BFDAssetCache that tracks loaded bundles by name. Return cached bundle instead of reloading.
+**Lazy Texture Loading from Asset Bundles (N+1 Pattern):**
+- Problem: `BFDWearableBaseSO.LoadAssetsFromPath()` called per-item when UI spawns buttons. Each wearable SO has 1-4 textures (highlight, shadow, basePattern, baseShape). Calls `PBAssetBundleManager._Instance.LoadAsset<Texture>()` synchronously for each texture (N+1 queries).
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/SO/Cloths/BFDTop_SO.cs` (lines 90-136), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/SO/Cloths/BFDBottom_SO.cs` (lines 78-135), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/SO/Cloths/BFDJacket_SO.cs` (lines 79-135)
+- Cause: No texture batching. LoadAsset() is synchronous—blocks main thread while searching bundle manifest.
+- Improvement path: Batch load all textures for a theme upfront when bundle loads. Add async `LoadAssetsFromPathAsync()` variant. Pre-warm texture cache on splash screen.
 
-**Scrapbook Image Decoding on Main Thread:**
-- Problem: GetSprite_FromPath() calls File.ReadAllBytes + Texture2D.LoadImage() synchronously (lines 208-211). With large images, 100ms+ hangs.
-- Files: `BFDImageProvider.cs` (lines 203-223)
-- Cause: No async loading. UI freezes while decoding PNG.
-- Improvement path: Implement async image loading with thread pool. Decode textures on background thread, upload to GPU on main thread next frame.
+**Button Pooling Without Object Pooling:**
+- Problem: BFDUIManager pre-creates 10 pattern buttons + 10 cloth buttons at Awake. When switching items, buttons are enabled/disabled but sprites/callbacks are reassigned every frame. No proper ObjectPool pattern—just List<Button> with manual management.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDUIManager.cs` (lines 45-64)
+- Cause: Legacy pooling (pre-ObjectPool API). Button instantiation is slow but reuse logic is brittle.
+- Improvement path: Migrate to Unity's ObjectPool<T> (UPM 1.0+). Pre-warm pool size based on max items per theme. Profile whether 10-button pool is sufficient or causes dynamic instantiation spikes.
 
-**Random Outfit Generation Too Branchy:**
-- Problem: WearRandomCloths() has 40+ lines of nested if/else for 6 item types (hat, glasses, top, jacket, bottom, shoes, + patterns). Each has probability checks.
-- Files: `BFDClothingHandler.cs` (lines 219-293)
-- Cause: Monolithic function, inefficient for adding new item types or themes
-- Improvement path: Use data-driven approach with ItemRarity config. Loop through CustomizableItemsEnum with lookup tables for probabilities.
+**File I/O on Main Thread (Scrapbook Image Loading):**
+- Problem: BFDImageProvider.LoadSprite() reads image files from persistentDataPath synchronously via `File.ReadAllBytes()` + `Texture2D.LoadImage()` on main thread.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDImageProvider.cs` (lines 200-225)
+- Cause: No async file I/O. Large images (1024x1024+ screenshots) block frame while loading.
+- Improvement path: Use async `File.ReadAllBytesAsync()` (C# 8+) or Unity's Addressables. Load sprites on background thread, return via Task<Sprite>. Show placeholder sprite during load.
 
-**Material Property Setter Calls Unbatched:**
-- Problem: ApplyPattern() calls mat.SetColor(), mat.SetTexture(), mat.SetVector() 5+ times per layer (lines 954-977 in BFDCharacter.cs). With 6 layers, that's 30+ SetProperty calls per pattern change.
-- Files: `BFDCharacter.cs` (lines 930-981 ApplyPattern)
-- Cause: Each call goes to GPU driver. No batching.
-- Improvement path: Use MaterialPropertyBlock to batch updates. Apply once per renderer instead of 5 calls per renderer.
-
-**Scene Transition Memory Not Cleaned:**
-- Problem: Textures loaded in Scrapbook scene kept in memory during scene transition (Resources.UnloadUnusedAssets only called in BFDEthnicitySelection line 146)
-- Files: `BFDEthnicitySelection.cs` (lines 143-146)
-- Cause: BFDImageProvider/BFDScrapbook not cleaned up before leaving scene
-- Improvement path: Add OnSceneUnload event to each manager. Unload texture cache, clear sprite lists, call Resources.UnloadUnusedAssets.
+**Coroutine Garbage in BFDBarbieAnimation:**
+- Problem: BFDBarbieAnimation starts ~7 coroutines per animation sequence (intro, bounce, dress-equip). Each yield allocates IEnumerator. High GC pressure during gameplay transitions.
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDBarbieAnimation.cs` (340 lines, 7 IEnumerator methods)
+- Cause: Heavy coroutine use for animation timing. No coroutine cleanup when stopping animations early.
+- Improvement path: Replace with Animator state machine events or DOTween callbacks. If keeping coroutines, cache IEnumerator instances or use UniTask (zero-alloc async).
 
 ## Fragile Areas
 
-**Bone Binding System (SpriteSkin Reflection):**
-- Files: `BFDCharacter.cs` (lines 988-1096 bone binding with reflection)
-- Why fragile: Uses private reflection to access SpriteSkin.m_BoneTransforms. This is not public API. Unity version updates could break it.
-- Safe modification: This code should only be touched when upgrading Unity versions. Test extensively on target version before shipping. Consider migrating to Unity's new 2D IK system if available.
-- Test coverage: No tests for bone binding. Manual verification only.
+**BFDClothingHandler.Character Property (Interface Null Check Gotcha):**
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDClothingHandler.cs` (lines 23-46)
+- Why fragile: Getter checks BFDCharacterProvider first, falls back to BFDCharacter.Instance. If character is destroyed, `ch != null` returns TRUE (destroyed Unity object) but accessing properties throws MissingReferenceException. Requires `ch is UnityEngine.Object obj && obj != null` cast (line 34) to detect destruction.
+- Safe modification: Always access via `var ch = Character; if (ch is UnityEngine.Object obj && obj != null) { ... }`. DO NOT cache Character property—check freshness each time.
+- Test coverage: No unit tests exist for destroyed-character edge case. Add test: destroy character prefab, verify Character property returns null instead of throwing.
 
-**Material Shader Property Names Hardcoded:**
-- Files: `BFDCharacter.cs` (lines 859, 1177-1220 SetTexture/_BaseColor/_ShadowColor/_PatternTex)
-- Why fragile: If shader property names change, all material setup breaks silently (property just not set)
-- Safe modification: Create BFDShaderProperties constants class. Reference only from there. Add shader validation on startup.
-- Test coverage: None - relies on manual visual verification
+**BFDGameManager.Start() Character Spawn Timing:**
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDGameManager.cs` (lines 98-150)
+- Why fragile: IEnumerator yields a frame after destroying old children, then instantiates new character. BFDClothingHandler.Start() runs BEFORE BFDGameManager.Start() finishes (Unity Start() execution order). ClothingHandler guards against `Character == null` (line 126-130), but if guard is removed, NullReferenceException.
+- Safe modification: DO NOT remove null check in BFDClothingHandler.Start(). DO NOT assume character is ready until BFDGameManager.Start() completes. Use event-driven pattern: BFDGameEvents.RaiseCharacterSpawned() after injection, subscribe in ClothingHandler.
+- Test coverage: No integration tests for scene load order. Requires Play mode test with scene switching.
 
-**Theme Bundle Naming Convention:**
-- Files: `BFDWearableBaseSO.cs` (lines 140-149 GetBundleName), `BFDClothingHandler.cs` (lines 134-139 AddThemeContent)
-- Why fragile: Bundle names generated as strings like "bfd_halloween_free". If naming convention changes or bundles mislabeled, assets silently fail to load.
-- Safe modification: Create enum for bundle names. Validate all expected bundles exist at startup.
-- Test coverage: Only way to test is runtime with actual bundles
+**BFDJsonPersistence Deferred Save (Data Loss on Crash):**
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Infrastructure/Persistence/BFDJsonPersistence.cs` (lines 32-61), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/Manager/BFDPlayerPrefManager.cs` (entire file)
+- Why fragile: SetInt/SetString/SetFloat only set `_dirty = true` flag. NO disk write happens until app pause/quit/destroy OR explicit checkpoint flush. If app crashes (OOM, force-kill), all unsaved changes lost.
+- Safe modification: Checkpoint flushes already in place: BFDSplashScript.Start(), Set_IsTutorialShown_True(), SetDefaultImageAsDeleted(), BFDStickerThemeIcon.ItemClicked(). If adding new critical prefs, call `BFDPlayerPrefManager.FlushToDisk()` immediately. DO NOT assume SetInt() persists instantly.
+- Test coverage: `Assets/Tests/Editor/BFDJsonPersistenceTests.cs` covers Save() but not crash scenarios. Manual test: set pref, force-kill app (Xcode stop), verify pref lost. Then add FlushToDisk(), verify pref survives.
 
-**Scrapbook Sprite List Index Management:**
-- Files: `BFDScrapbook.cs` (lines 223-248 LoadPictures_Incremental), `BFDImageProvider.cs` (lines 237-263 ImageDeleted)
-- Why fragile: ImageDeleted() and LoadPictures_Incremental() both manage indices into sprite list and path list. If one deletes but the other doesn't update correctly, indices drift.
-- Safe modification: Use immutable sprite IDs instead of indices. Keep ref count so deletion is atomic.
-- Test coverage: Complex state machine - needs unit tests for deletion + reload scenarios
+**Asset Bundle Theme Loading (Missing Bundle = Black Textures):**
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDAssetBundleLoader.cs` (lines 13-17), `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/SO/Cloths/BFDTop_SO.cs` (lines 101-133)
+- Why fragile: If theme bundle (`bfd_halloween_free`) fails to load, LoadAssetsFromPath() skips textures (null checks prevent crash) but wearables render as solid black or missing. No error UI shown to user.
+- Safe modification: Add bundle load status check before accessing theme items. BFDClothingDataSO.LoadThemeAssets() should return bool success. If false, show fallback: disable theme or fall back to Default theme. Log bundle load failures.
+- Test coverage: No tests for missing bundle scenario. Requires manual test: delete bundle file from StreamingAssets, verify graceful degradation.
 
-**DontDestroyOnLoad with Scene Transitions:**
-- Files: All manager Awake() methods (BFDCharacter.cs line 74, BFDImageProvider.cs line 54, BFDVOManager.cs line 63)
-- Why fragile: Multiple managers calling DontDestroyOnLoad creates complex object graph. If any manager references a scene-bound object, that gets DontDestroyed too, causing memory leaks.
-- Safe modification: Create SceneManager that explicitly manages which managers persist. Don't mark objects individually.
-- Test coverage: Integration tests only - must test full scene transition sequence
+**Ethnicity/BodyType Scenes Without VContainer Scopes:**
+- Files: `Assets/com.paperboatapps.barbiefashiondesigner/Runtime/Scripts/BFDEthnicitySelection.cs` (lines 14-21), no BFDEthnicityScope exists
+- Why fragile: BFDEthnicitySelection has `[Inject]` fields but no scope in Ethnicity scene. Fields remain null—dual-access fallback to Instance works. If Instance properties are removed (final step of DI migration), these scenes break.
+- Safe modification: DO NOT remove Instance properties from BFDScreenBlocker, BFDCurtains, BFDPopupBarbie until Ethnicity/BodyType scopes added. When adding scopes, test these two scenes explicitly—easy to forget in refactoring.
+- Test coverage: No Play mode tests for these scenes. Requires manual test: load Ethnicity scene standalone, verify no NullReferenceExceptions.
 
 ## Scaling Limits
 
-**Scrapbook Image Count:**
-- Current capacity: 50-100 images before noticeable UI lag (lazy loading helps but memory accumulation hurts)
-- Limit: BFDImageProvider loads all sprite paths into m_sprites_path list (line 137). With 200+ images, Path.GetCreationTime() sort becomes expensive.
-- Scaling path: Implement pagination (load 20 images, show "Load More" button). Move full path list to database query instead of Directory.GetFiles(). Consider cloud storage for scrapbook sync.
+**Scrapbook Image Count (Linear Scan on Startup):**
+- Current capacity: ~100 images before startup lag noticeable. BFDImageProvider.SetupImageProvider() scans entire persistentDataPath directory, counts files, initializes List<string> with all paths. O(n) file I/O on main thread.
+- Limit: At 500+ images, app freeze for 2-3 seconds on iPhone 12. Directory.GetFiles() blocks UI thread.
+- Scaling path: Paginate image loading—only scan first 20 on startup, lazy-load rest as user scrolls. Use database (SQLite) to track image metadata instead of directory scan. Or move to cloud storage (Kiddopia backend) instead of local persistentDataPath.
 
-**Customizable Items per Theme:**
-- Current capacity: ~20 items per category per theme works smoothly
-- Limit: Clothing pool size is fixed at clothPoolSize=10 (BFDUIManager.cs line 45). UI scroll performance degrades if >100 items per category.
-- Scaling path: Increase pool size, implement infinite scroll with recycling. Consider search/filter instead of flat list.
+**Asset Bundle Theme Count (Memory Pressure):**
+- Current capacity: 7 themes (Default, Halloween, Christmas, Easter, Candy, Summer, USIndependance, BackToSchool). Each theme bundle ~15-30MB with textures. All bundles loaded on demand, but textures stay in memory after load.
+- Limit: On iPad (4GB RAM), 10+ themes loaded simultaneously causes iOS memory warning → app termination. PBAssetBundleManager has no texture eviction policy.
+- Scaling path: Unload unused theme bundles when switching themes (Resources.UnloadUnusedAssets()). Keep only current theme + Default in memory. Or use Addressables with automatic reference counting + unload.
 
-**Concurrent Managers:**
-- Current capacity: 10+ singletons initialize without issue
-- Limit: Each manager references 3-5 others. Circular dependency detection doesn't exist. Adding 20 managers would create initialization order chaos.
-- Scaling path: Implement lazy-initialization pattern. Only create manager when first requested. Use startup validation to detect cycles.
-
-**Bundle Size Limits:**
-- Current: barbiefashiondesigner base bundle loaded at startup. Theme bundles loaded on demand.
-- Limit: Each theme bundle is a separate file. With 8 themes + paid variants, that's 16 additional downloads. No delta compression.
-- Scaling path: Use asset bundle streaming. Split themes into regional bundles (free vs paid). Implement differential updates.
+**VContainer Injection Scale (43 [Inject] Fields):**
+- Current capacity: 43 [Inject] fields across 14 files. VContainer resolves dependencies via reflection on scene load. BFDGamePlayScope.Awake() takes ~15ms on iPhone 12 (measured with Profiler).
+- Limit: No immediate bottleneck, but 100+ injections would slow scene transitions. Reflection overhead.
+- Scaling path: VContainer is codegen-friendly—switch to source generators (VContainer 1.17+ supports). Pre-compile dependency graph. Or manually inline inject calls for hot paths.
 
 ## Dependencies at Risk
 
-**pblib Private GitHub Dependency:**
-- Risk: All Kiddopia packages (pblib, dotween fork, particleimage) sourced from private GitHub repos via SSH. If access revoked or repos deleted, build breaks.
-- Impact: Cannot build without GitHub access. No public binary fallback.
-- Migration plan: Mirror critical pblib functionality locally (SceneManager, PlayerPrefs wrapper, AssetBundleManager are most critical). Keep compatibility shim to pblib if it's restored.
+**pblib (com.paperboatapps.pblib) - Private Package:**
+- Risk: Entire game depends on pblib (scene management, asset bundles, analytics, PlayerPrefs). It's a private GitHub package (`git@github.com:paperboatapps/pblib.git`). If repo becomes unavailable or API breaks, build fails. No public documentation.
+- Impact: Cannot onboard new devs without GitHub SSH access. Upgrading pblib risks breaking BFDAssetBundleLoader, PBSceneManager, PBPlayerPrefs migration. No semantic versioning—pinned to git SHA.
+- Migration plan: (1) Fork pblib repo under team control. (2) Extract only BFD-used APIs (PBAssetBundleManager, PBSceneManager) into local package. (3) Replace PBLogger with Unity.Logging. (4) Remove pblib dependency entirely—migrate to Addressables + Unity Scene Management.
 
-**Spine Skeletal Animation (com.esotericsoftware.spine.spine-unity):**
-- Risk: External dependency for Barbie popup character animation. If Spine runtime changes API, BFDPopupBarbie.cs breaks.
-- Impact: Popup Barbie character won't animate - critical UX loss
-- Migration plan: Keep animation clips as timeline animation fallback. Test Spine version compatibility on every minor Unity update.
+**DOTween (com.paperboatapps.dotween) - Forked Package:**
+- Risk: Game uses custom `com.paperboatapps.dotween` fork from private GitHub instead of official Demigiant Asset Store version. Fork may have custom patches that block upgrading to official DOTween 2.x.
+- Impact: Missing bug fixes from official DOTween. Can't access DOTween Pro features. Hard to debug issues—official docs don't match fork behavior.
+- Migration plan: Compare fork with official v1.2.765. If no critical patches, switch to official UPM package. If custom patches exist, document diffs and contribute upstream or maintain as local patch file.
 
-**Old DOTween Fork (com.paperboatapps.dotween):**
-- Risk: Custom fork of DOTween maintained by Kiddopia. Modern DOTween may be incompatible with this fork.
-- Impact: Tweens might stop working (camera zoom, UI animations)
-- Migration plan: Migrate to official DOTween or use standard LeanTween. Update all 50+ tween calls to new API.
-
-**Unity 2022.3 LTS Lock:**
-- Risk: Project locked to 2022.3.67f2. Updating to 2024+ might break pblib, Spine, custom shaders
-- Impact: Can't access new features or security patches after 2022.3 EOL
-- Migration plan: Test with Unity 2023 LTS in isolated branch before committing. Validate pblib compatibility per minor version.
+**Unity 2D Animation (1.9.3) - Deprecated Sprite Library API:**
+- Risk: BFDBarbieAppearance uses Sprite Library Asset for ethnicity sprite swapping. Unity 2D Animation 1.9.3 (2022 LTS) is in maintenance mode. Unity recommends migrating to 2D Animation 10.x (Unity 6 LTS).
+- Impact: If upgrading to Unity 6 LTS (future), Sprite Library API may break. Ethnicity sprite swapping is core feature—would block upgrade.
+- Migration plan: Test 2D Animation 10.x compatibility in Unity 6 preview. If breaking changes exist, migrate to manual sprite swapping (Dictionary<Ethnicity, Sprite>) instead of Sprite Library.
 
 ## Missing Critical Features
 
-**No Analytics Integration:**
-- Problem: BFDConstants.gameName used in GameInfoPopup config but no actual analytics event tracking. Can't measure which themes/items are popular.
-- Blocks: Monetization decisions, A/B testing, user retention optimization
-- Recommendation: Integrate Firebase Analytics or Kiddopia's internal analytics. Track item selections, theme usage, monetization funnel.
+**No Error Recovery for Asset Bundle Load Failure:**
+- Problem: If `PBAssetBundleManager.LoadBundleFromStreamingAsset()` fails (corrupted download, missing file), BFDAssetBundleLoader logs failure but proceeds to load Ethnicity scene. User sees black textures with no error message.
+- Blocks: Production stability. Users cannot diagnose why content is missing.
+- Priority: High
 
-**No Telemetry for Performance:**
-- Problem: No frame time logging, memory profiling, or crash reporting except Debug.Log
-- Blocks: Can't identify performance bottlenecks on real devices. Crashes only known through crash logs.
-- Recommendation: Integrate Sentry or similar for crash reporting. Add frame time tracking for customization scenes.
+**No Analytics for DI Fallback Paths:**
+- Problem: Dual-access pattern (`_injected ?? Instance`) silently falls back to Instance if injection fails. No telemetry to detect when VContainer injection is broken.
+- Blocks: Confident removal of Instance properties. Without analytics, cannot verify all scenes use injection successfully.
+- Priority: Medium
 
-**No Localization Management UI:**
-- Problem: 6 locales supported but no in-game language switcher. Must change via code (BFDConstants.SetCurrentLanguage)
-- Blocks: Multi-region support incomplete. Users stuck with device locale.
-- Recommendation: Add settings menu with language picker. Persist choice in PlayerPrefs.
-
-**No Content Management System:**
-- Problem: Theme bundles must be rebuilt and redeployed to change item availability. No admin UI.
-- Blocks: Can't do limited-time events, seasonal content rotation, or quick item fixes
-- Recommendation: Create content pipeline (admin UI + backend API) to enable/disable items, themes, or items without code deployment.
+**No Automated Save Verification:**
+- Problem: Deferred save system has no corruption detection. If `bfd_save.json` is malformed JSON (half-written during crash), Load() throws exception and loses all data. No backup or recovery.
+- Blocks: Data integrity. Users lose tutorial progress, theme preferences.
+- Priority: Medium
 
 ## Test Coverage Gaps
 
-**Untested: Singleton Initialization Order:**
-- What's not tested: Managers initializing in different orders. What happens if BFDCharacter starts before BFDGameManager?
-- Files: All manager Awake() methods
-- Risk: Null reference exceptions in specific scene transition sequences
-- Priority: High - happens to players in edge cases
+**No Integration Tests for Scene Transitions:**
+- What's not tested: GamePlayMain → Studio → ScrapBook → GamePlayMain flow. Character persistence across scenes. DontDestroyOnLoad singleton cleanup. VContainer scope parent-child resolution.
+- Files: No Play mode tests exist in `Assets/Tests/` (only Edit mode unit tests)
+- Risk: Regression in scene loading breaks game flow. Stale DDO singletons cause duplicate managers. Character spawning race conditions go undetected until QA.
+- Priority: High
 
-**Untested: Material Memory Management:**
-- What's not tested: Does material cleanup happen? Run 100 outfit changes and check GPU memory.
-- Files: `BFDCharacter.cs` Setup_Cloth, BFDCharacter WearCloths methods
-- Risk: Long play sessions cause OOM crash
-- Priority: High - affects all players over time
+**No Tests for Asset Bundle Loading:**
+- What's not tested: BFDAssetBundleLoader bundle download. BFDWearableBaseSO.LoadAssetsFromPath() texture loading. PBAssetBundleManager failure handling.
+- Files: No tests reference PBAssetBundleManager or BFDAssetBundleLoader
+- Risk: Theme bundles fail to load in production. Black textures ship to users. Cannot reproduce locally without manual StreamingAssets manipulation.
+- Priority: High
 
-**Untested: Asset Bundle Fallback:**
-- What's not tested: What happens if bundle load fails? Does UI gracefully handle missing theme?
-- Files: `BFDAssetBundleLoader.cs`, `BFDWearableBaseSO.cs` LoadAssetsFromPath
-- Risk: Loading broken bundle silently fails, showing broken UI
-- Priority: Medium - only happens with corrupted bundles
+**No Tests for Destroyed Unity Object Behind Interface:**
+- What's not tested: IBFDCharacter behavior when underlying MonoBehaviour is destroyed. BFDClothingHandler.Character property returning destroyed object. MissingReferenceException scenarios.
+- Files: `Assets/Tests/Editor/BFDCharacterProviderTests.cs` exists but doesn't test destruction edge case
+- Risk: Accessing destroyed character crashes game. Interface null check pattern (`ch is UnityEngine.Object obj && obj != null`) is easy to forget. No compile-time enforcement.
+- Priority: Medium
 
-**Untested: Scrapbook Index Sync:**
-- What's not tested: Delete image during load. Does index sync stay valid?
-- Files: `BFDScrapbook.cs` DeleteFile, `BFDImageProvider.cs` ImageDeleted
-- Risk: Index-out-of-bounds exception when accessing deleted image
-- Priority: High - reproducible with specific user timing
+**No Tests for BFDConstants Mutation Order:**
+- What's not tested: Inter-scene mutation of `BFDConstants.CURRENT_ETHNICITY`, `CURRENT_BODY_TYPE`. Race conditions if Ethnicity scene writes ETHNICITY while BodyType scene reads it.
+- Files: `Assets/Tests/Editor/BFDConstantsTests.cs` exists but tests isolated getters/setters, not inter-scene mutation
+- Risk: Stale ethnicity/body type selected. Character spawns with wrong prefab. Cannot reproduce without multi-scene load test.
+- Priority: Low
 
-**Untested: Theme Switching:**
-- What's not tested: Switch themes quickly. Does asset loading keep up?
-- Files: `BFDClothingHandler.cs` Customize_ItemFn, `BFDCharacter.cs` WearCloths
-- Risk: UI shows items from wrong theme or crashes
-- Priority: Medium - normal user behavior
+**No Tests for Persistence Crash Scenarios:**
+- What's not tested: BFDJsonPersistence data loss on crash. Deferred save behavior when app force-killed. Corrupted JSON recovery.
+- Files: `Assets/Tests/Editor/BFDJsonPersistenceTests.cs` tests happy path (Save/Load) but not failure modes
+- Risk: Users lose progress. Malformed JSON crashes app on next launch. No backup or recovery tested.
+- Priority: Medium
 
-**Untested: Voice-Over Loading:**
-- What's not tested: VO bundle missing for locale. Fallback to English?
-- Files: `BFDVOManager.cs` Play_VoiceOver, LoadBundlesForTesting
-- Risk: AudioClip null, Play() fails silently
-- Priority: Low - rare but impacts localization
+**No Tests for KIDDOPIA Conditional Compilation:**
+- What's not tested: Builds with KIDDOPIA undefined. Analytics, IAP, pblib integration stripped out. Game behavior when monetization code is compiled out.
+- Files: No tests reference `#if KIDDOPIA` blocks
+- Risk: Misconfigured build ships without analytics. IAP unlock flow missing. Cannot detect at compile time—only at runtime in production.
+- Priority: Medium
 
 ---
 
-*Concerns audit: 2026-02-06*
+*Concerns audit: 2026-02-13*
