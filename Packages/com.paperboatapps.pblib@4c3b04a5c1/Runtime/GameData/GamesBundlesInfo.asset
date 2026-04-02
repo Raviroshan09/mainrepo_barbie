@@ -1,0 +1,637 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 599967b32cb084c1fb05f2ade04871fe, type: 3}
+  m_Name: GamesBundlesInfo
+  m_EditorClassIdentifier: 
+  gameInfos:
+  - name: JrChef
+    odrTag: 
+    padTag: 
+    assetBundleInfos:
+    - assetBundleName: jrchef_menu
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: common
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: menupanel
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+  - name: MusicTime
+    odrTag: 
+    padTag: musictime
+    assetBundleInfos:
+    - assetBundleName: musictime
+      editorPath: 
+      odrTag: 
+      padTag: musictime
+      isBundled: 0
+    - assetBundleName: musictime_english_spritebundle
+      editorPath: 
+      odrTag: 
+      padTag: musictime
+      isBundled: 0
+    - assetBundleName: musictime_non_english_spritebundle
+      editorPath: 
+      odrTag: 
+      padTag: musictime
+      isBundled: 0
+  - name: LittleReaders
+    odrTag: 
+    padTag: 
+    assetBundleInfos:
+    - assetBundleName: storybook.v1
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+  - name: ColoringPad
+    odrTag: 
+    padTag: 
+    assetBundleInfos:
+    - assetBundleName: coloringpad
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: coloritems
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+  - name: LittleCoders
+    odrTag: 
+    padTag: 
+    assetBundleInfos:
+    - assetBundleName: stemhomescene
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: littlecoders_data
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+  - name: FunnyCammy
+    odrTag: 
+    padTag: funnycammy
+    assetBundleInfos:
+    - assetBundleName: funnycammy
+      editorPath: 
+      odrTag: 
+      padTag: funnycammy
+      isBundled: 0
+    - assetBundleName: christmas_prop
+      editorPath: 
+      odrTag: 
+      padTag: funnycammy
+      isBundled: 0
+  - name: StyleCity
+    odrTag: 
+    padTag: stylecity
+    assetBundleInfos:
+    - assetBundleName: stylecity
+      editorPath: 
+      odrTag: 
+      padTag: stylecity
+      isBundled: 0
+  - name: Kiddkart
+    odrTag: 
+    padTag: 
+    assetBundleInfos:
+    - assetBundleName: kiddkart
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: localized_asset_kiddkart
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: kiddkart_common
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: christmas_data
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+  - name: BalloonPop
+    odrTag: 
+    padTag: balloonpop
+    assetBundleInfos:
+    - assetBundleName: balloonpop.v1
+      editorPath: 
+      odrTag: 
+      padTag: balloonpop
+      isBundled: 0
+  - name: CaptainKiddRush
+    odrTag: 
+    padTag: captainkiddrush
+    assetBundleInfos:
+    - assetBundleName: basketrush
+      editorPath: 
+      odrTag: 
+      padTag: captainkiddrush
+      isBundled: 0
+    - assetBundleName: basketrush_default
+      editorPath: 
+      odrTag: 
+      padTag: captainkiddrush
+      isBundled: 0
+  - name: CaptainKiddGo
+    odrTag: 
+    padTag: captainkiddgo
+    assetBundleInfos:
+    - assetBundleName: ckgo.v1
+      editorPath: 
+      odrTag: 
+      padTag: captainkiddgo
+      isBundled: 0
+  - name: SpellOSaurus
+    odrTag: 
+    padTag: spellosaurus
+    assetBundleInfos:
+    - assetBundleName: spellosaurus
+      editorPath: 
+      odrTag: 
+      padTag: spellosaurus
+      isBundled: 0
+  - name: AlphaBricks
+    odrTag: 
+    padTag: alphabricks
+    assetBundleInfos:
+    - assetBundleName: alphabrick.v1
+      editorPath: 
+      odrTag: 
+      padTag: alphabricks
+      isBundled: 0
+  - name: SlimeBlast
+    odrTag: 
+    padTag: slimeblast
+    assetBundleInfos:
+    - assetBundleName: slimeblast
+      editorPath: 
+      odrTag: 
+      padTag: slimeblast
+      isBundled: 0
+  - name: CandyRun
+    odrTag: 
+    padTag: candyrun
+    assetBundleInfos:
+    - assetBundleName: rooftoprunner
+      editorPath: 
+      odrTag: 
+      padTag: candyrun
+      isBundled: 0
+  - name: ColorPop
+    odrTag: 
+    padTag: colorblast
+    assetBundleInfos:
+    - assetBundleName: colorblast
+      editorPath: 
+      odrTag: 
+      padTag: colorblast
+      isBundled: 0
+  - name: SuperGoals
+    odrTag: 
+    padTag: supergoals
+    assetBundleInfos:
+    - assetBundleName: supergoals
+      editorPath: 
+      odrTag: 
+      padTag: supergoals
+      isBundled: 0
+  - name: CodeQuest
+    odrTag: 
+    padTag: codequest
+    assetBundleInfos:
+    - assetBundleName: codequest
+      editorPath: 
+      odrTag: 
+      padTag: codequest
+      isBundled: 0
+  - name: Tangram
+    odrTag: 
+    padTag: tangram
+    assetBundleInfos:
+    - assetBundleName: tangram
+      editorPath: 
+      odrTag: 
+      padTag: tangram
+      isBundled: 0
+  - name: RocketRescue
+    odrTag: 
+    padTag: rocketrescue
+    assetBundleInfos:
+    - assetBundleName: coding1
+      editorPath: 
+      odrTag: 
+      padTag: rocketrescue
+      isBundled: 0
+  - name: HappyTrails
+    odrTag: 
+    padTag: pathpuzzle
+    assetBundleInfos:
+    - assetBundleName: pathpuzzle.v1
+      editorPath: 
+      odrTag: 
+      padTag: pathpuzzle
+      isBundled: 0
+  - name: MyCaptainKid
+    odrTag: 
+    padTag: ckbuddy
+    assetBundleInfos:
+    - assetBundleName: ckbuddy
+      editorPath: 
+      odrTag: 
+      padTag: ckbuddy
+      isBundled: 0
+    - assetBundleName: ckbuddy_skins
+      editorPath: 
+      odrTag: 
+      padTag: ckbuddy
+      isBundled: 0
+  - name: MyPetBuddy
+    odrTag: 
+    padTag: mypetbuddy
+    assetBundleInfos:
+    - assetBundleName: petbuddy
+      editorPath: 
+      odrTag: 
+      padTag: mypetbuddy
+      isBundled: 0
+  - name: WinterWonderland
+    odrTag: 
+    padTag: 
+    assetBundleInfos:
+    - assetBundleName: christmas
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+  - name: ChristmasSparkle
+    odrTag: 
+    padTag: christmassparkle
+    assetBundleInfos:
+    - assetBundleName: christmassparkle
+      editorPath: 
+      odrTag: 
+      padTag: christmassparkle
+      isBundled: 0
+    - assetBundleName: localized_asset_christmassparkle
+      editorPath: 
+      odrTag: 
+      padTag: christmassparkle
+      isBundled: 0
+  - name: GiftTower
+    odrTag: 
+    padTag: christmasgifttower
+    assetBundleInfos:
+    - assetBundleName: gifttower_common
+      editorPath: 
+      odrTag: 
+      padTag: christmasgifttower
+      isBundled: 0
+    - assetBundleName: gifttower
+      editorPath: 
+      odrTag: 
+      padTag: christmasgifttower
+      isBundled: 0
+    - assetBundleName: gifttower-localization-en
+      editorPath: 
+      odrTag: 
+      padTag: christmasgifttower
+      isBundled: 0
+    - assetBundleName: gifttower-localization-de
+      editorPath: 
+      odrTag: 
+      padTag: christmasgifttower
+      isBundled: 0
+    - assetBundleName: gifttower-localization-es
+      editorPath: 
+      odrTag: 
+      padTag: christmasgifttower
+      isBundled: 0
+    - assetBundleName: gifttower-localization-fr
+      editorPath: 
+      odrTag: 
+      padTag: christmasgifttower
+      isBundled: 0
+    - assetBundleName: gifttower-localization-ja
+      editorPath: 
+      odrTag: 
+      padTag: christmasgifttower
+      isBundled: 0
+    - assetBundleName: gifttower-localization-zh-hans
+      editorPath: 
+      odrTag: 
+      padTag: christmasgifttower
+      isBundled: 0
+  - name: SnowmanStudio
+    odrTag: 
+    padTag: snowmanstudio
+    assetBundleInfos:
+    - assetBundleName: localized_asset_snowmanstudio
+      editorPath: 
+      odrTag: 
+      padTag: snowmanstudio
+      isBundled: 0
+    - assetBundleName: snowman_studio
+      editorPath: 
+      odrTag: 
+      padTag: snowmanstudio
+      isBundled: 0
+  - name: SleighDash
+    odrTag: 
+    padTag: sleighdash
+    assetBundleInfos:
+    - assetBundleName: sleighdash
+      editorPath: 
+      odrTag: 
+      padTag: sleighdash
+      isBundled: 0
+    - assetBundleName: sleighdash-localization-en
+      editorPath: 
+      odrTag: 
+      padTag: sleighdash
+      isBundled: 0
+    - assetBundleName: sleighdash-localization-de
+      editorPath: 
+      odrTag: 
+      padTag: sleighdash
+      isBundled: 0
+    - assetBundleName: sleighdash-localization-fr
+      editorPath: 
+      odrTag: 
+      padTag: sleighdash
+      isBundled: 0
+    - assetBundleName: sleighdash-localization-es
+      editorPath: 
+      odrTag: 
+      padTag: sleighdash
+      isBundled: 0
+    - assetBundleName: sleighdash-localization-ja
+      editorPath: 
+      odrTag: 
+      padTag: sleighdash
+      isBundled: 0
+    - assetBundleName: sleighdash-localization-zh-hans
+      editorPath: 
+      odrTag: 
+      padTag: sleighdash
+      isBundled: 0
+    - assetBundleName: sleighdash-main
+      editorPath: 
+      odrTag: 
+      padTag: sleighdash
+      isBundled: 0
+  - name: CommunityHelpers
+    odrTag: 
+    padTag: communityhelpersfree
+    assetBundleInfos:
+    - assetBundleName: communityhelpers
+      editorPath: 
+      odrTag: 
+      padTag: communityhelpersfree
+      isBundled: 0
+  - name: BuildYourHome
+    odrTag: 
+    padTag: buildyourhome
+    assetBundleInfos:
+    - assetBundleName: buildyourhome
+      editorPath: 
+      odrTag: 
+      padTag: buildyourhome
+      isBundled: 0
+  - name: Buzzle
+    odrTag: 
+    padTag: buzzlefree
+    assetBundleInfos:
+    - assetBundleName: buzzle_common
+      editorPath: 
+      odrTag: 
+      padTag: buzzlefree
+      isBundled: 0
+    - assetBundleName: buzzle_freepack
+      editorPath: 
+      odrTag: 
+      padTag: buzzlefree
+      isBundled: 0
+    - assetBundleName: buzzle_freepackscene
+      editorPath: 
+      odrTag: 
+      padTag: buzzlefree
+      isBundled: 0
+  - name: JigsawCorner
+    odrTag: 
+    padTag: jigsaw
+    assetBundleInfos:
+    - assetBundleName: jigsaw_corner
+      editorPath: 
+      odrTag: 
+      padTag: jigsaw
+      isBundled: 0
+    - assetBundleName: jigsaw-localization-de
+      editorPath: 
+      odrTag: 
+      padTag: jigsaw
+      isBundled: 0
+    - assetBundleName: jigsaw-localization-en
+      editorPath: 
+      odrTag: 
+      padTag: jigsaw
+      isBundled: 0
+    - assetBundleName: jigsaw-localization-es
+      editorPath: 
+      odrTag: 
+      padTag: jigsaw
+      isBundled: 0
+    - assetBundleName: jigsaw-localization-fr
+      editorPath: 
+      odrTag: 
+      padTag: jigsaw
+      isBundled: 0
+    - assetBundleName: jigsaw-localization-ja
+      editorPath: 
+      odrTag: 
+      padTag: jigsaw
+      isBundled: 0
+    - assetBundleName: jigsaw-localization-zh-hans
+      editorPath: 
+      odrTag: 
+      padTag: jigsaw
+      isBundled: 0
+  - name: ColorSort
+    odrTag: 
+    padTag: ColorSort
+    assetBundleInfos:
+    - assetBundleName: colorsort
+      editorPath: 
+      odrTag: 
+      padTag: colorsort
+      isBundled: 0
+    - assetBundleName: colorsort-main
+      editorPath: 
+      odrTag: 
+      padTag: colorsort
+      isBundled: 0
+  - name: KiddLeague
+    odrTag: 
+    padTag: kiddleague
+    assetBundleInfos:
+    - assetBundleName: kiddleague
+      editorPath: 
+      odrTag: 
+      padTag: kiddleague
+      isBundled: 0
+  - name: KiddopiaTV
+    odrTag: 
+    padTag: kiddopiatvfree
+    assetBundleInfos:
+    - assetBundleName: ktv_common
+      editorPath: 
+      odrTag: 
+      padTag: kiddopiatvfree
+      isBundled: 0
+    - assetBundleName: ktv_scene
+      editorPath: 
+      odrTag: 
+      padTag: kiddopiatvfree
+      isBundled: 0
+  - name: GetSetRace
+    odrTag: 
+    padTag: getsetrace
+    assetBundleInfos:
+    - assetBundleName: sportsrunner
+      editorPath: 
+      odrTag: 
+      padTag: getsetrace
+      isBundled: 0
+  - name: SlamDunk
+    odrTag: 
+    padTag: slamdunk
+    assetBundleInfos:
+    - assetBundleName: slamdunk
+      editorPath: 
+      odrTag: 
+      padTag: slamdunk
+      isBundled: 0
+  - name: SpookyTown
+    odrTag: 
+    padTag: 
+    assetBundleInfos:
+    - assetBundleName: spookytown
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+  - name: WitchDash
+    odrTag: 
+    padTag: witchdash
+    assetBundleInfos:
+    - assetBundleName: witchdash
+      editorPath: 
+      odrTag: 
+      padTag: witchdash
+      isBundled: 0
+    - assetBundleName: witchdash-main
+      editorPath: 
+      odrTag: 
+      padTag: witchdash
+      isBundled: 0
+  - name: MonsterMash
+    odrTag: 
+    padTag: monstermash
+    assetBundleInfos:
+    - assetBundleName: monstermash
+      editorPath: 
+      odrTag: 
+      padTag: monstermash
+      isBundled: 0
+  - name: JackOStyle
+    odrTag: 
+    padTag: jackostyle
+    assetBundleInfos:
+    - assetBundleName: jackostyle
+      editorPath: 
+      odrTag: 
+      padTag: jackostyle
+      isBundled: 0
+    - assetBundleName: localized_asset_jackostyle
+      editorPath: 
+      odrTag: 
+      padTag: jackostyle
+      isBundled: 0
+  - name: PixieDust
+    odrTag: 
+    padTag: pixiedust
+    assetBundleInfos:
+    - assetBundleName: pixiedust
+      editorPath: 
+      odrTag: 
+      padTag: pixiedust
+      isBundled: 0
+  - name: AlexTheExplorer
+    odrTag: 
+    padTag: 
+    assetBundleInfos:
+    - assetBundleName: alex_the_explorer
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: commonbundle
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: handyman_dependency
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: astronaut_dependency
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: fishdoctor_dependency
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: astro_meteorshooting
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: fishdoctor_turtle
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1
+    - assetBundleName: handyman_tilefixing
+      editorPath: 
+      odrTag: 
+      padTag: 
+      isBundled: 1

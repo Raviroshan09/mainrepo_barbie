@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: GrownUpVerification
+  m_EditorClassIdentifier: 
+  m_SharedTableData: {fileID: 11400000, guid: 966edb1fb436a405ba318ab8e1ff31e5, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: c045cb03d080745f38d02bddfcd30f58, type: 2}
+  - {fileID: 11400000, guid: 5d97c1ac4ee57477f8edc0ba563cb69e, type: 2}
+  - {fileID: 11400000, guid: fa9f5687b6b4c4d7f91529a3b95a72d7, type: 2}
+  - {fileID: 11400000, guid: 4ef238d80161e44b8a85827d8282df9a, type: 2}
+  - {fileID: 11400000, guid: 6cae20031a5c34d6c873407d6838acd8, type: 2}
+  - {fileID: 11400000, guid: 854b2ad6d33ee4f6e85d242e369b8ff3, type: 2}
+  - {fileID: 11400000, guid: 2d8c5bad1cea74fc2a91e97d597df623, type: 2}
+  m_Extensions:
+  - rid: 394338956575768576
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds:
+    - rid: 394338956575768576
+      type: {class: GoogleSheetsExtension, ns: UnityEditor.Localization.Plugins.Google, asm: Unity.Localization.Editor}
+      data:
+        m_Collection: {fileID: 11400000}
+        m_SheetsServiceProvider: {fileID: 11400000, guid: 1c4ca673c5cac45aaa92bb50da07ddc4, type: 2}
+        m_SpreadsheetId: 1Qa0PsQdZRfvXFsv_vZEkxVzh8LASOGSrMrVRzfoLBhk
+        m_SheetId: 561041495
+        m_Columns:
+        - rid: 394338956575768577
+        - rid: 394338956575768578
+        - rid: 394338956575768579
+        - rid: 394338956575768580
+        - rid: 394338956575768581
+        - rid: 394338956575768582
+        - rid: 394338956575768583
+        - rid: 6956530493180346374
+        m_RemoveMissingPulledKeys: 1
+    - rid: 394338956575768577
+      type: {class: KeyColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: A
+    - rid: 394338956575768578
+      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: B
+        m_LocaleIdentifier:
+          m_Code: en
+        m_IncludeComments: 0
+    - rid: 394338956575768579
+      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: C
+        m_LocaleIdentifier:
+          m_Code: de
+        m_IncludeComments: 0
+    - rid: 394338956575768580
+      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: D
+        m_LocaleIdentifier:
+          m_Code: zh-Hans
+        m_IncludeComments: 0
+    - rid: 394338956575768581
+      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: E
+        m_LocaleIdentifier:
+          m_Code: es
+        m_IncludeComments: 0
+    - rid: 394338956575768582
+      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: F
+        m_LocaleIdentifier:
+          m_Code: ja
+        m_IncludeComments: 0
+    - rid: 394338956575768583
+      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: G
+        m_LocaleIdentifier:
+          m_Code: fr
+        m_IncludeComments: 0
+    - rid: 6956530493180346374
+      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: H
+        m_LocaleIdentifier:
+          m_Code: pt-BR
+        m_IncludeComments: 0

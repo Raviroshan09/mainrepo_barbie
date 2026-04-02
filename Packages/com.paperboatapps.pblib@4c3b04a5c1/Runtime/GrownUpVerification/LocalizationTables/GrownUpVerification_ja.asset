@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: GrownUpVerification_ja
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: ja
+  m_SharedData: {fileID: 11400000, guid: 966edb1fb436a405ba318ab8e1ff31e5, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1235263112518828053
+  m_TableData:
+  - m_Id: 246783401984
+    m_Localized: "\u3084\u3042\uFF01"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6479863078912
+    m_Localized: "\u6210\u4EBA\u3057\u305F\u4EBA\u306B\u8A95\u751F\u5E74\u3092\u5165\u529B\u3057\u3066\n\u7D9A\u884C\u3059\u308B\u3088\u3046\u4F9D\u983C\u3057\u3066\u304F\u3060\u3055\u3044"
+    m_Metadata:
+      m_Items:
+      - rid: 1235263112518828053
+  - m_Id: 7351816937472
+    m_Localized: "\u232B \u30AF\u30EA\u30A2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7983147769856
+    m_Localized: "\u60C5\u5831\u306F\u4FDD\u5B58\u3055\u308C\u305A\u3001\u81EA\u5206\u304C\u6210\u9577\u3057\u305F\u3053\u3068\u3092\u78BA\u8A8D\u3059\u308B\n\u305F\u3081\u306B\u306E\u307F\u4F7F\u7528\u3055\u308C\u307E\u3059"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1235263112518828053
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 00e0efb5e4050000

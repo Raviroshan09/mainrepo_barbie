@@ -1,0 +1,156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Common Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Common
+  m_TableCollectionNameGuidString: 0d466649bf75e4233a7487088f4ac97e
+  m_Entries:
+  - m_Id: 19958121274269696
+    m_Key: Renew_Membership
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2155300773888
+    m_Key: Membership_Expired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18071988105895936
+    m_Key: Create_Account
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18110789448622080
+    m_Key: SignUp_Share
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18061788540035072
+    m_Key: Subscription_Expired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7600123700830208
+    m_Key: Restart_Subscription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7600536462286848
+    m_Key: Start_your_7-Day_Free_Trial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7600672093495296
+    m_Key: No_commitment_cancel_anytime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7600815274450944
+    m_Key: Start_Free_Trial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7600868537917440
+    m_Key: Become_a_member_to_get_full_access
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7601016210972672
+    m_Key: Get_Full_Access
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19957876779900928
+    m_Key: Only_Price_After_Trial_End
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18115334610345984
+    m_Key: Settings_SignUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18066150091907072
+    m_Key: Plans_Starting_From
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7599685421228032
+    m_Key: Looks_like_your_subscription_expired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7599978057818112
+    m_Key: Restart_your_subscription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 281240543420416
+    m_Key: Looks_like_your_membership_expired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 282244596883456
+    m_Key: Renew_membership_to_continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 308884089593856
+    m_Key: Easy_Prepaid_Plans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14417936532889600
+    m_Key: Processing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19555847712530432
+    m_Key: Generic_Verify_Error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33291608454586368
+    m_Key: Subscribe_Now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34739857862418432
+    m_Key: Downloading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36235682341969920
+    m_Key: Pitch_View_Offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45298734341283840
+    m_Key: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45299083911356416
+    m_Key: Standard_Error_Msg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45658292083482624
+    m_Key: No_Internet_Msg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46005014454329344
+    m_Key: Offer_valid_for_limited_time_only
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93803383939391488
+    m_Key: Limited_Time_Offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 171722724357431296
+    m_Key: Renew_Subscription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197778207560163328
+    m_Key: PhotoLibraryAccess
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197782458592124928
+    m_Key: Access_Denied
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4556200545122516998
+  references:
+    version: 2
+    RefIds:
+    - rid: 4556200545122516998
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1665577949345
