@@ -13,13 +13,15 @@ namespace BarbieFashionDesigner
 {
     public class Home : MonoBehaviour
     {
-        [SerializeField] Button playBtn;
+        [SerializeField] Button playBarbieBtn;
+        [SerializeField] Button playPixiBtn;
         [SerializeField] TMP_Dropdown langSelectDD, themeSelectDD, userSelectDD;
         public static bool firstLaunch = true;
 
         private void OnEnable()
         {
-            playBtn.onClick.AddListener(LoadMenu);
+            playBarbieBtn.onClick.AddListener(LoadBarbie);
+            playPixiBtn.onClick.AddListener(LoadPixi);
             langSelectDD.onValueChanged.AddListener(SetLanguage);
             themeSelectDD.onValueChanged.AddListener(SetTheme);
             userSelectDD.onValueChanged.AddListener(SetUser);
@@ -27,7 +29,8 @@ namespace BarbieFashionDesigner
 
         private void OnDisable()
         {
-            playBtn.onClick.RemoveListener(LoadMenu);
+            playBarbieBtn.onClick.RemoveListener(LoadBarbie);
+            playPixiBtn.onClick.RemoveListener(LoadPixi);
             langSelectDD.onValueChanged.RemoveListener(SetLanguage);
             themeSelectDD.onValueChanged.RemoveListener(SetTheme);
             userSelectDD.onValueChanged.RemoveListener(SetUser);
@@ -78,11 +81,15 @@ namespace BarbieFashionDesigner
             print("Fonts loaded successfully" + isLoaded);
         }
 
-        void LoadMenu()
+        void LoadBarbie()
         {
             StartCoroutine(LoadGameBundle());
         }
 
+        void LoadPixi()
+        {
+            SceneManager.LoadSceneAsync("PD_Nail");
+        }
 
         void SetLanguage(int num)
         {
