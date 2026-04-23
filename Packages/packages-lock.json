@@ -12,44 +12,58 @@
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.unity.nuget.newtonsoft-json": "3.0.2"
+        "com.unity.nuget.newtonsoft-json": "3.0.2",
+        "com.unity.test-framework": "1.1.31"
       },
-      "hash": "286d0c6df1b8987820e2bce7c9281957c6c9e35f"
+      "hash": "73eb27aeccfa8e0676eaf3304136e9b85953d913"
     },
     "com.esotericsoftware.spine.spine-unity": {
       "version": "git@github.com:Kiddopia/unity_packages.git?path=/Assets/Spine",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "da6fdf46b99e8fe0f63e88b7bb5d9b8d73db8311"
+      "hash": "632098916c7a31d00f1c9688536b6657eac7cb74"
     },
     "com.kiddopia.particleimage": {
       "version": "git@github.com:Kiddopia/unity_packages.git?path=/Assets/ParticleImage",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "498af7326ef1389a3f54a379cd3502ac9ebc66f1"
+      "hash": "632098916c7a31d00f1c9688536b6657eac7cb74"
     },
     "com.paperboatapps.dotween": {
       "version": "git@github.com:Kiddopia/unity_packages.git?path=/Assets/com.paperboatapps.dotween",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "da6fdf46b99e8fe0f63e88b7bb5d9b8d73db8311"
+      "hash": "632098916c7a31d00f1c9688536b6657eac7cb74"
     },
     "com.paperboatapps.pblib": {
-      "version": "git@github.com:Kiddopia/pblib_unity_src.git",
+      "version": "file:com.paperboatapps.pblib@4c3b04a5c1",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
+    "com.paperboatapps.pbrendertexture": {
+      "version": "https://github.com/Kiddopia/unity_packages.git?path=/Assets/com.paperboatapps.pbrendertexture",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "4c3b04a5c170dc6022f555eeeddc7638b17a5047"
+      "hash": "632098916c7a31d00f1c9688536b6657eac7cb74"
+    },
+    "com.paperboatapps.simplejson": {
+      "version": "https://github.com/Kiddopia/unity_packages.git?path=/Assets/SimpleJSON",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "632098916c7a31d00f1c9688536b6657eac7cb74"
     },
     "com.unity.2d.animation": {
-      "version": "9.2.1",
+      "version": "9.2.0",
       "depth": 1,
       "source": "registry",
       "dependencies": {
-        "com.unity.2d.common": "8.1.1",
+        "com.unity.2d.common": "8.1.0",
         "com.unity.2d.sprite": "1.0.0",
         "com.unity.collections": "1.1.0",
         "com.unity.modules.animation": "1.0.0",
@@ -58,7 +72,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.2d.aseprite": {
-      "version": "1.1.10",
+      "version": "1.1.9",
       "depth": 1,
       "source": "registry",
       "dependencies": {
@@ -70,7 +84,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.2d.common": {
-      "version": "8.1.1",
+      "version": "8.1.0",
       "depth": 2,
       "source": "registry",
       "dependencies": {
@@ -92,13 +106,13 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.2d.psdimporter": {
-      "version": "8.1.1",
+      "version": "8.1.0",
       "depth": 1,
       "source": "registry",
       "dependencies": {
-        "com.unity.2d.common": "8.1.1",
+        "com.unity.2d.common": "8.1.0",
         "com.unity.2d.sprite": "1.0.0",
-        "com.unity.2d.animation": "9.2.1"
+        "com.unity.2d.animation": "9.2.0"
       },
       "url": "https://packages.unity.com"
     },
@@ -109,11 +123,11 @@
       "dependencies": {}
     },
     "com.unity.2d.spriteshape": {
-      "version": "9.1.1",
+      "version": "9.1.0",
       "depth": 1,
       "source": "registry",
       "dependencies": {
-        "com.unity.2d.common": "8.1.1",
+        "com.unity.2d.common": "8.1.0",
         "com.unity.mathematics": "1.1.0",
         "com.unity.modules.physics2d": "1.0.0"
       },
@@ -151,16 +165,15 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.addressables": {
-      "version": "1.27.0",
+      "version": "1.22.3",
       "depth": 1,
       "source": "registry",
       "dependencies": {
-        "com.unity.test-framework": "1.1.33",
         "com.unity.modules.assetbundle": "1.0.0",
         "com.unity.modules.jsonserialize": "1.0.0",
         "com.unity.modules.imageconversion": "1.0.0",
         "com.unity.modules.unitywebrequest": "1.0.0",
-        "com.unity.scriptablebuildpipeline": "1.23.0",
+        "com.unity.scriptablebuildpipeline": "1.21.25",
         "com.unity.modules.unitywebrequestassetbundle": "1.0.0"
       },
       "url": "https://packages.unity.com"
@@ -173,7 +186,7 @@
       "hash": "ad2a81ec3068eafd48753df1825a8dd7201ce60c"
     },
     "com.unity.burst": {
-      "version": "1.8.24",
+      "version": "1.8.21",
       "depth": 3,
       "source": "registry",
       "dependencies": {
@@ -218,14 +231,14 @@
       "depth": 0,
       "source": "builtin",
       "dependencies": {
-        "com.unity.2d.animation": "9.2.1",
+        "com.unity.2d.animation": "9.2.0",
         "com.unity.2d.pixel-perfect": "5.1.0",
-        "com.unity.2d.psdimporter": "8.1.1",
+        "com.unity.2d.psdimporter": "8.1.0",
         "com.unity.2d.sprite": "1.0.0",
-        "com.unity.2d.spriteshape": "9.1.1",
+        "com.unity.2d.spriteshape": "9.1.0",
         "com.unity.2d.tilemap": "1.0.0",
         "com.unity.2d.tilemap.extras": "3.1.3",
-        "com.unity.2d.aseprite": "1.1.10"
+        "com.unity.2d.aseprite": "1.1.9"
       }
     },
     "com.unity.feature.mobile": {
@@ -235,7 +248,7 @@
       "dependencies": {
         "com.unity.mobile.android-logcat": "1.4.5",
         "com.unity.adaptiveperformance": "4.0.1",
-        "com.unity.mobile.notifications": "2.4.2"
+        "com.unity.mobile.notifications": "2.4.0"
       }
     },
     "com.unity.ide.rider": {
@@ -288,7 +301,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.mobile.notifications": {
-      "version": "2.4.2",
+      "version": "2.4.0",
       "depth": 1,
       "source": "registry",
       "dependencies": {
@@ -331,13 +344,10 @@
       }
     },
     "com.unity.scriptablebuildpipeline": {
-      "version": "1.23.0",
+      "version": "1.21.25",
       "depth": 2,
       "source": "registry",
-      "dependencies": {
-        "com.unity.test-framework": "1.1.33",
-        "com.unity.modules.assetbundle": "1.0.0"
-      },
+      "dependencies": {},
       "url": "https://packages.unity.com"
     },
     "com.unity.searcher": {
@@ -422,6 +432,13 @@
       "source": "git",
       "dependencies": {},
       "hash": "177dbda557fd652ce7f5d1647a3621653e094373"
+    },
+    "studio.beardy.grid-layout-group": {
+      "version": "https://github.com/Kiddopia/unity_packages.git?path=/Assets/BeardyGridLayoutGroup",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "632098916c7a31d00f1c9688536b6657eac7cb74"
     },
     "com.unity.modules.ai": {
       "version": "1.0.0",

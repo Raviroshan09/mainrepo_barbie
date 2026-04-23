@@ -1096,7 +1096,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f493840410ab427a9ab5cb25745cc8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  topSO: {fileID: 11400000, guid: 4eb49cef2205144d69a6da274084bddd, type: 2}
+  topSO: {fileID: 0}
   bottomSO: {fileID: 0}
   jacketSO: {fileID: 0}
   bodyLayerGameObjects:
@@ -3080,6 +3080,18 @@ PrefabInstance:
     - target: {fileID: 7188976622250255982, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7851625021200875947, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
+      propertyPath: m_Color.b
+      value: 0.77254903
+      objectReference: {fileID: 0}
+    - target: {fileID: 7851625021200875947, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
+      propertyPath: m_Color.g
+      value: 0.54509807
+      objectReference: {fileID: 0}
+    - target: {fileID: 7851625021200875947, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
+      propertyPath: m_Color.r
+      value: 0.5019608
       objectReference: {fileID: 0}
     - target: {fileID: 7851625021200875947, guid: 21fefa7f102b84e64887773fb1f84fb7, type: 3}
       propertyPath: m_MaskInteraction

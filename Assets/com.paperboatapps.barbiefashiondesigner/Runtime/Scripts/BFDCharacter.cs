@@ -511,6 +511,18 @@ namespace BarbieFashionDesigner
 
             float yOffset = shoesSO.Get_YOffset();
             transform.localPosition = new Vector3(transform.localPosition.x, yOffset, 0);
+            //Apply per-shoe location, rotation and scale offsets from the SO
+            Vector2 shoeLocationOffset = shoesSO.Get_LocationOffset();
+            Vector3 shoeRotationOffset = shoesSO.Get_RotationOffset();
+            Vector3 shoeScaleOffset = shoesSO.Get_ScaleOffset();
+
+            shoes_sr_left.transform.localPosition = new Vector3(shoeLocationOffset.x, shoeLocationOffset.y, 0);
+            shoes_sr_left.transform.localEulerAngles = shoeRotationOffset;
+            shoes_sr_left.transform.localScale = shoeScaleOffset;
+
+            shoes_sr_right.transform.localPosition = new Vector3(shoeLocationOffset.x, shoeLocationOffset.y, 0);
+            shoes_sr_right.transform.localEulerAngles = shoeRotationOffset;
+            shoes_sr_right.transform.localScale = shoeScaleOffset;
         }
 
         public void RemoveShoes()

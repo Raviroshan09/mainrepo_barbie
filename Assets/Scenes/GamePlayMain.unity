@@ -3914,7 +3914,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9db8a52c8994fdf4eb0df0e270229afd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4000,7 +4000,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 4.52, y: 5.09}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -9715,6 +9715,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8107909357753893099, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
+      propertyPath: m_Color.b
+      value: 0.77254903
+      objectReference: {fileID: 0}
+    - target: {fileID: 8107909357753893099, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.54509807
+      objectReference: {fileID: 0}
+    - target: {fileID: 8107909357753893099, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
+      propertyPath: m_Color.r
+      value: 0.5019608
+      objectReference: {fileID: 0}
+    - target: {fileID: 8598494726034189689, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9203079343718508334, guid: d8267e6a1696a4418aed1bf90670c91b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -9773,6 +9789,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4706399391573252242}
     m_Modifications:
+    - target: {fileID: 3723161423117773, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 3723161423117773, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.00096229074
+      objectReference: {fileID: 0}
+    - target: {fileID: 1078464859221654166, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
+      propertyPath: m_Color.b
+      value: 0.77254903
+      objectReference: {fileID: 0}
+    - target: {fileID: 1078464859221654166, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
+      propertyPath: m_Color.g
+      value: 0.54509807
+      objectReference: {fileID: 0}
+    - target: {fileID: 1078464859221654166, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
+      propertyPath: m_Color.r
+      value: 0.5019608
+      objectReference: {fileID: 0}
     - target: {fileID: 4741463648154964395, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -9813,6 +9849,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6995842571104476568, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.00018028173
+      objectReference: {fileID: 0}
     - target: {fileID: 7273443979337305756, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
       propertyPath: m_Name
       value: Barbie_Curvy_InGame
@@ -9820,6 +9860,14 @@ PrefabInstance:
     - target: {fileID: 7273443979337305756, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7530351927514408845, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9918867
+      objectReference: {fileID: 0}
+    - target: {fileID: 7530351927514408845, guid: e1b8efe01fc1946c583df5d7a05d87e4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.12712577
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
