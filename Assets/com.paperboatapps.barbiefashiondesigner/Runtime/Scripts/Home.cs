@@ -45,7 +45,7 @@ namespace BarbieFashionDesigner
 
                 SetLanguage(0);
                 SetTheme(0);
-                SetUser(0);
+                SetUser(1);
 
                 string path = Application.streamingAssetsPath;
                 yield return PBAssetBundleManager._Instance.LoadBundleFromPath(path, "Fonts", "fonts", OnFontsLoaded);// (bool isLoaded) => { }

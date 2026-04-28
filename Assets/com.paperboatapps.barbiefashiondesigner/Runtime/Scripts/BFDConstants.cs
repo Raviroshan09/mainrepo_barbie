@@ -12,7 +12,7 @@ namespace BarbieFashionDesigner
         [System.Obsolete("FW-2: Use IBFDGameState.IsTestingMode via injection.")]
         public static bool isTestingMode = false;
         [System.Obsolete("FW-2: Use IBFDGameState.IsFreeUser via injection.")]
-        public static bool isFreeUser = true;
+        public static bool isFreeUser = false;
 
         #region Variables
 

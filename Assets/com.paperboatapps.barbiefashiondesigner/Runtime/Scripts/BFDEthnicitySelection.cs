@@ -114,7 +114,7 @@ namespace BarbieFashionDesigner
         public void LoadScene_BackToHome()
         {
 #if !KIDDOPIA
-            //StartCoroutine(LoadScene(BFDConstants.Scene_Home, .5f));
+            StartCoroutine(LoadScene(BFDConstants.Scene_Home, .5f));
 #elif KIDDOPIA
 
             Event_GameExited();
